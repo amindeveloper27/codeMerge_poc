@@ -1,0 +1,65 @@
+@import '../../../client_variable.scss';
+
+@mixin common_class_mixin($primaryColor, $summaryFieldText) {
+    // Section Name (Text color change)    
+    .form-header {
+        color: $primaryColor;
+        font-weight: 500;
+        line-height: 1.25em;
+        padding: 0;
+    }
+    .form-header.summaryField {
+        font: 100% Roboto, sans-serif;
+        font-size: 0.75em;
+        font-weight: 350;
+        color: $summaryFieldText !important;
+        font-weight: 500;
+        margin: 0em;
+        padding: 0em;
+    }
+    .label-header{
+        color:$primaryColor;
+    }
+    .ui-datepicker table td.ui-datepicker-today>a.ui-state-active{
+        color:$primaryColor!important;
+    }
+    .mat-calendar-body-selected{
+        background-color: $primaryColor!important;
+    }
+    .mat-datepicker-toggle-active .mat-datepicker-toggle-default-icon{
+        color:$primaryColor!important;
+    }
+    .mat-slide-toggle.mat-checked .mat-slide-toggle-bar, .mat-slide-toggle.mat-checked .mat-slide-toggle-thumb {
+        background-color: $primaryColor!important;
+    }
+    .searchLayoutClass .ui-dialog-titlebar.ui-widget-header{
+        color: $primaryColor!important;
+    }
+    .ui-dropdown .ui-dropdown-trigger .ui-dropdown-trigger-icon{
+        color: $primaryColor!important;
+    }
+    .fileUploadClass .ui-dialog-titlebar.ui-widget-header{
+        background-color: $primaryColor !important;
+    }
+}
+// Mode OF transmission Select button styling and color and background color change.
+@mixin selectButtonModeOFTranmission($primaryColor,$transimission-Tick-Color) {
+    .transmission .uxg-filtering-toggle-group.mat-button-toggle-group .mat-button-toggle:hover, .transmission-2 .uxg-filtering-toggle-group.mat-button-toggle-group .mat-button-toggle:hover{
+        box-shadow: 0 0 2px 1px $primaryColor !important;
+    }
+    .transmission .mat-button-toggle.mat-button-toggle-checked .material-icons, .transmission-2 .mat-button-toggle.mat-button-toggle-checked .material-icons{
+        color: $transimission-Tick-Color !important;
+    }
+}
+
+
+
+.cib {
+    // primary clors
+    $primaryColor:$CIB-BLUE ;
+    $transimission-Tick-Color: $CIB-BLUE;
+    $summaryFieldText: $CIB-BLUE;
+
+    @include common_class_mixin($primaryColor,$summaryFieldText);
+    @include selectButtonModeOFTranmission($primaryColor,$transimission-Tick-Color);
+}

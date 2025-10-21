@@ -1,0 +1,349 @@
+{
+	"CSFBeneficiaryGeneralDetail": {
+		"beneCounterpartyName": {
+			"name": "beneCounterpartyName",
+			"type": "input-text",
+			"layoutClass": "p-col-6 p-md-6 p-lg-6 p-sm-12 leftwrapper padding_zero",
+			"rendered": true,
+			"maxLengthProperty":"beneficiary.name.length",
+			"required": true,
+			"grouphead": "beneficiaryDetails",
+			"fieldPosition": {
+				"position": "before",
+				"fieldName": "beneficiaryPreApproved"
+			},
+			"styleClass": [
+				"bene-field-style-class"
+			]
+		},
+		"space1": {
+            "noofspacers": "1",
+            "prefix": "one",
+            "sectionType": "spacerModel",
+            "rendered": true,
+            "layoutClass": "p-col-6 p-md-6 p-lg-6 p-sm-12 p-xs-12 padding_zero",
+			"previewScreen": false,
+			"grouphead": "beneficiaryDetails",
+			"fieldPosition": {
+				"position": "before",
+				"fieldName": "beneficiaryPreApproved"
+			}
+         },
+		"beneAccountDetails": {
+			"name": "beneAccountDetails",
+			"type": "input-text",
+			"layoutClass": "p-col-6 p-md-6 p-lg-6 p-sm-12 leftwrapper padding_zero accountNo",
+			"styleClass": [
+				"bene-field-style-class"
+			],
+			"previewScreen": true,
+			"rendered": true,
+			"maxlength": 34,
+			"required": true,
+			"grouphead": "beneficiaryDetails",
+			"fieldPosition": {
+				"position": "before",
+				"fieldName": "beneficiaryPreApproved"
+			}
+		},
+		"beneAccountCurCode": {
+			"name": "beneAccountCurCode",
+			"type": "input-dropdown-filter",
+			"options": {
+				
+			},
+			"layoutClass": "p-col-6 p-md-6 p-lg-6 p-sm-12 leftwrapper filter_dropdown_msg",
+			"styleClass": [
+				"applicant_bene_entity_class", "bene-field-style-class"
+			],
+			"rendered": true,
+			"previewScreen": true,
+			"grouphead": "beneficiaryDetails",
+			"required": true,
+			"previewValueAttr": "shortName",
+			"fieldPosition": {
+				"position": "before",
+				"fieldName": "beneficiaryPreApproved"
+			}
+		},
+		"beneOtherDetails": {
+			"name": "beneOtherDetails",
+			"type": "text",
+			"layoutClass": "p-col-12 p-md-12 p-lg-12 p-sm-12 padding_zero",
+			"styleClass": [
+				"mainSubHeader"
+			],
+			"previewScreen": true,
+			"rendered": true,
+			"groupChildren": [
+				"beneId",
+				"benePayeeRef",
+				"beneCustRef",
+				"beneEmail1",
+				"beneEmail2",
+				"beneFax",
+				"benePhone",
+				"beneMailingName",
+				"beneAddress1",
+				"beneAddress2",
+				"beneAddress3",
+				"beneCountry",
+				"benePostalCode",
+				"beneLeiCode",
+				"beneDescription"
+			]
+		},
+		"beneId": {
+			"name": "beneId",
+			"type": "input-text",
+			"layoutClass": "p-col-6 p-md-6 p-lg-6 p-sm-12 leftwrapper padding_zero",
+			"rendered": true,
+			"maxlength": 20,
+			"grouphead": "beneOtherDetails",
+			"styleClass": [
+				"bene-field-style-class"
+			]
+		},
+		"benePayeeRef": {
+			"name": "benePayeeRef",
+			"type": "input-text",
+			"layoutClass": "p-col-6 p-md-6 p-lg-6 p-sm-12 leftwrapper padding_zero",
+			"rendered": true,
+			"maxlength": 20,
+			"grouphead": "beneOtherDetails",
+			"styleClass": [
+				"bene-field-style-class"
+			]
+		},
+		"beneCustRef": {
+			"name": "beneCustRef",
+			"type": "input-text",
+			"layoutClass": "p-col-6 p-md-6 p-lg-6 p-sm-12 leftwrapper padding_zero",
+			"rendered": true,
+			"maxlength": 20,
+			"grouphead": "beneOtherDetails",
+			"styleClass": [
+				"bene-field-style-class"
+			]
+		},
+		"beneEmail1": {
+			"name": "beneEmail1",
+			"type": "input-text",
+			"layoutClass": "p-col-6 p-md-6 p-lg-6 p-sm-12 leftwrapper padding_zero",
+			"rendered": true,
+			"grouphead": "beneOtherDetails",
+			"maxlength": 50,
+			"dynamicValidationEnabled": true,
+			"validation": {
+	      		"type": "duplicateEmails",
+	      		"dependentField": "beneEmail2"
+	      	},
+			"styleClass": [
+				"bene-field-style-class"
+			]
+		},
+		"beneEmail2": {
+			"name": "beneEmail2",
+			"type": "input-text",
+			"layoutClass": "p-col-6 p-md-6 p-lg-6 p-sm-12 leftwrapper padding_zero",
+			"rendered": true,
+			"grouphead": "beneOtherDetails",
+			"maxlength": 50,
+			"dynamicValidationEnabled": true,
+			"validation": {
+	      		"type": "duplicateEmails",
+	      		"dependentField": "beneEmail1"
+	      	},
+			"styleClass": [
+				"bene-field-style-class"
+			]
+		},
+		"beneFax": {
+			"name": "beneFax",
+			"type": "input-text",
+			"layoutClass": "p-col-6 p-md-6 p-lg-6 p-sm-12 leftwrapper padding_zero",
+			"rendered": true,
+			"maxlength": 30,
+			"grouphead": "beneOtherDetails",
+			"styleClass": [
+				"bene-field-style-class"
+			]
+		},
+		"benePhone": {
+			"name": "benePhone",
+			"type": "input-text",
+			"layoutClass": "p-col-6 p-md-6 p-lg-6 p-sm-12 leftwrapper padding_zero",
+			"rendered": true,
+			"maxlength": 30,
+			"grouphead": "beneOtherDetails",
+			"styleClass": [
+				"bene-field-style-class"
+			]
+		},
+		"beneMailingName": {
+			"name": "beneMailingName",
+			"type": "input-text",
+			"layoutClass": "p-col-6 p-md-6 p-lg-6 p-sm-12 leftwrapper padding_zero",
+			"maxlength": 40,
+			"rendered": true,
+			"grouphead": "beneOtherDetails",
+			"styleClass": [
+				"bene-field-style-class"
+			]
+		},
+		"beneAddress1": {
+			"name": "beneAddress1",
+			"type": "input-text",
+			"layoutClass": "p-col-6 p-md-6 p-lg-6 p-sm-12 leftwrapper padding_zero",
+			"rendered": true,
+			"previewScreen": true,
+			"showRegex":false,
+			"dynamicValidationEnabled": true,
+			"validation": {
+				"type": "pattern",
+				"dependentField": "beneAddress1"
+			},
+			"grouphead": "beneOtherDetails",
+			"maxlength": 40,
+			"clubbedHeaderText": "beneAddress",
+			"clubbedList": [
+				"beneAddress1",
+				"beneAddress2",
+				"beneAddress3",
+				"beneAddress4",
+				"beneAddress5",
+				"beneCountry"
+			],
+			"clubbedDelimiter": ",",
+			"styleClass": [
+				"bene-field-style-class"
+			]
+		},
+		"beneAddress2": {
+			"name": "beneAddress2",
+			"type": "input-text",
+			"layoutClass": "p-col-6 p-md-6 p-lg-6 p-sm-12 leftwrapper padding_zero",
+			"rendered": true,
+			"showRegex":false,
+			"previewScreen": true,
+			"clubbed": true,
+			"grouphead": "beneOtherDetails",
+			"maxlength": 40,
+			"dynamicValidationEnabled": true,
+			"validation": {
+				"type": "pattern",
+				"dependentField": "beneAddress2"
+			},
+			"styleClass": [
+				"bene-field-style-class"
+			]
+		},
+		"beneAddress3": {
+			"name": "beneAddress3",
+			"type": "input-text",
+			"layoutClass": "p-col-6 p-md-6 p-lg-6 p-sm-12 leftwrapper padding_zero",
+			"rendered": true,
+			"showRegex":false,
+			"previewScreen": true,
+			"clubbed": true,
+			"maxlength": 40,
+			"grouphead": "beneOtherDetails",
+			"dynamicValidationEnabled": true,
+			"validation": {
+				"type": "pattern",
+				"dependentField": "beneAddress3"
+			},
+			"styleClass": [
+				"bene-field-style-class"
+			]
+		},
+		"beneAddress4": {
+			"name": "beneAddress4",
+			"type": "input-text",
+			"layoutClass": "p-col-6 p-md-6 p-lg-6 p-sm-12 leftwrapper padding_zero",
+			"rendered": true,
+			"showRegex":false,
+			"previewScreen": true,
+			"clubbed": true,
+			"maxlength": 40,
+			"grouphead": "beneOtherDetails",
+			"dynamicValidationEnabled": true,
+			"validation": {
+				"type": "pattern",
+				"dependentField": "beneAddress4"
+			},
+			"styleClass": [
+				"bene-field-style-class"
+			]
+		},
+		"beneAddress5": {
+			"name": "beneAddress5",
+			"type": "input-text",
+			"layoutClass": "p-col-6 p-md-6 p-lg-6 p-sm-12 leftwrapper padding_zero",
+			"rendered": true,
+			"previewScreen": true,
+			"showRegex":false,
+			"clubbed": true,
+			"maxlength": 40,
+			"grouphead": "beneOtherDetails",
+			"dynamicValidationEnabled": true,
+			"validation": {
+				"type": "pattern",
+				"dependentField": "beneAddress5"
+			},
+			"styleClass": [
+				"bene-field-style-class"
+			]
+		},
+		"beneCountry": {
+			"name": "beneCountry",
+			"type": "input-dropdown-filter",
+			"options": [],
+			"styleClass": [
+				"applicant_bene_entity_class","bene-field-style-class"
+			],
+			"layoutClass": "p-col-6 p-md-6 p-lg-6 p-sm-12 leftwrapper padding_zero filter_dropdown",
+			"rendered": true,
+			"previewScreen": true,
+			"clubbed": true,
+			"countryField" : true,
+			"grouphead": "beneOtherDetails"
+		},
+		"benePostalCode": {
+			"name": "benePostalCode",
+			"type": "input-text",
+			"layoutClass": "p-col-6 p-md-6 p-lg-6 p-sm-12 leftwrapper padding_zero",
+			"styleClass": [
+				"bene-field-style-class"
+			],
+			"maxlength": 15,
+			"required": false,
+			"rendered": true,
+			"grouphead": "beneOtherDetails"
+		},
+		"beneLeiCode": {
+			"name": "beneLeiCode",
+			"type": "input-text",
+			"layoutClass": "p-col-6 p-md-6 p-lg-6 p-sm-12 leftwrapper padding_zero",
+			"styleClass": [
+				"bene-field-style-class"
+			],
+			"maxlength": 20,
+			"regexProperty": "lei.validation.regex",
+			"required": false,
+			"rendered": false,
+			"grouphead": "beneOtherDetails"
+		},
+		"beneDescription": {
+			"name": "beneDescription",
+			"type": "input-text",
+			"layoutClass": "p-col-12 p-md-12 p-lg-12 p-sm-12 leftwrapper padding_zero",
+			"rendered": true,
+			"maxlength": 100,
+			"grouphead": "beneOtherDetails",
+			"styleClass": [
+				"bene-description-field-style-class"
+			]
+		}
+	}
+}

@@ -1,0 +1,170 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<listdef ordered="N" huge="y" page="50" js_binding="misys.client.binding.customer.cash.statment_mf" source="com.misys.portal.cib.common.actions.ClientMutualFundInputSourceStatment" viewer="com.misys.portal.client.report.viewer.ViewerDojoDisableSorting">
+
+	<column name="tnx_val_date" align="center" width="10%" loca_key="TRANS_DATE_MF"/>
+	<column name="ref_id" align="center" width="20%" loca_key="REFERENCEID_MF"/>
+	<column name="mf_mode" align="center" width="10%" loca_key="MF_MODE"/>
+	<column name="order_number" align="center" width="10%" loca_key="MF_ORDER_NUMBER"/>
+	<column name="bo_ref_id" align="center" width="10%" loca_key="MF_BO_REF"/>
+	<column name="cust_ref_id" align="center" width="10%" loca_key="MF_CUSTOMER_NO"/>
+	<column name="quantity_mf" align="center" width="10%" loca_key="QUANTITY_MF"/>
+	<column name="NAV_mf" align="center" width="10%" loca_key="NAV_MF"/>
+	<column name="total_value" align="center" width="10%" loca_key="TOTAL_VALUE_MF"/>
+	<parameter name='export_list' file='AccountMFBalanceSummary' type='export'
+		file_name='MFBalanceSummary' hidden="true"/>
+	
+	<!-- parameters -->
+	<parameter
+		name="entity"
+		size="20"
+		max_length="34"
+		loca_key="ENTITY"
+		input="y"
+		type="Entity"
+		default=""/>
+
+	<parameter
+		name="ref_id"
+		size="15"
+		max_length="15"
+		loca_key="REFERENCEID_MF"
+		input="y"
+		default="*"/>	
+		
+	<parameter name="cust_ref_id" size="15" max_length="16" loca_key="CUST_NUMBER_MF" input="y" type="AvaliableProductStatus" default=""/>
+	<parameter name="mf_mode" size="5" loca_key="MF_MODE" type="AvaliableProductStatus" input="y" max_length="5" multiple_values="Buy,Sell"/>
+	<parameter name="order_number"	size="15" max_length="15" loca_key="MF_ORDER_NUMBER" input="y" default=""/>
+	<parameter name="total_number"	size="15" max_length="15" loca_key="MF_QUANTITY" input="y" default=""/>
+	<parameter name="mf_amount"	size="15" max_length="15" loca_key="MF_AMOUNT" input="y" default=""/>
+	<parameter
+		name="create_date"
+		type="range"
+		input="y"
+		range_from_label="DATE_FROM"
+		range_to_label="LAST_MODIFY_DATE_TO"
+		default="blank"/>
+	<parameter name='export_list' file='AccountMFBalanceSummary' type='export'
+		file_name='MFBalanceSummary' hidden="true"/>
+	<!-- candidates -->	
+	<candidate name="Mutual_Fund_Statment">
+	
+		<filter>
+			<criteria>
+				<column name="tnx_stat_code"/>
+				<operator type="equal"/>
+				<value type="code">
+					N004_INCOMPLETE
+				</value>
+			</criteria>
+		</filter>
+		<filter>
+			<criteria>
+				<column name="tnx_stat_code"/>
+				<operator type="equal"/>
+				<value type="code">
+					N004_UNCONTROLLED
+				</value>
+			</criteria>
+		</filter>
+	</candidate>
+
+	<!-- in progress files 
+	<candidate name="fund_transfer">
+		<filter>
+			<criteria>
+				<column name="tnx_stat_code"/>
+				<operator type="equal"/>
+				<value type="code">
+					N004_ACKNOWLEDGED
+				</value>
+			</criteria>
+			<criteria>
+				<column name="prod_stat_code"/>
+				<operator type="equal"/>
+				<value type="code">
+					N005_INPROGRESS
+				</value>
+			</criteria>
+		</filter>
+	</candidate>
+	-->
+	<!-- Common filters -->
+	<filter>
+		<criteria>
+			<column name="entity"/>
+			<operator type="like"/>
+			<value type="parameter">
+				entity
+			</value>
+		</criteria>
+		<criteria>
+			<column name="ref_id"/>
+			<operator type="like"/>
+			<value type="parameter">
+				ref_id
+			</value>
+		</criteria>
+			<criteria>
+				<column name="cust_ref_id"/>
+				<operator type="like"/>
+				<value type="parameter">
+					cust_ref_id
+				</value>
+			</criteria>	
+			<criteria>
+				<column name="ObjectDataString@mf_mode"/>
+				<operator type="like"/>
+				<value type="parameter">
+					mf_mode
+				</value>
+			</criteria>			
+			<criteria>
+				<column name="ObjectDataString@order_number"/>
+				<operator type="like"/>
+				<value type="parameter">
+					order_number
+				</value>
+			</criteria>
+			<criteria>
+				<column name="ObjectDataString@total_number"/>
+				<operator type="like"/>
+				<value type="parameter">
+					total_number
+				</value>
+			</criteria>
+			<criteria>
+				<column name="ObjectDataString@mf_amount"/>
+				<operator type="like"/>
+				<value type="parameter">
+					mf_amount
+				</value>
+			</criteria>			
+	
+<!-- 								
+		<criteria>
+			<column name="tnx_type_code"/>
+			<operator type="different"/>
+			<value type="code">
+				N002_IN_BULK
+			</value>
+		</criteria>
+		<criteria>
+			<column name="tnx_type_code"/>
+			<operator type="different"/>
+			<value type="code">
+					N002_CANCEL
+			</value>
+		</criteria>
+ -->		
+	</filter>
+
+	<filter or="y">
+		<criteria>
+			<column name="sub_product_code"/>
+			<operator type="equal"/>
+			<value type="code">
+				N047_MUTUAL_FUND
+			</value>
+		</criteria>
+	</filter>
+</listdef>

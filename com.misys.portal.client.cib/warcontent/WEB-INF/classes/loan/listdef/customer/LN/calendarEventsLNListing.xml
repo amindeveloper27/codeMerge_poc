@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<listdef  ordered="y" huge="N" forceDisplaySearch='y' default_order="eventDate"
+	help="LIST_HELP_INQUIRY" page="20" source="calendar_events_ln" data_key="event_id">
+	
+	<column name="borrowerId" align="left" width="14%" loca_key="DOCUMENT_ID" isColumnSortDisabled="y" columnFilterType="input-multiselect" />
+	<column name="borrowerName" align="left" width="14%" loca_key="DOCUMENT_TYPE" isColumnSortDisabled="y" columnFilterType="input-multiselect" />
+	<column name="eventId" align="left" width="12%" loca_key="DOCUMENT_DATE" isColumnSortDisabled="y" columnFilterType="input-multiselect" />
+	<column name="eventDate" align="left" width="12%" loca_key="LN_DUE_DATE" isColumnSortDisabled="y" columnFilterType="input-multiselect" />
+ 	<column name="eventAmount" hidden="y"/> 
+	<column name="eventStatus" align="left" width="12%" loca_key="ENTITY"  isColumnSortDisabled="y" columnFilterType="input-multiselect"/>
+	<column name="eventCcy" align="left" width="14%" loca_key="customer" isColumnSortDisabled="y" columnFilterType="input-multiselect" />
+	<column name="eventName" align="left" width="15%" loca_key="boDealName" isColumnSortDisabled="y" columnFilterType="input-multiselect" />
+	<column name="type" align="left" width="15%" loca_key="boDealName" isColumnSortDisabled="y" columnFilterType="input-multiselect" />
+	
+	
+	<parameter
+		name="due_date"
+		type="range" 
+		input="y"
+		loca_key="EVENT_DUE_DATE"
+		default="blank" />
+
+		<parameter name="entity" size="35" max_length="35" loca_key="ENTITY" input="y" default="" multiple="y"	type="Entity"/>
+	
+	<parameter name="export_list" file_name="CalendarEventsLN" type="export"/>
+	<parameter name="borrowerRef" loca_key="borrowerRef" type="AvailableCustomerReference"
+		input="y" productCode="LN"/>
+		<parameter name="cust_reference" size="20" max_length="20" loca_key="BORROWER_REF" input="y" type="AvailableLNBorrowerReference" productCode="LN" default="" />
+	<candidate name="caledar_events_ln">
+		<filter>
+			<criteria>
+				<column name="eventDate" />
+				<operator type="supOrEqual" />
+				<value type="parameter">
+					due_date@from
+				</value>
+			</criteria>
+			<criteria>
+				<column name="eventDate" />
+				<operator type="infOrEqual" />
+				<value type="parameter">
+					due_date@to
+				</value>
+			</criteria>
+			<criteria>
+				<column name="borrowerId" />
+				<operator type="equal" />
+				<value type="parameter">
+					cust_reference
+				</value>
+			</criteria>
+		</filter>
+	</candidate>
+</listdef>

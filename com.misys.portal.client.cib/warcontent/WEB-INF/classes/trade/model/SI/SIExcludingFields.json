@@ -1,0 +1,34 @@
+{
+	"SITransaction": {
+		"fields": [
+					expiryDate,
+					customerReference,
+					currency,
+					amount,
+					shipmentLastDate,
+					attachments,
+					license,
+					issueDate,
+					bankReferenceView,
+					issuerReferenceList,
+					templateName
+				],
+		"sections": []
+	},
+	
+	"template": {
+		"fields": [
+					expiryDate,
+					customerReference,
+					amount,
+					attachments,
+					license,
+					currency,
+					bankReferenceView,
+					shipmentEarliestDate,
+					shipmentLastDate,
+					fixedMaturityPaymentDate
+				],
+		"sections": []
+	}
+}

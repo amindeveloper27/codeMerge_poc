@@ -1,0 +1,585 @@
+/**Common Css Rules**/
+.base #exteranlaccountdata_grid .dojoxGridMasterView .dojoxGridView .dojoxGridScrollbox .dojoxGridContent .dojoxGridRowTable .dojoxGridCell a:after  {
+	content: "\200E";
+}
+.base #exteranlaccountdata_grid .dojoxGridMasterView .dojoxGridView .dojoxGridScrollbox .dojoxGridContent .dojoxGridRowTable .dojoxGridCell a:before  {
+	 content: "\200E";
+}
+
+.base #exteranlaccountdata_grid .dojoxGridMasterView .dojoxGridView .dojoxGridScrollbox {
+    height: 180px;
+}
+#layout, body{
+	color: #646363 !important;
+}
+
+#layout {
+	/*margin: 0 5% 0 5%;*/
+	padding: 0 24px 0 24px;
+	background: #fff url("content/images/header.gif") no-repeat center top;
+	min-width : 1200px;	
+}
+
+.panel1{
+	background:#1E4495;
+	border-radius: 3px;
+}
+
+.portlet-section-header .portlet-title {
+	color: #1E4495;
+	border-bottom: 2px solid #1E4495;
+}
+
+body {
+	display: none;
+	font: Helvetica;
+	line-height: 1.125em;
+	background: #ffffff;
+	color: #646363;
+	-webkit-text-size-adjust: 100%;
+	-ms-text-size-adjust: 100%;
+	margin : 0px;
+}
+
+
+.base .dijitMenuBar {
+    background: #1E4495;
+}
+
+.base .dijitMenuBar .dijitMenuItemLabel {
+    background: #1E4495;
+}
+
+.base .bookmarkMenu .dijitDropDownButton .dijitButtonNode{
+	background: #1E4495;
+}
+
+#ongoingCustomerTasksHdr0, #ongoingCustomerTasksHdr1, #ongoingCustomerTasksHdr2, #ongoingCustomerTasksHdr3, #ongoingCustomerTasksHdr4 {
+    background: #1E4495;
+}
+
+
+#DefaultContent .portlet-section-body {
+    background: #f2f4f6;
+    clear: both;
+}
+
+.base .dojoxGridHeader th.dojoxGridCell {
+    background: none repeat scroll 0 0 #1E4495;
+    border-radius: 4px;
+}
+
+
+.base .dojoxGridRowOdd .dojoxGridCell {
+    background-color: #ffffff;
+}
+
+.userAccountsTableCellHeader{
+	background-color: #1E4495;	
+}
+
+
+/*
+#MenuBuilder .dijitCalendarDayLabelTemplate,
+#TradeCalendarPortlet .dijitCalendarDayLabelTemplate {
+	background: #cdd1da !important;
+	 color: #fff;
+	padding: 3px 3px;
+}
+
+#TradeCalendarPortlet .dijitCalendarSelectedYear, #TradeCalendarPortlet .dijitCalendarSelectedDate, #default .dijitCalendarSelectedYear, #default .dijitCalendarSelectedDate {
+    background-color: white;
+    color: #cdd1da;
+}
+
+.claro .dijitCalendarNextYear, .claro .dijitCalendarPreviousYear {
+    color: #cdd1da;
+}
+
+.claro .dijitCalendarPreviousMonth, .claro .dijitCalendarNextMonth {
+    background-color: #d0d2da;
+    background-image: none;
+    border-bottom: solid 1px #ccd1db;
+}
+
+.claro .dijitCalendarDateTemplate {    
+    background-image: none;
+    border-bottom: 1px solid #d0d2da;    
+}
+
+.claro .dijitCalendarHoveredDate .dijitCalendarDateLabel {
+  background-color: #cdd1da;
+  border: solid 1px #C10435;
+  color: #000000;
+  -webkit-transition-duration: 0.2s;
+  -moz-transition-duration: 0.2s;
+  transition-duration: 0.2s;
+}
+
+.claro .dijitCalendarPreviousMonth .dijitCalendarDateLabel, .claro .dijitCalendarNextMonth .dijitCalendarDateLabel {
+  color: #646363;
+  border-color: #cdd1da;
+}
+*/
+
+
+.base .dijitMenuSeparatorTop {
+    border-bottom: 2px solid #646363;
+}
+
+
+
+#default #GTPRootPortlet .portlet-section-header h2{
+	color: #1E4495;
+}
+
+.claro .dijitTreeNode {
+
+    border-bottom: 1px solid #d3d3d3;
+}
+
+
+
+
+.footer {
+	
+background: none;
+    border: none;
+    height: 0px;
+    position: relative;
+    width: 50%;
+    margin-top: 0px !important;
+    /**float: right;**/
+    margin-left: 25%;
+    margin-right: 255;
+
+}
+
+	
+/*#MenuBuilder .dijitCalendarContainer th,
+#TradeCalendarPortlet .dijitCalendarContainer th {
+	background: #b8bcc4;
+}*/
+
+
+
+
+.homepage a:visited {
+	color: #1E4495;
+}
+
+.homepage a:link {
+	color: #1E4495;
+}
+
+
+#TradeEventsGridPortlet h3 {
+	color: #646363;
+	font-size:1.125em;
+	margin: 0;
+	padding-bottom: 6px;
+	padding-top: 12px;
+}
+
+.colRight{
+	float: left;
+	background-color:#DCDCDC;
+	height: 2000px;
+	position: inherit !important;
+}
+
+.panel2 {
+	min-height:  120px;
+	background-color:#1E4495;
+	margin-bottom: 1px;
+	border-radius: 3px;
+
+}
+
+.lastLoginContainer {
+	font-size: 0.75em;
+	float: none !important;
+	clear: right;
+	margin-right: 5px;
+	margin-top: 2px;
+	color:white;
+}
+
+.base .dojoxGridCell {
+      
+       border: 1px solid #efefef;
+       padding-left:3px !important;
+}
+ 
+#userId {
+font-weight: bold;
+margin-left: 5px;
+color: white;
+}
+
+#welcome {
+color: white;
+}
+
+.base .dojoxGridRow .dojoxGridCell, .userAccountsTableCellOdd {
+background-color: #ffffff;
+color: #646363;
+}
+
+.toplevel-header h2 {
+	background: #1E4495;
+	color: white;
+}
+
+/*#MenuBuilder .dijitCalendarDayLabelTemplate,
+#TradeCalendarPortlet .dijitCalendarDayLabelTemplate {
+	background: #cdd1da !important;
+	 
+	color: #646363;
+	padding: 3px 3px;
+}*/
+
+/*#MenuBuilder .dijitCalendarMonthLabel ,
+#TradeCalendarPortlet .dijitCalendarMonthLabel {
+	color: #1E4495;
+	font-weight: bold;
+	padding: 4px;
+}*/
+
+.claro .dojoxGridMasterMessages {
+	background-color: #DCDCDC;
+}
+
+#DefaultContent .portlet-section-body {
+    background: #FFFFFF;
+    clear: both;
+}
+
+/*.base .dijitCalendarCurrentDate {
+	text-decoration:underline;
+	background-color : #DCDCDC;
+}*/
+
+/*.claro .dijitCalendarDateTemplate {
+  text-align: center;
+  background-color: #DCDCDC;
+  background-image: url("images/calendarContainerImages.png");
+  background-position: 0 0;
+  background-repeat: repeat-x;
+  border-bottom: 1px solid #d3d3d3;
+  padding-top: 0;
+  font-size: 0.909em;
+  font-family: Arial;
+  font-weight: bold;
+  letter-spacing: .05em;
+  text-align: center;
+}*/
+
+/*.claro .dijitCalendarDateTemplate .dijitCalendarDateLabel {
+  text-decoration: none;
+  display: block;
+  padding: 3px 5px 3px 4px;
+  border: solid 1px #DCDCDC;
+
+  background-color: rgba(171, 212, 251, 0);
+
+  -webkit-transition-property: background-color, border;
+  -moz-transition-property: background-color, border;
+  transition-property: background-color, border;
+  -webkit-transition-duration: 0.35s;
+  -moz-transition-duration: 0.35s;
+  transition-duration: 0.35s;
+}*/
+
+.indented-header h3, #event-summary .attachments-container .toplevel-header h2 {
+background-image: none;
+background-color: #1E4495;
+color: #1E4495;
+}
+
+#helpDesk {
+font-weight: bold;
+color: #FFFFFF;
+}
+
+/*#TradeCalendarPortlet .dijitCalendarSelectedYear, #TradeCalendarPortlet .dijitCalendarSelectedDate, #default .dijitCalendarSelectedYear, #default .dijitCalendarSelectedDate {
+background-color: #DCDCDC;
+color: #1E4495;
+}
+
+.claro .dijitCalendarNextYear, .claro .dijitCalendarPreviousYear {
+color: #1E4495;
+}*/
+
+#Audittrail table th{
+background: #1E4495;
+color: white;
+font-weight: bold;
+}
+
+
+#RatePortlet .dojoxGridRowTable tr td:nth-child(1) {
+    color:black;}
+
+#RatePortlet .dojoxGridRowTable tr td:nth-child(3) {
+    color: #1E4495;}
+	
+#RatePortlet .dojoxGridRowTable tr td:nth-child(4) {
+    color: #FF8C00;}
+    
+ /*   
+.claro .dijitButtonHover .dijitButtonNode,
+.claro .dijitDropDownButtonHover .dijitButtonNode,
+.claro .dijitComboButton .dijitButtonNodeHover,
+.claro .dijitComboButton .dijitDownArrowButtonHover,
+.claro .dijitToggleButtonHover .dijitButtonNode {
+  background-color: #FFFFFF;
+  color: #1E4495;
+  -webkit-transition-duration: 0.2s;
+  -moz-transition-duration: 0.2s;
+  transition-duration: 0.2s;
+}
+
+.claro .dijitButton .dijitButtonNode,
+.claro .dijitDropDownButton .dijitButtonNode,
+.claro .dijitComboButton .dijitButtonNode,
+.claro .dijitToggleButton .dijitButtonNode {*/
+  /* rules for the dijit.form.*Button widgets (see also ComboButton section below) */
+/*
+ 
+  padding: 2px 4px 4px 4px;
+  background-image: url("images/button.png");
+  background-position: center top;
+  background-repeat: repeat-x;
+  background-color: #FFFFFF;
+  -moz-border-radius: 4px;
+  border-radius: 1px;
+  -webkit-box-shadow: 0 1px 1px rgba(0, 0, 0, 0.15);
+  -moz-box-shadow: 0 1px 1px rgba(0, 0, 0, 0.15);
+  box-shadow: 0 1px 1px rgba(0, 0, 0, 0.15);
+}*/
+
+
+.homepageButtons {
+	font-size: 0.833em;
+	color: #1E4495;
+	float: right;
+	font-weight: normal;
+	padding-right: 15px;
+	vertical-align: middle;
+	padding: 0;
+}
+
+.logo {
+	/*background-image: url("../images/logo.svg");*/
+	/* background-position: left center; */
+	height: 46px;
+	/* background-repeat: no-repeat; */
+	margin: 30px 0 0 0;
+	margin-left: 50px;
+	padding: 0px 5px 0 150px;
+}
+
+
+.base .dijitDialogTitleBar {
+background: #1E4495;
+color: white;
+}
+
+.base #ratesGrid2{
+	border-width: 1px;
+	overflow: visible;
+}
+
+.indented-header h3, #event-summary .attachments-container .toplevel-header h2 {
+background-image: none;
+background-color: #1E4495;
+color: #FFFFFF;
+}
+
+/*media screen*/
+.userHeaderContent {
+/*     float: right; */
+/*     padding-top: 3px; */
+    margin-right: 10px;
+    margin-top: 0px;
+}
+#cheque_number_from_row, #cheque_number_to_row{
+	float:left;
+}
+#cheque_number_to_row label{
+	    width: 30px !important;
+}
+#cheque_date_row, #cheque_type_row{
+	clear:both;
+}
+
+.dijitTree {
+    overflow: auto;
+    border-radius: 10px;
+}
+
+
+
+.base .tree-product-menu-container .dijitTreeRow {
+    background-color: #1E4495;
+    background-image: none;
+    color: white;
+    
+/*     border-bottom: 2px solid #0099E9;   */
+   
+     
+}
+
+.base .tree-product-menu-container .dijitTreeNode .dijitTreeRowSelected {
+    padding: 4px 0px 0px 7px !important;
+    /* border: 0px; */
+    /* border-bottom: 3px solid #052145; */
+     background-color: #EBEBEB;
+     color: #E58400 ;
+}
+
+
+.base .tree-product-menu-container .dijitTreeRowHover {
+    background-color: #EBEBEB;
+    border: 0px none;
+    border-bottom: 1px solid #B9DEF4;
+    margin: 0px;
+    color: #E58400 ;
+    padding: 4px 0px 0px 7px !important;
+}
+
+
+.base .dojoxFloatingPaneTitle {
+    background-color: #1E4495;
+    background-image: none;
+    color: white;
+}
+.base .menuBarSeperator {
+    color: #1e4495;
+}
+
+.base .tree-product-menu-container .dijitTreeContainer .dijitTreeNode .dijitTreeContainer .dijitTreeNode .dijitTreeContainer {
+    background: none repeat scroll 0 0 #E7E9EF;
+    padding: 10px 0;
+}
+
+.base .tree-product-menu-container .dijitTreeContainer .dijitTreeNode .dijitTreeContainer .dijitTreeNode .dijitTreeContainer .dijitTreeNode .dijitTreeRow{
+	background: none repeat scroll 0 0 #E7E9EF;
+	padding-left:0px !important;
+	color:#333333;
+	border:0px none;
+	font-weight:normal;
+	margin:0px;
+	margin-left: 6px;
+	margin-right: 6px;
+}
+
+.claro .dijitButton .dijitButtonNode, .claro .dijitDropDownButton .dijitButtonNode, .claro .dijitComboButton .dijitButtonNode, .claro .dijitToggleButton .dijitButtonNode {
+    border: 1px solid #1E4495;
+    padding: 2px 4px 5px 5px;
+    background-image: url(images/button.png);
+    background-position: center top;
+    background-repeat: repeat-x;
+    background-color: #1E4495;
+    -moz-border-radius: 4px;
+    border-radius: 3px;
+    /* -webkit-box-shadow: 0 1px 1px rgba(0, 0, 0, 0.15); */
+    -moz-box-shadow: 0 1px 1px rgba(0, 0, 0, 0.15);
+    box-shadow: 0 0px 0px rgba(0, 0, 0, 0.15);
+    color: white;
+}
+
+
+.base .tree-product-menu-container .dijitTreeContainer .dijitTreeNode .dijitTreeContainer .dijitTreeNode .dijitTreeContainer .dijitTreeNode .dijitTreeRow.dijitTreeRowSelected {
+    /* background: url(../../../../../images/components/leftmenu-selected.png) no-repeat scroll 0px 0px #07274C; */
+    background-color: #e6e8ea; 
+    border-left: 0px solid #e6e8ea !important; 
+    color: #E58400;
+    margin-left: 6px;
+    margin-right: 6px;
+    border-radius: 4px;
+    border: 0px none;
+}
+
+.base .tree-product-menu-container .dijitTreeContainer .dijitTreeNode .dijitTreeContainer .dijitTreeNode .dijitTreeContainer .dijitTreeNode .dijitTreeRow.dijitTreeRowSelected.dijitTreeRowHover {
+	/*background: url("../../../../../images/components/leftmenu-selected.png") no-repeat scroll 0px 0px #07274C;
+	*/
+	background-color : #e6e8ea;
+}
+
+.base .tree-product-menu-container .dijitTreeContainer .dijitTreeNode .dijitTreeContainer .dijitTreeNode .dijitTreeContainer .dijitTreeNode .dijitTreeRow.dijitTreeRowHover {
+	/*background: url("../../../../../images/components/leftmenu-selected-h.png") no-repeat scroll -2px -1px #07274C;
+    */
+    background-color : #e6e8ea;
+    color: #E58400;
+    margin-left: 6px;
+    margin-right: 6px;
+	border-radius:4px;
+	border:0px none;
+
+}
+#beneficiary_img {
+    border: 0;
+    margin-left: 4px;
+    background-color: #1E4495;
+    padding: 0;
+}
+
+#dhl_logo_portlet{
+    width: 170px;
+    margin-top: 10px;
+}
+img[alt="Manage Profile"]{
+	
+	width:22px;
+	padding-left: 5px;
+}
+[title='My Pending']{
+	width:28px;
+	padding-left: 5px;
+}
+
+.languagesImage {
+    background-image: url(/content/images/languages.svg);
+    background-repeat: no-repeat;
+    width: 28px;
+    height: 25px;
+}
+
+.menubarImg {
+    width: 25px;
+    height: 25px;
+    padding: 1px 5px 0;
+    vertical-align: middle;
+}
+
+#dijit_form_Button_0_label{
+	
+	padding: 0 0.3em;
+    text-align: center;
+    font-size: 13px;
+    font-weight: bold;
+}
+
+.base .dojoxGrid img {
+    margin: 0px 0px;
+    width: 13px;
+    height: 12px;
+    vertical-align: middle;
+}
+
+.paracontent {
+    margin-top: 0rem !important;
+    margin-left: 8rem !important;
+    padding-top: 1rem !important;
+}
+
+.NoAsterik .required-field-symbol {
+	display:none!important;
+}
+
+.footer-body a {
+    color: #1e4495 !important;
+}
+/*media screen*/

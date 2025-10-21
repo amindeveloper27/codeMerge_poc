@@ -1,0 +1,8 @@
+/*
+	Copyright (c) 2004-2011, The Dojo Foundation All Rights Reserved.
+	Available via Academic Free License >= 2.1 OR the modified BSD license.
+	see: http://dojotoolkit.org/license for details
+*/
+
+
+if(!dojo._hasResource["misys.client.binding.common.mc_batch_info_client"]){dojo._hasResource["misys.client.binding.common.mc_batch_info_client"]=true;dojo.provide("misys.client.binding.common.mc_batch_info_client");(function(d,dj,m){d.mixin(m._config,{initReAuthParams:function(){var _1={productCode:"MB",subProductCode:"",transactionTypeCode:"01",entity:dj.byId("entity")?dj.byId("entity").get("value"):"",currency:"",amount:"",batch_id:dj.byId("batch_id")?dj.byId("batch_id").get("value"):"",list_keys:"FT100_1_FT_INT",es_field1:"",es_field2:""};return _1;}});d.mixin(m,{checkAndShowReAuthDialog:function(_2){m.xhrPost({url:m.getServletURL("/screen/AjaxScreen/action/ReAuthenticationAjax"),handleAs:"text",sync:true,preventCache:true,content:{productCode:_2.productCode,subProductCode:_2.subProductCode,transactionTypeCode:_2.transactionTypeCode,entity:(_2.entity)?_2.entity:"",currency:(_2.currency)?_2.currency:"",amount:(_2.amount)?_2.amount:"",list_keys:_2.list_keys,batch_id:_2.batch_id?_2.batch_id:""},load:function(_3,_4){if(!(_3.indexOf("SC_UNAUTHORIZED")===-1)){misys.showSessionOverDialog();}else{m.setContentInReAuthDialog(_3,_4);if(""+_3+""!="01"){dj.byId("reauth_dialog").show();}}},customError:function(_5,_6){console.error(_5);m.setContentInReAuthDialog("ERROR",_6);dj.byId("reauth_dialog").show();}});}});})(dojo,dijit,misys);}

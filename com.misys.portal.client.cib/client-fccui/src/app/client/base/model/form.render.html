@@ -1,0 +1,1827 @@
+<ng-container>
+
+    <div  *ngIf="form && form.getFormMode() as mode" tabindex="-1" [ngClass]="mode==='view' ? 'viewmodeheader' :  'readmodeheader' " class="fcc-form-header"><h3>{{ module }} </h3></div>
+  <form *ngIf="form" class="m-2" novalidate [formGroup]="form">
+  <!-- <div *ngIf="formSubmitted && form.invalid">
+      There are problems with the form
+      <ng-container *ngFor="let error of form.getFormValidationMessages()">
+        <div class="fcc-message">
+          <p-message severity="error" text="{{error}}"></p-message>
+        </div>
+      </ng-container>
+  </div> -->
+  <div class="p-grid form-render-wrapper" *ngIf="form && form.getFormMode() as mode" [ngClass]="mode==='view' ? 'viewmode' :  'readmode' ">
+
+    <ng-container *ngFor="let control of form.productControls">
+      <div  #references [ngClass]="mode==='view' ? 'p-col-6' :  control?.params?.layoutClass" dir="{{dir}}" *ngIf="(mode === 'edit' && control?.params?.rendered===true )|| (mode === 'view' && control?.params?.rendered===true ) && control?.value ">
+        <ng-container *ngIf="control.params.rendered" [ngSwitch]="control.type">
+        
+        <div *ngSwitchCase="'input-text'" class="p-col-12 globalPadding {{control.params.parentStyleClass}}">
+            <div  *ngIf="mode === 'edit'" dir="{{dir}}" class="ui-float-label {{control.params.styleClass}}" >
+                <!-- <input pInputText class="fcc-ui-inputtext" id={{control.key}} tabindex="0"
+               (click)="onEventRaised($event,control.key)"  (blur)="onEventRaised($event,control.key)"  [readonly]="control.params.readonly"
+               (focus)="onEventRaised($event,control.key)" (change)="onCustomEventRaised($event,control.key,control)" formControlName={{control.key}} maxlength={{control.params.maxlength}}
+               [required]="control.params.required" minlength={{control.params.minlength}} />
+                <label for="{{control.key}}" tabindex="-1">
+                  {{ control.params.label }}<a *ngIf = "control.params.required"><em class='fa fa-asterisk fa-sm'></em></a>
+                  <a class = "infoLabel" *ngIf = "control.params.infoIcon"> {{control.params.infolabel | translate}}</a>
+                </label> -->
+                    <a class = "infoIcon" *ngIf = "control.params.infoIcon">
+                      <span class="material-icons" (mouseenter)="op.show($event)" (mouseleave) = "op.hide()">info</span>
+                      <p-overlayPanel #op class="previosInfoOLPanel" [dismissable]="true" appendTo="body">
+                        <div *ngIf="(control.params.previousValue !== '' && control.params.previousValue !== undefined && control.params.previousValue !== null); else previousValueNotentered">
+                          <p class = "previous-info">{{'previousInfo' | translate}}</p>{{control.params.previousValue}}
+                        </div>
+                        <ng-template #previousValueNotentered>
+                          <p class = "previous-info">{{'previousInfo' | translate}}</p>{{'NOT_ENTERED'| translate}}
+                        </ng-template>
+                      </p-overlayPanel>
+                    </a>
+                <mat-form-field floatLabel="false" appearance="{{control.params.appearance}}" class="input-mat-width">
+                  <mat-label>{{ control.params.label }}<a class = "infoLabel" *ngIf = "control.params.infoIcon && !control.params.groupLabel"> {{control.params.infolabel | translate}}</a></mat-label>
+                  <input matInput id={{control.key}}  formControlName={{control.key}}
+                  (click)="onEventRaised($event,control.key)"  (blur)="onEventRaised($event,control.key)"  [readonly]="control.params.readonly"
+                  (focus)="onEventRaised($event,control.key)" (change)="onCustomEventRaised($event,control.key,control)" (keyup)="onEventRaised($event,control.key)" maxlength={{control.params.maxlength}}
+                  [required]="control.params.required" minlength={{control.params.minlength}} autocomplete="off"/>
+                </mat-form-field>
+            </div>
+            <div class="{{control.viewParams.viewLayoutClass}} viewmode " *ngIf="mode === 'view'">
+              <label for="{{control.key}}" class="form-header" tabindex="-2">{{ control.params.label }}</label>
+              <div class="{{control.params.styleClass}}" *ngIf="mode === 'view'" id="{{control.key}}">{{control.value}}</div>
+          </div>
+        </div>
+
+        <div *ngSwitchCase="'fcc-currency'" class="p-col-12 globalPadding {{control.params.parentStyleClass}}">
+          <div  *ngIf="mode === 'edit'" dir="{{dir}}" class="ui-float-label {{control.params.styleClass}}" >
+                  <a class = "infoIcon" *ngIf = "control.params.infoIcon">
+                    <span class="material-icons" (mouseenter)="op.show($event)" (mouseleave) = "op.hide()">info</span>
+                    <p-overlayPanel #op class="previosInfoOLPanel" [dismissable]="true" appendTo="body">
+                      <div *ngIf="(control.params.previousValue !== '' && control.params.previousValue !== undefined && control.params.previousValue !== null); else previousValueNotentered">
+                        <p class = "previous-info">{{'previousInfo' | translate}}</p>{{control.params.previousValue}}
+                      </div>
+                      <ng-template #previousValueNotentered>
+                        <p class = "previous-info">{{'previousInfo' | translate}}</p>{{'NOT_ENTERED'| translate}}
+                      </ng-template>
+                    </p-overlayPanel>
+                  </a>
+              <mat-form-field floatLabel="false" appearance="{{control.params.appearance}}" class="input-mat-width">
+                <mat-label>{{ control.params.label }}<a class = "infoLabel" *ngIf = "control.params.infoIcon && !control.params.groupLabel"> {{control.params.infolabel | translate}}</a></mat-label>
+                <input matInput id={{control.key}}  formControlName={{control.key}}
+                (click)="onEventRaised($event,control.key)"  (blur)="onEventRaised($event,control.key)"  [readonly]="control.params.readonly"
+                (focus)="onEventRaised($event,control.key)" (change)="onCustomEventRaised($event,control.key,control)" (keyup)="onEventRaised($event,control.key)"
+                [required]="control.params.required" minlength={{control.params.minlength}} autocomplete="off"/>
+              </mat-form-field>
+          </div>
+          <div class="{{control.viewParams.viewLayoutClass}} viewmode " *ngIf="mode === 'view'">
+            <label for="{{control.key}}" class="form-header" tabindex="-2">{{ control.params.label }}</label>
+            <div class="{{control.params.styleClass}}" *ngIf="mode === 'view'" id="{{control.key}}">{{control.value}}</div>
+        </div>
+      </div>
+
+        <div *ngSwitchCase="'re-captcha'" class="p-col-12">
+          <div *ngIf="control.params.rendered && mode === 'edit'" class="ui-float-label {{control.params.styleClass}}" >
+            <re-captcha formControlName={{control.key}}
+            (resolved)="onClickCaptcha($event)" [required]="control.params.required">
+          </re-captcha>
+          </div>
+      </div>
+
+        <div *ngSwitchCase="'input-textarea'" class="p-col-12">
+          <div *ngIf="mode === 'edit'" class="ui-float-label {{control.params.styleClass}}" >
+              <!--<textarea  pInputTextarea rows="{{control.params.rows}}" cols="{{control.params.cols}}" fccCommonTextArea [controlName]="form.get(control.key)" rows="{{control.params.rows}}" cols="{{control.params.cols}}"
+               class="fcc-ui-inputtextarea fcc-textarea-width" id={{control.key}} [disabled]="control.params.readonly"
+                 (click)="onEventRaised($event,control.key)"  (blur)="onEventRaised($event,control.key)" tabindex="0"
+                 (change)="onCustomEventRaised($event,control.key,control)"
+                  (focus)="onEventRaised($event,control.key)" formControlName={{control.key}} [required]="control.params.required"></textarea>
+                {{ control.params.label }}<a *ngIf = "control.params.required"><em class='fa fa-asterisk fa-sm'></em></a>
+                <a class = "infoLabel" *ngIf = "control.params.infoIcon"> {{control.params.infolabel | translate}}</a>
+              </label> -->
+                <a class = "infoIcon" *ngIf = "control.params.infoIcon">
+                  <span class="material-icons" (mouseenter)="op.show($event)" (mouseleave) = "op.hide()">info</span>
+                  <p-overlayPanel #op class="previosInfoOLPanel" [dismissable]="true" appendTo="body">
+                    <div *ngIf="(control.params.previousValue !== '' && control.params.previousValue !== undefined && control.params.previousValue !== null); else previousValueNotentered">
+                      <p class = "previous-info">{{'previousInfo' | translate}}</p>{{control.params.previousValue}}
+                    </div>
+                    <ng-template #previousValueNotentered>
+                      <p class = "previous-info">{{'previousInfo' | translate}}</p>{{'NOT_ENTERED'| translate}}
+                    </ng-template>
+                  </p-overlayPanel>
+                </a>
+              <mat-form-field floatLabel="false" appearance="fill" class="input-mat-width">
+                <mat-label tabindex="-1">{{ control.params.label }}</mat-label>
+                <textarea matInput rows="{{control.params.rows}}" cols="{{control.params.cols}}" fccCommonTextArea [controlName]="form.get(control.key)"
+                cols="{{control.params.cols}}" rows="{{control.params.rows}}" class="fcc-ui-inputtextarea fcc-textarea-width" formControlName={{control.key}}
+                (click)="onEventRaised($event,control.key)"  (blur)="onEventRaised($event,control.key)" (focus)="onEventRaised($event,control.key)"
+                (change)="onCustomEventRaised($event,control.key,control)" maxlength="{{control.params.maxlength}}"
+                [required]="control.params.required" [disabled]="control.params.readonly" id={{control.key}}  tabindex="0"></textarea>
+              </mat-form-field>
+              <div *ngIf="control.params.directive">
+                <fcc-common-narrative-character-count [enteredCharCount]="form.get(control.key).value != '' ? form.get(control.key).value.length : 0"
+                        [allowedCharCount]="control.params.allowedCharCount" [fieldSize]="control.params.fieldSize">
+                </fcc-common-narrative-character-count>
+            </div>
+          </div>
+          <div class="viewmode" *ngIf="mode === 'view'">
+            <label for="{{control.key}}" class="form-header" tabindex="0">{{ control.params.label }}</label>
+            <div class="{{control.params.styleClass}}" *ngIf="mode === 'view'" id="{{control.key}}">{{control.value}}</div>
+        </div>
+         </div>
+              <div *ngSwitchCase="'input-date'" class="p-col-12">
+                <div *ngIf="mode === 'edit'" dir={{dir}} class="ui-float-label  {{control.params.styleClass}}">
+                  <p-calendar #calendar *ngIf="control.params.selectionMode === 'range'" [showIcon]="true" inputId={{control.key}} [monthNavigator]="true" [yearNavigator]="true"
+                  [yearRange]=getYearRange(control.params.yearRange) showButtonBar=false disabledDays={{control.params.disabledDays}}
+                  [disabled]="control.params.readonly" disabledDates={{control.params.disabledDates}} showTime={{control.params.showTime}}
+                    (onBlur)="onCustomEventRaised($event,control.key,control)" (click)="onEventRaised($event,control.key)"
+                    (onSelect)="calendar.overlayVisible = false"
+                  [showOtherMonths] = "control.params.showOtherMonths" [locale]="control.params.langLocale" [dateFormat]="control.params.dateFormat"
+                  (focus)="onEventRaised($event,control.key)" formControlName={{control.key}}  [required]="control.params.required"
+                  [minDate]=control.params.minDate [selectionMode]="control.params.selectionMode ? control.params.selectionMode : 'single'"></p-calendar>
+                  <label *ngIf="control.params.selectionMode === 'range'" for="{{control.key}}">
+                    {{ control.params.label }}<a *ngIf = "control.params.required"><em class='fa fa-asterisk fa-sm'></em></a>
+                    <a class = "infoLabel" *ngIf = "control.params.infoIcon && !control.params.groupLabel"> {{control.params.infolabel | translate}}</a>
+                  </label>
+                  <a class = "infoIcon" *ngIf = "control.params.infoIcon">
+                    <span class="material-icons" (mouseenter)="op.show($event)" (mouseleave) = "op.hide()">info</span>
+                    <p-overlayPanel #op class="previosInfoOLPanel" [dismissable]="true" appendTo="body">
+                      <div *ngIf="(control.params.previousValue !== '' && control.params.previousValue !== undefined && control.params.previousValue !== null); else previousValueNotentered">
+                        <p class = "previous-info">{{'previousInfo' | translate}}</p>{{control.params.previousValue}}
+                      </div>
+                      <ng-template #previousValueNotentered>
+                        <p class = "previous-info">{{'previousInfo' | translate}}</p>{{'NOT_ENTERED'| translate}}
+                      </ng-template>
+                    </p-overlayPanel>
+                  </a>
+                  <mat-form-field *ngIf="control.params.selectionMode !== 'range'" appearance="fill" class="input-mat-width">
+                    <mat-label>{{control.params.label}}<a class = "infoLabel" *ngIf = "control.params.infoIcon"> {{control.params.infolabel | translate}}</a></mat-label>
+                    <input matInput [matDatepicker]="picker" formControlName={{control.key}} #pickerInput maxlength = {{control.params.maxlength}} [min]="control.params.minDate"
+                    [required]="control.params.required" [disabled]="control.params.readonly" (dateChange)="onMatDateEventRaised($event,control.key,control,pickerInput.value)"
+                    [placeholder]="control.params.placeholder" (inputChange)="onMatDateEventRaised($event,control.key,control,pickerInput.value)" (click)="picker.opened=true" id={{control.key}}>
+                    <mat-datepicker-toggle matSuffix [for]="picker"></mat-datepicker-toggle>
+                    <mat-datepicker #picker></mat-datepicker>
+                  </mat-form-field>
+                </div>
+                <div *ngIf="control.params.warning">
+                  <label class="warningStyle" tabindex="0">{{control.params.warning}}</label>
+                </div>
+                <div class="viewmode" *ngIf="mode === 'view'">
+                  <label for="{{control.key}}" class="form-header" tabindex="0">{{ control.params.label }}</label>
+                  <div class="{{control.params.styleClass}}" *ngIf="mode === 'view'" id="{{control.key}}">{{control.value | date}}</div>
+                </div>
+              </div>
+
+              <div *ngSwitchCase="'input-backdate'" class="p-col-12">
+                <div *ngIf="mode === 'edit'" class="ui-float-label  {{control.params.styleClass}}">
+                  <p-calendar *ngIf="control.params.selectionMode === 'range'" [showIcon]="true" inputId={{control.key}} [monthNavigator]="true" [yearNavigator]="true"
+                  [yearRange]=getYearRange(control.params.yearRange) showButtonBar=false disabledDays={{control.params.disabledDays}}
+                  [disabled]="control.params.readonly" disabledDates={{control.params.disabledDates}} showTime={{control.params.showTime}}
+                    (onBlur)="onCustomEventRaised($event,control.key,control)" (click)="onEventRaised($event,control.key)"
+                  [showOtherMonths] = "control.params.showOtherMonths" tabindex="0"
+                  (focus)="onEventRaised($event,control.key)" formControlName={{control.key}}  [required]="control.params.required"
+                  [maxDate]=control.params.maxDate  [selectionMode]="control.params.selectionMode ? control.params.selectionMode : 'single'"></p-calendar>
+                  <label *ngIf="control.params.selectionMode === 'range'" for="{{control.key}}" tabindex="0">
+                    {{ control.params.label }}<a *ngIf = "control.params.required"><em class='fa fa-asterisk fa-sm'></em></a>
+                    <a class = "infoLabel" *ngIf = "control.params.infoIcon && !control.params.groupLabel"> {{control.params.infolabel | translate}}</a>
+                  </label>
+                  <a class = "infoIcon" *ngIf = "control.params.infoIcon">
+                    <span class="material-icons" (mouseenter)="op.show($event)" (mouseleave) = "op.hide()">info</span>
+                    <p-overlayPanel #op class="previosInfoOLPanel" [dismissable]="true" appendTo="body">
+                      <div *ngIf="(control.params.previousValue !== '' && control.params.previousValue !== undefined && control.params.previousValue !== null); else previousValueNotentered">
+                        <p class = "previous-info">{{'previousInfo' | translate}}</p>{{control.params.previousValue}}
+                      </div>
+                      <ng-template #previousValueNotentered>
+                        <p class = "previous-info">{{'previousInfo' | translate}}</p>{{'NOT_ENTERED'| translate}}
+                      </ng-template>
+                    </p-overlayPanel>
+                  </a>
+                  <mat-form-field *ngIf="control.params.selectionMode !== 'range'" appearance="fill" class="input-mat-width">
+                    <mat-label>{{control.params.label}}<a class = "infoLabel" *ngIf = "control.params.infoIcon"> {{control.params.infolabel | translate}}</a></mat-label>
+                    <input matInput [matDatepicker]="picker" formControlName={{control.key}} #pickerInput [max]="control.params.maxDate"  maxlength = {{control.params.maxlength}}
+                    [required]="control.params.required" [disabled]="control.params.readonly" (dateChange)="onMatDateEventRaised($event,control.key,control,pickerInput.value)"
+                    [placeholder]="control.params.placeholder" (inputChange)="onMatDateEventRaised($event,control.key,control,pickerInput.value)" (click)="picker.opened=true" id={{control.key}}>
+                    <mat-datepicker-toggle matSuffix [for]="picker"></mat-datepicker-toggle>
+                    <mat-datepicker #picker></mat-datepicker>
+                  </mat-form-field>
+                </div>
+                <div class="viewmode" *ngIf="mode === 'view'">
+                  <label for="{{control.key}}" class="form-header" tabindex="0">{{ control.params.label }}</label>
+                  <div class="{{control.params.styleClass}}" *ngIf="mode === 'view'" id="{{control.key}}">{{control.value | date}}</div>
+                </div>
+              </div>
+      <div *ngSwitchCase="'input-radio'" class="p-col-12" >
+          <div *ngIf="mode === 'edit'" class="fcc-radio-button {{control.params.styleClass}}">
+            <ng-container *ngIf = "control.params.showLabel" >
+              <label class="infodisplaylabel" tabindex="0">
+                {{ control.params.label }}
+                <a class = "infoLabel" *ngIf = "control.params.infoIcon"> {{control.params.infolabel | translate}}</a>
+              </label><br>
+              <ng-template #noLabel>
+                <label class = "fcc-radio-button-display" tabindex="0">
+                  {{ control.params.label }}<a *ngIf = "control.params.required"><em class='fa fa-asterisk fa-sm'></em></a></label><br>
+              </ng-template>
+            </ng-container>
+              <div class="ui-fluid p-grid">
+              <!-- <ng-container *ngFor="let opt of control.options">
+                <p-radioButton name="{{control.value}}" [disabled]="control.params.readonly"
+                formControlName="{{control.key}}" id="{{control.key}}"
+                class = "{{opt.valueStyleClass}}"
+                 label="{{opt.label}}" value="{{opt.value}}" (onClick)="onCustomEventRaised($event,control.key,control)" (focus)="onEventRaised($event,control.key)"
+                 labelStyleClass="fcc-radio-label" styleClass="fcc-radio" [required]="control.params.required">
+                </p-radioButton>
+                <ng-container *ngIf = "opt.value === control.value">
+                  <a class = "infoIconMultiSelect" *ngIf = "control.params.infoIcon">
+                  <span class="material-icons" (mouseenter)="op.show($event)" (mouseleave) = "op.hide()">info</span>
+                  <p-overlayPanel #op class="previosInfoOLPanel" [dismissable]="true" appendTo="body">
+                    <p class = "previous-info">{{'previousInfo' | translate}}</p>{{control.params.previousValue}}
+                  </p-overlayPanel>
+                  </a>
+                </ng-container>
+              </ng-container> -->
+              <mat-radio-group
+                formControlName="{{control.key}}" class="p-col-12" dir={{dir}}>
+                <ng-container *ngFor="let opt of control.options">
+                  <mat-radio-button value="{{opt.value}}" class="p-col-6 padding_zero"
+                  (change)="onMatRadioEventRaised($event,control.key,control)" (focus)="onEventRaised($event,control.key)"
+                  [disabled]="control.params.readonly" [required]="control.params.required" name="{{opt.label}}" id="{{opt.id}}">
+                    {{opt.label}}
+                  </mat-radio-button>
+                  <ng-container *ngIf = "opt.value === control.value">
+                    <a class = "infoIconMultiSelect {{control.params.parentStyleClass}}" *ngIf = "control.params.infoIcon">
+                    <span class="material-icons" (mouseenter)="op.show($event)" (mouseleave) = "op.hide()">info</span>
+                    <p-overlayPanel #op class="previosInfoOLPanel" [dismissable]="true" appendTo="body">
+                      <div *ngIf="(control.params.previousValue !== '' && control.params.previousValue !== undefined && control.params.previousValue !== null); else previousValueNotentered">
+                        <p class = "previous-info">{{'previousInfo' | translate}}</p>{{control.params.previousValue}}
+                      </div>
+                      <ng-template #previousValueNotentered>
+                        <p class = "previous-info">{{'previousInfo' | translate}}</p>{{'NOT_ENTERED'| translate}}
+                      </ng-template>
+                    </p-overlayPanel>
+                    </a>
+                  </ng-container>
+                </ng-container>
+              </mat-radio-group>
+            </div>
+            </div>
+              <div *ngIf="mode === 'edit' && control.params.warning">
+                <label class="warningStyle" tabindex="0">{{control.params.warning}}</label>
+              </div>
+            <div class="viewmode" *ngIf="mode === 'view'">
+              <label for="{{control.key}}" class="form-header" tabindex="0">{{ control.params.label }}</label>
+              <div class="{{control.params.styleClass}} " *ngIf="mode === 'view'" id="{{control.key}}">{{control.value}}</div>
+           </div>
+      </div>
+
+      <div *ngSwitchCase="'input-radio-check'" class="p-col-12" >
+        <div *ngIf="mode === 'edit'" class="fcc-radio-button {{control.params.styleClass}}">
+          <ng-container *ngIf = "control.params.showLabel" >
+            <label class="infodisplaylabel" tabindex="0">
+              {{ control.params.label }}
+              <a class = "infoLabel" *ngIf = "control.params.infoIcon"> {{control.params.infolabel | translate}}</a>
+            </label><br>
+            <ng-template #noLabel>
+              <label class = "fcc-radio-button-display" tabindex="0">
+                {{ control.params.label }}<a *ngIf = "control.params.required"><em class='fa fa-asterisk fa-sm'></em></a></label><br>
+            </ng-template>
+          </ng-container>
+            <div class="ui-fluid p-grid">
+            <mat-radio-group
+              formControlName="{{control.key}}" class="p-col-12" dir={{dir}}>
+              <ng-container *ngFor="let opt of control.options">
+                <mat-radio-button value="{{opt.value}}" class="p-col-6 padding_zero"
+                (change)="onMatRadioEventRaised($event,control.key,control)" (focus)="onEventRaised($event,control.key)"
+                [disabled]="opt.readonly" [required]="control.params.required" name="{{control.value}}" id="{{opt.id}}"
+                [checked]="opt.checked">
+                  {{opt.label}}
+                </mat-radio-button>
+                <ng-container *ngIf = "opt.value === control.value">
+                  <a class = "infoIconMultiSelect" *ngIf = "control.params.infoIcon">
+                  <span class="material-icons" (mouseenter)="op.show($event)" (mouseleave) = "op.hide()">info</span>
+                  <p-overlayPanel #op class="previosInfoOLPanel" [dismissable]="true" appendTo="body">
+                    <div *ngIf="(control.params.previousValue !== '' && control.params.previousValue !== undefined && control.params.previousValue !== null); else previousValueNotentered">
+                      <p class = "previous-info">{{'previousInfo' | translate}}</p>{{control.params.previousValue}}
+                    </div>
+                    <ng-template #previousValueNotentered>
+                      <p class = "previous-info">{{'previousInfo' | translate}}</p>{{'NOT_ENTERED'| translate}}
+                    </ng-template>
+                  </p-overlayPanel>
+                  </a>
+                </ng-container>
+              </ng-container>
+            </mat-radio-group>
+          </div>
+          </div>
+            <div *ngIf="mode === 'edit' && control.params.warning">
+              <label class="warningStyle" tabindex="0">{{control.params.warning}}</label>
+            </div>
+          <div class="viewmode" *ngIf="mode === 'view'">
+            <label for="{{control.key}}" class="form-header" tabindex="0">{{ control.params.label }}</label>
+            <div class="{{control.params.styleClass}} " *ngIf="mode === 'view'" id="{{control.key}}">{{control.value}}</div>
+         </div>
+    </div>
+
+          <div *ngSwitchCase="'input-table'" class="p-col-12">
+              <div>
+                <span id="invalid-error-text" class="invalid-error-text" *ngIf="control.params.hasError">{{control.params.message}}</span>
+              </div>
+            <div *ngIf="control.params.hasData" class="fcc-table {{control.params.styleClass}}" dir={{dir}}>
+              <div class="form-header"  *ngIf = "control.params.showLabelView">
+                <br>
+              <span >{{control.params.label | translate}}</span><br><br>
+               </div>
+              <p-table formControlName="{{control.key}}"  id="{{control.key}}"  [columns]=control.params.columns
+              [value]="control.params.data">
+                <ng-template pTemplate="header" let-columns>
+                    <tr>
+                        <th id="header" *ngFor="let cols of control.params.columns" [ngStyle]="{'width': cols.width}">
+                            {{cols.header}}
+                        </th>
+                        <th id="actionsItem">
+                          {{control.params.actionsItem}}<span style="display: none;">.</span>
+                        </th>
+                    </tr>
+                </ng-template>
+                <ng-template pTemplate="body" let-rowData let-columns="{{control.params.columns}}" let-index="rowIndex">
+
+                    <tr>
+                        <td *ngFor="let cols of control.params.columns">
+                          <span innerHTML="{{rowData[cols.field]}}"></span>
+                        </td>
+                        <td>
+                          <a (click)="onClickDownload($event,control.key,index)"
+                            #tooltip="matTooltip"
+                            aria-label="download"
+                            matTooltip="{{'download' | translate}}"
+                            matTooltipPosition="below" matTooltipClass="mat-tooltip"
+                            style="cursor: pointer;"
+                            href="javascript:void(0)" tabindex="0">
+                            <em id="file-upload-icons-font" class="pi pi-download " ></em>
+                          </a>
+                          <a class = "pitrash" style= "margin-left: 1.4em;cursor: pointer;"
+                            *ngIf="!control.params.noDelete" (click)="onClickTrash($event,control.key,index)"
+                            #tooltip="matTooltip"
+                            aria-label="delete"
+                            matTooltip="{{'DELETE' | translate}}"
+                            matTooltipPosition="below" matTooltipClass="mat-tooltip"
+                            href="javascript:void(0)" tabindex="0">
+                            <em id="file-upload-icons-font" class="pi pi-trash"></em>
+                          </a>
+                        </td>
+                    </tr>
+                </ng-template>
+            </p-table>
+            </div>
+            <br>
+        </div>
+
+        <div *ngSwitchCase="'fees-and-charges'">
+          <p-table #dt [columns]="control?.params?.columns" [value]="control?.params?.data" selectionMode="multiple">
+            <ng-template pTemplate="header" let-columns>
+                <tr>
+                    <th id="feecharges" *ngFor="let col of columns">
+                        <span class="header-of" tabindex="0" innerHTML="{{col?.field}}"></span>
+                    </th>
+                </tr>
+            </ng-template>
+            <ng-template pTemplate="body" let-rowData let-columns="columns" let-i="rowIndex">
+                <tr tabindex="0" [pSelectableRow]="rowData">
+                    <td *ngFor="let col of columns; let i = index">
+                        <span tabindex="0" >{{rowData[col.field]}}</span>
+                    </td>
+                </tr>
+            </ng-template>
+          </p-table>
+        </div>
+
+        <div *ngSwitchCase="'dialog-window'" class="p-col-12" class="{{control.params.dialogStyleClass}}">
+          <p-dialog header="{{control.params.label}}" [(visible)]="control.params.displayPosition"
+          [modal]="true" [style]="{width: '20vw'}" [maximizable]="false" [baseZIndex]="10000"
+              [draggable]="false" [resizable]="false">
+              <div class="{{control.params.styleClass}}">
+              <p-table formControlName="{{control.key}}"  id="{{control.key}}"  [columns]=control.params.columns
+                [value]="control.params.data">
+                  <ng-template pTemplate="body" let-rowData let-columns="{{control.params.columns}}" let-index="rowIndex">
+                      <tr>
+                          <td *ngFor="let cols of control.params.columns">
+                            <span innerHTML="{{rowData[cols.field]}}"></span>
+                          </td>
+                          <td>
+                            <div class="{{control.params.SpinnerStyle}}">
+                            <a *ngIf="control.params.showSpinner;else doNotShowSpinner">
+                              <em class="pi pi-spin pi-spinner" style="font-size: 3em; color: #9c03a1"></em>
+                            </a>
+                            <ng-template #doNotShowSpinner>
+                              <em class="pi pi-check" style="font-size: 3em;color: #047a04"></em>
+                            </ng-template>
+                          </div>
+                          </td>
+                      </tr>
+                  </ng-template>
+              </p-table>
+            </div>
+          </p-dialog>
+        </div>
+
+        <div *ngSwitchCase="'fileUpload'" class="p-col-12">
+          <div class="{{control.params.styleClass}}" dir={{dir}}>
+            <p-fileUpload name="myfile[]" customUpload="true" id="{{control.key}}" tabindex="0"
+            (uploadHandler)="onuploadHandler($event,control.key)" (onSelect)="onEventRaised($event,control.key)"
+            (onClear)="onClearHandler($event)" uploadLabel="{{control.params.uploadLabel}}"
+            chooseLabel="{{control.params.chooseLabel}}" cancelLabel="{{control.params.cancelLabel}}">
+            </p-fileUpload>
+          </div>
+        </div>
+
+        <div *ngSwitchCase="'accordion'" class="p-col-12">
+          <div *ngIf="control.params.rendered" class="{{control.params.parentStyleClass}}">
+            <ng-container>
+            <mat-accordion dir={{dir}}>
+              <mat-expansion-panel [expanded]="true" [hideToggle]="true" #parentAccordion>
+                <mat-expansion-panel-header tabindex="0">
+                    <mat-panel-title class="subheader-title">
+                      {{control.params.options[0].header}}
+                    </mat-panel-title>
+                    <mat-panel-description class="panelDescription">
+                      <mat-icon *ngIf="!parentAccordion.expanded">keyboard_arrow_right</mat-icon>
+                      <mat-icon *ngIf="parentAccordion.expanded">keyboard_arrow_down</mat-icon>
+                    </mat-panel-description>
+                </mat-expansion-panel-header>
+               <div class="p-col-12">
+                 <div  *ngFor="let opt of control.params.options[0].data; let i = index">
+                  <div *ngIf="opt.nestedAccordion">
+                    <mat-accordion dir={{dir}}>
+                      <mat-expansion-panel [expanded]="true" [hideToggle]="true" #childAccordion>
+                        <mat-expansion-panel-header tabindex="0">
+                          <mat-panel-title class="subheader-title">
+                            {{opt.options[0].header}}
+                          </mat-panel-title>
+                          <mat-panel-description class="panelDescription">
+                            <mat-icon *ngIf="!childAccordion.expanded">keyboard_arrow_right</mat-icon>
+                            <mat-icon *ngIf="childAccordion.expanded">keyboard_arrow_down</mat-icon>
+                          </mat-panel-description>
+                        </mat-expansion-panel-header>
+                        <div class="p-col-12">
+                          <div>
+                              <div class = "p-col-12 no-mr-pd blockLevel">
+                                <div *ngFor="let optValue of opt.options[0].data; let i = index">
+                                <div *ngIf = "optValue.panelHead else panelBlock">
+                                 <div class="p-grid" style="margin-left: 0em; width: 100%">
+                                 <div class="p-col-12">
+                                  <p *ngIf = "!optValue.hideGrpHeaderInView" class="{{control.params.panelHeadStyle}}" tabindex="0">{{optValue.panelHead}}</p>
+                                    <div class="{{control.params.rowStyle}}" *ngFor="let optionValue of optValue.panelValue; let i = index">
+                                      <span [ngClass] = "optionValue.invalidValue ? 'labelStyleInRed' : control.params.labelStyle" tabindex="0">{{optionValue.label}} <button type="button" *ngIf = "optionValue.invalidValue" (click)="navigateAway($event, control.key, optionValue.fieldName, optionValue.clubbedInvalidField)" title="{{'goAndEdit' | translate}}" mat-icon-button [attr.aria-label]="'Link'"><mat-icon class="iconSize" aria-hidden="false" aria-label="Link icon">link</mat-icon></button><a class = "infoLabel" *ngIf = "optValue.infolabel || optValue.groupLabel"> {{'AMENDED' | translate}}</a></span><br>
+                                        <div *ngIf="optionValue.masterValue" class="pstyle">
+                                          <pre class="{{optionValue.amendSummaryStyle}}" tabindex="0">{{optionValue.masterValue}}</pre>
+                                        </div>
+                                        <div *ngIf = "optionValue.masterValue; else valueBlock">
+                                          <pre class="{{optionValue.amendTnxSummaryStyle}}" tabindex="0">{{optionValue.value}}</pre>
+                                        </div>
+                                          <ng-template #valueBlock>
+                                            <span class="{{control.params.valueStyle}}" tabindex="0">{{optionValue.value}}</span>
+                                          </ng-template>
+                                        </div>
+                                    </div>
+                                  </div>
+                                </div>
+                                <ng-template #panelBlock>
+                                  <div [ngClass] = "optValue.fullWidth ? 'fullRowStyle' : control.params.rowStyle">
+                                    <span [ngClass] = "optValue.invalidValue ? 'labelStyleInRed' : opt.labelStyle" tabindex="0">{{optValue.label}} <button type="button" *ngIf = "optValue.invalidValue" (click)="navigateAway($event, control.key, optValue.fieldName, optValue.clubbedInvalidField)" title="{{'goAndEdit' | translate}}" mat-icon-button [attr.aria-label]="'Link'"><mat-icon class="iconSize" aria-hidden="false" aria-label="Link icon">link</mat-icon></button><a class="infoLabel"
+                                      *ngIf="optValue.infolabel || optValue.groupLabel"> {{'AMENDED' | translate}}</a></span><br>
+                                  <div *ngIf="optValue.masterValue" class="pstyle">
+                                    <pre class="{{optValue.amendSummaryStyle}}" tabindex="0">{{optValue.masterValue}}</pre>
+                                  </div>
+                                  <div *ngIf="optValue.masterValue; else valueBlock">
+                                    <pre class="{{optValue.amendTnxSummaryStyle}}" tabindex="0">{{optValue.value}}</pre>
+                                  </div>
+                                  <ng-template #valueBlock>
+                                    <span class="{{optValue.valueStyle}}" tabindex="0">{{optValue.value}}</span>
+                                  </ng-template>
+                                  <div *ngIf = "optValue.bgVariationsBlock">
+                                    <div class="ui-table">
+                                        <p-table formControlName="{{control.key}}"  id="{{control.key}}"  [columns]="optValue.control.params.columns"
+                                        [value]="optValue.control.params.data" class="fcc-ui-table">
+                                          <ng-template pTemplate="header" let-columns>
+                                              <tr>
+                                                  <th id="header" *ngFor="let cols of optValue.control.params.columns" [ngStyle]="{'width': cols.width, 'text-align': 'center'}">
+                                                      {{cols.header | translate}}
+                                                  </th>
+                                              </tr>
+                                          </ng-template>
+                                          <ng-template pTemplate="body" let-rowData let-columns="{{optValue.control.params.columns}}" let-index="rowIndex">
+                                              <tr class="rowDataStyle">
+                                                  <td *ngFor="let cols of optValue.control.params.columns" [ngStyle]="{'text-align': 'center'}" class="displayChevron">
+                                                    {{rowData[cols.header]}}
+                                                  </td>
+                                              </tr>
+                                          </ng-template>
+                                      </p-table>
+                                    </div>
+                                  </div>
+                                  <div *ngIf = "optValue.cuVariationsBlock">
+                                  <div class="ui-table">
+                                      <p-table formControlName="{{control.key}}"  id="{{control.key}}"  [columns]="optValue.control.params.columns"
+                                      [value]="optValue.control.params.data" class="fcc-ui-table">
+                                        <ng-template pTemplate="header" let-columns>
+                                            <tr>
+                                                <th id="header" *ngFor="let cols of optValue.control.params.columns" [ngStyle]="{'width': cols.width, 'text-align': 'center'}">
+                                                    {{cols.header | translate}}
+                                                </th>
+                                            </tr>
+                                        </ng-template>
+                                        <ng-template pTemplate="body" let-rowData let-columns="{{optValue.control.params.columns}}" let-index="rowIndex">
+                                            <tr class="rowDataStyle">
+                                                <td *ngFor="let cols of optValue.control.params.columns" [ngStyle]="{'text-align': 'center'}" class="displayChevron">
+                                                  {{rowData[cols.header]}}
+                                                </td>
+                                            </tr>
+                                        </ng-template>
+                                    </p-table>
+                                  </div>
+                                  </div>
+                                  </div>
+                                </ng-template>
+                                </div>
+                            </div>
+                          </div>
+                        </div>
+                      </mat-expansion-panel>
+                    </mat-accordion>
+                    </div>
+                  <div  *ngIf = "opt.panelHead else panelBlock">
+                    <!-- <ng-template #normalBlock> -->
+                      <div class = "p-col-12 no-mr-pd blockLevel">
+                        <p *ngIf = "!opt.hideGrpHeaderInView" class="subHeaderPad {{control.params.panelHeadStyle}}" tabindex="0">{{opt.panelHead}}</p>
+                        <div  *ngIf = "opt.narrativeFullWidth else nonNarrativeBlock">
+                          <div class="'amendNarrativeSectionStyle'" *ngFor="let optValue of opt.panelValue; let i = index">
+                            <span [ngClass] = "optValue.invalidValue ? 'labelStyleInRed' : control.params.labelStyle" tabindex="0">{{optValue.label}}<button type="button" *ngIf = "optValue.invalidValue" (click)="navigateAway($event, control.key, optValue.fieldName, optValue.clubbedInvalidField)" title="{{'goAndEdit' | translate}}" mat-icon-button [attr.aria-label]="'Link'"><mat-icon class="iconSize" aria-hidden="false" aria-label="Link icon">link</mat-icon></button></span><br>
+                            <div>
+                              <div class="{{optValue.amendTnxSummaryStyle}}" tabindex="0" [innerHTML]="optValue.value"></div>
+                            </div>
+                          </div>
+                        </div>
+                        <ng-template #nonNarrativeBlock>
+                          <div [ngClass] = "optValue.fullWidth ? 'fullRowStyle' : control.params.rowStyle" *ngFor="let optValue of opt.panelValue; let i = index">
+                            <div *ngIf = "optValue.isSubHeader; else labelBlock">
+                              <span [ngClass] = "optValue.invalidValue ? 'labelStyleInRed' : control.params.panelHeadStyle" tabindex="0">{{optValue.label}} <button type="button" *ngIf = "optValue.invalidValue" (click)="navigateAway($event, control.key, optValue.fieldName, optValue.clubbedInvalidField)" title="{{'goAndEdit' | translate}}" mat-icon-button [attr.aria-label]="'Link'"><mat-icon class="iconSize" aria-hidden="false" aria-label="Link icon">link</mat-icon></button></span>
+                            </div>
+                            <ng-template #labelBlock>
+                              <span *ngIf = "optValue.label !== '' || optValue.infolabel || optValue.groupLabel" [ngClass] = "optValue.invalidValue ? 'labelStyleInRed' : control.params.labelStyle" tabindex="0">{{optValue.label}} <button type="button" *ngIf = "optValue.invalidValue" (click)="navigateAway($event, control.key, optValue.fieldName, optValue.clubbedInvalidField)" title="{{'goAndEdit' | translate}}" mat-icon-button [attr.aria-label]="'Link'"><mat-icon class="iconSize" aria-hidden="false" aria-label="Link icon">link</mat-icon></button><a class = "infoLabel" *ngIf = "optValue.infolabel || optValue.groupLabel"> {{'AMENDED' | translate}}</a></span><br>
+                            </ng-template>
+                              <div *ngIf="optValue.masterValue" class="pstyle">
+                                <pre class="{{optValue.amendSummaryStyle}}" tabindex="0">{{optValue.masterValue}}</pre>
+                              </div>
+                              <div *ngIf = "optValue.masterValue; else valueBlock">
+                                <pre class="{{optValue.amendTnxSummaryStyle}}" tabindex="0">{{optValue.value}}</pre>
+                              </div>
+                                <ng-template #valueBlock>
+                                  <span  *ngIf = "!optValue.isSubHeader" class="{{control.params.valueStyle}}" tabindex="0">{{optValue.value}}</span>
+                                </ng-template>
+                          </div>
+                        </ng-template>
+                      </div>
+                  </div>
+                  <ng-template #panelBlock>
+                    <div [ngClass] = "opt.fullWidth ? 'fullRowStyle' : control.params.rowStyle"
+                    *ngIf="!opt.nestedAccordion && !(opt.attachmentBlock || opt.bankAttachmentsBlock || opt.editableTableBlock || opt.feesAndChargesBlock  || opt.cardBlock || opt.remInstBlock || opt.childReferencesBlock)">
+                        <span [ngClass] = "opt.invalidValue ? 'labelStyleInRed' : control.params.labelStyle" tabindex= "{{opt.label ? 0 : -1}}">{{opt.label}} 
+                          <button type="button" *ngIf = "opt.invalidValue" (click)="navigateAway($event, control.key, opt.fieldName, opt.clubbedInvalidField)" 
+                                  title="{{'goAndEdit' | translate}}" mat-icon-button [attr.aria-label]="'Link'">
+                                  <mat-icon class="iconSize" aria-hidden="false" aria-label="Link icon">link</mat-icon>
+                          </button>
+                          <a class = "infoLabel" *ngIf = "opt.infolabel || opt.groupLabel"> {{'AMENDED' | translate}}</a>
+                        </span><br>
+                        <div *ngIf="opt.masterValue" class="pstyle"><pre class="{{opt.amendSummaryStyle}}" tabindex= "{{opt.masterValue ? 0 : -1}}">{{opt.masterValue}}</pre></div>
+                      <div *ngIf = "opt.masterValue; else valueBlock">
+                          <pre class="{{opt.amendTnxSummaryStyle}}" tabindex= "{{opt.value ? 0 : -1}}">{{opt.value}}</pre>
+                        </div>
+                        <ng-template #valueBlock>
+                          <pre class="{{control.params.valueStyle}} preValueStyle" tabindex="{{opt.value ? 0 : -1}}">{{opt.value}}</pre>
+                        </ng-template>
+                      </div>
+
+                      <div [ngClass] = "'fullRowStyle'" *ngIf = "opt.cardBlock">
+                        <mat-card>
+                          <mat-card-header>
+                            <mat-card-title>{{opt.label | translate}}</mat-card-title>
+                            <span *ngIf="opt.control.params['showViewLink']" style="display: inline-block;">
+                              <a href="#" id="parentDetails" onclick="return false;" tabindex="0" [attr.title]="'viewParent' | translate"
+                              (click)="onClickCardDetails($event, 'Summary')"><em class="pi pi-external-link pointer-class"></em></a>
+                            </span>
+                          </mat-card-header>
+                          <mat-card-content>
+                          <div class="p-grid p-col-12">
+                            <div class="p-col-6" *ngFor="let field of opt.control.params.options; let i = index">
+                              <div class="mat-card-fields">
+                                <div class="labelStyle">{{field.header | translate}}</div>
+                                <div class="valStyle">{{field.value}}</div>
+                            </div>
+                          </div>
+                          </div>
+                          </mat-card-content>
+                        </mat-card>
+                      </div>
+                        <!-- Attachment table section -->
+
+                      <div *ngIf = "opt.attachmentBlock || opt.bankAttachmentsBlock">
+                        <div *ngIf = "opt.showLabelView"><span class="{{control.params.panelHeadStyle}}">{{opt.label}}</span><br><br></div>
+                        <p-table formControlName="{{control.key}}"  id="{{control.key}}" *ngIf = "opt.control.params.data && opt.control.params.data.length > 0"
+                          [columns]=opt.control.params.columns [value]="opt.control.params.data">
+                          <ng-template pTemplate="header" let-columns>
+                              <tr>
+                                  <th tabindex="0" id="header" *ngFor="let cols of opt.control.params.columns"
+                                  [ngStyle]="{'width': cols.width}">
+                                      {{cols.header}}
+                                  </th>
+                                  <th tabindex="0" id="actionsItem" style="width: 10%;">
+                                    {{control.params.actionsItem}}<span style="display: none;">.</span>
+                                  </th>
+                              </tr>
+                          </ng-template>
+                          <ng-template pTemplate="body" let-rowData let-columns="{{opt.control.params.columns}}" let-index="rowIndex">
+                              <tr>
+                                  <td *ngFor="let cols of opt.control.params.columns">
+                                    <span tabindex="0" innerHTML="{{rowData[cols.field]}}"></span>
+                                  </td>
+                                  <td>
+                                    <a (click)="onClickDownload($event,control.key,index)"
+                                    style="cursor: pointer;" href="javascript:void(0)"
+                                    #tooltip="matTooltip"
+                                    aria-label="download"
+                                    title="{{'download' | translate}}"
+                                    matTooltip=""
+                                    matTooltipPosition="below" matTooltipClass="mat-tooltip"
+                                    tabindex="0">
+                                    <em id="file-upload-icons-font" class="pi pi-download"></em>
+                                    </a>
+                                  </td>
+                              </tr>
+                          </ng-template>
+                      </p-table>
+                      <div *ngIf = "opt.control.params.data && opt.control.params.data.length === 0">
+                        <span class="{{control.params.valueStyle}}" tabindex="0">{{'NO_ATTACHMENT' | translate}}</span>
+                        <br><br>
+                      </div>
+                      </div>
+
+                      <div *ngIf = "opt.remInstBlock" [ngClass] = "'fullRowStyle'">
+                        <div *ngIf = "opt.control.params.data && opt.control.params.data.length > 0"><span class="{{control.params.panelHeadStyle}}">{{opt.label}}</span><br><br></div>
+                        <p-table formControlName="{{control.key}}"  id="{{control.key}}" *ngIf = "opt.control.params.data && opt.control.params.data.length > 0"
+                          [columns]=opt.control.params.columns [value]="opt.control.params.data">
+                          <ng-template pTemplate="header" let-columns>
+                              <tr>
+                                  <th tabindex="0" id="header" *ngFor="let cols of opt.control.params.columns"
+                                  [ngStyle]="{'width': cols.width}">
+                                      {{cols.header}}
+                                  </th>
+                              </tr>
+                          </ng-template>
+                          <ng-template pTemplate="body" let-rowData let-columns="{{opt.control.params.columns}}" let-index="rowIndex">
+                              <tr>
+                                  <td *ngFor="let cols of opt.control.params.columns">
+                                    <span tabindex="0" innerHTML="{{rowData[cols.field]}}"></span>
+                                  </td>
+                              </tr>
+                          </ng-template>
+                        </p-table>
+                      </div>
+
+                      <!--Edit table-->
+                      <div *ngIf=" opt.editableTableBlock">
+                        <div *ngIf = "opt.showLabelView">
+                          <br>
+                          <span [ngClass] = "opt.control.params.data.length === 0  ? 'labelStyleInRed' : control.params.panelHeadStyle" tabindex="0">
+                            {{opt.label}}
+                            <button type="button" *ngIf = "opt.control.params.data.length === 0"
+                            (click)="navigateAway($event, control.key, opt.control.params.key, opt.clubbedInvalidField)" 
+                            title="{{'goAndEdit' | translate}}" mat-icon-button [attr.aria-label]="'Link'">
+                            <mat-icon class="iconSize" aria-hidden="false" aria-label="Link icon">link</mat-icon></button></span><br><br>
+                        </div>
+                        <p-table [value]="opt.control.params.data" dataKey="id" editMode="row" *ngIf = "opt.control.params.data && opt.control.params.data.length > 0">
+                          <ng-template pTemplate="header">
+                            <tr>
+                              <th id="col" *ngFor="let col of opt.control.params.columnsHeaderData " class="{{col}}" [ngClass] = "(col === 'Amount' && opt.control.params.invalidValue) ? 'labelStyleInRed' : ''">
+                                {{col}}<button type="button" *ngIf = "col === 'Amount' && opt.control.params.invalidValue" (click)="navigateAway($event, opt.control.key, opt.control.params.fieldName, opt.control.params.clubbedInvalidField)" title="{{'goAndEdit' | translate}}" mat-icon-button [attr.aria-label]="'Link'"><mat-icon class="iconSize" aria-hidden="false" aria-label="Link icon">link</mat-icon></button>
+                              </th>
+                              <th *ngIf="!opt.control.params.hasActions" id="col" class="actionHeader">Actions</th>
+                            </tr>
+                          </ng-template>
+                          <ng-template pTemplate="body" let-product let-editing="editing" let-ri="rowIndex">
+                            <tr [pEditableRow]="product">
+                              <td pEditableColumn *ngFor="let col of opt.control.params.columns " class="{{col}}">
+                                <p-cellEditor>
+                                  <ng-template pTemplate="input">
+                                    <div *ngIf="product[col + 'Type']==='text'">
+                                      <div *ngIf="product[col + 'Status']===false">
+                                        {{ product[col] }}
+                                      </div>
+                                      <div *ngIf="product[col + 'Status']===true">
+                                        <div *ngIf="opt.control.params.noEdit">
+                                          {{ product[col] }}
+                                        </div>
+
+                                        <div *ngIf="!opt.control.params.noEdit">
+                                          <div class="overDrawWrapper" *ngIf="opt.control.params.OverDrawStatus===true">
+                                            <span *ngIf="!opt.control.params.hasActions"> {{ opt.control.params.message1 }} </span>
+                                          </div>
+                                          <input (blur)="onkeyUpTextField($event,control.key,product)" maxlength="product[col + 'Maxlength']"
+                                            [required]="product[col + 'Required']" (keyup)="onkeyUpTextField($event,control.key,product)"
+                                            [ngModelOptions]="{standalone: true}" pInputText type="text" [value]="product[col]"
+                                            [(ngModel)]="product[col]"><a *ngIf="product[col + 'Required']"><em
+                                              class='fa fa-asterisk fa-sm'></em></a>
+                                        </div>
+                                      </div>
+                                    </div>
+                                    <div *ngIf="product[col + 'Type']==='date'">
+                                      <div *ngIf="product[col + 'Status']===false">
+                                        {{product[col] | date}}
+                                      </div>
+                                      <div *ngIf="product[col + 'Status']===true">
+                                        <div *ngIf="opt.control.params.noEdit">
+                                          {{ product[col] }}
+                                        </div>
+                                        <div *ngIf="!opt.control.params.noEdit">
+                                          <input (blur)="onBlurDateField($event,control.key,product)" maxlength="product[col + 'Maxlength']"
+                                            [required]="product[col + 'Required']" [ngModelOptions]="{standalone: true}" pInputText
+                                            type="date" [value]="product[col]" [(ngModel)]="product[col]">
+                                        </div>
+                                      </div>
+                                    </div>
+                                    <div *ngIf="product[col + 'Type']==='dropdown';  ">
+                                      <div *ngIf="product[col + 'Status']===true">
+                                        <div *ngIf="opt.control.params.noEdit && col !== 'linkTo'">
+                                          {{ 'C064_' + product[col] | translate }}
+                                        </div>
+                                        <div *ngIf="opt.control.params.noEdit && col === 'linkTo'">
+                                          {{ product[col].label }}
+                                        </div>
+                                        <div *ngIf="!opt.control.params.noEdit">
+                                          <p-dropdown [ngModelOptions]="{standalone: true}"
+                                            (onChange)="onChangeDropdownField($event,control.key,product)" (onFocus)="onFocusDropdownField($event,control.key,product)"
+                                            [options]="opt.control.params.options" [(ngModel)]="product[col]" [style]="{'width':'100%'}">
+                                            <ng-template let-item pTemplate="item">
+                                              <div class="p-grid">
+                                                <div class="p-col-12 align-left">{{item.label}} </div>
+                                              </div>
+                                            </ng-template>
+                                          </p-dropdown>
+                                        </div>
+                                      </div>
+                                      <div *ngIf="product[col + 'Status']===false">
+                                        <p-dropdown [readonly]="true" [ngModelOptions]="{standalone: true}"
+                                          [options]="opt.control.params.options" [(ngModel)]="product[col]" [style]="{'width':'100%'}">
+                                        </p-dropdown>
+                                      </div>
+                                    </div>
+
+                                  </ng-template>
+                                  <ng-template pTemplate="output">
+                                    <div *ngIf="product[col + 'Type']==='text'">
+                                      {{ product[col] }}
+                                    </div>
+                                    <div *ngIf="product[col + 'Type']==='date'">
+                                      {{ product[col] }}
+                                    </div>
+                                    <div *ngIf="product[col + 'Type']==='dropdown' && product[col] !== '' && col !== 'linkTo'" [ngClass] = "(col === 'documentType' && opt.control.params.invalidValue) ? 'labelStyleInRed' : ''">
+                                      {{ 'C064_' + product[col] | translate }}<button type="button" *ngIf = "col === 'documentType' && opt.control.params.invalidValue" (click)="navigateAway($event, control.key, opt.control.params.fieldName, opt.control.params.clubbedInvalidField)" title="{{'goAndEdit' | translate}}" mat-icon-button [attr.aria-label]="'Link'"><mat-icon class="iconSize" aria-hidden="false" aria-label="Link icon">link</mat-icon></button>
+                                    </div>
+                                    <div *ngIf="col === 'linkTo'">
+                                      {{ product[col].label }}
+                                    </div>
+                                  </ng-template>
+                                </p-cellEditor>
+                              </td>
+                              <td *ngIf="!opt.control.params.hasActions"  class="doc_actions">
+                                <a style="margin-left: 2.4em;cursor: pointer;" class="downloadActions" (click)="onClickDownload(product,'',ri)"
+                                  href="javascript:void(0)" tabindex="0">
+                                  <em class="pi  {{opt.control.params.downloadActions}}"></em>
+                                </a>
+                                <a style="margin-left: 1.4em;cursor: pointer;" (click)="onClickTrash(product,'',ri)" href="javascript:void(0)"
+                                  tabindex="0">
+                                  <em class="pi  {{opt.control.params.trashActions}}"></em>
+                                </a>
+                              </td>
+                            </tr>
+                          </ng-template>
+                        </p-table>
+                        <div *ngIf = "opt.control.params.data && opt.control.params.data.length === 0">
+                          <span *ngIf = "opt.control.key === 'license'" class="{{control.params.valueStyle}}" tabindex="0">{{'NO_LICENSE' | translate}}</span>
+                          <span *ngIf = "opt.control.key === 'documentTableDetails'" class="{{control.params.valueStyle}}" tabindex="0">{{'NO_DOCUMENTS' | translate}}</span>
+                          <br><br>
+                        </div>
+                      </div>
+                      <div *ngIf="opt.childReferencesBlock">
+                           <p-table formControlName="{{control.key}}" id="{{control.key}}" [columns]=opt.control.params.columns class="childRefTable"
+                             [value]="opt.control.params.data">
+                             <ng-template pTemplate="header" let-columns>
+                              <tr>
+                                <th id="header" *ngFor="let cols of opt.control.params.columns" [ngStyle]="{'width': cols.width}" class="childRefTable">
+                                  <span tabindex="0" attr.aria-label="{{cols.header | translate}}">{{opt.control.params.key | translate}}</span>
+                                </th>
+                              </tr>
+                            </ng-template>
+                             <ng-template pTemplate="body" let-rowData let-columns="{{opt.control.params.columns}}" let-index="rowIndex" class="childRefTable">
+                               <tr>
+                                 <td *ngFor="let cols of opt.control.params.columns">
+                                  <span innerHTML="{{rowData[cols.header]}}" tabindex="0" attr.aria-label="{{rowData[cols.header]}}"></span>
+                                  <span> <a href="#" id="childRef" onclick="return false;" tabindex="0" [attr.title]="'viewChild' | translate"
+                                    (click)="onClickChildRefDetails($event,control.key,rowData[cols.header])"><em class="pi pi-external-link pointer-class"></em></a>
+                                    </span>
+                                </td>
+                               </tr>
+                             </ng-template>
+                           </p-table>
+                         </div>
+                      <div *ngIf="opt.feesAndChargesBlock">
+                        <div *ngIf = "opt.showLabelView"><span class="{{control.params.panelHeadStyle}}">{{opt.label}}</span><br><br></div>
+                        <p-table formControlName="{{control.key}}" id="{{control.key}}" [columns]=opt.control.params.columns
+                          [value]="opt.control.params.data">
+                          <ng-template pTemplate="header" let-columns>
+                            <tr>
+                              <th id="header" *ngFor="let cols of opt.control.params.columns" [ngStyle]="{'width': cols.width}">
+                                <span tabindex="0" attr.aria-label="{{cols.header | translate}}">{{cols.header | translate}}</span>
+                              </th>
+                            </tr>
+                          </ng-template>
+                          <ng-template pTemplate="body" let-rowData let-columns="{{opt.control.params.columns}}" let-index="rowIndex">
+                            <tr>
+                              <td *ngFor="let cols of opt.control.params.columns">
+                                <span innerHTML="{{rowData[cols.header]}}" tabindex="0" attr.aria-label="{{rowData[cols.header]}}"></span>
+                              </td>
+                            </tr>
+                          </ng-template>
+                        </p-table>
+                      </div>
+                      <div *ngIf = "opt.bgVariationsBlock">
+                        <div class="ui-table">
+                            <p-table formControlName="{{control.key}}"  id="{{control.key}}"  [columns]="opt.control.params.columns"
+                            [value]="opt.control.params.data" class="fcc-ui-table">
+                              <ng-template pTemplate="header" let-columns>
+                                  <tr>
+                                      <th id="header" *ngFor="let cols of opt.control.params.columns" [ngStyle]="{'width': cols.width, 'text-align': 'center'}">
+                                          {{cols.header | translate}}
+                                      </th>
+                                  </tr>
+                              </ng-template>
+                              <ng-template pTemplate="body" let-rowData let-columns="{{opt.control.params.columns}}" let-index="rowIndex">
+                                  <tr class="rowDataStyle">
+                                      <td *ngFor="let cols of opt.control.params.columns" [ngStyle]="{'text-align': 'center'}" class="displayChevron">
+                                        {{rowData[cols.header]}}
+                                      </td>
+                                  </tr>
+                              </ng-template>
+                          </p-table>
+                        </div>
+                    </div>
+                    <div *ngIf = "opt.cuVariationsBlock">
+                      <div class="ui-table">
+                          <p-table formControlName="{{control.key}}"  id="{{control.key}}"  [columns]="opt.control.params.columns"
+                          [value]="opt.control.params.data" class="fcc-ui-table">
+                            <ng-template pTemplate="header" let-columns>
+                                <tr>
+                                    <th id="header" *ngFor="let cols of opt.control.params.columns" [ngStyle]="{'width': cols.width, 'text-align': 'center'}">
+                                        {{cols.header | translate}}
+                                    </th>
+                                </tr>
+                            </ng-template>
+                            <ng-template pTemplate="body" let-rowData let-columns="{{opt.control.params.columns}}" let-index="rowIndex">
+                                <tr class="rowDataStyle">
+                                    <td *ngFor="let cols of opt.control.params.columns" [ngStyle]="{'text-align': 'center'}" class="displayChevron">
+                                      {{rowData[cols.header]}}
+                                    </td>
+                                </tr>
+                            </ng-template>
+                        </p-table>
+                      </div>
+                  </div>
+                     </ng-template>
+                    </div>
+                   </div>
+                </mat-expansion-panel>
+              </mat-accordion>
+          </ng-container>
+          </div>
+        </div>
+
+        <div *ngSwitchCase="'mat-card'" class="{{control.params.parentStyleClass}}">
+          <div *ngIf="control.params['rendered']">
+            <ng-container>
+            <mat-card class="mat-card-width">
+              <mat-card-header>
+                <mat-card-title style="display: inline-block;">{{control.key | translate }}</mat-card-title>
+                <span *ngIf="control.params['showViewLink']" style="display: inline-block;">
+                  <a href="#" id="parentDetails" onclick="return false;" tabindex="0" [attr.title]="'viewParent' | translate"
+                  (click)="onClickCardDetails($event, 'Summary')"><em class="pi pi-external-link pointer-class"></em></a>
+                </span>
+              </mat-card-header>
+              <mat-card-content>
+                <div class="p-grid p-col-12">
+                  <div class="p-col-4" *ngFor="let opt of control.params['options']; let i = index">
+                    <div class="mat-card-fields">
+                      <div class="labelStyle">{{opt.header | translate}}</div>
+                      <div class="valStyle">{{opt.value}}</div>
+                    </div>
+                  </div>
+                </div>
+              </mat-card-content>
+            </mat-card>
+          </ng-container>
+          </div>
+        </div>
+
+        <div *ngSwitchCase="'fileUpload-dragdrop'" class="p-col-12">
+          <div class="{{control.params.styleClass}}">
+            <p-fileUpload #fileUpload name="myfile[]" customUpload="true" id="{{control.key}}" multiple="multiple"
+            (uploadHandler)="onAutoUploadHandler($event,fileUpload)" [auto]="true" (onSelect)="onEventRaised($event,control.key)">
+                <ng-template pTemplate="content">
+                    <div class="dragDropInner">
+                      <em class="pi pi-cloud-upload"></em>
+                      <p class="dragDropText">{{control.params.label}}</p>
+                    </div>
+                </ng-template>
+            </p-fileUpload>
+          </div>
+        </div>
+
+        <div *ngSwitchCase="'image'" class="{{control.params.layoutClass}}">
+            <div class="{{control.params.styleClass}}" *ngIf="control.params.anchorNeeded">
+                  <a [href]="control.params.homeUrl" target="_blank">
+                        <img src="{{control.params.path}}" id="{{control.key}}" alt="{{control.params.altText}}"/>
+                  </a>
+            </div>
+                <div class="{{control.params.styleClass}}" *ngIf="!control.params.anchorNeeded">
+                      <img src="{{control.params.path}}" id="{{control.key}}" alt="{{control.params.altText}}"/>
+             </div>
+        </div>
+
+     <div *ngSwitchCase="'input-password'" class="p-col-12" dir={{dir}}>
+        <div *ngIf="mode === 'edit'" class="ui-float-label {{control.params.styleClass}}" >
+          <input pInputText type="password" class="fcc-ui-inputtext" id={{control.key}} tabindex="0" (keyup)="onEventRaised($event,control.key)"
+          (click)="onEventRaised($event,control.key)"  (blur)="onEventRaised($event,control.key)" formControlName={{control.key}} maxlength={{control.params.maxlength}}
+           [required]="control.params.required" (paste)="onEventRaised($event,control.key)" />
+          <label [class]="control.params.styleClassName" for="{{control.key}}" tabindex="-1">
+            {{ control.params.label }}<a *ngIf = "control.params.required"><em class='fa fa-asterisk fa-sm'></em></a></label>
+        </div>
+        <span *ngIf="control.params.newPassword" class="label-below">{{control.params.hintText}}</span>
+      </div>
+
+      <div *ngSwitchCase="'input-auto-comp'" class="p-col-12">
+          <div *ngIf="mode === 'edit'" class="ui-float-label" >
+            <a class = "infoIcon" *ngIf = "control.params.infoIcon">
+              <span class="material-icons" (mouseenter)="op.show($event)" (mouseleave) = "op.hide()">info</span>
+              <p-overlayPanel #op class="previosInfoOLPanel" [dismissable]="true" appendTo="body">
+                <div *ngIf="(control.params.previousValue !== '' && control.params.previousValue !== undefined && control.params.previousValue !== null); else previousValueNotentered">
+                  <p class = "previous-info">{{'previousInfo' | translate}}</p>{{control.params.previousValue}}
+                </div>
+                <ng-template #previousValueNotentered>
+                  <p class = "previous-info">{{'previousInfo' | translate}}</p>{{'NOT_ENTERED'| translate}}
+                </ng-template>
+              </p-overlayPanel>
+            </a>
+              <mat-form-field class="input-mat-width" appearance="fill">
+                <mat-label>{{ control.params.label }}
+                  <a class = "infoLabel" *ngIf = "control.params.infoIcon && !control.params.groupLabel"> {{control.params.infolabel | translate}}</a>
+                </mat-label>
+                <input type="text"
+                       matInput
+                       formControlName="{{control.key}}"
+                       [matAutocomplete]="auto"
+                       [(ngModel)]="inputValue"
+                       (blur)="checkValuePresent($event, control.params.options)"
+                       (focus)="dofilterAutoComp($event, control.key, control)"
+                       (keypress)="dofilterAutoComp($event, control.key, control)"
+                       maxlength="{{control.params.maxlength}}"
+                       [required]="control.params.required"
+                       (change)="onCustomEventRaised($event,control.key,control)">
+                       <mat-icon matSuffix class="autoCompleteIcon">
+                            {{arrowIconSubject.getValue()}}
+                        </mat-icon>
+                <span *ngIf="control.value" id="{{control.key+'Value'}}" style="display: none;">{{control.value.name ? control.value.name : control.value}}</span>
+                <mat-autocomplete autoActiveFirstOption #auto="matAutocomplete" (closed)="arrowIconSubject.next('arrow_drop_down')"
+                (opened)="arrowIconSubject.next('arrow_drop_up')" (optionSelected)="onOptionSelectEventRaised($event,control.key, control.params.options,control)"
+                [displayWith]="displayFn" id="{{control.key}}">
+                <mat-option *ngFor="let opt of filteredWrapperOptions | async" [value]="opt.value">
+                    <div class="p-grid" [ngStyle]="{'text-align' : 'left'}">
+                      <div class="p-col-6">{{opt.value.label}}</div>
+                      <div class="p-col-6">{{opt.value.name}}</div>
+                    </div>
+                </mat-option>
+                </mat-autocomplete>
+                </mat-form-field>
+                <span *ngIf="control && control.value && control.value.name" id="adhoc_benf_fullName" style="display: none;">{{control.value.name}}</span>
+                <span *ngIf="control && control.value && control.value.shortName" id="adhoc_benf_abbvName" style="display: none;">{{control.value.shortName}}</span>
+            </div>
+            <div  *ngIf="mode === 'view'">
+              <label for="{{control.key}}" class="form-header" tabindex="0">{{ control.params.label }}</label>
+              <div class="{{control.params.styleClass}} " *ngIf="mode === 'view'" id="{{control.key}}">{{control.value.shortName}}</div>
+            </div>
+      </div>
+
+      <div *ngSwitchCase="'input-dropdown'" class="p-col-12" >
+                <div *ngIf="mode === 'edit'" dir={{dir}} class="ui-float-label  {{control.params.styleClass}}">
+                  <ng-container *ngIf = "control.params.showLabel" >
+                    <div>
+                      <label class="infodisplaylabel" for="{{control.key}}" tabindex="0">
+                        {{ control.params.label }}
+                        <a class = "infoLabel" *ngIf = "control.params.infoIcon"> {{control.params.infolabel | translate}}</a>
+                      </label>
+                    </div>
+                     <ng-template #noLabel>
+                      <label class="dropdownlabel" for="{{control.key}}" tabindex="0">
+                        {{ control.params.label }}<a *ngIf = "control.params.required"><em class='fa fa-asterisk fa-sm'></em></a>
+                       </label>
+                     </ng-template>
+                   </ng-container>
+                <!-- <p-dropdown [options]=control.params.options formControlName="{{control.key}}" [filter]="control.params.filter" [readonly]="control.params.readonly"
+                 id="{{control.key}}" [autoDisplayFirst]="control.params.autoDisplayFirst" (onChange)="onChangeEventRaised($event,control.key)" (click)="onEventRaised($event,control.key)"
+                 (onClick)="onCustomEventRaised($event,control.key,control)" (onChange)="onEventRaised($event,control.key)" dropdownIcon="pi pi-caret-down" [required]="control.params.required"
+                 formControlName={{control.key}} styleClass="fcc-dropdown"></p-dropdown> -->
+                    <a class = "infoDropDownIcon" *ngIf = "control.params.infoIcon">
+                      <span class="material-icons" (mouseenter)="op.show($event)" (mouseleave) = "op.hide()">info</span>
+                      <p-overlayPanel #op class="previosInfoOLPanel" [dismissable]="true" appendTo="body">
+                        <div *ngIf="(control.params.previousValue !== '' && control.params.previousValue !== undefined && control.params.previousValue !== null); else previousValueNotentered">
+                          <p class = "previous-info">{{'previousInfo' | translate}}</p>{{control.params.previousValue}}
+                        </div>
+                        <ng-template #previousValueNotentered>
+                          <p class = "previous-info">{{'previousInfo' | translate}}</p>{{'NOT_ENTERED'| translate}}
+                        </ng-template>
+                      </p-overlayPanel>
+                    </a>
+                  <mat-form-field class="input-mat-width" appearance="fill">
+                    <mat-label>{{ control.params.label }}</mat-label>
+                    <mat-select disableOptionCentering formControlName={{control.key}} panelClass="dropdown-panel"
+                      [disabled]="control.params.disabled" [required]="control.params.required" id="{{control.key}}"
+                      (selectionChange)="onMatSelectEventRaised($event,control.key,control)" (onClick)="onEventRaised($event,control.key)"
+                      (onChange)="onEventRaised($event,control.key)" (click)="onEventRaised($event,control.key)">
+                      <mat-option *ngFor="let opt of control.params.options" [value]="opt.value" [ngStyle]="{'text-align' : (dir === 'rtl') ? 'right' : 'left'}">
+                        {{opt.label}}
+                      </mat-option>
+                    </mat-select>
+                  </mat-form-field>
+            </div>
+            <div *ngIf="control.params.warning">
+              <label class="warningStyle" tabindex="0">{{control.params.warning}}</label>
+            </div>
+            <div class="viewmode" *ngIf="mode === 'view'">
+              <label for="{{control.key}}" class="form-header" tabindex="0">{{ control.params.label }}</label>
+              <div class="{{control.params.styleClass}}" *ngIf="mode === 'view'" id="{{control.key}}">{{control.value.shortName}}</div>
+          </div>
+        </div>
+
+
+        <div *ngSwitchCase="'input-dropdown-filter'" class="p-col-12 {{control.params.dropdownFilterClass}}" style="margin-bottom: 20px;">
+            <div *ngIf="mode === 'edit'" dir="{{dir}}" class="ui-float-label  {{control.params.styleClass}}">
+                 <p-dropdown [options]=control.params.options formControlName="{{control.key}}"
+                 [filter]="control.params.filter" [readonly]="control.params.readonly"
+                 id="{{control.key}}" [autoDisplayFirst]="control.params.autoDisplayFirst"
+                (onChange)="onEventRaised($event,control.key)" (onClick)="onCustomEventRaised($event,control.key,control)"
+                (keyup)="onCustomEventRaised($event,control.key,control)"
+                dropdownIcon="pi pi-caret-down" [required]="control.params.required"  [disabled]="control.params.disabled"
+                 formControlName={{control.key}} styleClass="control.params.disabled ? currency-disable : fcc-dropdown" [filterBy]="control.params.filterBy">
+                    <ng-template let-item pTemplate="item">
+                        <div class="p-grid" [ngStyle]="{'text-align' : (dir === 'rtl') ? 'right' : 'left'}">
+                          <div class="p-col-6">{{item.value.label}} </div>
+                          <div class="p-col-6">{{item.value.name}}</div>
+                        </div>
+                    </ng-template>
+                </p-dropdown>
+                <a class = "infoIcon" *ngIf = "control.params.infoIcon">
+                  <span class="material-icons" (mouseenter)="op.show($event)" (mouseleave) = "op.hide()">info</span>
+                  <p-overlayPanel #op class="previosInfoOLPanel" [dismissable]="true" appendTo="body">
+                    <div *ngIf="(control.params.previousValue !== '' && control.params.previousValue !== undefined && control.params.previousValue !== null); else previousValueNotentered">
+                      <p class = "previous-info">{{'previousInfo' | translate}}</p>{{control.params.previousValue}}
+                    </div>
+                    <ng-template #previousValueNotentered>
+                      <p class = "previous-info">{{'previousInfo' | translate}}</p>{{'NOT_ENTERED'| translate}}
+                    </ng-template>
+                  </p-overlayPanel>
+                </a>
+                <label class="dropdownlabel" dir="{{dir}}" for="{{control.key}}">
+                  {{ control.params.label }}<a *ngIf = "control.params.required"><em class='fa fa-asterisk fa-sm'></em></a>
+                <a class = "infoLabel" *ngIf = "control.params.infoIcon && !control.params.groupLabel"> {{control.params.infolabel | translate}}</a>
+                </label>
+            </div >
+            <div *ngIf="control.params.warning">
+              <label class="warningStyle" tabindex="0">{{control.params.warning}}</label>
+            </div>
+            <div  *ngIf="mode === 'view'">
+              <label for="{{control.key}}" class="form-header" tabindex="0">{{ control.params.label }}</label>
+              <div class="{{control.params.styleClass}} " *ngIf="mode === 'view'" id="{{control.key}}">{{control.value.shortName}}</div>
+        </div>
+        </div>
+
+        <div *ngSwitchCase="'input-switch'" dir={{dir}} class="p-col-12" >
+          <div *ngIf="mode === 'edit'" class="fcc-radio-button fcc-input fcc-width65 {{control.params.styleClass}}">
+
+            <span class="ui-fluid">
+                <!-- <p-inputSwitch formControlName={{control.key}} (onChange)="onEventRaised($event,control.key)" tabindex="0"
+                 (click)="onEventRaised($event,control.key)" readonly={{control.params.readonly}}
+                 [required]="control.params.required"></p-inputSwitch> -->
+                <mat-slide-toggle (change)="onMatCheckEventRaised($event,control.key, control)" tabindex="0"
+                 (click)="onMatEventRaised($event,control.key)" [required]="control.params.required" [disabled]="control.params.disabled"
+                 [checked]="form.get(control.key).value =='Y'?true:false" id="{{control.key}}">{{ control.params.label }}
+                </mat-slide-toggle>
+            </span>
+            <!-- <label  for="{{control.key}}" tabindex="0">
+              {{ control.params.label }}<a *ngIf = "control.params.required"><em class='fa fa-asterisk fa-sm'></em></a>
+            </label> -->
+          </div>
+          <div *ngIf="control.params.warning">
+            <label class="warningStyle" tabindex="0">{{control.params.warning}}</label>
+          </div>
+          <div  class="viewmode" *ngIf="mode === 'view'">
+            <label for="{{control.key}}" class="form-header" tabindex="0">{{ control.params.label }}</label>
+            <div class="{{control.params.styleClass}} " *ngIf="mode === 'view'" id="{{control.key}}">{{control.value}}</div>
+      </div>
+        </div>
+        <div *ngSwitchCase="'input-multiselect'" class="p-col-12" >
+          <div *ngIf="mode === 'edit'" dir={{dir}} class="fcc-input {{control.params.styleClass}}">
+              <label for="{{control.key}}">
+                {{ control.params.label }}<a *ngIf = "control.params.required"><em class='fa fa-asterisk fa-sm'></em></a>
+              </label>
+              <p-multiSelect  [options]=control.options formControlName="{{control.key}}"
+              defaultLabel={{control.params.placeholder}} id="{{control.key}}" (keydown.enter)="onEventRaised($event,control.key)"
+              (keydown.Space)="onEventRaised($event,control.key)"
+              styleClass="fcc-multiselect" (onChange)="onEventRaised($event,control.key)" (onClick)="onEventRaised($event,control.key)"
+              [required]="control.params.required" [maxSelectedLabels]="control.params.maxSelectLabels ? control.params.maxSelectLabels : 3"></p-multiSelect>
+          </div>
+          <div class="viewmode" *ngIf="mode === 'view'">
+            <label for="{{control.key}}" class="form-header" tabindex="0">{{ control.params.label }}</label>
+            <div class="{{control.params.styleClass}}" *ngIf="mode === 'view'" id="{{control.key}}">{{control.value}}</div>
+      </div>
+      </div>
+
+
+        <div *ngSwitchCase="'input-cb'" class="p-col-12">
+          <div *ngIf="mode === 'edit'" class="fcc-input-checkbox {{control.params.layoutClass}} ">
+            <ng-container *ngIf = "control.params.showLabel" >
+              <label class="infodisplaylabel" tabindex="0">
+                {{ control.params.label }}
+                <a class = "infoLabel" *ngIf = "control.params.infoIcon"> {{control.params.infolabel | translate}}</a>
+              </label>
+            <ng-template #noLabel>
+              <label class = "fcc-input-checkbox-display" tabindex="0">
+                {{ control.params.label }}</label>
+            </ng-template>
+          </ng-container>
+          <div class="ui-fluid p-grid">
+            <!-- <ng-container *ngFor="let opt of control.options; let i = index">
+              <p-checkbox name="{{control.value}}" class="{{opt.layout_Class}}"
+              [formControl]="control" id="{{control.key}}"  (click)="onCustomEventRaised($event,control.key,control)"
+               label="{{opt.label}}" value="{{opt.value}}" [disabled]="opt.readonly"
+               labelStyleClass="fcc-chkbox-label" styleClass="fcc-chkbox {{control.params.layout_Class}}"
+              ></p-checkbox>
+              <ng-container *ngFor="let indexVal of control.params.resultArray;">
+                  <ng-container *ngIf = "opt.value === indexVal">
+                    <a class = "infoIconMultiSelect" *ngIf = "control.params.infoIcon">
+                      <span class="material-icons" (mouseenter)="op.show($event)" (mouseleave) = "op.hide()">info</span>
+                      <p-overlayPanel #op class="previosInfoOLPanel" [dismissable]="true" appendTo="body">
+                        <p class = "previous-info">{{'previousInfo' | translate}}</p>{{control.params.previousValue}}
+                      </p-overlayPanel>
+                    </a>
+                  </ng-container>
+            </ng-container>
+            </ng-container> -->
+            <ng-container *ngFor="let opt of control.options; let i=index;">
+              <mat-checkbox  (change)="onMatCheckEventRaised($event,control.key,control)" id="{{opt.value}}"
+              [checked]="control.options[i].checked" class="p-col-6" [disabled]="control.options[i].readonly">
+              {{ control.options[i].label | translate}}</mat-checkbox>
+              <ng-container *ngFor="let indexVal of control.params.resultArray;">
+                <ng-container *ngIf = "opt.value === indexVal">
+                  <a class = "infoIconMultiSelect" *ngIf = "control.params.infoIcon">
+                    <span class="material-icons" (mouseenter)="op.show($event)" (mouseleave) = "op.hide()">info</span>
+                    <p-overlayPanel #op class="previosInfoOLPanel" [dismissable]="true" appendTo="body">
+                      <div *ngIf="(control.params.previousValue !== '' && control.params.previousValue !== undefined && control.params.previousValue !== null); else previousValueNotentered">
+                        <p class = "previous-info">{{'previousInfo' | translate}}</p>{{control.params.previousValue}}
+                      </div>
+                      <ng-template #previousValueNotentered>
+                        <p class = "previous-info">{{'previousInfo' | translate}}</p>{{'NOT_ENTERED'| translate}}
+                      </ng-template>
+                    </p-overlayPanel>
+                  </a>
+                </ng-container>
+              </ng-container>
+            </ng-container>
+          </div>
+        </div>
+        </div>
+
+        <div *ngSwitchCase="'checkbox'" class="p-col-12">
+          <div *ngIf="mode === 'edit'" dir={{dir}} class="fcc-input-checkbox {{control.params.layoutClass}} {{control.params.parentClass}} ">
+            <ng-container *ngIf = "control.params.showLabel" >
+              <label class="infodisplaylabel" tabindex="0">
+                {{ control.params.label }}
+                <a class = "infoLabel" *ngIf = "control.params.infoIcon && !control.params.groupLabel"> {{control.params.infolabel | translate}}</a>
+              </label>
+              <ng-template #noLabel>
+                <label class = "fcc-input-checkbox-display" tabindex="0">
+                  {{ control.params.label }}</label>
+              </ng-template>
+            </ng-container>
+            <div class="ui-fluid p-grid gridStyle" tabindex="0">
+              <mat-checkbox (change)="onMatCheckEventRaised($event,control.key,control)" id={{control.key}}
+              [checked]="form.get(control.key).value =='Y'?true:false" [disabled]="control.params.disabled"
+              [required]="control.params.required">
+              {{ control.key | translate}}</mat-checkbox>
+              <a class = "infoIcon" *ngIf = "control.params.infoIcon">
+                <span class="material-icons" (mouseenter)="op.show($event)" (mouseleave) = "op.hide()">info</span>
+                <p-overlayPanel #op class="previosInfoOLPanel" [dismissable]="true" appendTo="body">
+                  <div *ngIf="(control.params.previousValue !== '' && control.params.previousValue !== undefined && control.params.previousValue !== null); else previousValueNotentered">
+                    <p class = "previous-info">{{'previousInfo' | translate}}</p>{{control.params.previousValue}}
+                  </div>
+                  <ng-template #previousValueNotentered>
+                    <p class = "previous-info">{{'previousInfo' | translate}}</p>{{'NOT_ENTERED'| translate}}
+                  </ng-template>
+                </p-overlayPanel>
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <div *ngSwitchCase="'icon'" class="p-col-12 {{control.params.parentStyleClass}}">
+          <div *ngIf="control.params.rendered" dir={{dir}} class="{{control.params.styleClass}}">
+            <span class="material-icons" tabindex="0" (click)="onEventRaised($event,control.key)" (keyup)="onEventRaised($event,control.key)">
+              {{control.params.iconName}}
+              </span>
+          </div>
+        </div>
+
+
+
+
+        <div *ngSwitchCase="'select-button'" class="p-col-12 select-button-pd" >
+          <div  *ngIf="mode === 'edit'" dir={{dir}} class="fcc-input fcc-width65 {{control.params.styleClass}}" #selBtn>
+            <ng-container *ngIf = "control.params.showLabel" >
+              <label class="infodisplaylabel" tabindex="0">
+                {{ control.params.label }}
+                <a class = "infoLabel" *ngIf = "control.params.infoIcon"> {{control.params.infolabel | translate}}</a>
+              </label>
+             </ng-container>
+            <!-- <div class="ui-fluid" *ngIf="!control.params.showHorizontal">
+              <p-selectButton [options]="control.options" [disabled]="control.params.readonly"
+              formControlName="{{control.key}}" id="{{control.key}}" tabindex="0"
+              (onChange)="onCustomEventRaised($event,control.key,control)" (onKeydown)="onEventRaised($event,control.key)"></p-selectButton>
+              <ng-container *ngIf = "control.options" >
+                <a class = "infoSelectIcon" *ngIf = "control.params.infoIcon">
+                  <span class="material-icons" (mouseenter)="op.show($event)" (mouseleave) = "op.hide()">info</span>
+                  <p-overlayPanel #op class="previosInfoOLPanel" [dismissable]="true" appendTo="body">
+                    <p class = "previous-info">{{'previousInfo' | translate}}</p>{{control.params.previousValue}}
+                  </p-overlayPanel>
+                </a>
+              </ng-container>
+            </div>
+            <div *ngIf="control.params.showHorizontal">
+              <p-selectButton [options]="control.options" [disabled]="control.params.readonly"
+              formControlName="{{control.key}}" id="{{control.key}}"
+              (onChange)="onCustomEventRaised($event,control.key,control)"></p-selectButton>
+              <ng-container *ngIf = "control.options" >
+                <a class = "infoSelectIcon" *ngIf = "control.params.infoIcon">
+                  <span class="material-icons" (mouseenter)="op.show($event)" (mouseleave) = "op.hide()">info</span>
+                  <p-overlayPanel #op class="previosInfoOLPanel" [dismissable]="true" appendTo="body">
+                    <p class = "previous-info">{{'previousInfo' | translate}}</p>{{control.params.previousValue}}
+                  </p-overlayPanel>
+                </a>
+              </ng-container>
+            </div>-->
+            <mat-button-toggle-group formControlName="{{control.key}}" class="uxg-filtering-toggle-group">
+              <mat-button-toggle *ngFor="let opt of control.options; let i=index;" [value]="opt.value" [disabled]="opt.disabled"
+              (change)="onMatSelectionEventRaised($event,control.key,control)">
+              <em class="material-icons mat-button-icon">{{control.params.matIcon}}</em>{{opt.label}}
+              <mat-icon *ngIf="control.params.crossIcon">{{control.params.crossIcon}}</mat-icon>
+            </mat-button-toggle>
+              <a class = "infoIcon" *ngIf = "control.params.infoIcon">
+                <em class="material-icons visibleMatIcon" (mouseenter)="op.show($event)" (mouseleave) = "op.hide()">info</em>
+                <p-overlayPanel #op class="previosInfoOLPanel" [dismissable]="true" appendTo="body">
+                  <div *ngIf="(control.params.previousValue !== '' && control.params.previousValue !== undefined && control.params.previousValue !== null); else previousValueNotentered">
+                    <p class = "previous-info">{{'previousInfo' | translate}}</p>{{control.params.previousValue}}
+                  </div>
+                  <ng-template #previousValueNotentered>
+                    <p class = "previous-info">{{'previousInfo' | translate}}</p>{{'NOT_ENTERED'| translate}}
+                  </ng-template>
+                </p-overlayPanel>
+              </a>
+            </mat-button-toggle-group>
+          </div>
+          <div  class="viewmode" *ngIf="mode === 'view'">
+            <label for="{{control.key}}" class="p-col-12 form-header" tabindex="0">{{ control.params.label }}</label>
+            <div class="{{control.params.styleClass}} " *ngIf="mode === 'view'" id="{{control.key}}">{{control.value}} </div>
+      </div>
+        </div>
+
+        <div *ngSwitchCase="'amount'"  class="p-col-12">
+                  <span class="ui-float-label  {{control.params.styleClass}}" >
+                      <div class="ui-inputgroup">
+                      <span class="ui-inputgroup-addon"><p-checkbox></p-checkbox></span>
+                      <input pInputText class="fcc-ui-inputtext" id={{control.key}} [required]="control.params.required"
+                      (click)="onEventRaised($event,control.key)"  (blur)="onEventRaised($event,control.key)" tabindex="0"
+                        (focus)="onEventRaised($event,control.key)" formControlName={{control.key}}/>
+                      </div>
+                      <label for="float-input" tabindex="0">
+                        {{ control.params.label }}<a *ngIf = "control.params.required"><em class='fa fa-asterisk fa-sm'></em></a></label>
+                  </span>
+          </div>
+
+          <div *ngSwitchCase="'imageW'" >
+            <em title="{{control.params.title}}" (click)="onEventRaised($event,control.params.itemId)" *ngIf="control.params.fontawesome" class="fa {{control.params.fontawesome}}"></em>
+            <em title="{{control.params.title}}" (click)="onEventRaised($event,control.params.itemId)" *ngIf="control.params.pimengicon" class="pi {{control.params.pimengicon}}"></em>
+            <a class=" {{control.params.styleClass}}" >
+              <img src="data:image/jpg;base64,{{control.params.label}}"
+                alt="{{'textualDescriptionOfInternalNewsImage' | translate}}">
+            </a>
+            <div *ngIf= "control.params.downloadicon" class="{{control.params.layoutClass}}" (click)="onEventRaised($event,control.params.itemId)">
+              <em class="fa fa-download" aria-hidden="true"></em>
+              <span >{{ control.params.label }}</span>
+            </div>
+        </div>
+
+        <div *ngSwitchCase="'HRTAG'" >
+        <hr>
+      </div>
+                <div *ngSwitchCase="'text'" class="p-col-12" dir={{dir}}>
+                  <div  *ngIf="mode === 'edit'">
+                    <p class="newstitle" *ngIf='control.params.titleLabel' (click)="onEventRaised($event,control.params.itemId)">  {{control.params.titleLabel}} </p>
+                    <div  tabindex="{{control.params.tabIndex ? control.params.tabIndex : -1 }}" class="form-header {{control.params.styleClass}} {{control.params.boxClass}}"  (focus)="onEventRaised($event,control.params.itemId)"
+                    (scroll)="onEventRaised($event,control.key)" (click)="onEventRaised($event,control.params.itemId)" [ngClass] = "control.params.invalidValue ? 'labelStyleInRed' : ''">
+                  <span class="{{control.params.parentStyleClass}}" [innerHTML] = "control.params.label"></span>
+                  <button type="button" *ngIf = "control.params.invalidValue" (click)="navigateAway($event, control.params.origSectionName, control.params.origFieldName, control.params.clubbedInvalidField)" title="{{'goAndEdit' | translate}}" mat-icon-button [attr.aria-label]="'Link'"><mat-icon class="iconSize" aria-hidden="false" aria-label="Link icon">link</mat-icon></button><a class = "infoLabel" *ngIf = "control.params.infoIcon"> {{control.params.infolabel | translate}}</a>
+                    </div>
+                  <div *ngIf="control.params.swift" class="narrative-counter-class">
+                      <fcc-common-narrative-character-count [enteredCharCount]="control.params.enteredCharCount"
+                              [allowedCharCount]="control.params.allowedCharCount" [fieldSize]="control.params.fieldSize">
+                      </fcc-common-narrative-character-count>
+                  </div>
+              </div>
+          </div>
+
+          <div *ngSwitchCase="'view-mode'" class="p-col-12 {{control.params.parentStyleClass}}" dir={{dir}} >
+            <label for="{{control.key}}" *ngIf = "control.params.showLabel" class="p-col-12 label-header {{control.params.labelStyleClass}}" tabindex="0">{{ control.params.label }}</label>
+            <div tabindex="0" class="p-col-12 fieldvalue {{control.params.valueStyleClass}}" id="{{control.key}}">{{control.value}}</div>
+          </div>
+
+          <div *ngSwitchCase="'view-mode-select'" class="p-col-12 {{control.params.parentStyleClass}}" >
+            <label for="{{control.key}}" *ngIf = "control.params.showLabel" class="p-col-12 label-header {{control.params.labelStyleClass}}" tabindex="0">{{ control.params.label }}</label>
+            <div tabindex="0" class="p-col-12 fieldvalue {{control.params.valueStyleClass}}" id="{{control.key}}">{{ control?.value[0]?.label}}</div>
+          </div>
+
+          <div  *ngSwitchCase="'template'" class="p-col-12">
+            <lc-dynamic-component type="{{control.params.templateName}}"></lc-dynamic-component>
+        </div>
+
+        <!-- <div  *ngSwitchCase="'tab'" class="p-col-12 margin-for-tab">
+          <div dir="  {{control.params.dir}}">
+          <p-tabView class = "tabStyle {{control.params.dir}}">
+              <p-tabPanel [header]="tab.header" *ngFor="let tab of control.params.tabs; let i = index" [selected]="i == 0">
+                <div class = "{{control.params.valueStyleClass}}">
+                  <lc-dynamic-component type="{{tab.templateName}}"></lc-dynamic-component>
+                </div>
+              </p-tabPanel>
+            </p-tabView>
+            </div>
+        </div> -->
+
+        <div *ngSwitchCase="'tab'" class=" {{control.params.layoutClass}} ">
+          <div *ngIf="control.params.rendered" dir="  {{control.params.dir}}">
+            <a class = "infoIcon" *ngIf = "control.params.infoIcon">
+              <span class="material-icons" (mouseenter)="op.show($event)" (mouseleave) = "op.hide()">info</span>
+              <p-overlayPanel #op class="previosInfoOLPanel" [dismissable]="true" appendTo="body">
+                <div *ngIf="(control.params.previousValue !== '' && control.params.previousValue !== undefined && control.params.previousValue !== null); else previousValueNotentered">
+                  <p class = "previous-info">{{'previousInfo' | translate}}</p>{{control.params.previousValue}}
+                </div>
+                <ng-template #previousValueNotentered>
+                  <p class = "previous-info">{{'previousInfo' | translate}}</p>{{'NOT_ENTERED'| translate}}
+                </ng-template>
+              </p-overlayPanel>
+            </a>
+            <mat-tab-group class="tabStyle {{control.params.dir}}" #tabs (selectedIndexChange)="onMatTabChange($event, references)">
+              <mat-tab *ngFor="let tab of control.params.tabs" selectedIndex="i==0"
+               [aria-label]=" (tab.templateHeader[0] === '*') ? (tab.templateHeader.substr(1, tab.templateHeader.length) + ' required') : (tab.templateHeader) ">
+                <ng-template mat-tab-label>
+                  <div [ngClass]="(form.get(tab.templateName).status === 'INVALID') ? 'tab-highlight-error' : ''">{{tab.templateHeader}}</div>
+                </ng-template>
+                <div class="{{control?.params?.valueStyleClass}}">
+                  <ng-template matTabContent>
+                    <lc-dynamic-component type="{{tab.templateName}}" [parentForm]="form" [data]="tab.templateData"
+                      [controlName]="tab.controlName"></lc-dynamic-component>
+                  </ng-template>
+                </div>
+              </mat-tab>
+            </mat-tab-group>
+          </div>
+        </div>
+
+        <div *ngSwitchCase="'rounded-button'" dir={{dir}}>
+          <!-- <button pButton type="button" class="{{control.params.styleClass}}" id="{{control.key}}"
+          [ngClass]="{'activeClass': control.params.isActivebtn == true }" tabindex="0"
+          label="{{control.params.label}}" icon={{control.params.icon}} [disabled]="control.params.btndisable"
+          (click)="onEventRaised($event,control.key)"  (blur)="onEventRaised($event,control.key)"
+            (focus)="onEventRaised($event,control.key)" ></button> -->
+          <button mat-stroked-button dense class="{{control.params.styleClass}}" id="{{control.key}}"
+          (click)="onEventRaised($event,control.key)"  (blur)="onEventRaised($event,control.key)"
+          (focus)="onEventRaised($event,control.key)" [disabled]="control.params.btndisable">{{control.params.label}}</button>
+        </div>
+        <!-- disabled={{control.params.btndisable}} -->
+        <div *ngSwitchCase="'button'">
+            <button pButton type="button" class="{{control.params.styleClass}}" id="{{control.key}}"
+            label="{{control.params.label}}" icon="{{control.params.icon}}" tabindex="0"
+             (click)="onEventRaised($event,control.key)"  (blur)="onEventRaised($event,control.key)"
+             (focus)="onEventRaised($event,control.key)" [disabled]="control.params.btndisable" ></button>
+        </div>
+        <div *ngSwitchCase="'progress-bar'" class="p-col-12">
+            <p-progressBar value="{{control.value}}"  id="{{control.key}}"></p-progressBar>
+        </div>
+        <div *ngSwitchCase="'spacer'" class="{{control.params.layoutClass}} yyyy">
+        </div>
+
+            <div *ngSwitchCase="'narrative-textarea'" class="p-col-12">
+              <div *ngIf="control.params.rendered && mode === 'edit'" class="ui-float-label {{control.params.styleClass}}" >
+                <!-- <textarea #fccCommonTextAreaId  pInputTextarea fccCommonTextArea [controlName]= "form.get(control.key)"
+                 rows="{{control.params.rows}}" cols="{{control.params.cols}}"
+                 class="fcc-ui-inputtextarea fcc-textarea-width" id="{{control.key}}" tabindex="0"
+                 (click)="onEventRaised($event,control.key)"  (blur)="onEventRaised($event,control.key)"
+                 (keyup)="onEventRaised($event,control.key)" (focus)="onEventRaised($event,control.key)" (change)="onCustomEventRaised($event,control.key,control)" formControlName={{control.key}}
+                 maxlength="{{control.params.maxlength}}" [required]="control.params.required" [readOnly]="control.params.readonly">{{control.value}}</textarea>
+                <label for="{{control.key}}" *ngIf = "control.params.showLabel" tabindex="-1">
+                  {{ control.params.label }}<a *ngIf = "control.params.required"><em class='fa fa-asterisk fa-sm'></em></a>
+                  <a class = "infoLabel" *ngIf = "control.params.infoIcon"> {{control.params.infolabel | translate}}</a>
+                </label> -->
+                <a class = "infoIcon" *ngIf = "control.params.infoIcon">
+                  <span class="material-icons" (mouseenter)="op.show($event)" (mouseleave) = "op.hide()">info</span>
+                  <p-overlayPanel #op class="previosInfoOLPanel" [dismissable]="true" appendTo="body">
+                    <div class="previousInfoDivClass">
+                      <div *ngIf="(control.params.previousValue !== '' && control.params.previousValue !== undefined && control.params.previousValue !== null); else previousValueNotentered">
+                        <p class = "previous-info">{{'previousInfo' | translate}}</p>{{control.params.previousValue}}
+                      </div>
+                      <ng-template #previousValueNotentered>
+                        <p class = "previous-info">{{'previousInfo' | translate}}</p>{{'NOT_ENTERED'| translate}}
+                      </ng-template>
+                    </div>
+                  </p-overlayPanel>
+                </a>
+                <mat-form-field floatLabel="false" appearance="fill" class="input-mat-width">
+                  <mat-label tabindex="-1">{{ control.params.label }}
+                    <a class = "infoLabel" *ngIf = "control.params.infoIcon && !control.params.groupLabel"> {{control.params.infolabel | translate}}</a>
+                  </mat-label>
+                  <textarea style="font-family: monospace" #fccCommonTextAreaId matInput fccCommonTextArea [controlName]= "form.get(control.key)"
+                  rows="{{control.params.rows}}" cols="{{control.params.cols}}"
+                  class="fcc-ui-inputtextarea fcc-textarea-width" id="{{control.key}}"
+                  (click)="onEventRaised($event,control.key)"  (blur)="onEventRaised($event,control.key)"
+                  (keyup)="onEventRaised($event,control.key)" (focus)="onEventRaised($event,control.key)" (change)="onCustomEventRaised($event,control.key,control)" formControlName={{control.key}}
+                  maxlength="{{control.params.maxlength}}" [required]="control.params.required" [readonly]="control.params.readonly"></textarea>
+                  <mat-icon *ngIf="control.params.phraseEnabled" class="material-icons phraseIcon {{control.params.phraseIconStyle}}" (click)="onClickMatPhraseIcon($event,control.key)"
+                  (keyup)="checkMatPhraseIconClick($event,control.key)" #tooltip="matTooltip" matTooltip="{{'phraseTooltip' | translate}}" matTooltipPosition="below" matTooltipClass="mat-tooltip" tabindex="0">format_quote</mat-icon>
+                </mat-form-field>
+                <div *ngIf="!control.params.swift">
+                  <fcc-common-narrative-character-count [enteredCharCount]="control.params.enteredCharCount"
+                          [allowedCharCount]="control.params.allowedCharCount" [fieldSize]="control.params.fieldSize">
+                  </fcc-common-narrative-character-count>
+                </div>
+                <span *ngIf="control.params.hintTextControl" class="label-below">{{control.params.hintText}}</span>
+              </div>
+              <div class="viewmode" *ngIf="mode === 'view'">
+                <label for="{{control.key}}" class="form-header" tabindex="0">{{ control.params.label }}</label>
+                <div class="{{control.params.styleClass}}" *ngIf="mode === 'view'" id="{{control.key}}">{{control.value}}</div>
+              </div>
+            </div>
+
+            <div *ngSwitchCase="'amend-narrative-textarea'" class="p-col-12" dir={{dir}}>
+              <!-- amend edit -->
+              <div class="{{control.params.styleClass}}" *ngIf="control.params.rendered && mode === 'edit'">
+                <mat-form-field appearance="outline">
+                  <textarea style="font-family: monospace; overflow-wrap: initial;"  matInput class="{{control.params.textAreaClass}} {{control.params.start}}"
+                  rows="{{control.params.rows}}" cols="{{control.params.cols}}"
+                  (click)="onEventRaised($event,control.key)"  (blur)="onCountEventRaised($event,control.key)"
+                  (keyup)="onCountEventRaised($event,control.key)" (focus)="onCountEventRaised($event,control.key)" formControlName={{control.key}} maxlength="{{control.params.maxlength}}"
+                  matAutosizeMinRows="4" matAutosizeMaxRows="10" matTextareaAutosize>{{control.value}}</textarea>
+                  <span class="{{control.params.startClass}} {{control.params.start}}">/{{control.params.start}}/</span>
+                  <mat-icon *ngIf="control.params.start !== 'Repall'" (click)="onCounterEventRaised($event,control.key)">delete</mat-icon>
+                </mat-form-field>
+              </div>
+              <!-- amend view -->
+              <div class="viewmode" *ngIf="mode === 'view'">
+                <label for="{{control.key}}" class="form-header" tabindex="0">{{ control.params.label }}</label>
+                <div class="{{control.params.styleClass}}" *ngIf="mode === 'view'" id="{{control.key}}">{{control.value}}</div>
+              </div>
+            </div>
+
+            <div *ngSwitchCase="'timer'" class="p-col-12">
+              <fcc-timer></fcc-timer>
+            </div>
+
+        <div *ngSwitchCase="'button-div'" >
+          <div *ngIf = "control.params.cancelDisplay" class="{{control.params.parentStyleClass}}">
+            <!-- <button pButton type="button" class="{{control.params.styleClass}}" id="{{control.key}}"
+            label="{{control.params.label}}" icon="{{control.params.icon}}" tabindex="0"
+            (click)="onEventRaised($event,control.key)"  (blur)="onEventRaised($event,control.key)" (keyup)= "onEventRaised($event,control.key)"
+            (focus)="onEventRaised($event,control.key)" [disabled]="control.params.btndisable"></button> -->
+            <button mat-flat-button dense type="button" class="{{control.params.styleClass}}" id="{{control.key}}"
+            (click)="onEventRaised($event,control.key)"  (blur)="onEventRaised($event,control.key)" (keyup)="onEventRaised($event,control.key)"
+            (focus)="onEventRaised($event,control.key)" [disabled]="control.params.btndisable">{{control.params.label}}</button>
+          </div>
+          <div *ngIf = "control.params.submitDisplay" class="{{control.params.parentStyleClass}}">
+            <!-- <button pButton type="button" class="{{control.params.styleClass}}" id="{{control.key}}"
+            label="{{control.params.label}}" icon="{{control.params.icon}}" tabindex="0"
+            (click)="onEventRaised($event,control.key)"  (blur)="onEventRaised($event,control.key)" (keyup)= "onEventRaised($event,control.key)"
+            (focus)="onEventRaised($event,control.key)" [disabled]="control.params.btndisable"></button> -->
+            <button mat-flat-button dense type="button" class="{{control.params.styleClass}}" id="{{control.key}}"
+            (click)="onEventRaised($event,control.key)"  (blur)="onEventRaised($event,control.key)" (keyup)="onEventRaised($event,control.key)"
+            (focus)="onEventRaised($event,control.key)" [disabled]="control.params.btndisable">{{control.params.label}}</button>
+          </div>
+          <div *ngIf = "control.params.previousDisplay">
+            <!-- <button pButton type="button" class="{{control.params.styleClass}}" id="{{control.key}}"
+            label="{{control.params.label}}" icon="{{control.params.icon}}" tabindex="0"
+            (click)="onEventRaised($event,control.key)"  (blur)="onEventRaised($event,control.key)" (keyup)= "onEventRaised($event,control.key)"
+              (focus)="onEventRaised($event,control.key)" [disabled]="control.params.btndisable"></button> -->
+            <button mat-flat-button dense type="button" class="{{control.params.styleClass}}" id="{{control.key}}"
+            (click)="onEventRaised($event,control.key)"  (blur)="onEventRaised($event,control.key)" (keyup)="onEventRaised($event,control.key)"
+            (focus)="onEventRaised($event,control.key)" [disabled]="control.params.btndisable">{{control.params.label}}</button>
+          </div>
+          <div *ngIf = "control.params.nextDisplay || control.params.saveDisplay">
+            <!-- <button pButton type="button" class="{{control.params.styleClass}}" id="{{control.key}}"
+            label="{{control.params.label}}" icon="{{control.params.icon}}" tabindex="0"
+            (click)="onEventRaised($event,control.key)"  (blur)="onEventRaised($event,control.key)" (keyup)= "onEventRaised($event,control.key)"
+            (focus)="onEventRaised($event,control.key)" [disabled]="control.params.btndisable"></button> -->
+            <button mat-flat-button dense type="button" class="{{control.params.styleClass}}" id="{{control.key}}"
+            (click)="onEventRaised($event,control.key)"  (blur)="onEventRaised($event,control.key)" (keyup)="onEventRaised($event,control.key)"
+            (focus)="onEventRaised($event,control.key)" [disabled]="control.params.btndisable">{{control.params.label}}</button>
+          </div>
+        </div>
+
+ <!-- Edit table starts-->
+ <div *ngSwitchCase="'edit-table'">
+  <div class="tnsAmount" *ngIf="control.params.tnsAmountStatus">
+    <span *ngIf="!control.params.hasActions">   {{ control.params.message2 }} </span>
+  </div>
+  <div>
+    <span id="invalid-error-text" class="invalid-error-text" *ngIf="control.params.hasError">{{control.params.message}}</span>
+  </div>
+  <div class="ui-table" dir = {{dir}}>
+    <p-table [value]="control.params.data" dataKey="id" editMode="row">
+      <ng-template pTemplate="header">
+        <tr>
+          <th id="col" *ngFor="let col of control.params.columnsHeaderData " class="{{col}}">
+            {{col}}
+          </th>
+          <th  *ngIf="!control.params.hasActions" id="col" class="actionHeader">Action</th>
+        </tr>
+      </ng-template>
+      <ng-template pTemplate="body" let-product let-editing="editing" let-ri="rowIndex">
+        <tr [pEditableRow]="product">
+          <td pEditableColumn *ngFor="let col of control.params.columns " class="{{col}}" [ngClass] = "(col === 'amount' && control.status === 'INVALID') ? 'table-data-highlight' : ''">
+            <p-cellEditor>
+              <ng-template pTemplate="input">
+                <div *ngIf="product[col + 'Type']==='text'">
+                      <div *ngIf="product[col + 'Status']===false">
+                        {{ product[col]  }}
+                      </div>
+                      <div *ngIf="product[col + 'Status']===true">
+                        <div *ngIf="control.params.noEdit">
+                          {{ product[col] }}
+                        </div>
+
+                        <div *ngIf="!control.params.noEdit">
+                          <div class="overDrawWrapper" *ngIf="control.params.OverDrawStatus===true">
+                           <span *ngIf="!control.params.hasActions">  {{ control.params.message1 }} </span>
+                          </div>
+                          <input [ngClass] = "(col === 'amount' && control.status === 'INVALID') ? 'table-data-highlight' : ''" (blur)="onkeyUpTextField($event,control.key,product)" [maxlength]="product[col + 'Maxlength']" [required]="product[col + 'Required']" [ngModelOptions]="{standalone: true}"  pInputText type="text" [value]="product[col]"
+                            [(ngModel)]="product[col]" id="{{col}}" [disabled]="product[col + 'Disabled']"><a *ngIf = "product[col + 'Required'] && control.key !== 'documentTableDetails' "><em class='fa fa-asterisk fa-sm'></em></a>
+                        </div>
+                      </div>
+                  </div>
+                  <div *ngIf="product[col + 'Type']==='date'">
+                    <div *ngIf="product[col + 'Status']===false">
+                      {{product[col] | date}}
+                    </div>
+                    <div *ngIf="product[col + 'Status']===true">
+                      <div *ngIf="control.params.noEdit">
+                        {{ product[col] }}
+                      </div>
+                      <div *ngIf="!control.params.noEdit">
+                        <span *ngIf="!control.params.showDatePicker">
+                          <input matInput formControlName={{control.key}} maxlength={{control.params.maxlength}}
+                          placeholder={{control.params.placeholder}}
+                          [required]="product[col + 'Required']" [disabled]="product[col + 'Disabled']" id={{control.key}} [(ngModel)]="product[col]"
+                          (change)="onBlurDateField($event,control.key,product)"
+                          (onBlur)="onBlurDateField($event,control.key,product)"
+                          (keypress)="onBlurDateField($event,control.key,product)">
+                        </span>
+                        <span *ngIf="control.params.showDatePicker">
+                          <mat-form-field appearance="fill" class="input-mat-width">
+                            <input matInput [matDatepicker]="picker" formControlName={{control.key}} maxlength = {{control.params.maxlength}} [min]="control.params.minDate"
+                            [required]="product[col + 'Required']" [max]="control.params.maxDate" [disabled]="product[col + 'Disabled']" (dateChange)="onBlurDateField($event,control.key,product)"
+                            (inputChange)="onBlurDateField($event,control.key,product)" (click)="picker.opened=true" id={{control.key}} [(ngModel)]="product[col]">
+                            <mat-datepicker-toggle matSuffix [for]="picker"></mat-datepicker-toggle>
+                            <mat-datepicker #picker></mat-datepicker>
+                          </mat-form-field>
+                        </span>
+                      </div>
+                    </div>
+                  </div>
+                <div *ngIf="product[col + 'Type']==='dropdown';  ">
+                  <div *ngIf="product[col + 'Status']===true">
+                    <div *ngIf="control.params.noEdit">
+                      {{ 'C064_' + product[col] | translate }}
+                    </div>
+                    <div *ngIf="!control.params.noEdit">
+                      <p-dropdown [ngModelOptions]="{standalone: true}" (onFocus)="onFocusDropdownField($event,col,product)" (onChange)="onChangeDropdownField($event,col,product)" [options]="product[col + 'Options']"
+                        [(ngModel)]="product[col]" [style]="{'width':'100%'}">
+                        <ng-template let-item pTemplate="item">
+                          <div class="p-grid">
+                            <div class="p-col-12 align-left">{{item.label}} </div>
+                          </div>
+                        </ng-template>
+                      </p-dropdown>
+                    </div>
+                  </div>
+                  <div *ngIf="product[col + 'Status']===false">
+                    <p-dropdown [readonly]="true" [ngModelOptions]="{standalone: true}" [options]="control.params.options"
+                    [(ngModel)]="product[col]" [style]="{'width':'100%'}">
+                  </p-dropdown>
+                  </div>
+                </div>
+
+              </ng-template>
+              <ng-template pTemplate="output">
+                <div *ngIf="product[col + 'Type']==='text'">
+                  {{ product[col] }}
+                </div>
+                <div *ngIf="product[col + 'Type']==='date'">
+                  {{ product[col] }}
+                </div>
+                <div *ngIf="product[col + 'Type']==='dropdown' && product[col] !== '' && col !== 'linkTo' && col !== 'documentType'">
+                  {{ 'C064_' + product[col] | translate }}
+                </div>
+                <div *ngIf="col === 'linkTo' && product[col].label !== 'undefined'">
+                  {{ product[col].label }}
+                </div>
+                <div *ngIf="col === 'documentType'" >
+                <p-dropdown [ngModelOptions]="{standalone: true}" (onFocus)="onFocusDropdownField($event,col,product)" (onChange)="onChangeDropdownField($event,col,product)" [options]="product[col + 'Options']"
+                    [(ngModel)]="product[col]" [style]="{'width':'100%'}">
+                  </p-dropdown>
+                </div>
+              </ng-template>
+            </p-cellEditor>
+          </td>
+          <td  *ngIf="!control.params.hasActions">
+            <a style= "margin-left: 4em;cursor: pointer;" (click)="onClickTrash(product,control.key,ri)" href="javascript:void(0)" tabindex="0">
+              <em  class="pi  {{control.params.trashActions}}"></em>
+            </a>
+          </td>
+        </tr>
+      </ng-template>
+    </p-table>
+  </div>
+</div>
+<!--Edit table ends-->
+
+            <div *ngSwitchCase="'expansion-panel'">
+              <div *ngIf="control.params.rendered && mode === 'edit'" class="{{control.params.styleClass}}" >
+                <div *ngIf="control.params.options.length > 0" class="{{control.params.buttonDivClass}}">
+                  <span *ngIf="control.params.openAll" class="{{control.params.openAllClass}}">
+                    <button mat-button (click)="accordion.openAll()" class="{{control.params.openAllIcon}}">
+                      <img src="{{control.params.openAllSvg}}" id="{{control.params.imgID}}" alt="{{control.params.openAllAltText}}"/>{{ control.params.expandLabel }}
+                    </button>
+                  </span>
+                  <span *ngIf="control.params.closeAll" class="{{control.params.closeAllClass}}">
+                    <button mat-button (click)="accordion.closeAll()" class="{{control.params.closeAllIcon}}">
+                      <img src="{{control.params.closeAllSvg}}" id="{{control.params.imgID}}" alt="{{control.params.closeAllAltText}}"/>{{ control.params.collapseLabel }}</button>
+                  </span>
+                </div>
+                <mat-accordion class="{{control.params.accordionClass}}" *ngIf="control.params.options.length > 0" multi="{{control.params.multi}}">
+                  <mat-expansion-panel *ngFor="let opt of control.params.options" disabled="{{control.params.disabled}}">
+                    <mat-expansion-panel-header>
+                      <mat-panel-title>{{opt.label}}</mat-panel-title>
+                      <mat-panel-description>{{opt.headerDesc}}</mat-panel-description>
+                    </mat-expansion-panel-header>
+
+                    <div class="optionContent" [innerHTML]="opt.value"></div>
+
+                  </mat-expansion-panel>
+                </mat-accordion>
+                <p class="info-text mat-body-1" *ngIf="control.params.options.length <= 0">{{ control.params.noPanelMsg }}</p>
+              </div>
+              <div class="viewmode" *ngIf="mode === 'view'">
+                <label for="{{control.key}}" class="form-header" tabindex="0">{{ control.params.label }}</label>
+                <div class="{{control.params.styleClass}}" *ngIf="mode === 'view'" id="{{control.key}}">{{control.value}}</div>
+              </div>
+            </div>
+
+          <div *ngSwitchCase="'editor'" class="p-col-12 editorPadding">
+            <angular-editor id="{{control.key}}" [(ngModel)]="htmlContent" [ngModelOptions]="{standalone: true}"
+            tabindex="0" (focus)="onEventRaised($event,control.key)"
+            ></angular-editor>
+          </div>
+
+            <div *ngSwitchCase="'form-table'" class="p-col-12">
+                    <div class="ui-table">
+                        <p-table formControlName="{{control.key}}"  id="{{control.key}}"  [columns]="control.params.columns"
+                        [value]="control.params.data" class="fcc-ui-table">
+                          <ng-template pTemplate="header" let-columns>
+                              <tr>
+                                  <th id="header" *ngFor="let cols of control.params.columns" [ngStyle]="{'width': cols.width, 'text-align': 'center'}">
+                                      {{cols.header | translate}}
+                                  </th>
+                                  <th  *ngIf="control.params.hasActions" id="col" class="actionHeader">Actions</th>
+                              </tr>
+                          </ng-template>
+                          <ng-template pTemplate="body" let-rowData let-columns="{{control.params.columns}}" let-index="rowIndex">
+                              <tr class="rowDataStyle">
+                                  <td *ngFor="let cols of control.params.columns" [ngStyle]="{'text-align': 'center'}" class="displayChevron">
+                                    {{rowData[cols.header]}}
+                                  </td>
+                                  <td>
+                                    <span  *ngFor="let action of control.params.actions" [ngSwitch]="action.type">
+                                        <span *ngSwitchCase="'EDIT'">
+                                            <img class = "iconImage" tabindex="0" (click)="onClickEdit('edit',action.name,rowData)"  src='{{context}}/content/FCCUI/assets/icons/edit_small.svg' alt="Edit">
+                                        </span>
+                                        <span  *ngSwitchCase="'DISCARD'" >
+                                            <img class = "iconImage" tabindex="0" (click)="onClickDiscard('discard',action.name,index)" src='{{context}}/content/FCCUI/assets/icons/delete_small.svg' alt="Delete">
+                                          </span>
+                                    </span>
+                                  </td>
+                              </tr>
+                          </ng-template>
+                      </p-table>
+                      </div>
+          </div>
+          <!-- Used to build accordions within a section in the create forms -->
+          <div *ngSwitchCase="'form-accordion-panel'" class=" {{control.params.layoutClass}} ">
+            <div dir="{{control.params.dir}}" class={{control.params.accrodionClass}}>
+                <mat-accordion multi>
+                  <div align="right">
+                    <mat-icon (click)="accordion.openAll()" svgIcon="accordion_expand_all" class="accordionIcons"></mat-icon>
+                    <mat-icon (click)="accordion.closeAll()" svgIcon="accordion_collapse_all" class="accordionIcons"></mat-icon>
+                  </div>
+                  <div *ngFor="let accordionPanel of control.params.formAccordionPanels">
+                    <mat-expansion-panel  *ngIf="accordionPanel.rendered" [expanded]="true"
+                    (opened)="onFormAccordionOpen(accordionPanel.index, accordionPanel.controlName)"
+                    (closed)="onFormAccordionClose(accordionPanel.index, accordionPanel.controlName)" hideToggle="true" #formAccordion>
+                        <mat-expansion-panel-header>
+                            <mat-panel-title class="subheader-title">
+                              {{accordionPanel.controlName | translate}}
+                            </mat-panel-title>
+                            <mat-panel-description>
+                              <mat-icon *ngIf="!formAccordion.expanded">keyboard_arrow_right</mat-icon>
+                              <mat-icon *ngIf="formAccordion.expanded">keyboard_arrow_down</mat-icon>
+                            </mat-panel-description>
+                          </mat-expansion-panel-header>
+                        <lc-dynamic-component type="{{accordionPanel.controlName}}" [parentForm]="form" [data]="accordionPanel.panelData"
+                        [controlName]="accordionPanel.controlName"></lc-dynamic-component>
+                    </mat-expansion-panel>
+                  </div>
+                </mat-accordion>
+            </div>
+          </div>
+            <div *ngSwitchCase="'expansion-panel-table'">
+              <div *ngIf="control.params.rendered && mode === 'edit'" class="candyStriped {{control.params.styleClass}}" dir={{dir}}>
+                <p-accordion>
+                  <p-accordionTab header="{{control.params.label}}">
+                    <p-table formControlName="{{control.key}}" [columns]="control.params.columns" [value]="control?.params?.data" selectionMode="single"
+                    [(selection)]="control.params.selectedRow" dataKey="{{control.params.datakey}}" class="{{control.params.tableClass}}" [responsive]="true"
+                    (onRowSelect)="onTableRowSelect($event,control.key)" (onRowUnselect)="onTableRowUnSelect($event,control.key)">
+                      <ng-template pTemplate="header" let-columns>
+                          <tr>
+                            <th id="checkerHeaderColStyle" class="{{control.params.radioButtonColStyle}}"></th>
+                            <th id="headerColStyle" *ngFor="let cols of control.params.columns" [ngStyle]="{'width': cols.width}">
+                              {{cols.header}}
+                            </th>
+                          </tr>
+                      </ng-template>
+                      <ng-template pTemplate="body" let-rowData let-columns="{{control.params.columns}}" let-index="rowIndex">
+                        <tr [pSelectableRow]="rowData" class="{{control.params.tableRowStyle}}">
+                          <td class="fcc-radio-button {{control.params.radioButtonStyle}}">
+                            <p-tableRadioButton [disabled]="control.params.disabled" [value]="rowData"></p-tableRadioButton>
+                          </td>
+                          <td *ngFor="let cols of control.params.columns">
+                            <span class="ui-column-title">{{cols.header}}</span>
+                            {{rowData[cols.field]}}
+                          </td>
+                        </tr>
+                      </ng-template>
+                      <ng-template pTemplate="emptymessage" let-columns>
+                        <tr class="emptyMessage" *ngIf="columns !== undefined" >
+                          <td [attr.colspan]="control.params.columns.length + 1">
+                            {{'noRecordsFound' | translate}}
+                          </td>
+                        </tr>
+                      </ng-template>
+                    </p-table>
+                  </p-accordionTab>
+                </p-accordion>
+              </div>
+              <div class="viewmode" *ngIf="mode === 'view'">
+                <label for="{{control.key}}" class="form-header" tabindex="0">{{ control.params.label }}</label>
+                <div class="{{control.params.styleClass}}" *ngIf="mode === 'view'" id="{{control.key}}">{{control.value}}</div>
+              </div>
+            </div>
+          </ng-container>
+          <div *ngIf="control.dirty || control.touched" dir={{dir}}>
+            <ng-container *ngFor="let error of control.getValidationMessages()">
+                <span class="fcc-field-message">
+                  <p-message severity="error" text="{{error | translate}}"></p-message>
+                </span>
+            </ng-container>
+          </div>
+        </div>
+      </ng-container>
+    </div>
+
+ </form>
+
+</ng-container>

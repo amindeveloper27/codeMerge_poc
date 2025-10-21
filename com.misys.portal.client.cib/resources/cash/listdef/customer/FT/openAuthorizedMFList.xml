@@ -1,0 +1,95 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<listdef ordered="y" help="LIST_HELP_INQUIRY_MF" default_order="ref_id_mf" default_order_type="d" page="200">
+
+<column name="mode_mf" align="center" width="7%" loca_key="MODE_MF"/>
+<column name="ref_id_mf" align="center" width="15%" loca_key="REFERENCEID_MF"/>
+<column name="customer_number_mf" align="left" width="15%" loca_key="CUSTOMER_NUMBER_MF"/>
+<column name="ordering_account" align="left" width="15%" loca_key="ORDERING_ACCOUNT_MF"/>
+<column name="fund_mf" align="center" width="15%" loca_key="FUND_MF"/>
+<column name="unit_price_mf" align="center" width="15%" loca_key="UNIT_PRICE_MF"/>
+<column name="number_units_held_mf" align="center" width="15%" loca_key="NUMBER_UNITS_HELD_MF"/>
+<column name="execution_date_mf" align="center" width="15%" loca_key="EXECUTION_DATE_MF"/>
+<column name="order_number" align="center" width="15%" loca_key="ORDERING_NUMBER_MF"/>
+<column name="ObjectDataString@bact_send" hidden="y"/>
+
+<!--  parameters  -->
+<parameter name="ref_id_mf" size="15" max_length="16" loca_key="REFERENCEID_MF" input="y" default="*"/>
+<parameter name="ordering_account" size="15" max_length="16" loca_key="ORDERING_ACCOUNT_MF" input="y" default=""/>
+<parameter name="order_number" size="15" max_length="16" loca_key="ORDERING_NUMBER_MF" input="y" default=""/>
+<parameter name="status_mf" size="15" max_length="16" loca_key="STAT_MF" input="y" default=""/>
+<parameter name="fund_mf" size="15" max_length="16" loca_key="FUND_MF" input="y" default=""/>
+<parameter name="entity" size="20" max_length="34" loca_key="ENTITY" input="y" type="Entity" default=""/>
+<parameter name='export_list' file='OpenAuthorizedMFList' type='export'
+		file_name='MFAuthorizedList' hidden="true"/>
+
+<!-- Farhan Start  20160712
+<parameter name="create_date" type="range" input="y" range_from_label="LAST_MODIFY_DATE_FROM" range_to_label="LAST_MODIFY_DATE_TO" default="blank"/>
+-->
+<!--  candidates  -->
+<candidate name="secure_email_master">
+<filter>
+<criteria>
+<column name="ref_id_mf"/>
+<operator type="like"/>
+<value type="parameter">ref_id_mf</value>
+</criteria>
+<!-- Farhan MF Start 20160712 -->
+<criteria>
+<column name="ordering_account"/>
+<operator type="like"/>
+<value type="parameter">ordering_account</value>
+</criteria>
+<criteria>
+<column name="order_number"/>
+<operator type="like"/>
+<value type="parameter">order_number</value>
+</criteria>
+<criteria>
+<column name="status_mf"/>
+<operator type="like"/>
+<value type="parameter">status_mf</value>
+</criteria>
+<criteria>
+<column name="fund_mf"/>
+<operator type="like"/>
+<value type="parameter">fund_mf</value>
+</criteria>
+<!-- Farhan MF End 20160712 -->
+
+<criteria>
+<column name="entity"/>
+<operator type="like"/>
+<value type="parameter">entity</value>
+</criteria>
+<criteria>
+<column name="sub_product_code"/>
+				<operator type="equal"/>
+				<value type="code">
+					N047_MUTUAL_FUND_TRANSFER
+				</value>
+</criteria>
+<!-- Farhan start 20160712
+<criteria>
+<column name="appl_date"/>
+<operator type="supOrEqual"/>
+<value type="parameter">create_date@from</value>
+</criteria>
+<criteria>
+<column name="appl_date"/>
+<operator type="infOrEqual"/>
+<value type="parameter">create_date@to</value>
+</criteria>
+ -->
+<criteria>
+<column name="prod_stat_code"/>
+<operator type="different"/>
+<value type="code">N005_PENDING</value>
+</criteria>
+<criteria>
+<column name="prod_stat_code"/>
+<operator type="different"/>
+<value type="code">N005_REJECTED</value>
+</criteria>
+</filter>
+</candidate>
+</listdef>

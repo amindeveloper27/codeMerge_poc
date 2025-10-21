@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<listdef ordered="n" page="50"  hideSearch="true" source="com.misys.portal.cib.common.actions.ClientMutualFundInputSource" >
+<column name="transaction_type" align="center" width="10%" loca_key="TYPE_MF"/>
+<column name="Customer_Number" align="left" width="15%" loca_key="CUST_NUMBER_MF"/>
+<column name="Quantity" align="center" width="8%" loca_key="QUANTITY_MF"/>
+<column name="NAV_Value" align="center" width="10%" loca_key="NAV_MF"/>
+<column name="Total_Value" align="center" width="15%" loca_key="TOTAL_VALUE_MF"/>
+<!-- candidates -->  
+    <candidate name="fund_transfer"/>
+     
+    <!-- Filters -->
+</listdef>

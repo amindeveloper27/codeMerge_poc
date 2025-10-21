@@ -1,0 +1,20 @@
+{
+	"productcode" : "templateListingForAlert",
+	"buttons": [
+		{
+			"buttonName": "createTemplateButton",
+            "permission": "sy_bank_alert_access",
+            "buttonClass": "primaryButton",
+            "routerLink": "administration?productCode=AL&tnxTypeCode=01&option=TEMPLATE"
+		}
+	],
+	"tabs": [
+		{
+			"tabName": "allList",
+			"listdefName": "/administration/listdef/bank/alertTemplateAllList",
+			"permission": "sy_bank_alert_access",
+			"index": 0,
+			"selected": "true"
+		}
+	]
+}

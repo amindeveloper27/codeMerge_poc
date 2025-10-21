@@ -1,0 +1,50 @@
+{
+	"productcode": "N502_BENEFICIARYMASTER",
+	"enableMultipeDownloadFormat": true,
+	"colFilterIconDisabled" : false,
+	"buttons": [
+		{
+			"buttonName": "beneficiaryFileUpload",
+			"permission": "access_beneficiary_file_upload_mc",
+			"buttonClass": "secondaryButton",
+			"routerLink": "productListing?productCode=BU&option=BENEFICIARY_FILE_UPLOAD_MC&category=CSF"
+		},
+		{
+			"buttonName": "addBeneficiary",
+			"permission": "modify_customer_beneficiary_mc",
+			"buttonClass": "primaryButton",
+			"routerLink": "",
+			"listdefPopupEnable": "true",
+			"buttonDescription":"initiateBeneficiaryDescrip",
+			"productCode": "BM",
+			"dataSource": "codeData"
+		}
+	],
+	"tabs": [
+		{
+			"tabName": "bmDraft",
+			"listdefName": "/beneficiary/listdef/beneficiaryMasterDraftList",
+			"permission": "modify_customer_beneficiary_mc",
+			"index": 0,
+			"selected": "true",
+			"actionCode":"OpenChangeBeneficiaryMasterBSFMC"
+			
+		},
+		{
+			"tabName": "bmPendingApproval",
+			"listdefName": "/beneficiary/listdef/beneficiaryMasterPendingApprovalList",
+			"permission": "access_customer_beneficiary_mc",
+			"index": 1,
+			"selected": "true",
+			"actionCode":"OpenChangeBeneficiaryMasterBSFMC"
+		},
+		{
+			"tabName": "bmApproved",
+			"listdefName": "/beneficiary/listdef/beneficiaryMasterApprovedList",
+			"permission": "access_customer_beneficiary_mc",
+			"index": 2,
+			"selected": "true",
+			"actionCode":"OpenChangeBeneficiaryMasterBSFMC"
+		}
+	]
+}

@@ -1,0 +1,47 @@
+@import './../../../../../styles/variables.scss';
+
+:host::ng-deep .currencyView {
+  width: 2.5em;
+  margin-top: 1.2em;
+}
+
+:host::ng-deep .widthForCur{
+  width: 46% !important;
+}
+
+:host::ng-deep .repriceMaturity{
+  margin-top: 0.5em
+}
+
+:host ::ng-deep .radioButtonColStyle {
+  width: 5em;
+}
+
+:host ::ng-deep .radioButtonStyle {
+  visibility: hidden;
+}
+
+:host ::ng-deep .remittanceInstLayout .ui-radiobutton .ui-radiobutton-box.ui-state-focus {
+  outline: 0 none;
+  outline-offset: 0;
+  box-shadow: 0 0 0.5em 0.5em #f4f4f7;
+  border-color: #737375;
+}
+
+:host ::ng-deep .remittanceInstLayout .fcc-radio-button .ui-radiobutton .ui-radiobutton-box.ui-state-active.ui-state-focus {
+  background-color: #ffffff;
+  color: #ffffff;
+  box-shadow: 0 0 0.5em 0.5em #e9e6f9;
+  border: 2px solid #694ed6;
+}
+:host ::ng-deep .warningStyle {
+  font-style: italic;
+  color: $GREY-01;
+  font-weight: 500;
+  bottom: 1em;
+  position: relative;
+}
+
+:host ::ng-deep .remittanceInstLayout .ui-message.ui-widget.ui-corner-all.ui-message-error {
+  margin-top: 0em;
+}

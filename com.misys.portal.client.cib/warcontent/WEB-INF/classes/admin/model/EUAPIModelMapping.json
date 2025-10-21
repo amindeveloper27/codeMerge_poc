@@ -1,0 +1,30 @@
+{
+	"makerId": "maker_id",
+	"stmtDescription":"description",
+	"fileUploadDate":"creation_date",
+	"attachments": {
+		"write_api_field":"attachments-OTHER"
+	},
+	"productType":"product_type",
+	"makerName": "maker_id",
+	"buDesc": {
+	    "read_api_field": "description"
+	 },
+	"stmtfileUploadTable": {
+	    "read_api_field": "attachments"
+	 },
+	 "uploadDate": {
+	 	"read_api_field": "creation_date"
+	 },
+	 "fileName": {
+	 	"read_api_field": "file_name"
+	 },
+	 "uploadedFileName": {
+	 	"read_api_field": "file_name"
+	 },
+	 "noOfStmtProcessed": "num_total",
+	 "extAccountNumber": "ext_acct_num",
+	 "tnxStatus": "tnx_stat_code",
+	 "euUploadFormatOptions":"upload_format"
+	 
+}

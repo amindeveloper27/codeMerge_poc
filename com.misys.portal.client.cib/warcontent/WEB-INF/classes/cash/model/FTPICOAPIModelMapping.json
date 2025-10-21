@@ -1,0 +1,463 @@
+{
+"ftEntity": "entity",
+"productType":{
+	"write_api_field": "product_type",
+	"read_api_field": {
+		"section": "additionalFields",
+		"field": "product_type"
+	}
+	},
+"baseCurCode":{
+	"write_api_field": "base_cur_code",
+	"read_api_field": {
+		"type": "additionalFields",
+		"section": "additionalFields",
+		"field": "base_cur_code"
+	}
+	},
+"ftTransferFrom": "applicant_act_name",
+"fxNbrContracts":{
+	"write_api_field": "fx_nbr_contracts",
+	"read_api_field": {
+		"type": "additionalFields",
+		"section": "additionalFields",
+		"field": "fx_nbr_contracts"
+	}
+	},
+"systemID": "ref_id",
+"channelsId": {
+	 "read_api_field": "ref_id"
+	},
+"applicationDate":{
+	"read_api_field": "appl_date"
+	},
+"issuingBankName": {
+	    "read_api_field": {
+	      "type": "complex",
+	      "section": "issuing_bank",
+	      "field": "name"
+	    }
+  },
+"currency": "ft_cur_code",
+"ftTransferFromActNumber": "applicant_act_no",
+"ftTransferFromActDesc": "applicant_act_description",
+"ftTransferFromActCurrency": "applicant_act_cur_code",
+"customerReference": "cust_ref_id",
+"subTransactionType": "sub_tnx_type_code",
+"ftEntityId": "entity",
+"templateName": "template_id",
+"productCode": "product_code",
+"totalAmountToUtiliseCurrency" : {
+	"write_api_field": "fx_total_utilise_cur_code",
+	"read_api_field": {
+		"type": "additionalFields",
+		"section": "additionalFields",
+		"field": "fx_total_utilise_cur_code"
+	}
+},
+"ftdeliveryModeOptions": "adv_send_mode",
+"templateDescription": "template_description",
+"transactionType": "tnx_type_code",
+"customerReleaseDate": "release_dttm",	
+"subProductCodeFT":  {
+  "read_api_field": "sub_product_code"
+  },
+	"productCodeFT":  {
+  "read_api_field": "product_code"
+ },
+  "ftCurCode": "ft_cur_code",
+  "ftAmt": "ft_amt",
+  "ftBeneActId": "pre_approved",
+  "ftBeneActPab": {
+  "write_api_field": "pre_approved_status",
+	"read_api_field": {
+		"type": "additionalFields",
+	    "section": "additionalFields",
+	    "field": "pre_approved_status"
+	}
+  },
+ "ftTransferDate": "iss_date",
+   "ftType": "ft_type",
+ "fetchedTemplate": {
+    "read_api_field" : "template_id"
+	},
+  "fetchedRefValue": { "read_api_field": {
+      "type": "complex",
+      "section": "cross_references",
+      "field": {
+        "type": "array",
+        "section": "cross_reference",
+        "field": [
+          "ref_id"
+         ]
+      }
+    }
+   },
+   "bulkRefId": "bulk_ref_id",
+  "bulktnxId": "bulk_tnx_id",
+  "tnxAmt": "tnx_amt",
+  "tnxCurCode": "tnx_cur_code",
+  "ftTransactionRemarks":  {
+	  "write_api_field": "free_format_text",
+	  "read_api_field": {
+	      "type": "complex",
+	      "section": "free_format_text",
+	      "field": "text"
+	    }
+    },
+  "ftRemittanceCurCode": "ft_cur_code",
+  "ftRemittanceAmt": "ft_amt",
+  "ftPaymentDetailsForBene": {
+    "write_api_field": "narrative_additional_instructions",
+    "read_api_field": {
+      "type": "complex",
+      "section": "narrative_additional_instructions",
+      "field": "text"
+    }},
+    
+"ftDeliveryMode": "adv_send_mode",
+  "ftBranchCode" : {
+    "write_api_field": "collecting_branch_code",
+    "read_api_field": {
+        "type": "additionalFields",
+        "section": "additionalFields",
+        "field": "collecting_branch_code"
+    }
+  },
+  "ftCollectorsName": {
+    "write_api_field": "collectors_name",
+    "read_api_field": {
+        "type": "additionalFields",
+        "section": "additionalFields",
+        "field": "collectors_name"
+    }
+  },
+  "ftCollectorsIdentification": {
+    "write_api_field": "collectors_id",
+    "read_api_field": {
+        "type": "additionalFields",
+        "section": "additionalFields",
+        "field": "collectors_id"
+    }
+  },
+     "ftBeneficiaryFirstName": {
+	  "write_api_field": "beneficiary_name",
+	  "read_api_field": {
+	      "type": "complex",
+	      "section": "counterparties",
+	      "field": {
+	      	"type": "complex",
+	        "section": "counterparty",
+	        "field": "counterparty_name"
+	      }
+	    }
+    },
+     "ftBeneficiaryFirstAddress": {
+	  "write_api_field": "beneficiary_address",
+	  "read_api_field": {
+	      "type": "complex",
+	      "section": "counterparties",
+	      "field": {
+	      	"type": "complex",
+	        "section": "counterparty",
+	        "field": "counterparty_address_line_1"
+	      }
+	    }
+    },
+      "ftBeneficiarySecondAddress": {
+	  "write_api_field": "beneficiary_city",
+	  "read_api_field": {
+	      "type": "complex",
+	      "section": "counterparties",
+	      "field": {
+	      	"type": "complex",
+	        "section": "counterparty",
+	        "field": "counterparty_address_line_2"
+	      }
+	    }
+    },
+      "ftBeneficiaryFourthAddress": {
+	  "write_api_field": "beneficiary_dom",
+	  "read_api_field": {
+	      "type": "complex",
+	      "section": "counterparties",
+	      "field": {
+	      	"type": "complex",
+	        "section": "counterparty",
+	        "field": "counterparty_dom"
+	      }
+	    }
+    },
+"ftBeneficiaryThirdAddress": {
+    "write_api_field": "beneficiary_address_line_4",
+    "read_api_field": {
+        "type": "additionalFields",
+        "section": "additionalFields",
+        "field": "beneficiary_address_line_4"
+    }},
+     "ftBeneWarning" : "serverMessage",
+    "ftBeneficiaryMiddleName": {
+    "write_api_field": "beneficiary_name_2",
+    "read_api_field": {
+        "type": "additionalFields",
+        "section": "additionalFields",
+        "field": "beneficiary_name_2"
+    }},
+    "ftBeneficiaryLastName": {
+    "write_api_field": "beneficiary_name_3",
+    "read_api_field": {
+        "type": "additionalFields",
+        "section": "additionalFields",
+        "field": "beneficiary_name_3"
+    }},
+   "ftpiBeneficiarypostCode": {
+    "write_api_field": "beneficiary_postal_code",
+    "read_api_field": {
+        "type": "additionalFields",
+        "section": "additionalFields",
+        "field": "beneficiary_postal_code"
+    }},
+      "ftBeneficiarycountry": {
+	  "write_api_field": "beneficiary_country",
+	  "read_api_field": {
+	      "type": "complex",
+	      "section": "counterparties",
+	      "field": {
+	      	"type": "complex",
+	        "section": "counterparty",
+	        "field": "counterparty_country"
+	      }
+	    }
+    },
+  "ftbankName": {
+	  "write_api_field": "cpty_bank_name",
+	  "read_api_field": {
+	      "type": "complex",
+	      "section": "counterparties",
+	      "field": {
+	      	"type": "complex",
+	        "section": "counterparty",
+	        "field": "cpty_bank_name"
+	      }
+	    }
+    },
+  "ftbranchName": {
+	  "write_api_field": "cpty_branch_name",
+	  "read_api_field": {
+	      "type": "complex",
+	      "section": "counterparties",
+	      "field": {
+	      	"type": "complex",
+	        "section": "counterparty",
+	        "field": "cpty_branch_name"
+	      }
+	    }
+    },
+    "ftbranchName": "ftbranchName",
+  "ftbankName": "ftbankName",
+   "ftBankBranchCode": {
+  	"read_api_field": {
+      "type": "complex",
+      "section": "additionalFields",
+      "delimiter": "/",
+      "fields": [
+		  {
+			"type": "additionalFields",
+        	"section": "additionalFields",
+        	"field": "collecting_bank_code"
+		  },
+		   {
+			"type": "additionalFields",
+        	"section": "additionalFields",
+        	"field": "collecting_branch_code"
+		  }
+	  ]
+      	
+    }
+  },
+  "ftBankCode": {
+    "write_api_field": "collecting_bank_code",
+    "read_api_field": {
+        "type": "additionalFields",
+        "section": "additionalFields",
+        "field": "collecting_bank_code"
+    }
+},
+"amountToUtiliseCurrency1" : {
+	"write_api_field": "fx_contract_nbr_cur_code_1",
+	"read_api_field": {
+		"type": "additionalFields",
+		"section": "additionalFields",
+		"field": "fx_contract_nbr_cur_code_1"
+	}
+},
+"amountToUtilise1" : {
+	"write_api_field": "fx_contract_nbr_amt_1",
+	"read_api_field": {
+		"type": "additionalFields",
+		"section": "additionalFields",
+		"field": "fx_contract_nbr_amt_1"
+	}
+},
+ "foreignExchangeRates":{
+	"write_api_field": "fx_rates_type",
+	"read_api_field": {
+		"type": "additionalFields",
+		"section": "additionalFields",
+		"field": "fx_rates_type"
+	}
+},
+  "attachments": "attachments",
+  "fileUploadTable": {
+    "read_api_field": "attachments"
+  },
+  "totalAmountToUtilise" : {
+	"write_api_field": "fx_total_utilise_amt",
+	"read_api_field": {
+		"type": "additionalFields",
+		"section": "additionalFields",
+		"field": "fx_total_utilise_amt"
+	}
+},
+"exchangeRate" : {
+	"write_api_field": "fx_exchange_rate",
+	"read_api_field": {
+		"type": "additionalFields",
+		"section": "additionalFields",
+		"field": "fx_exchange_rate"
+	}
+},
+"exchangeRateEquiCurrency" : {
+	"write_api_field": "fx_exchange_rate_cur_code",
+	"read_api_field": {
+		"type": "additionalFields",
+		"section": "additionalFields",
+		"field": "fx_exchange_rate_cur_code"
+	}
+},
+"exchangeRateEquiAmount" : {
+	"write_api_field": "fx_exchange_rate_amt",
+	"read_api_field": {
+		"type": "additionalFields",
+		"section": "additionalFields",
+		"field": "fx_exchange_rate_amt"
+	}
+},
+"exchangeRateEquiCurrencyAmount" : {
+	"read_api_field": {
+		"type": "additionalFields",
+		"section": "additionalFields",
+		"field": "fx_exchange_rate_amt"
+	}
+},
+"toleranceRate" : {
+	"write_api_field": "fx_tolerance_rate",
+	"read_api_field": {
+		"type": "additionalFields",
+		"section": "additionalFields",
+		"field": "fx_tolerance_rate"
+	}
+},
+"toleranceRateEquiCurrency" : {
+	"write_api_field": "fx_tolerance_rate_cur_code",
+	"read_api_field": {
+		"type": "additionalFields",
+		"section": "additionalFields",
+		"field": "fx_tolerance_rate_cur_code"
+	}
+},
+"toleranceRateEquiAmount" : {
+	"write_api_field": "fx_tolerance_rate_amt",
+	"read_api_field": {
+		"type": "additionalFields",
+		"section": "additionalFields",
+		"field": "fx_tolerance_rate_amt"
+	}},
+"transferActPAB":{
+	"write_api_field": "applicant_act_pab",
+	"read_api_field": {
+		"type": "additionalFields",
+		"section": "additionalFields",
+		"field": "applicant_act_pab"
+	}
+	},
+"ftcustomerReference": "cust_ref_id",
+"transferDate": "tnx_val_date",
+"transactionStatus": "transactionStatus",
+"beneficiaryName": {
+  "read_api_field": {
+      "type": "complex",
+      "section": "counterparties",
+      "field": {
+      	"type": "complex",
+        "section": "counterparty",
+        "field": "counterparty_name"
+      }
+    }
+  },
+"Bank": {
+    "write_api_field": "issuing_bank_abbv_name",
+    "read_api_field": {
+      "type": "complex",
+      "section": "issuing_bank",
+      "field": "abbv_name"
+    }
+  },
+ "companyName": {
+		"read_api_field": {
+			"type": "additionalFields",
+			"section": "additionalFields",
+			"field": "company_full_name"
+		}
+	},
+    "parentReference": {
+  	"write_api_field": "parent_ref_id",
+  	"read_api_field": {
+  	  "type": "complex",
+      "section": "cross_references",
+      "field": {
+      	"type": "complex",
+        "section": "cross_reference",
+        "field": "ref_id"
+      }
+  	}
+  },
+   "boReleaseDate": {
+    "read_api_field": "bo_release_dttm"
+    },
+    "reportingStatus": "prod_stat_code",
+      "bankReferenceView": "bo_ref_id",
+    "bankReference": "bo_ref_id",
+     "bankComments": {
+    "read_api_field": {
+      "type": "complex",
+      "section": "bo_comment",
+      "field": "text"
+    }
+  	},
+  	 "feesAndCharges": {
+		"read_api_field": {
+			"type": "array",
+			"section": "charges",
+			"field": {
+				"type": "array",
+				"section": "charge",
+				"fieldsMap": {
+					"feesChargeType": {
+						"name": "chrg_code", "codeId": "N006"
+					},
+					"description": "additional_comment",
+					"cur": "cur_code",
+					"amount": "amt",
+					"Status": {
+						"name": "status", "codeId": "N057"
+					}
+				}
+			}
+		}
+	},
+	 "bankAttachmentTable": {
+  	"read_api_field": "attachments"
+  },
+ "transferType":  "sub_product_code"
+}

@@ -1,0 +1,32 @@
+@import '../../../../../styles/client_variable.scss';
+@import './../../../../../../../warcontent/content/fccui-src/src/app/common/components/ux-logout/ux-logout.component.scss';
+
+
+
+.panel2 {
+	min-height:  120px;
+	background-color:$CIB-BLUE;
+	margin-bottom: 1px;
+	border-radius: 3px;
+    margin: 0 5.5rem !important;
+
+}
+#layout {
+    margin: -8px auto;
+    padding: 0;
+    background: #fff none;
+    width: 94%;
+}
+
+.p-grid-1{
+    display: flex;
+      flex-wrap: wrap;
+      margin-right: 0rem;
+      margin-left: 0rem;
+      margin-top: 0.5rem;
+      
+  }
+  .generic-text {
+    font-size: 1.6em;
+    color: $CIB-BLUE;
+}

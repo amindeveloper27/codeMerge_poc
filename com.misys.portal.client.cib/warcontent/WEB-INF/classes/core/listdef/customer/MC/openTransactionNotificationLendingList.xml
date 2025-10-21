@@ -1,0 +1,788 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<listdef ordered="y" default_order="bo_release_dttm" default_order_type="d" page="10" data_key="ref_id">
+	
+	<column name="event" align="left" width="13%" loca_key="LOAN_TRANSACTION_TYPE" columnFilterType="input-multiselect" callback_function_name="EVENT_OPD" />		
+	<column name="ref_id" align="left"  width="15%" loca_key="REFERENCEID" /> <!-- Channel Reference -->
+	<column name="cust_ref_id" align="left" width="14%" loca_key="customerRef" > <!-- Customer Reference -->
+	<script>
+	     var custRefId = row.getColumnValue("cust_ref_id");
+	     if("null".equals(""+custRefId+"") ||  "NULL".equals(""+custRefId+"")) {
+	     value="";
+	     } else {
+	     value = custRefId;
+	     }
+	     value;
+	</script>
+	</column>
+	<column name="bo_ref_id" align="left"  width="16%" loca_key="bo_ref_id" />
+	<column name="pricing_option" align="left" width="11%" loca_key="PRICING_OPTION" columnFilterType="input-multiselect" />
+	<column name="bo_deal_name" align="left" width="12%" loca_key="DEAL" columnFilterType="input-multiselect"/>  <!-- Deal -->
+	<column name="bo_facility_name" align="left" width="14%" loca_key="FACILITY" columnFilterType="input-multiselect" />
+	<column name="entity" align="left" width="14%" loca_key="ENTITY_NAME_APPLICANT" columnFilterType="input-multiselect"/>  <!-- Applicant Name -->
+	<column name="tnx_cur_code" align="left" width="10%" loca_key="CURCODE" columnFilterType="input-multiselect" />
+	<column name="tnx_amt" align="right" width="14%" loca_key="AMOUNT" columnFilterType="input-multiselect"/>
+	<column name="bo_release_dttm" align="left" width="12%" loca_key="RELEASE_DTTM" hidden="y"/>
+	<column name="prod_stat_code" align="left" width="14%" loca_key="LABEL_STATUS" sort="n" hidden="y" showCode="y" />
+	<column name="effective_date" width="12%" align="left" loca_key="LN_FACILITY_EFFECTIVE_DATE" showAsDefault="n" hidden="y">
+		<!-- <script>
+			var effectiveDate = row.getColumnValue("effectiveDate");
+			value = com.misys.portal.common.tools.LoanUtils.convertApiDateToFccDate(""+effectiveDate+"",""+language+"");
+			value;
+		</script> -->
+	</column>
+	<column name="repricing_date" align="left" width="12%" loca_key="ROLLOVER_DATE"	columnFilterType="input-multiselect" showAsDefault="n" hidden="y"/>
+	<column name="product_code" align="left" loca_key="PRODUCT_CODE" hidden="y" showCode="y"/>
+	<column name="tnx_type_code" showCode="y" isColumnSortDisabled="y" hidden="y" width="10em" isCodeField="y" codeId="N002" columnFilterType="input-multiselect"/>
+	<column name="tnx_loan_type_code" showCode="y" isColumnSortDisabled="y" hidden="y" isCodeField="y" codeId="N003"/>
+	<column name="sub_tnx_type_code" showCode="y" isColumnSortDisabled="y" hidden="y" isCodeField="y" codeId="N003"/>
+	<column name="tnx_id" align="left"  width="14%" showCode="y" hidden="y"/>
+	<column name="tnx_stat_code" showCode="y" isCodeField="y" codeId="N004" hidden="y"/>
+	<column name="sub_product_code" showCode="y" isCodeField="y" codeId="N047" hidden="y"/>
+	<column name="sub_tnx_stat_code" showCode="y" isCodeField="y" codeId="N015" hidden="y"/>	
+	<column name="status" align="left" width="14%" loca_key="STATUS" columnFilterType="input-multiselect" callback_function_name="STATUS_OPD" />	
+	<column name="ObjectDataNumber@counterparty_nb" hidden="y"/>
+	<column name="amd_no" hidden="y"/>
+	<column name="company_name" hidden="y"/>
+	<column name="bo_release_dttm" hidden="y"/>
+	<column name="action" align="right" width="14%" loca_key="ACTIONS">
+		<url action="y">
+			<parameter name="PRODUCT_CODE" column="product_code"/>
+			<parameter name="SUB_PRODUCT_CODE" column="sub_product_code"/>
+			<parameter name="TRANSACTION_TYPE_CODE" column="tnx_type_code"/>
+			<parameter name="TRANSACTION_STAT_CODE" column="tnx_stat_code"/>
+			<parameter name="ACTION_FILTER" value="VEAR"/>
+		</url>
+	</column>
+	
+	<!-- parameters -->
+	<parameter
+        name="bo_release_dttm"
+        type="AvailableTimeFrames"
+        loca_key="TIME_FRAMES"
+        input="y"
+        default="blank"/>
+    <parameter
+	    name="tnx_type_code_dropdown"
+	    loca_key="LOAN_TRANSACTION_TYPE"
+	    type="AvailableLoanTransactionType"
+	    input="y"
+	    multiple = "y"
+	    multiple_values="01:40,01:97,03:B2,13:16,01:B1,88:B6,01:B3" 
+	    />	     
+	<parameter
+		name="ref_id"
+		size="20"
+		max_length="20"
+		loca_key="REFERENCEID"
+		input="y"/>
+	<parameter
+		name="cust_ref_id"
+		size="20"
+		max_length="35"
+		loca_key="customerRef"
+		input="y"
+		default=""/>	
+	<parameter
+		name="bo_ref_id"
+		size="20"
+		max_length="35"
+		loca_key="bo_ref_id"
+		input="y"/>
+	<parameter
+		name="pricing_option"
+		size="35"
+		max_length="35"
+		loca_key="PRICING_OPTION"
+		input="y"
+		multiple="y"
+		default=""/>
+	<parameter
+		name="bo_deal_name"
+		size="35"
+		max_length="40"
+		loca_key="DEAL"
+		input="y"
+		multiple="y"
+		default=""
+		type="bo_deal_name"/>	
+	<parameter
+		name="bo_facility_name"
+		size="35"
+		max_length="35"
+		loca_key="FACILITY"
+		input="y"
+		multiple="y"
+		default=""
+		type="bo_facility_name"/>	
+	<parameter
+		name="entity"
+		size="35"
+		max_length="35"
+		loca_key="ENTITY_NAME"
+		input="y"
+		multiple="y"
+		default=""
+		type="Entity"/>	
+	<parameter
+		name="tnx_type_code"
+		size="12"
+		max_length="20"
+		loca_key="TRANSACTION_TYPE_CODE"
+		input="y"
+		multiple="y"
+		default=""
+		hidden="true"
+		isCodeField="y"
+		codeId="N002"/>
+	<parameter
+		name="tnx_loan_type_code"
+		size="12"
+		max_length="20"
+		loca_key="TRANSACTION_TYPE_CODE"
+		input="y"
+		multiple="y"
+		default=""
+		hidden="true"
+		isCodeField="y"
+		codeId="N003"/>
+	<parameter
+		name="sub_tnx_type_code"
+		size="12"
+		max_length="20"
+		loca_key="SUB_TRANSACTION_TYPE_CODE"
+		input="y"
+		multiple="y"
+		default=""
+		isCodeField="y"
+		codeId="N003"
+		hidden="true"/>   
+	 <parameter
+	    name="tnx_type_code_parameter"
+	    loca_key="LOAN_TRANSACTION_TYPE"
+	    size="35"
+	    multiple = "y"
+		max_length="40"
+		hidden="true"
+	     />
+	<parameter
+	    name="sub_tnx_type_code_parameter"
+	    loca_key="LOAN_TRANSACTION_TYPE"
+	    size="35"
+	    multiple = "y"
+		max_length="40"
+		hidden="true"
+	    />
+	 <parameter
+	    name="sub_product_code_parameter"
+	    loca_key="LOAN_TRANSACTION_TYPE"
+	    size="35"
+		max_length="40"
+		hidden="true"
+	    /> 
+	<parameter
+		name="cur_code"
+		loca_key="CURCODE"
+		size="3"
+		max_length="3"
+		input="y"
+		multiple="y"
+		type="Currency"/>
+	<parameter
+		name="range"
+		type="range"
+		range_from_label="RELEASEDATEFROM"
+		range_to_label="RELEASEDATETO"
+		input="y"
+		hidden="true"
+		default="blank"/>
+	<parameter
+		name="parameter1"
+		type="AvailableProductsByBusinessArea"
+		size=""
+		max_length=""
+		value="LOAN"
+		loca_key="product"
+		input="y"
+		default=""
+		hidden="true"/>
+	<parameter
+		name="export_list"
+		file_name="TransactionNotificationLendingList"
+		type="export"
+		batch="y"/>	
+	<parameter 
+		name="TRANS_AMT" 
+		type="AmountRange" 
+		loca_key="AMOUNT" 
+		range_from_label="AMOUNT_FROM" 
+		range_to_label="AMOUNT_TO"
+		default="blank" 
+		search_column="2"/>	
+	<parameter
+		name="tnx_stat_code_dropdown"
+		type="AvailableLoanTransactionStatus"
+		loca_key="STATUS"
+		input="y"
+		multiple="y"
+		multiple_values="04:20,04:05,77"/>
+	<parameter
+	    name="tnx_stat_code_parameter"
+	    loca_key="STATUS"
+	    size="35"
+	    multiple = "y"
+		max_length="40"
+		hidden="true"
+	     />	
+	<parameter
+	    name="sub_tnx_stat_code_parameter"
+	    loca_key="STATUS"
+	    size="35"
+	    multiple = "y"
+		max_length="40"
+		hidden="true"
+	    />	
+ 	<parameter
+	    name="prod_stat_code_parameter"
+	    loca_key="STATUS"
+	    size="35"
+	    multiple = "y"
+		max_length="40"
+		hidden="true"
+	    />
+	   <parameter
+	    name="prod_stat_code_new_parameter"
+	    loca_key="STATUS"
+	    size="35"
+		max_length="40"
+		hidden="true"
+	    /> 
+	<candidate name="parameter1">
+		<filter>
+			<criteria> =
+				<column name="ref_id"/>
+				<operator type="like"/>
+				<value type="parameter">
+					ref_id
+				</value>
+			</criteria>
+			<criteria>
+				<column name="bo_ref_id"/>
+				<operator type="like"/>
+				<value type="parameter">
+					bo_ref_id
+				</value>
+			</criteria>
+			<criteria>
+				<column name="entity"/>
+				<operator type="in"/>
+				<value type="parameter">
+					entity
+				</value>
+			</criteria>
+			<criteria>
+				<column name="bo_deal_name"/>
+				<operator type="like"/>
+				<value type="parameter">bo_deal_name</value>
+			</criteria>
+			<criteria>
+				<column name="bo_facility_name"/>
+				<operator type="in"/>
+				<value type="parameter">
+					bo_facility_name
+				</value>
+			</criteria>
+			<criteria>
+				<column name="bo_release_dttm"/>
+				<operator type="supOrEqual"/>
+				<value type="parameter">
+					range@from
+				</value>
+			</criteria>
+			<criteria>
+				<column name="bo_release_dttm"/>
+				<operator type="infOrEqual"/>
+				<value type="parameter">
+					range@to
+				</value>
+			</criteria>
+			<criteria>
+				<column name="tnx_stat_code"/>
+				<operator type="equal"/>
+				<value type="code">
+					N004_ACKNOWLEDGED
+				</value>
+			</criteria>
+			<criteria>
+				<column name="tnx_type_code"/>
+				<operator type="different"/>
+				<value type="code">
+					N002_BACKOFFICE_UPDATE
+				</value>
+			</criteria>
+			<criteria>
+				<column name="counterparty_name"/>
+				<operator type="like"/>
+				<value type="parameter">
+					counterparty_name
+				</value>
+			</criteria>
+			<criteria>
+		         <column name="cust_ref_id"/>
+		         <operator type="like"/>
+		         <value type="parameter">
+		         	cust_ref_id
+		         </value>
+	        </criteria>
+			<criteria>
+				<column name="sub_product_code"/>
+				<operator type="equal"/>
+				<value type="parameter">
+					sub_product_code
+				</value>
+			</criteria>
+			<criteria>
+				<column name="tnx_type_code"/>
+				<operator type="in"/>
+				<value type="parameter">tnx_type_code_parameter</value>
+			</criteria>
+			<criteria>
+				<column name="sub_tnx_type_code"/>
+				<operator type="in"/>
+				<value type="parameter">sub_tnx_type_code_parameter</value>
+			</criteria>	
+			<criteria>
+				<column name="tnx_cur_code"/>
+				<operator type="in"/>
+				<value type="parameter">
+					cur_code
+				</value>
+			</criteria>	
+			<criteria>
+				<column name="tnx_stat_code"/>
+				<operator type="in"/>
+				<value type="parameter">tnx_stat_code_parameter</value>
+			</criteria>
+			<criteria>
+				<column name="sub_tnx_stat_code"/>
+				<operator type="in"/>
+				<value type="parameter">sub_tnx_stat_code_parameter</value>
+			</criteria>
+			<criteria>
+				<column name="prod_stat_code"/>
+				<operator type="in"/>
+				<value type="parameter">prod_stat_code_parameter</value>
+			</criteria>
+			<criteria>
+				<column name="prod_stat_code"/>
+				<operator type="different"/>
+				<value type="parameter">prod_stat_code_new_parameter</value>
+			</criteria>	
+			<criteria>
+				<column name="pricing_option"/>
+				<operator type="in"/>
+				<value type="parameter">
+					pricing_option
+				</value>
+			</criteria>
+			<criteria>
+			<column name="tnx_amt" />
+			<operator type="supOrEqual" />
+			<value type="parameter">
+				TRANS_AMT@fromAmount
+			</value>
+		</criteria>
+		<criteria>
+			<column name="tnx_amt" />
+			<operator type="infOrEqual" />
+			<value type="parameter">
+				TRANS_AMT@toAmount
+			</value>
+		</criteria>	
+		</filter>
+		<filter>
+			<criteria>
+				<column name="ref_id"/>
+				<operator type="like"/>
+				<value type="parameter">
+					ref_id
+				</value>
+			</criteria>
+			<criteria>
+				<column name="bo_ref_id"/>
+				<operator type="like"/>
+				<value type="parameter">
+					bo_ref_id
+				</value>
+			</criteria>
+			<criteria>
+		         <column name="cust_ref_id"/>
+		         <operator type="like"/>
+		         <value type="parameter">
+		         	cust_ref_id
+		         </value>
+	        </criteria>
+	        <criteria>
+				<column name="bo_ref_id"/>
+				<operator type="like"/>
+				<value type="parameter">
+					bo_ref_id
+				</value>
+			</criteria>
+			<criteria>
+				<column name="bo_deal_name"/>
+				<operator type="like"/>
+				<value type="parameter">bo_deal_name</value>
+			</criteria>
+			<criteria>
+				<column name="bo_facility_name"/>
+				<operator type="in"/>
+				<value type="parameter">
+					bo_facility_name
+				</value>
+			</criteria>
+			<criteria>
+				<column name="entity"/>
+				<operator type="in"/>
+				<value type="parameter">
+					entity
+				</value>
+			</criteria>
+			<criteria>
+				<column name="tnx_cur_code"/>
+				<operator type="in"/>
+				<value type="parameter">
+					cur_code
+				</value>
+			</criteria>
+			<criteria>
+				<column name="counterparty_name"/>
+				<operator type="like"/>
+				<value type="parameter">
+					counterparty_name
+				</value>
+			</criteria>
+			<criteria>
+				<column name="bo_release_dttm"/>
+				<operator type="supOrEqual"/>
+				<value type="parameter">
+					range@from
+				</value>
+			</criteria>
+			<criteria>
+				<column name="bo_release_dttm"/>
+				<operator type="infOrEqual"/>
+				<value type="parameter">
+					range@to
+				</value>
+			</criteria>
+			<criteria>
+				<column name="product_code"/>
+				<operator type="in"/>
+				<value type="vector">
+					<value type="code">
+						N001_FT
+					</value>					
+				</value>
+			</criteria>
+			<criteria>
+				<column name="sub_product_code"/>
+				<operator type="like"/>
+				<value type="parameter">
+					sub_product_code
+				</value>
+			</criteria>
+			<criteria>
+				<column name="status"/>
+				<operator type="like"/>
+				<value type="parameter">
+					status
+				</value>
+			</criteria>
+			<criteria>
+				<column name="tnx_stat_code"/>
+				<operator type="equal"/>
+				<value type="code">
+					N004_ACKNOWLEDGED
+				</value>
+			</criteria>
+			<criteria>
+				<column name="tnx_type_code"/>
+				<operator type="different"/>
+				<value type="code">
+					N002_BACKOFFICE_UPDATE
+				</value>
+			</criteria>
+			<criteria>
+				<column name="tnx_loan_type_code"/>
+				<operator type="in"/>
+				<value type="parameter">
+					tnx_loan_type_code
+				</value>
+			</criteria>			
+			<criteria>
+				<column name="tnx_stat_code"/>
+				<operator type="in"/>
+				<value type="parameter">
+					tnx_stat_code
+				</value>
+			</criteria>
+			<criteria>
+				<column name="tnx_stat_code"/>
+				<operator type="in"/>
+				<value type="parameter">tnx_stat_code_parameter</value>
+			</criteria>
+			<criteria>
+				<column name="sub_tnx_stat_code"/>
+				<operator type="equal"/>
+				<value type="parameter">sub_tnx_stat_code_parameter</value>
+			</criteria>
+			<criteria>
+				<column name="prod_stat_code"/>
+				<operator type="in"/>
+				<value type="parameter">prod_stat_code_parameter</value>
+			</criteria>
+			<criteria>
+				<column name="prod_stat_code"/>
+				<operator type="different"/>
+				<value type="parameter">prod_stat_code_new_parameter</value>
+			</criteria>	
+			<criteria>
+				<column name="pricing_option"/>
+				<operator type="in"/>
+				<value type="parameter">
+					pricing_option
+				</value>
+			</criteria>
+			<criteria>
+			<column name="tnx_amt" />
+			<operator type="supOrEqual" />
+			<value type="parameter">
+				TRANS_AMT@fromAmount
+			</value>
+		</criteria>
+		<criteria>
+			<column name="tnx_amt" />
+			<operator type="infOrEqual" />
+			<value type="parameter">
+				TRANS_AMT@toAmount
+			</value>
+		</criteria>	
+		</filter>
+	</candidate>
+	  <candidate name="bulk_loan">
+		<filter>
+			<criteria>
+				<column name="ref_id"/>
+				<operator type="like"/>
+				<value type="parameter">ref_id</value>
+			</criteria>
+			<criteria>
+				<column name="bo_ref_id"/>
+				<operator type="like"/>
+				<value type="parameter">
+					bo_ref_id
+				</value>
+			</criteria>
+			<criteria>
+				<column name="counterparty_name"/>
+				<operator type="like"/>
+				<value type="parameter">
+					counterparty_name
+				</value>
+			</criteria>
+			<criteria>
+		         <column name="cust_ref_id"/>
+		         <operator type="like"/>
+		         <value type="parameter">
+		         	cust_ref_id
+		         </value>
+	        </criteria>
+			<criteria>
+				<column name="entity"/>
+				<operator type="in"/>
+				<value type="parameter">entity</value>
+			</criteria>
+			<criteria>
+				<column name="bo_deal_name"/>
+				<operator type="like"/>
+				<value type="parameter">bo_deal_name</value>
+			</criteria>
+			<criteria>
+				<column name="bo_facility_name"/>
+				<operator type="in"/>
+				<value type="parameter">
+					bo_facility_name
+				</value>
+			</criteria>
+  			<criteria>
+				<column name="tnx_cur_code"/>
+				<operator type="in"/>
+				<value type="parameter">
+					cur_code
+				</value>
+			</criteria>
+			<criteria>
+				<column name="child_product_code"/>
+				<operator type="equal"/>
+				<value type="code">N001_LN</value>
+			</criteria>
+			<criteria>
+				<column name="tnx_type_code"/>
+				<operator type="equal"/>
+				<value type="parameter">tnx_type_code_parameter</value>
+			</criteria>
+			<criteria>
+				<column name="sub_tnx_type_code"/>
+				<operator type="equal"/>
+				<value type="parameter">sub_tnx_type_code_parameter</value>
+			</criteria>
+			<criteria>
+				<column name="sub_product_code"/>
+				<operator type="different"/>
+				<value type="parameter">sub_product_code_parameter</value>
+			</criteria>
+			<criteria>
+				<column name="tnx_stat_code"/>
+				<operator type="equal"/>
+				<value type="parameter">tnx_stat_code_parameter</value>
+			</criteria>
+			<criteria>
+				<column name="sub_tnx_stat_code"/>
+				<operator type="equal"/>
+				<value type="parameter">sub_tnx_stat_code_parameter</value>
+			</criteria>
+			<criteria>
+				<column name="prod_stat_code"/>
+				<operator type="in"/>
+				<value type="parameter">prod_stat_code_parameter</value>
+			</criteria>
+			<criteria>
+				<column name="prod_stat_code"/>
+				<operator type="different"/>
+				<value type="parameter">prod_stat_code_new_parameter</value>
+			</criteria>	
+			<criteria>
+				<column name="ObjectDataString@bulk_facility_name"/>
+				<operator type="like"/>
+				<value type="parameter">bo_facility_name</value>
+			</criteria>
+			<criteria>
+				<column name="ObjectDataString@original_ccy"/>
+				<operator type="in"/>
+				<value type="parameter">
+					cur_code
+				</value>
+			</criteria>
+			<criteria>
+				<column name="tnx_stat_code"/>
+				<operator type="equal"/>
+				<value type="code">
+					N004_ACKNOWLEDGED
+				</value>
+			</criteria>
+			<criteria>
+				<column name="tnx_type_code"/>
+				<operator type="in"/>
+				<value type="parameter">
+					tnx_type_code
+				</value>
+			</criteria>
+			<criteria>
+				<column name="tnx_loan_type_code"/>
+				<operator type="in"/>
+				<value type="parameter">
+					tnx_loan_type_code
+				</value>
+			</criteria>
+			<criteria>
+				<column name="sub_tnx_type_code"/>
+				<operator type="in"/>
+				<value type="parameter">
+					sub_tnx_type_code
+				</value>
+			</criteria>	
+			<criteria>
+				<column name="tnx_cur_code"/>
+				<operator type="in"/>
+				<value type="parameter">
+					cur_code
+				</value>
+			</criteria>
+			<criteria>
+				<column name="pricing_option"/>
+				<operator type="in"/>
+				<value type="parameter">
+					pricing_option
+				</value>
+			</criteria>
+			<criteria>
+			<column name="tnx_amt" />
+			<operator type="supOrEqual" />
+			<value type="parameter">
+				TRANS_AMT@fromAmount
+			</value>
+		</criteria>
+		<criteria>
+			<column name="tnx_amt" />
+			<operator type="infOrEqual" />
+			<value type="parameter">
+				TRANS_AMT@toAmount
+			</value>
+		</criteria>	
+		</filter>
+	</candidate>
+	<filter>
+	<criteria>
+		<column name="bo_release_dttm" />
+		<operator type="supOrEqual" />
+		<value type="parameter">
+			bo_release_dttm@from
+		</value>
+	</criteria>
+	<criteria>
+		<column name="bo_release_dttm" />
+		<operator type="infOrEqual" />
+		<value type="parameter">
+			bo_release_dttm@to
+		</value>
+	</criteria>
+	<criteria>
+		<column name="prod_stat_code" />
+		<operator type="in" />
+		<value type="parameter">
+			prod_stat_code
+		</value>
+	</criteria>
+	<criteria>
+		<column name="cur_code" />
+		<operator type="in" />
+		<value type="parameter">
+			cur_code
+		</value>
+	</criteria>
+</filter>
+	<filter or="y">
+		<criteria>
+			<column name="sub_tnx_stat_code" />
+			<operator type="not in" />
+			<value type="vector">
+				<value type="code">
+					N015_CUSTOMER_DELETED
+				</value>
+				<value type="code">
+					N015_REJECTED_CLEARED
+				</value>
+			</value>
+		</criteria>
+		<criteria>
+			<column name="sub_tnx_stat_code" />
+			<operator type="isNull" />
+		</criteria>
+	</filter>	
+	<filter and="y">
+		<criteria>
+			<column name="bulk_ref_id"/>
+			<operator type="isNull"/>
+		</criteria>
+	</filter>	
+</listdef>

@@ -1,0 +1,178 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<listdef ordered="y" page="20" default_order="repricing_date" default_order_type="d" data_key="ref_id">
+
+	<column name="ref_id" align="left" width="11em" loca_key="CHANNEL_REFERENCE" />
+	<!-- parameters -->
+	<parameter
+		name="bo_facility_id"
+		size="35"
+		max_length="35"
+		loca_key="FACILITY"
+		input="y"
+		multiple="y"
+		default=""
+		type="bo_facility_id"/>
+	<parameter
+		name="cur_code"
+		input="y"
+		size="3"
+		max_length="3"
+		multiple="y"
+		loca_key="CURCODE"
+		type="Currency"/>
+    <parameter
+		name="pricing_option"
+		size="35"
+		max_length="35"
+		loca_key="PRICING_OPTION"
+		input="y"
+		multiple="y"
+		default=""/>
+    <parameter
+		name="risk_type"
+		size="35"
+		max_length="35"
+		loca_key="risk_type"
+		input="y"
+		multiple="y"
+		default=""/>
+    <parameter
+		name="sub_product_code"
+		size="35"
+		max_length="35"
+		loca_key="sub_product_code"
+		input="y"
+		multiple="y"
+		default=""/>
+	
+	<parameter name="borrower_reference" hidden="true" />
+	<parameter name="bo_deal_id" hidden="true" />
+	
+	<candidate name="loan">
+		<filter>
+			<criteria>
+				<column name="borrower_reference" />
+				<operator type="equal" />
+				<value type="parameter">
+					borrower_reference
+				</value>
+			</criteria>
+			<criteria>
+				<column name="bo_deal_id" />
+				<operator type="equal" />
+				<value type="parameter">
+					bo_deal_id
+				</value>
+			</criteria>
+			<criteria>
+				<column name="bo_facility_id" />
+				<operator type="in" />
+				<value type="parameter">
+					bo_facility_id
+				</value>
+			</criteria>
+			<criteria>
+				<column name="pricing_option" />
+				<operator type="in" />
+				<value type="parameter">
+					pricing_option
+				</value>
+			</criteria>
+			<criteria>
+				<column name="risk_type" />
+				<operator type="equal" />
+				<value type="parameter">
+					risk_type
+				</value>
+			</criteria>
+			<criteria>
+				<column name="cur_code" />
+				<operator type="equal" />
+				<value type="parameter">
+					cur_code
+				</value>
+			</criteria>
+			<criteria>
+				<column name="sub_product_code" />
+				<operator type="equal" />
+				<value type="parameter">
+					sub_product_code
+				</value>
+			</criteria>
+			<criteria>
+				<column name="tnx_type_code" />
+				<operator type="equal" />
+				<value type="code">
+					N002_NEW
+				</value>
+			</criteria>
+			<criteria>
+				<column name="prod_stat_code" />
+				<operator type="equal" />
+				<value type="code">
+					N005_PENDING
+				</value>
+			</criteria>
+		</filter>
+	</candidate>
+	<candidate name="loan_master">
+	<filter>
+			<criteria>
+				<column name="borrower_reference" />
+				<operator type="equal" />
+				<value type="parameter">
+					borrower_reference
+				</value>
+			</criteria>
+			<criteria>
+				<column name="bo_deal_id" />
+				<operator type="equal" />
+				<value type="parameter">
+					bo_deal_id
+				</value>
+			</criteria>
+			<criteria>
+				<column name="bo_facility_id" />
+				<operator type="in" />
+				<value type="parameter">
+					bo_facility_id
+				</value>
+			</criteria>
+			<criteria>
+				<column name="pricing_option" />
+				<operator type="in" />
+				<value type="parameter">
+					pricing_option
+				</value>
+			</criteria>
+			<criteria>
+				<column name="risk_type" />
+				<operator type="equal" />
+				<value type="parameter">
+					risk_type
+				</value>
+			</criteria>
+			<criteria>
+				<column name="cur_code" />
+				<operator type="equal" />
+				<value type="parameter">
+					cur_code
+				</value>
+			</criteria>
+			<criteria>
+				<column name="sub_product_code" />
+				<operator type="equal" />
+				<value type="parameter">
+					sub_product_code
+				</value>
+			</criteria>
+			<criteria>
+				<column name="status"/>
+				<operator type="different"/>
+				<value type="code">
+					 N020_INACTIVE
+				</value>
+			</criteria>
+		</filter>
+	</candidate>
+</listdef>

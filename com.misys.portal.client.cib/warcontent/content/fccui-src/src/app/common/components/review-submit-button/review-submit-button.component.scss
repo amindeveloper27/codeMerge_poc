@@ -1,0 +1,31 @@
+.buttonArabic {
+    display: flex;
+    justify-content: end;
+}
+
+.buttonOtherLang {
+    display: flex;
+    justify-content: end;
+}
+
+.buttonShiftLeft {
+
+}
+
+.buttonShiftRight {
+    margin-right: 1em;
+}
+
+.buttonRightShift {
+    margin-left: auto;
+    margin-right: auto;
+}
+
+@media screen and (min-width: 768px) and (max-width: 1024px) {
+    [dir="ltr"].buttonRightShift {
+        margin-right: 1em;
+    }
+    [dir="rtl"].buttonRightShift {
+        margin-left: 1em;
+    }
+}

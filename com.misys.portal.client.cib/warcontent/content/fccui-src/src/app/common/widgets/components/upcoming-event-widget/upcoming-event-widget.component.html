@@ -1,0 +1,39 @@
+<ng-container>
+  <mat-card>
+    <h1 class="headerTitle FCC headerTitle">{{ "upcomingEventsLoan" | translate}}</h1>
+    <div *ngIf="showSpinner" class="p-col-12 spinnerStyle">
+      <mat-spinner [diameter]="50"></mat-spinner>
+    </div>
+    <div *ngIf="!showSpinner" class="listingContainer">
+      <mat-button-toggle-group
+        name="eventOptions"
+        [(ngModel)]="selectedOption"
+        (change)="onToggleChange($event)"
+      >
+        <mat-button-toggle
+          *ngFor="let tab of tabOptions"
+          aria-label="{{ tab | translate }}"
+          value="{{ tab }}"
+          >{{ tab | translate }}</mat-button-toggle
+        >
+      </mat-button-toggle-group>
+
+      <fcc-common-transactions-listdef
+        [inputParams]="inputParams"
+        [resultDataArray]="resultDataArray"
+      >
+      </fcc-common-transactions-listdef>
+      <div *ngIf="viewAllTnxPermission" class="viewAllTransactions">
+        <span
+          class="viewTransaction pointer-class"
+          href="#"
+          [routerLink]="[]"
+          (click)="onClickViewAllTransactions()"
+          (keyup.enter)="onClickViewAllTransactions()"
+        >
+          {{ "viewAllTransactions" | translate }}
+        </span>
+      </div>
+    </div>
+  </mat-card>
+</ng-container>

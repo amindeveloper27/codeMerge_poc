@@ -1,0 +1,224 @@
+{
+	"companyName": {
+		"write_api_field": "company_name",
+		"read_api_field": {
+			"type": "additionalFields",
+			"section": "additionalFields",
+			"field": "company_full_name"
+		}
+	},
+	"transactionType": "tnx_type_code",
+	"channelsId": {
+		"read_api_field": "ref_id"
+	},
+	"bankComments": {
+		"write_api_field": "bo_comment",
+		"read_api_field": {
+			"type": "complex",
+			"section": "bo_comment",
+			"field": "text"
+		}
+	},
+	"returnComments": {
+		"write_api_field": "return_comments",
+		"read_api_field": {
+			"type": "complex",
+			"section": "return_comments",
+			"field": "text"
+		}
+	},
+	"applicantEntity": "entity",
+	"applicantName": "applicant_name",
+	"applicationDate": "appl_date",
+	"seBankNameList": {
+		"write_api_field": "issuing_bank",
+		"read_api_field": {
+			"type": "complex",
+			"section": "issuing_bank",
+			"field": "name"
+		}
+	},
+	"issuingBankName": {
+		"read_api_field": {
+			"type": "complex",
+			"section": "issuing_bank",
+			"field": "name"
+		}
+	},
+	"issuerReferenceList": "applicant_reference",
+	"feesAndCharges": {
+		"read_api_field": {
+			"type": "array",
+			"section": "charges",
+			"field": {
+				"type": "array",
+				"section": "charge",
+				"fieldsMap": {
+					"feesChargeType": {
+						"name": "chrg_code",
+						"codeId": "N006"
+					},
+					"description": "additional_comment",
+					"cur": "cur_code",
+					"amount": "amt",
+					"Status": {
+						"name": "status",
+						"codeId": "N057"
+					}
+				}
+			}
+		}
+	},
+	"subProdCode": "sub_product_code",
+	"otherSubProductText": {
+		"write_api_field": "sub_product_code_text",
+		"read_api_field": {
+			"type": "additionalFields",
+			"section": "additionalFields",
+			"field": "sub_product_code_text"
+		}
+	},
+	"issueDate": "iss_date",
+	"bankReferenceView": "bo_ref_id",
+	"boReleaseDate": "bo_release_dttm",
+	"boInpDttm": "bo_inp_dttm",
+	"releaseDate": "release_dttm",
+	"customerReference": "cust_ref_id",
+	"reportingStatus": "prod_stat_code",
+	"inpDttm": "inp_dttm",
+	"systemID": "ref_id",
+	"transactionStatus": "transactionStatus",
+	"Entity": "entity",
+	"TnxTypeCode": "tnx_type_code",
+	"issuingBankApproveName": {
+		"read_api_field": {
+			"type": "complexSuccess",
+			"section": "issuing_bank",
+			"field": "name"
+		}
+	},
+	"tnxTypeCode": "tnx_type_code",
+	"tnxStatCode": "tnx_stat_code",
+	"customerReleaseDate": "release_dttm",
+
+	"customerName": {
+		"write_api_field": "mf_customer_name",
+		"read_api_field": {
+			"type": "additionalFields",
+			"section": "additionalFields",
+			"field": "mf_customer_name"
+		}
+	},
+	"address": {
+		"write_api_field": "mf_customer_address",
+		"read_api_field": {
+			"type": "additionalFields",
+			"section": "additionalFields",
+			"field": "mf_customer_address"
+		}
+	},
+	"customerNameArabic": {
+		"write_api_field": "mf_customer_name_arabic",
+		"read_api_field": {
+			"type": "additionalFields",
+			"section": "additionalFields",
+			"field": "mf_customer_name_arabic"
+		}
+	},
+	"addressArabic": {
+		"write_api_field": "mf_customer_address_arabic",
+		"read_api_field": {
+			"type": "additionalFields",
+			"section": "additionalFields",
+			"field": "mf_customer_address_arabic"
+		}
+	},
+	"email": {
+		"write_api_field": "mf_customer_email",
+		"read_api_field": {
+			"type": "additionalFields",
+			"section": "additionalFields",
+			"field": "mf_customer_email"
+		}
+	},
+	"mailingAddress": {
+		"write_api_field": "mf_customer_mailing_address",
+		"read_api_field": {
+			"type": "additionalFields",
+			"section": "additionalFields",
+			"field": "mf_customer_mailing_address"
+		}
+	},
+	"city": {
+		"write_api_field": "mf_city",
+		"read_api_field": {
+			"type": "additionalFields",
+			"section": "additionalFields",
+			"field": "mf_city"
+		}
+	},
+	"postalCode": {
+		"write_api_field": "mf_customer_zip_code",
+		"read_api_field": {
+			"type": "additionalFields",
+			"section": "additionalFields",
+			"field": "mf_customer_zip_code"
+		}
+	},
+	"sector": {
+		"write_api_field": "mf_sector",
+		"read_api_field": {
+			"type": "additionalFields",
+			"section": "additionalFields",
+			"field": "mf_sector"
+		}
+	},
+	"crNumber": {
+		"write_api_field": "mf_customer_cr_number",
+		"read_api_field": {
+			"type": "additionalFields",
+			"section": "additionalFields",
+			"field": "mf_customer_cr_number"
+		}
+	},
+	"crPlaceofIssuance": {
+		"write_api_field": "mf_customer_cr_place_issuance",
+		"read_api_field": {
+			"type": "additionalFields",
+			"section": "additionalFields",
+			"field": "mf_customer_cr_place_issuance"
+		}
+	},
+	"crIssuanceDate": {
+		"write_api_field": "mf_customer_cr_issuance_date",
+		"read_api_field": {
+			"type": "additionalFields",
+			"section": "additionalFields",
+			"field": "mf_customer_cr_issuance_date"
+		}
+	},
+	"countryOfCitizenship": {
+		"write_api_field": "mf_citizenship_country",
+		"read_api_field": {
+			"type": "additionalFields",
+			"section": "additionalFields",
+			"field": "mf_citizenship_country"
+		}
+	},
+	"statementFrequency": {
+		"write_api_field": "mf_statement_frequency",
+		"read_api_field": {
+			"type": "additionalFields",
+			"section": "additionalFields",
+			"field": "mf_statement_frequency"
+		}
+	},
+	"branch": {
+		"write_api_field": "mf_customer_branch",
+		"read_api_field": {
+			"type": "additionalFields",
+			"section": "additionalFields",
+			"field": "mf_customer_branch"
+		}
+	}
+}

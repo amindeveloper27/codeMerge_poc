@@ -1,0 +1,645 @@
+{
+	"screen": "FundTransferScreen",
+	"isAccordionView": "true",
+	"showPreviewDateField": true,
+	"mfGeneralDetails": {
+		"ftTransferDetails": {
+			"name": "ftTransferDetails",
+			"type": "text",
+			"layoutClass": "p-col-12 p-md-12 p-lg-12 p-sm-12 padding_zero",
+			"styleClass": [
+				"subheader-title"
+			],
+			"amendClub": true,
+			"groupChildren": [
+				"ftMfMode",
+				"ftEntity",
+				"Bank",
+				"ftCIBCustomerNumber",
+				"ftFund",
+				"FTUnitPrice",
+				"FTNumberOfUnitsHeld",
+				"ftMfApplicantAcc",
+				"ftTransferFromActDesc",
+				"ftCurCode",
+				"ftAmt",
+				"FTTotalNumber",
+				"ftNumberOfUnitSold"
+			],
+			"hideGrpHeaderInView": false
+		},
+		"ftMfMode": {
+			"name": "ftMfMode",
+			"type": "input-text",
+			"layoutClass": "p-col-12 p-md-12 p-lg-12 p-sm-12 p-xs-12 leftwrapper",
+			"rendered": true,
+			"previewScreen": true,
+			"readonly": true,
+			"grouphead": "ftTransferDetails"
+		},
+		"ftEntity": {
+			"name": "ftEntity",
+			"type": "input-dropdown-filter",
+			"options": {
+				
+			},
+			"layoutClass": "p-col-6 p-md-6 p-lg-6 p-sm-12 p-xs-12 leftwrapper filter_dropdown_msg",
+			"styleClass": [
+				"applicant_bene_entity_class"
+			],
+			"rendered": true,
+			"required": true,
+			"displayInPdf": true,
+			"previewScreen": false,
+			"previewValueAttr": "shortName",
+			"grouphead": "ftTransferDetails",
+			"dynamicCriteria": {
+				"dependControl": "ftEntity",
+				"dependSection": "mfGeneralDetails",
+				"hideIfEmpty": true,
+				"presentSection": "mfGeneralDetails"
+			},
+			"applicableScreens": [
+				{
+					"option": "TEMPLATE",
+					"required": false
+				}
+			]
+		},
+		"ftEntityName": {
+			"name": "ftEntityName",
+			"type": "input-text",
+			"options": [],
+			"layoutClass": "p-col-6 p-md-6 p-lg-6 p-sm-12 p-xs-12 leftwrapper filter_dropdown_msg",
+			"rendered": false,
+			"required": false,
+			"maxlength": 150,
+			"noMarginBottom": true,
+			"previewScreen": false,
+			"grouphead": "ftTransferDetails",
+			"applicableScreens": [
+				{
+					"option": "TEMPLATE",
+					"required": false
+				}
+			]
+		},
+		"applicantName": {
+			"name": "ftEntityName",
+			"type": "input-text",
+			"options": [],
+			"layoutClass": "p-col-6 p-md-6 p-lg-6 p-sm-12 p-xs-12 leftwrapper filter_dropdown_msg",
+			"rendered": false,
+			"required": false,
+			"maxlength": 150,
+			"noMarginBottom": true,
+			"previewScreen": false,
+			"grouphead": "ftTransferDetails",
+			"applicableScreens": [
+				{
+					"option": "TEMPLATE",
+					"required": false
+				}
+			]
+		},
+		"ftBeneficiaryAccount": {
+			"required": false,
+			"feildType":"account",
+			"isRequiredForAmendComparison": true,
+			"maxlength": 34,
+			"applicableScreens": [
+				{
+					"parentProduct": "FT",
+					"option": "TEMPLATE",
+					"required": false
+				},
+				{
+					"parentProduct": "BK",
+					"option": "TEMPLATE",
+					"required": true
+				}
+			],
+			"templateParams": {
+				"templateRequired": true,
+				"templateMandatory": true
+			}
+		},
+		"ftType": {
+			"name": "ftType",
+			"rendered": false,
+			"showLabel": false,
+			"previewScreen": false,
+			"hidden": true,
+			"type": "text-value",
+			"layoutClass": "p-col-6 p-md-6 p-lg-6 p-sm-12 padding_zero",
+			"styleClass": []
+		},
+		"productType": {
+			"name": "productType",
+			"rendered": false,
+			"showLabel": false,
+			"previewScreen": false,
+			"hidden": true,
+			"type": "text-value",
+			"layoutClass": "p-col-6 p-md-6 p-lg-6 p-sm-12 padding_zero",
+			"styleClass": []
+		},
+		"ftBeneficiaryCurCode": {
+			"name": "ftBeneficiaryCurCode",
+			"type": "input-dropdown-filter",
+			"isRequiredForAmendComparison": true,
+			"options": {
+				
+			},
+			"layoutClass": "p-col-4 p-md-4 p-lg-4 p-sm-12",
+			"styleClass": [
+				"no-margin-multiselect",
+				"no-margin-multiselect-ft"
+			],
+			"required": false,
+			"rendered": false,
+			"grouphead": "ftTransferDetails",
+			"clubbedHeaderText": "ftAmount",
+			"clubbedList": [
+				"ftCurCode",
+				"ftAmt"
+			],
+			"previewValueAttr": "shortName",
+			"changeEventFlag": true,
+			"optionsRestrictionRequired": true,
+			"dynamicCriteria": {
+				"dependControl": "tnxTypeCode",
+				"dependSection": "IptGeneralDetailsComponent",
+				"notRequiredValue": "03",
+				"presentSection": "IptGeneralDetailsComponent"
+			},
+			"applicableScreens": [
+				{
+					"parentProduct": "FT",
+					"option": "TEMPLATE",
+					"required": false,
+					"rendered": false
+				},
+				{
+					"parentProduct": "BK",
+					"option": "TEMPLATE",
+					"required": true,
+					"rendered": true
+				},
+				{
+					"tnxTypeCode": "03",
+					"mode": "view",
+					"showLabel": false,
+					"layout": "p-col-1 p-lg-1 p-md-1 p-sm-12 currencyView",
+					"fieldValueType": "view-mode",
+					"showViewModeLabel": false,
+					"rendered": true
+				}
+			]
+		},
+		"Bank": {
+			"name": "Bank",
+			"type": "input-dropdown-filter",
+			"options": {
+				
+			},
+			"rendered": false,
+			"required": false,
+			"displayInPdf": true,
+			"layoutClass": "p-col-6 p-md-6 p-lg-6 p-sm-12 p-xs-12 leftwrapper filter_dropdown_msg",
+			"styleClass": [
+				"applicant_bene_entity_class"
+			],
+			"previewScreen": false,
+			"previewValueAttr": "shortName",
+			"grouphead": "ftTransferDetails",
+			"applicableScreens": [
+				{
+					"option": "TEMPLATE",
+					"required": false
+				}
+			]
+		},
+		"ftCIBCustomerNumber": {
+			"name": "ftCIBCustomerNumber",
+			"options": [],
+			"type": "input-dropdown",
+			"layoutClass": "p-col-6 p-md-6 p-lg-6 p-sm-12 p-xs-12 leftwrapper filter_dropdown_msg",
+			"styleClass": [
+			],
+			"rendered": true,
+			"required": true,
+			"showValue": true,
+			"grouphead": "ftTransferDetails"
+		},
+		"ftFund": {
+			"name": "ftFund",
+			"type": "input-dropdown",
+			"options": {
+				
+			},
+			"rendered": true,
+			"required": true,
+			"displayInPdf": true,
+			"previewScreen": true,
+			"layoutClass": "p-col-6 p-md-6 p-lg-6 p-sm-12 p-xs-12 leftwrapper filter_dropdown_msg",
+			"styleClass": [
+			],
+			"previewValueAttr": "shortName",
+			"grouphead": "ftTransferDetails",
+			"applicableScreens": [
+				{
+					"option": "TEMPLATE",
+					"required": false
+				}
+			]
+		},
+		"FTUnitPrice": {
+			"name": "FTUnitPrice",
+			"type": "input-text",
+			"layoutClass": "p-col-6 p-md-6 p-lg-6 p-sm-12 p-xs-12 leftwrapper filter_dropdown_msg",
+			"styleClass": [
+			],
+			"maxlength": 16,
+			"rendered": true,
+			"required": true,
+			"previewScreen": true,
+			"readonly": true,
+			"grouphead": "ftTransferDetails"
+		},
+		"FTNumberOfUnitsHeld": {
+			"name": "FTNumberOfUnitsHeld",
+			"type": "input-text",
+			"layoutClass": "p-col-6 p-md-6 p-lg-6 p-sm-12 rightwrapper padding_zero",
+			"styleClass": [
+				"margin-side"
+			],
+			"maxlength": 16,
+			"rendered": true,
+			"required": false,
+			"readonly": true,
+			"previewScreen": true,
+			"grouphead": "ftTransaction"
+		},
+		"ftMfApplicantAcc": {
+			"name": "ftMfApplicantAcc",
+			"type": "input-text",
+			"layoutClass": "p-col-6 p-md-6 p-lg-6 p-sm-12 p-xs-12 leftwrapper filter_dropdown_msg",
+			"rendered": true,
+			"readonly": true,
+			"required": false,
+			"maxlength": 99,
+			"previewScreen": true,
+			"shortDescription": "",
+			"grouphead": "ftTransferDetails",
+			"applicableScreens": [
+				{
+					"option": "TEMPLATE",
+					"required": false
+				}
+			]
+		},
+		"reference": {
+			"name": "reference",
+			"type": "input-text",
+			"hidden": true,
+			"previewScreen": false
+		},
+		"ftMfApplicantAccIcons": {
+			"name": "ftMfApplicantAccIcons",
+			"type": "icon",
+			"rendered": false,
+			"iconName": "search",
+			"layoutClass": "ftIconLayout",
+			"styleClass": "iconStyleFtTransfer",
+			"parentStyleClass": "iconStyleFtTransfer",
+			"previewScreen": false,
+			"grouphead": "ftTransferDetails"
+		},
+		"ftTransferFromActCurrency": {
+			"name": "ftTransferFromActCurrency",
+			"type": "input-text",
+			"options": [],
+			"layoutClass": "p-col-6 p-md-6 p-lg-6 p-sm-12 p-xs-12 leftwrapper filter_dropdown_msg",
+			"rendered": false,
+			"required": false,
+			"maxlength": 150,
+			"noMarginBottom": true,
+			"previewScreen": true,
+			"grouphead": "ftTransferDetails",
+			"applicableScreens": [
+				{
+					"option": "TEMPLATE",
+					"required": false
+				}
+			]
+		},
+		"ftTransferFromActNumber": {
+			"name": "ftTransferFromActNumber",
+			"type": "input-text",
+			"options": [],
+			"layoutClass": "p-col-6 p-md-6 p-lg-6 p-sm-12 p-xs-12 leftwrapper filter_dropdown_msg",
+			"rendered": false,
+			"required": false,
+			"maxlength": 150,
+			"noMarginBottom": true,
+			"previewScreen": true,
+			"grouphead": "ftTransferDetails"
+		},
+		"ftMfCreditAcc": {
+			"name": "ftMfCreditAcc",
+			"type": "input-text",
+			"layoutClass": "p-col-6 p-md-6 p-lg-6 p-sm-12 p-xs-12 leftwrapper filter_dropdown_msg",
+			"rendered": true,
+			"readonly": true,
+			"required": false,
+			"maxlength": 99,
+			"previewScreen": true,
+			"shortDescription": "",
+			"grouphead": "ftTransferDetails",
+			"applicableScreens": [
+				{
+					"option": "TEMPLATE",
+					"required": false
+				}
+			]
+		},
+		"ftMfCreditAccIcons": {
+			"name": "ftMfCreditAccIcons",
+			"type": "icon",
+			"rendered": false,
+			"iconName": "search",
+			"layoutClass": "ftIconLayout",
+			"styleClass": "iconStyleFtTransfer",
+			"parentStyleClass": "iconStyleFtTransfer",
+			"previewScreen": false,
+			"grouphead": "ftTransferDetails"
+		},
+		"ftTransferFromActDesc": {
+			"name": "ftTransferFromActDesc",
+			"type": "input-text",
+			"options": [],
+			"layoutClass": "p-col-6 p-md-6 p-lg-6 p-sm-12 p-xs-12 leftwrapper filter_dropdown_msg",
+			"rendered": true,
+			"required": false,
+			"readonly": true,
+			"maxlength": 150,
+			"noMarginBottom": true,
+			"previewScreen": true,
+			"grouphead": "ftTransferDetails"
+		},
+		"reference_01": {
+			"name": "reference",
+			"type": "input-text",
+			"hidden": true,
+			"previewScreen": false
+		},
+		"ftAvailableBalance": {
+			"name": "ftAvailableBalance",
+			"type": "input-text",
+			"options": [],
+			"layoutClass": "p-col-6 p-md-6 p-lg-6 p-sm-12 p-xs-12 leftwrapper filter_dropdown_msg",
+			"rendered": false,
+			"required": false,
+			"readonly": true,
+			"maxlength": 150,
+			"noMarginBottom": true,
+			"previewScreen": true,
+			"grouphead": "ftTransferDetails"
+		},
+		"ftCurCode": {
+			"name": "ftCurCode",
+			"type": "input-dropdown-filter",
+			"isRequiredForAmendComparison": true,
+			"options": {
+				
+			},
+			"layoutClass": "p-col-4 p-md-4 p-lg-4 p-sm-12",
+			"styleClass": [
+				"no-margin-multiselect",
+				"no-margin-multiselect-ft"
+			],
+			"required": false,
+			"rendered": true,
+			"readonly": true,
+			"disabled": true,
+			"previewScreen": true,
+			"grouphead": "ftTransferDetails",
+			"clubbedHeaderText": "ftAmount",
+			"clubbedList": [
+				"ftCurCode",
+				"ftAmt"
+			],
+			"previewValueAttr": "shortName",
+			"changeEventFlag": true,
+			"optionsRestrictionRequired": true,
+			"dynamicCriteria": {
+				"dependControl": "tnxTypeCode",
+				"dependSection": "IptGeneralDetailsComponent",
+				"notRequiredValue": "03",
+				"presentSection": "IptGeneralDetailsComponent"
+			},
+			"applicableScreens": [
+				{
+					"parentProduct": "FT",
+					"option": "TEMPLATE",
+					"required": false,
+					"rendered": false
+				},
+				{
+					"parentProduct": "BK",
+					"option": "TEMPLATE",
+					"required": true,
+					"rendered": true
+				},
+				{
+					"tnxTypeCode": "03",
+					"mode": "view",
+					"showLabel": false,
+					"layout": "p-col-1 p-lg-1 p-md-1 p-sm-12 currencyView",
+					"fieldValueType": "view-mode",
+					"showViewModeLabel": false,
+					"rendered": true
+				}
+			]
+		},
+		"parentReference": {
+			"name": "parentReference",
+			"type": "input-text",
+			"layoutClass": "p-col-6 p-md-6 p-lg-6 p-sm-12 leftwrapper padding_zero",
+			"styleClass": [
+				"margin-side"
+			],
+			"maxlength": 16,
+			"rendered": false,
+			"previewScreen": false,
+			"applicableScreens": [
+				{
+					"tnxTypeCode": "03",
+					"mode": "edit",
+					"rendered": false
+				}
+			]
+		},
+		"ftAmt": {
+			"name": "ftAmt",
+			"type": "fcc-currency",
+			"layoutClass": "p-col-6 p-md-6 p-lg-6 p-sm-12 rightwrapper padding_zero",
+			"styleClass": [
+				"margin-side"
+			],
+			"required": false,
+			"previewScreen": true,
+			"feildType": "amount",
+			"grouphead": "ftTransferDetails",
+			"isRequiredForAmendComparison": true,
+			"rendered": true,
+			"maxlength": 15,
+			"clubbed": true,
+			"dynamicCriteria": {
+				"dependControl": "tnxTypeCode",
+				"dependSection": "IptGeneralDetailsComponent",
+				"notRequiredValue": "03",
+				"presentSection": "IptGeneralDetailsComponent"
+			},
+			"applicableScreens": [
+				{
+					"parentProduct": "FT",
+					"option": "TEMPLATE",
+					"required": false,
+					"rendered": false
+				},
+				{
+					"parentProduct": "BK",
+					"option": "TEMPLATE",
+					"required": true,
+					"rendered": true
+				},
+				{
+					"tnxTypeCode": "03",
+					"mode": "edit",
+					"rendered": false
+				}
+			]
+		},
+		"ftTransferDate": {
+			"name": "ftTransferDate",
+			"type": "input-date",
+			"layoutClass": "p-col-6 p-md-6 p-lg-6 p-sm-12 leftwrapper",
+			"styleClass": [
+				"transfer-date"
+			],
+			"rendered": false,
+			"required": false,
+			"maxlength": 10,
+			"grouphead": "ftTransferDetails",
+			"dateTitle": true,
+			"applicableScreens": [
+				{
+					"option": "TEMPLATE",
+					"required": false,
+					"rendered": false
+				}
+			]
+		},
+		"ftNumberOfUnitSold": {
+			"name": "ftNumberOfUnitSold",
+			"type": "input-text",
+			"layoutClass": "p-col-6 p-md-6 p-lg-6 p-sm-12 rightwrapper padding_zero",
+			"styleClass": [
+				"margin-side"
+			],
+			"maxlength": 16,
+			"rendered": false,
+			"required": false,
+			"readonly": false,
+			"previewScreen": true,
+			"grouphead": "ftTransferDetails"
+		},
+		"recurringTransfer": {
+			"name": "recurringTransfer",
+			"type": "text",
+			"rendered": false,
+			"previewScreen": true,
+			"layoutClass": "p-col-12 p-md-12 p-lg-12 p-sm-12 padding_bottom_zero",
+			"styleClass": [
+				"subheader-title"
+			]
+		},
+		"FTTotalNumber": {
+			"name": "FTTotalNumber",
+			"type": "input-text",
+			"layoutClass": "p-col-6 p-md-6 p-lg-6 p-sm-12 rightwrapper padding_zero",
+			"styleClass": [
+				"margin-side"
+			],
+			"maxlength": 16,
+			"rendered": true,
+			"required": false,
+			"readonly": true,
+			"grouphead": "ftTransferDetails"
+		},
+		"ftRecurringTransferToggle": {
+			"name": "ftRecurringTransferToggle",
+			"type": "input-switch",
+			"defaultValue": "N",
+			"layoutClass": "p-col-12 p-md-12 p-lg-12 p-sm-12 padding_bottom_space",
+			"styleClass": [
+				"appl-detail-header"
+			],
+			"previewScreen": false,
+			"rendered": false,
+			"grouphead": "recurringTransfer",
+			"applicableScreens": [
+				{
+					"parentProduct": "FT",
+					"option": "TEMPLATE",
+					"required": false,
+					"rendered": false
+				}
+			]
+		},
+		"bulkRefId": {
+			"name": "bulkRefId",
+			"type": "input-text",
+			"hidden": true,
+			"previewScreen": false
+		},
+		"bulktnxId": {
+			"name": "bulktnxId",
+			"type": "input-text",
+			"hidden": true,
+			"previewScreen": false
+		},
+		"tnxAmt": {
+			"name": "tnxAmt",
+			"type": "input-text",
+			"hidden": true,
+			"previewScreen": false,
+			"templateParams": {
+				"templateRequired": true,
+				"templateMandatory": true
+			}
+		},
+		"tnxCurCode": {
+			"name": "tnxCurCode",
+			"type": "input-text",
+			"hidden": true,
+			"previewScreen": false
+		},
+		"bkSubProductCode": {
+			"name": "bkSubProductCode",
+			"type": "input-text",
+			"hidden": true,
+			"previewScreen": false
+		},
+		"companyName": {
+			"name": "companyName",
+			"type": "input-text",
+			"hidden": true,
+			"previewScreen": false
+		},
+		"id": "IntGeneralDetailsComponent",
+		"helpId": "GD"
+	}
+}

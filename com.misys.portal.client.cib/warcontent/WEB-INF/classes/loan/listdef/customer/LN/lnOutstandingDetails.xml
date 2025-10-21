@@ -1,0 +1,72 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<listdef ordered="y" page="20" default_order="id" help="LIST_HELP_INQUIRY" hidePaginator="n" default_order_type="d" source="loaniq_outstanding_details">
+	<column name="outstanding_type" align="left" isColumnSortDisabled="y" width="15%" loca_key="OutstandingType" columnFilterType="input-multiselect">
+	<script>
+			value = com.misys.portal.common.localization.Localization.getDecode(language,"C105",value);
+		</script>
+    </column>
+	<column name="alias" align="left" isColumnSortDisabled="y" width="17%" loca_key="alias" columnFilterType="input-multiselect"/>
+	<column name="pricing_option" align="left" isColumnSortDisabled="y" width="15%" loca_key="PRICING_OPTION" columnFilterType="input-multiselect">
+		<script>
+			value = com.misys.portal.common.localization.Localization.getDecode(language,"C030",value);
+		</script>
+    </column>
+	<column name="entity" align="left" width="12%" isColumnSortDisabled="y" loca_key="ENTITY" columnFilterType="input-multiselect"/>
+	<column name="borrower_name" align="left" width="14%" loca_key="borrower" isColumnSortDisabled="y" columnFilterType="input-multiselect"/>
+	<column name="cur_code" align="left" isColumnSortDisabled="y" width="14%" loca_key="CURCODE" columnFilterType="input-multiselect"/>
+	<column name="current_amount" align="left" isColumnSortDisabled="y" width="15%" loca_key="liabAmount" columnFilterType="input-multiselect"/>
+	<column name="original_amount" align="left" isColumnSortDisabled="y" width="15%" loca_key="liabAmount" columnFilterType="input-multiselect"/>
+	<column name="effective_date" align="left" isColumnSortDisabled="y" width="12%" loca_key="effective_date" columnFilterType="input-multiselect">
+		<script>
+			value = com.misys.portal.common.tools.LoanUtils.convertApiDateToFccDate(value,language);
+		</script> 
+	</column>
+	<column name="maturity_date" align="left" isColumnSortDisabled="y" width="12%" loca_key="maturityDate" columnFilterType="input-multiselect">
+		<script>
+			value = com.misys.portal.common.tools.LoanUtils.convertApiDateToFccDate(value,language);
+		</script> 
+	</column>
+	<column name="rollover_date" align="left" isColumnSortDisabled="y" width="12%" loca_key="rolloverDate" columnFilterType="input-multiselect">
+		<script>
+			value = com.misys.portal.common.tools.LoanUtils.convertApiDateToFccDate(value,language);
+		</script> 
+	</column>
+	<column name="expiry_date" align="left" isColumnSortDisabled="y" width="12%" loca_key="rolloverDate" columnFilterType="input-multiselect">
+			<script>
+			value = com.misys.portal.common.tools.LoanUtils.convertApiDateToFccDate(value,language);
+		</script> 
+	</column>
+	<column name="deal_name" hidden="y"/>
+	<column name="beneficiary_name" hidden="y"/>
+	<column name="confirming_bank" hidden="y"/>
+	<column name="advising_bank" hidden="y"/>
+	<column name="facility_name" hidden="y"/>
+	<column name="risk_type" hidden="y">
+		<script>
+			value = com.misys.portal.common.localization.Localization.getDecode(language,"C032",value);
+		</script>
+	</column>
+	<column name="originalAmount" hidden="y"/>
+	<column name="discount_amount" hidden="y"/>
+	<column name="rollover_frequency" hidden="y"/>
+	<column name="remarks" hidden="y"/>
+	<column name="id" hidden="y"/>
+	<column name="facility_id" align="left" hidden="y"/>
+	<column name="borrower_id" align="left" hidden="y"/>
+	<column name="product_code" hidden="y"/>
+	<column name="deal_id" hidden="y"/>
+	<column name="net_proceeds" hidden="y"/>
+	<column name="fx_rate" hidden="y"/>
+	<column name="comment" hidden="y"/>
+	<candidate name="loanoutstanding">
+		<filter>
+			<criteria>
+				<column name="alias"/>
+				<operator type="equal"/>
+				<value type="parameter">
+					alias
+				</value>
+			</criteria>
+		</filter>
+	</candidate>
+</listdef>

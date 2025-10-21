@@ -1,0 +1,163 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<listdef ordered="y" default_order="updated_timestamp" default_order_type="d" page="50">
+
+	<column name="template_name" align="left" width="10%" loca_key="TEMPLATE_ID"/>
+	<column name="template_description" align="left" width="15%" loca_key="DESCRIPTION"/>
+	<column name="alert_type" align="left" width="10%" loca_key="typeOfAlert" columnFilterType="input-multiselect">
+		<script>
+		value = row.getColumnValue("alert_type");
+			if(!("".equals(""+value+"")))
+			{
+				value = com.misys.portal.common.localization.Localization.getGTPString(language,"typeOfAlert_"+value);
+			}
+		value;
+		</script>
+	</column>	
+	<column name="alert_company_type" align="left" width="10%" loca_key="alertTo" columnFilterType="input-multiselect">
+		<script>
+		value = row.getColumnValue("alert_company_type");
+			if(!("".equals(""+value+"")))
+			{
+				value = com.misys.portal.common.localization.Localization.getGTPString(language,"alertCompanyType_"+value);
+			}
+		value;
+		</script>
+	</column>
+	<column name="channels" align="left" width="10%"
+		loca_key="alertChannels">
+		<script>
+		value = row.getColumnValue("channels");
+			if(!("".equals(""+value+"")))
+			{
+				value = com.misys.portal.common.localization.Localization.getGTPStringFromCommaSepratedString(language, "N050", ""+value+"");
+			}
+		value;
+		</script>
+	</column>
+	<column name="product_code" align="left" width="10%"
+		loca_key="alert_product_code" columnFilterType="input-multiselect">
+		<script>
+		value = row.getColumnValue("product_code");
+			if(!("".equals(""+value+"")))
+			{
+				value = com.misys.portal.common.localization.Localization.getGTPStringFromCommaSepratedString(language, "N001", ""+value+"");
+			}
+		value;
+		</script>
+	</column>
+		
+	<column name="active_flag" align="left" width="10%" loca_key="active_flag" columnFilterType="input-multiselect">
+		<script>
+		if (value.equals("")) {
+			var activeFlag = row.getColumnValue("active_flag");
+			
+			if ("Y".equals(""+activeFlag+"")) {
+				value = com.misys.portal.common.localization.Localization.getDecode(language,"N034","Y");
+			} 
+			else if ("N".equals(""+activeFlag+"")) {
+				value = com.misys.portal.common.localization.Localization.getDecode(language,"N034","N");
+			} 
+			else {
+				value = com.misys.portal.common.localization.Localization.getDecode(language,"N034","Z");
+			}
+		}
+		else {
+			value = com.misys.portal.common.localization.Localization.getDecode(language,"N034",value);
+		}
+		value;
+		</script>
+	</column>
+	<column name="action" align="right" width="14%" loca_key="ACTIONS">
+		<url action="y">
+			<parameter name="SCREEN" value="BankSystemFeaturesScreen"/>
+			<parameter name="OPTION" value="ALERT_TEMPLATE_MAINTENANCE"/>
+			<parameter name="TEMPLATE_ID" column="template_name"/>
+			<parameter name="typeOfAlert" column="alert_type"/>
+			<parameter name="ACTION_FILTER" value="VED"/>
+		</url>
+	</column>
+	
+	<column name="template_alert_id" align="left" hidden="y" />
+	<column name="updated_timestamp" align="left" hidden="y" />
+	<column name="default_flag" align="left" hidden="y" />
+
+	<!-- parameters -->
+	<parameter
+		name="template_name"
+		loca_key="TEMPLATE_ID"
+		size="35"
+		max_length="35"
+		input="y"
+		styleClass="inputText-line-height"
+		config_maxLength=""
+		/>
+	<parameter
+		name="alert_type"
+		loca_key="typeOfAlert"
+		size="30"
+		max_length="30"
+		input="y"
+		default=""
+		multiple="y"
+		type="alert"/>
+	<parameter
+		name="alert_company_type"
+		loca_key="alertTo"
+		size="30"
+		max_length="30"
+		input="y"
+		default=""
+		multiple="y"
+		type="alert"
+		/>
+	<parameter
+		name="active_flag"
+		loca_key="active_flag"
+		size="30"
+		max_length="30"
+		input="y"
+		multiple="y"
+		type="alert"
+		/>
+
+	<!-- candidates -->	
+	<candidate name="alert_template"/>
+
+		<filter>
+			<criteria>
+				<column name="template_alert_id"/>
+				<operator type="isNotNull"/>
+			</criteria>
+			<criteria>
+				<column name="template_name"/>
+				<operator type="like"/>
+				<value type="parameter">
+					template_name
+				</value>
+			</criteria>
+			<criteria>
+				<column name="alert_type"/>
+				<operator type="in"/>
+				<value type="parameter">
+					alert_type
+				</value>
+			</criteria>
+			<criteria>
+				<column name="alert_company_type"/>
+				<operator type="in"/>
+				<value type="parameter">
+					alert_company_type
+				</value>
+			</criteria>
+			<criteria>
+				<column name="active_flag"/>
+				<operator type="in"/>
+				<value type="parameter">
+					active_flag
+				</value>
+			</criteria>
+		</filter>	
+</listdef>
+
+
+

@@ -1,0 +1,2331 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE chapter PUBLIC "-//OASIS//DTD DocBook XML V4.3//EN"
+"http://www.oasis-open.org/docbook/xml/4.3/docbookx.dtd">
+<chapter condition="TITLE=Trade Services: Letter of Indemnity;PERM=li_access;"
+         id="LI_UX" lang="en" role="TOPIC">
+  <?xxe-sn 5ghzeny9eq5 796n4wbk0jlk?>
+
+  <title><?xxe-sn 5ghzeny9eq5 796n4wbk0jll?><xi:include
+  href="../entities_en.xml" xpointer="ent_Issued_LOI"
+  xmlns:xi="http://www.w3.org/2001/XInclude"/></title>
+
+  <para><?xxe-sn 5q44jrkdqun sn7vbdvh9o8x?>This Issued Letter of Indemnity (or
+  simply Letter of Indemnity) module enables you, on behalf of your company
+  (the applicant), to initiate Letter of Indemnity (LOI or LI) requests,
+  submit them to your chosen Issuing Bank, and subsequently amend, follow up
+  and maintain them.</para>
+
+  <para><?xxe-sn 5q44jrkdqun sn7vbdvh9o8y?>The Letter of Indemnity is often
+  used in Energy &amp; Commodities (particularly Oil) trade transactions to
+  allow the consignee to take delivery of goods without presenting the Bill of
+  Lading (B/L) , which may have been delayed.</para>
+
+  <para><?xxe-sn 5q44jrkdqun sn7vbdvh9o8z?>In the Oil business, goods often
+  change hands during the course of the shipment in such a way that the B/L
+  has not yet been passed to the previous intermediary in the chain. To
+  retrieve the goods, the next consignee must therefore produce such a letter
+  to the current shipper (company undertaking the transport of the goods). The
+  format of the LOI should be mutually acceptable to both parties and should
+  include title of the cargo, indemnity against non-production of documents
+  such as the B/L, right to deliver bills, legal cost, governing law, and an
+  obligation to put the receiver of the indemnity to funds.</para>
+
+  <para><?xxe-sn 5q44jrkdqun sn7vbdvh9o90?>From a <productname id="ent_appli"
+  lang=""><?xxe-sn 5rp6srmz74d 796n4wbk0mlk?>Finastra Corporate
+  Channels</productname> point of view, the Letter of Indemnity is very
+  similar to the Shipping Guarantee. The main differences are that the latter
+  is more specifically used for global trade rather for Energy &amp;
+  Commodities and the Shipping Company usually submits the form to be
+  countersigned by the bank. In some cases, the LOI can also be issued by the
+  seller towards the buyer.</para>
+
+  <para><?xxe-sn 5q44jrkdqun sn7vbdvh9o91?>The chapter for each individual
+  module gives details and differences specific to the module.</para>
+
+  <section>
+    <?xxe-sn 5q44jrkdqun sn7vbdvh9o92?>
+
+    <title><?xxe-sn 5q44jrkdqun sn7vbdvh9o93?>Flow of a LOI</title>
+
+    <para><?xxe-sn 5q44jrkdqun sn7vbdvh9o94?>The life cycle of a Letter of
+    Indemnity generally starts with a request from a customer of the bank
+    asking for its issuance. There is no structured standardized
+    communications from client to bank, and bank to client on a LOI, but such
+    communications may happen and are supported in <xi:include
+    href="../entities_en.xml" xpointer="ent_appli"
+    xmlns:xi="http://www.w3.org/2001/XInclude"/>, by the Correspondence
+    feature of feature at the client and the Bank Reporting feature at the
+    bank.</para>
+
+    <para><?xxe-sn 5q44jrkdqun sn7vbdvh9o95?>The LOI generally ends with the
+    submission to the bank of some details or documents implying the
+    cancellation of the Letter of Indemnity (for example, the presentation of
+    the Bill of Lading). This cancellation may happen automatically once
+    required documents are presented under the Letter of Credit (LC) for which
+    the bank acts as the Issuing Bank.</para>
+
+    <para><?xxe-sn 5rrmdpjfoi5 796n4wbk0iyp?><xi:include
+    href="../entities_en.xml" xpointer="ent_appli"
+    xmlns:xi="http://www.w3.org/2001/XInclude"/> implements the applicant side
+    of the customer – bank relationship. The Issued Letter of Indemnity module
+    offers the functions required for the submission of a new LOI request
+    (compatible with both cases highlighted above: LOI for the shipper or LOI
+    for the buyer) and the capability for both the applicant and the bank to
+    further engage in free format communications about the request.</para>
+
+    <note>
+      <?xxe-sn 5rrmdpjfoi5 796n4wbk0iyq?>
+
+      <para><?xxe-sn 5rrmdpjfoi5 796n4wbk0iyr?><itemizedlist>
+          <?xxe-sn 5rrmdpjfoi5 796n4wbk0iys?>
+
+          <listitem>
+            <?xxe-sn 5rrmdpjfoi5 796n4wbk0iyt?>
+
+            <para><?xxe-sn 5rrmdpjfoi5 796n4wbk0iyu?>The guide uses the terms
+            like "<emphasis role="bold"><?xxe-sn 5rrmdpjfoi5 796n4wbk0iyv?>LI</emphasis>",
+            "<emphasis role="bold"><?xxe-sn 5rrmdpjfoi5 796n4wbk0iyw?>Letter
+            Of Indemnity</emphasis>", "<emphasis role="bold"><?xxe-sn 5rrmdpjfoi5 796n4wbk0iyx?>Issued
+            Letter of Indemnity</emphasis>" and "<emphasis
+            role="bold"><?xxe-sn 5rrmdpjfoi5 796n4wbk0iyy?>LOI</emphasis>"
+            interchangeably.</para>
+          </listitem>
+
+          <listitem>
+            <?xxe-sn 5rrmdpjfoi5 796n4wbk0iyz?>
+
+            <para role=""><?xxe-sn 5rrmdpjfoi5 796n4wbk0iz0?>The terms
+            "<emphasis role="bold"><?xxe-sn 5rrmdpjfoi5 796n4wbk0iz1?>record</emphasis>"
+            and "<emphasis role="bold"><?xxe-sn 5rrmdpjfoi5 796n4wbk0iz2?>transaction</emphasis>"
+            both refer to entries in the system relating to the function being
+            discussed.</para>
+          </listitem>
+        </itemizedlist></para>
+    </note>
+  </section>
+
+  <section condition="TITLE= Letter of Indemnity Landing Page;PERM=li_access;ACCESS=LI_LP_UX"
+           role="TOPIC">
+    <?xxe-sn 5q44jrkdqun sn7vbdvh9o9k?>
+
+    <title><?xxe-sn 5q44jrkdqun sn7vbdvh9o9l?><xi:include
+    href="../entities_en.xml" xpointer="ent_Issued_LOI"
+    xmlns:xi="http://www.w3.org/2001/XInclude"/> Landing Page</title>
+
+    <para><?xxe-sn 5q44jrkdqun sn7vbdvh9o9m?>The <xi:include
+    href="../entities_en.xml" xpointer="ent_Issued_LOI"
+    xmlns:xi="http://www.w3.org/2001/XInclude"/> Landing page displays a list
+    of LIs based on the transaction status. The Landing page view is
+    customizable based on your requirement.</para>
+
+    <para><?xxe-sn 5q44jrkdqun sn7vbdvh9o9p?>The following image illustrates
+    the <xi:include href="../entities_en.xml" xpointer="ent_Issued_LOI"
+    xmlns:xi="http://www.w3.org/2001/XInclude"/> landing page:</para>
+
+    <para><?xxe-sn 5q44jrkdqun sn7vbdvh9o9q?><inlinemediaobject>
+        <?xxe-sn 5q44jrkdqun sn7vbdvh9o9r?>
+
+        <imageobject>
+          <?xxe-sn 5q44jrkdqun sn7vbdvh9o9s?>
+
+          <imagedata fileref="images/ili_landing_page_en.png" width="165mm"><?xxe-sn 5q44jrkdqun sn7vbdvh9o9t?></imagedata>
+        </imageobject>
+      </inlinemediaobject></para>
+
+    <note role="TEXT">
+      <?xxe-sn 5rtb67qvkr1 796n4wbk0kiv?>
+
+      <para><?xxe-sn 5rtb67qvkr1 796n4wbk0kiw?>For information on common
+      features like the Advanced Filter, Download and more options available
+      on any product landing page, refer <emphasis role="bold"><?xxe-sn 5rtb67qvkr1 796n4wbk0kix?>Common
+      Functionalities across Trade Products</emphasis> chapter.</para>
+    </note>
+
+    <section condition="TITLE=Listing Page;PERM=lc_access;"
+             id="tabs_listingscreen" role="TEXT">
+      <?xxe-sn 5rrmdpjfoi5 796n4wbk0izf?>
+
+      <title><?xxe-sn 5rrmdpjfoi5 796n4wbk0izg?>Listing page tabs</title>
+
+      <para role="TEXT"><?xxe-sn 5rrmdpjfoi5 796n4wbk0izh?>The LI dashboard
+      segregates transactions based on their current status like draft,
+      awaiting authorization, awaiting response from client or bank rejected
+      or purged from bank. The following ribbon items enable you to perform
+      various actions on individual LCs or in bulk, based on the tab you are
+      on. Individual tabs and related functionality are described in the image
+      below:</para>
+
+      <para><?xxe-sn 5rrmdpjfoi5 796n4wbk0izi?><inlinemediaobject>
+          <?xxe-sn 5rrmdpjfoi5 796n4wbk0izj?>
+
+          <imageobject>
+            <?xxe-sn 5rrmdpjfoi5 796n4wbk0izk?>
+
+            <imagedata fileref="images/li_status_tabs_en.png" width="165mm"><?xxe-sn 5rrmdpjfoi5 796n4wbk0izl?></imagedata>
+          </imageobject>
+        </inlinemediaobject></para>
+    </section>
+
+    <section condition="" id="actions_info" role="TEXT">
+      <?xxe-sn 5rrmdpjfoi5 796n4wbk0izp?>
+
+      <title><?xxe-sn 5rrmdpjfoi5 796n4wbk0izq?>Information on Actions</title>
+
+      <para><?xxe-sn 5rrmdpjfoi5 796n4wbk0izr?>This section describes all the
+      actions that you can perform on <application id="ent_Issued_LOI"
+      lang=""><?xxe-sn 5rrmdpjfoi5 796n4wbk0izs?>Letter of
+      Indemnity</application> transactions. The actions are available in
+      relevant tabs based on the ribbon item you are on.</para>
+
+      <xi:include href="FCC_modern_trade_client_en.import_lc.xml"
+                  xpointer="actions_info_lc"
+                  xmlns:xi="http://www.w3.org/2001/XInclude"/>
+
+      <section>
+        <?xxe-sn 5rrmdpjfoi5 796n4wbk0j06?>
+
+        <title><?xxe-sn 5rrmdpjfoi5 796n4wbk0j07?>Edit</title>
+
+        <para><?xxe-sn 5rrmdpjfoi5 796n4wbk0j08?>You can edit a transaction
+        using <inlinemediaobject>
+            <?xxe-sn 5rrmdpjfoi5 796n4wbk0j09?>
+
+            <imageobject>
+              <?xxe-sn 5rrmdpjfoi5 796n4wbk0j0a?>
+
+              <imagedata fileref="images/edit_icon.png" width="7mm"><?xxe-sn 5rrmdpjfoi5 796n4wbk0j0b?></imagedata>
+            </imageobject>
+          </inlinemediaobject> icon.</para>
+
+        <para><?xxe-sn 5rrmdpjfoi5 796n4wbk0j0c?>This option is available for
+        all transactions that have been saved but not yet submitted. This
+        means that all transactions listed under the <guilabel
+        role="bold"><?xxe-sn 5rrmdpjfoi5 796n4wbk0j0d?>Draft</guilabel> tab
+        are available for editing.</para>
+      </section>
+
+      <section>
+        <?xxe-sn 5rrmdpjfoi5 796n4wbk0j0e?>
+
+        <title><?xxe-sn 5rrmdpjfoi5 796n4wbk0j0f?>View</title>
+
+        <para><?xxe-sn 5rrmdpjfoi5 796n4wbk0j0g?>You can view a transaction
+        using <inlinemediaobject>
+            <?xxe-sn 5rrmdpjfoi5 796n4wbk0j0h?>
+
+            <imageobject>
+              <?xxe-sn 5rrmdpjfoi5 796n4wbk0j0i?>
+
+              <imagedata fileref="images/view_icon.png" width="7mm"><?xxe-sn 5rrmdpjfoi5 796n4wbk0j0j?></imagedata>
+            </imageobject>
+          </inlinemediaobject> icon.</para>
+
+        <para><?xxe-sn 5rrmdpjfoi5 796n4wbk0j0k?>This option is available for
+        all transactions under various tabs, except for those that are
+        awaiting client action, requested by the bank. This means that
+        transactions under all tabs have a view option, except for those that
+        are under <guilabel role="bold"><?xxe-sn 5rrmdpjfoi5 796n4wbk0j0l?>Actions</guilabel>
+        tab.</para>
+      </section>
+
+      <section condition="TITLE=Transaction Details;PERM=lc_access;ACCESS=LC_LCSTD_DETAIL_UX"
+               id="transac_details" role="TEXT">
+        <?xxe-sn 5rrmdpjfoi5 796n4wbk0j0m?>
+
+        <title><?xxe-sn 5rrmdpjfoi5 796n4wbk0j0n?>Details</title>
+
+        <para><?xxe-sn 5rrmdpjfoi5 796n4wbk0j0o?>You can view the details of a
+        transaction using <inlinemediaobject>
+            <?xxe-sn 5rrmdpjfoi5 796n4wbk0j0p?>
+
+            <imageobject>
+              <?xxe-sn 5rrmdpjfoi5 796n4wbk0j0q?>
+
+              <imagedata fileref="images/details_icon.png" width="7mm"><?xxe-sn 5rrmdpjfoi5 796n4wbk0j0r?></imagedata>
+            </imageobject>
+          </inlinemediaobject> icon. This displays complete transaction
+        details, all the events of transaction, attachments and charges
+        associated with the transaction. To view the transaction life cycle
+        with the latest status of events/sub events (like Initiation etc.),
+        click on <inlinemediaobject>
+            <?xxe-sn 5rrmdpjfoi5 796n4wbk0j0s?>
+
+            <imageobject>
+              <?xxe-sn 5rrmdpjfoi5 796n4wbk0j0t?>
+
+              <imagedata fileref="images/metroline_icon.png" width="8mm"><?xxe-sn 5rrmdpjfoi5 796n4wbk0j0u?></imagedata>
+            </imageobject>
+          </inlinemediaobject> icon beside the Channel Reference number to
+        open the metro line feature. For more information refer <ulink
+        url="FCC_modern_tradeservices_en.xml"><?xxe-sn 5rrmdpjfoi5 796n4wbk0j0v?><xref
+        linkend="metroline"><?xxe-sn 5rrmdpjfoi5 796n4wbk0j0w?></xref></ulink>.</para>
+
+        <para><?xxe-sn 5rrmdpjfoi5 796n4wbk0j0x?>You can also navigate to
+        relevant pages from this form, each icon is described
+        below:<itemizedlist>
+            <?xxe-sn 5rrmdpjfoi5 796n4wbk0j0y?>
+
+            <listitem id="ilc_land">
+              <?xxe-sn 5rrmdpjfoi5 796n4wbk0j0z?>
+
+              <para><?xxe-sn 5rrmdpjfoi5 796n4wbk0j10?>Click on <emphasis
+              role="bold"><?xxe-sn 5rrmdpjfoi5 796n4wbk0j11?>Letter of
+              Indemnity</emphasis> button at the top of <emphasis
+              role="bold"><?xxe-sn 5rrmdpjfoi5 796n4wbk0j12?>Details</emphasis>
+              page to navigate back to Landing page.</para>
+            </listitem>
+
+            <listitem>
+              <?xxe-sn 5rrmdpjfoi5 796n4wbk0j13?>
+
+              <para><?xxe-sn 5rrmdpjfoi5 796n4wbk0j14?>Click on <emphasis
+              role="bold"><?xxe-sn 5rrmdpjfoi5 796n4wbk0j15?>Amendment</emphasis>
+              button at the top of <emphasis role="bold"><?xxe-sn 5rrmdpjfoi5 796n4wbk0j16?>Details</emphasis>
+              page to amend the transaction. This option is available for
+              transactions that are eligible for amendment.</para>
+            </listitem>
+
+            <listitem>
+              <?xxe-sn 5rrmdpjfoi5 796n4wbk0j17?>
+
+              <para><?xxe-sn 5rrmdpjfoi5 796n4wbk0j18?>Click on <emphasis
+              role="bold"><?xxe-sn 5rrmdpjfoi5 796n4wbk0j19?>Journey</emphasis>
+              button at the top of <emphasis role="bold"><?xxe-sn 5rrmdpjfoi5 796n4wbk0j1a?>Details</emphasis>
+              page to view the history of events that the transaction has gone
+              through.</para>
+            </listitem>
+          </itemizedlist></para>
+
+        <para><?xxe-sn 5rrmdpjfoi5 796n4wbk0j1b?>Overall details of
+        transaction is spread over three tabs 'Transaction Details', 'Events'
+        and 'Additional Information'. Individual tabs are described below:
+        <itemizedlist>
+            <?xxe-sn 5rrmdpjfoi5 796n4wbk0j1c?>
+
+            <listitem>
+              <?xxe-sn 5rrmdpjfoi5 796n4wbk0j1d?>
+
+              <para><?xxe-sn 5rrmdpjfoi5 796n4wbk0j1e?><emphasis
+              role="bold"><?xxe-sn 5rrmdpjfoi5 796n4wbk0j1f?>Transaction
+              Details</emphasis>: Displays the details of the transaction that
+              is opened from the listing page. The tab lists the fields based
+              on the action you click against the transaction.</para>
+            </listitem>
+
+            <listitem>
+              <?xxe-sn 5rrmdpjfoi5 796n4wbk0j1g?>
+
+              <para><?xxe-sn 5rrmdpjfoi5 796n4wbk0j1h?><emphasis
+              role="bold"><?xxe-sn 5rrmdpjfoi5 796n4wbk0j1i?>Events</emphasis>:
+              Displays the history of events that transaction has gone
+              through. The transactions are either acknowledged by the bank or
+              a reporting event is initiated by bank that requires an action
+              from corporate user. You can search an event executed on
+              transaction, apply filter and sort the events to suit your need.
+              Events tab is further divided into three tabs:<itemizedlist>
+                  <?xxe-sn 5rrmdpjfoi5 796n4wbk0j1j?>
+
+                  <listitem>
+                    <?xxe-sn 5rrmdpjfoi5 796n4wbk0j1k?>
+
+                    <para><?xxe-sn 5rrmdpjfoi5 796n4wbk0j1l?><emphasis
+                    role="bold"><?xxe-sn 5rrmdpjfoi5 796n4wbk0j1m?>Completed</emphasis>:
+                    Displays the details of transaction that is approved by
+                    the bank. The tab opens details in read-only mode.</para>
+                  </listitem>
+
+                  <listitem>
+                    <?xxe-sn 5rrmdpjfoi5 796n4wbk0j1n?>
+
+                    <para><?xxe-sn 5rrmdpjfoi5 796n4wbk0j1o?><emphasis
+                    role="bold"><?xxe-sn 5rrmdpjfoi5 796n4wbk0j1p?>Pending</emphasis>:
+                    Displays transaction that is pending approval from another
+                    corporate user (to meet the authorization matrix
+                    criterion) or approval from bank.</para>
+                  </listitem>
+
+                  <listitem>
+                    <?xxe-sn 5rrmdpjfoi5 796n4wbk0j1q?>
+
+                    <para><?xxe-sn 5rrmdpjfoi5 796n4wbk0j1r?><emphasis
+                    role="bold"><?xxe-sn 5rrmdpjfoi5 796n4wbk0j1s?>Draft</emphasis>:
+                    Lists only the saved transactions and not the submitted
+                    ones.</para>
+                  </listitem>
+                </itemizedlist><note>
+                  <?xxe-sn 5rrmdpjfoi5 796n4wbk0j1t?>
+
+                  <itemizedlist>
+                    <?xxe-sn 5rrmdpjfoi5 796n4wbk0j1u?>
+
+                    <listitem>
+                      <?xxe-sn 5rrmdpjfoi5 796n4wbk0j1v?>
+
+                      <para><?xxe-sn 5rrmdpjfoi5 796n4wbk0j1w?>These tabs are
+                      displayed based on user persona and permissions
+                      assigned, as in, maker user will see all three tabs
+                      while checker user will see Completed and Pending tabs
+                      only.</para>
+                    </listitem>
+
+                    <listitem>
+                      <?xxe-sn 5rrmdpjfoi5 796n4wbk0j1x?>
+
+                      <para><?xxe-sn 5rrmdpjfoi5 796n4wbk0j1y?>If you are
+                      login as maker user, you have the access to edit a draft
+                      transaction, while if you login as checker user, you
+                      have permissions to either return or approve the
+                      transaction.</para>
+                    </listitem>
+                  </itemizedlist>
+                </note></para>
+
+              <para><?xxe-sn 5rrmdpjfoi5 796n4wbk0j1z?><inlinemediaobject>
+                  <?xxe-sn 5rrmdpjfoi5 796n4wbk0j20?>
+
+                  <imageobject>
+                    <?xxe-sn 5rrmdpjfoi5 796n4wbk0j21?>
+
+                    <imagedata fileref="images/transaction_details_en.png"
+                               width="80mm"><?xxe-sn 5rrmdpjfoi5 796n4wbk0j22?></imagedata>
+                  </imageobject>
+                </inlinemediaobject><note>
+                  <?xxe-sn 5rrmdpjfoi5 796n4wbk0j23?>
+
+                  <para><?xxe-sn 5rrmdpjfoi5 796n4wbk0j24?>In case an action
+                  is pending on the corporate user, a <emphasis
+                  role="bold"><?xxe-sn 5rrmdpjfoi5 796n4wbk0j25?>Respond</emphasis>
+                  button is present against the stated event, that navigates
+                  user to screen to perform the respective action.</para>
+                </note></para>
+
+              <para><?xxe-sn 5rrmdpjfoi5 796n4wbk0j26?>If you are viewing the
+              transaction details of an amended transaction, you can use the
+              <emphasis role="bold"><?xxe-sn 5rrmdpjfoi5 796n4wbk0j27?>Comparison</emphasis>
+              button to see a comparative view of amended transaction (N) and
+              transaction on which amendment was made (N-1).</para>
+            </listitem>
+
+            <listitem>
+              <?xxe-sn 5rrmdpjfoi5 796n4wbk0j28?>
+
+              <para><?xxe-sn 5rrmdpjfoi5 796n4wbk0j29?><emphasis
+              role="bold"><?xxe-sn 5rrmdpjfoi5 796n4wbk0j2a?>Additional
+              Information</emphasis>: Lists the 'Attachments' added as part of
+              this transaction and also displays 'Documents' and 'Fees and
+              Charges' details.</para>
+            </listitem>
+          </itemizedlist></para>
+      </section>
+
+      <section>
+        <?xxe-sn 5rrmdpjfoi5 796n4wbk0j2b?>
+
+        <title><?xxe-sn 5rrmdpjfoi5 796n4wbk0j2c?>Customer Instructions/
+        Consent Response</title>
+
+        <para><?xxe-sn 5rrmdpjfoi5 796n4wbk0j2d?>Click on this icon
+        <inlinemediaobject>
+            <?xxe-sn 5rrmdpjfoi5 796n4wbk0j2e?>
+
+            <imageobject>
+              <?xxe-sn 5rrmdpjfoi5 796n4wbk0j2f?>
+
+              <imagedata fileref="images/cust_action_icon.png" width="7mm"><?xxe-sn 5rrmdpjfoi5 796n4wbk0j2g?></imagedata>
+            </imageobject>
+          </inlinemediaobject> to input 'Consent Response', 'Customer
+        Instructions' and attach supporting documents if any, to submit the
+        Customer Instructions to bank.</para>
+
+        <para><?xxe-sn 5rrmdpjfoi5 796n4wbk0j2h?>Transactions with <guilabel
+        role="bold"><?xxe-sn 5rrmdpjfoi5 796n4wbk0j2i?>Customer Instructions/
+        Consent Response</guilabel> option are available under <guilabel
+        role="bold"><?xxe-sn 5rrmdpjfoi5 796n4wbk0j2j?>Actions</guilabel>
+        tab.</para>
+      </section>
+
+      <section>
+        <?xxe-sn 5rrmdpjfoi5 796n4wbk0j2u?>
+
+        <title><?xxe-sn 5rrmdpjfoi5 796n4wbk0j2v?>Amendment Response</title>
+
+        <para><?xxe-sn 5rrmdpjfoi5 796n4wbk0j2w?>Click on this icon
+        <inlinemediaobject>
+            <?xxe-sn 5rrmdpjfoi5 796n4wbk0j2x?>
+
+            <imageobject>
+              <?xxe-sn 5rrmdpjfoi5 796n4wbk0j2y?>
+
+              <imagedata fileref="images/cust_action_icon.png" width="7mm"><?xxe-sn 5rrmdpjfoi5 796n4wbk0j2z?></imagedata>
+            </imageobject>
+          </inlinemediaobject> to input 'Customer Instructions' and attach
+        supporting documents if any, to submit the Amendment Response. Once
+        submitted, the transaction is moved to <guilabel role="bold"><?xxe-sn 5rrmdpjfoi5 796n4wbk0j30?>Live</guilabel>
+        tab and a message to the bank is also delivered with your
+        response.</para>
+
+        <para><?xxe-sn 5rrmdpjfoi5 796n4wbk0j31?>Transactions with <guilabel
+        role="bold"><?xxe-sn 5rrmdpjfoi5 796n4wbk0j32?>Amendment
+        Response</guilabel> option are available under <guilabel
+        role="bold"><?xxe-sn 5rrmdpjfoi5 796n4wbk0j33?>Actions</guilabel>
+        tab.</para>
+      </section>
+
+      <section>
+        <?xxe-sn 5rrmdpjfoi5 796n4wbk0j34?>
+
+        <title><?xxe-sn 5rrmdpjfoi5 796n4wbk0j35?>Cancel Response</title>
+
+        <para><?xxe-sn 5rrmdpjfoi5 796n4wbk0j36?>Click on this icon
+        <inlinemediaobject>
+            <?xxe-sn 5rrmdpjfoi5 796n4wbk0j37?>
+
+            <imageobject>
+              <?xxe-sn 5rrmdpjfoi5 796n4wbk0j38?>
+
+              <imagedata fileref="images/cust_action_icon.png" width="7mm"><?xxe-sn 5rrmdpjfoi5 796n4wbk0j39?></imagedata>
+            </imageobject>
+          </inlinemediaobject> to provide your consent response, add 'Customer
+        Instructions' and attach supporting documents if any. Once submitted,
+        the transaction is moved to <guilabel role="bold"><?xxe-sn 5rrmdpjfoi5 796n4wbk0j3a?>Live</guilabel>
+        tab.</para>
+
+        <para><?xxe-sn 5rrmdpjfoi5 796n4wbk0j3b?>Transactions with <guilabel
+        role="bold"><?xxe-sn 5rrmdpjfoi5 796n4wbk0j3c?>Cancel
+        Response</guilabel> option are available under <guilabel
+        role="bold"><?xxe-sn 5rrmdpjfoi5 796n4wbk0j3d?>Actions</guilabel> tab
+        and a message to the bank is also delivered with your response.</para>
+      </section>
+
+      <section>
+        <?xxe-sn 5rrmdpjfoi5 796n4wbk0j3e?>
+
+        <title><?xxe-sn 5rrmdpjfoi5 796n4wbk0j3f?>Awaiting Disposal
+        Instructions</title>
+
+        <para><?xxe-sn 5rrmdpjfoi5 796n4wbk0j3g?>Click on this icon
+        <inlinemediaobject>
+            <?xxe-sn 5rrmdpjfoi5 796n4wbk0j3h?>
+
+            <imageobject>
+              <?xxe-sn 5rrmdpjfoi5 796n4wbk0j3i?>
+
+              <imagedata fileref="images/disposal_instructions_icon.png"
+                         width="7mm"><?xxe-sn 5rrmdpjfoi5 796n4wbk0j3j?></imagedata>
+            </imageobject>
+          </inlinemediaobject> to provide your Disposal Instructions, add
+        'Customer Instructions' and attach supporting documents if any. Once
+        submitted, the transaction is moved to <guilabel role="bold"><?xxe-sn 5rrmdpjfoi5 796n4wbk0j3k?>Live</guilabel>
+        tab.</para>
+
+        <para><?xxe-sn 5rrmdpjfoi5 796n4wbk0j3l?>Transactions with <guilabel
+        role="bold"><?xxe-sn 5rrmdpjfoi5 796n4wbk0j3m?>Disposal
+        Instructions</guilabel> option are available under <guilabel
+        role="bold"><?xxe-sn 5rrmdpjfoi5 796n4wbk0j3n?>Actions</guilabel> tab
+        and a message to the bank is also delivered with your response.</para>
+      </section>
+
+      <section>
+        <?xxe-sn 5rrmdpjfoi5 796n4wbk0j3o?>
+
+        <title><?xxe-sn 5rrmdpjfoi5 796n4wbk0j3p?>Authorize</title>
+
+        <para><?xxe-sn 5rrmdpjfoi5 796n4wbk0j3q?>Click on this icon
+        <inlinemediaobject>
+            <?xxe-sn 5rrmdpjfoi5 796n4wbk0j3r?>
+
+            <imageobject>
+              <?xxe-sn 5rrmdpjfoi5 796n4wbk0j3s?>
+
+              <imagedata fileref="images/authorise_icon.png" width="7mm"><?xxe-sn 5rrmdpjfoi5 796n4wbk0j3t?></imagedata>
+            </imageobject>
+          </inlinemediaobject> to authorise a transaction. You can approve,
+        return or delete single or multiple transactions. The transactions
+        listed on this tab are the ones that have been submitted by the maker
+        user. Approved transactions are moved to <guilabel
+        role="bold"><?xxe-sn 5rrmdpjfoi5 796n4wbk0j3u?>Pending at
+        Bank</guilabel> tab. Returned transactions are moved to <guilabel
+        role="bold"><?xxe-sn 5rrmdpjfoi5 796n4wbk0j3v?>Draft</guilabel> tab.
+        Transactions deleted from <guilabel role="bold"><?xxe-sn 5rrmdpjfoi5 796n4wbk0j3w?>Pending
+        Approval</guilabel> tab are hard deleted from the system. For more
+        information refer, <ulink
+        url="FCC_modern_trade_client_en.import_lc.xml"><?xxe-sn 5rrmdpjfoi5 796n4wbk0j3x?><xref
+        linkend="soft_hard"><?xxe-sn 5rrmdpjfoi5 796n4wbk0j3y?></xref></ulink>.
+        <note>
+            <?xxe-sn 5rrmdpjfoi5 796n4wbk0j3z?>
+
+            <itemizedlist>
+              <?xxe-sn 5rrmdpjfoi5 796n4wbk0j40?>
+
+              <listitem>
+                <?xxe-sn 5rrmdpjfoi5 796n4wbk0j41?>
+
+                <para><?xxe-sn 5rrmdpjfoi5 796n4wbk0j42?>Option to <emphasis
+                role="bold"><?xxe-sn 5rrmdpjfoi5 796n4wbk0j43?>Approve</emphasis>
+                or <emphasis role="bold"><?xxe-sn 5rrmdpjfoi5 796n4wbk0j44?>Return</emphasis>
+                a transaction is available only to a checker user only.</para>
+              </listitem>
+
+              <listitem>
+                <?xxe-sn 5rrmdpjfoi5 796n4wbk0j45?>
+
+                <para><?xxe-sn 5rrmdpjfoi5 796n4wbk0j46?>It is mandatory to
+                provide the comments to return the transaction.</para>
+              </listitem>
+            </itemizedlist>
+          </note></para>
+      </section>
+
+      <section>
+        <?xxe-sn 5rrmdpjfoi5 796n4wbk0j47?>
+
+        <title><?xxe-sn 5rrmdpjfoi5 796n4wbk0j48?>Amend</title>
+
+        <para><?xxe-sn 5rrmdpjfoi5 796n4wbk0j49?>Click on this icon
+        <inlinemediaobject>
+            <?xxe-sn 5rrmdpjfoi5 796n4wbk0j4a?>
+
+            <imageobject>
+              <?xxe-sn 5rrmdpjfoi5 796n4wbk0j4b?>
+
+              <imagedata fileref="images/amend_icon.png" width="7mm"><?xxe-sn 5rrmdpjfoi5 796n4wbk0j4c?></imagedata>
+            </imageobject>
+          </inlinemediaobject> to amend a transaction.</para>
+
+        <para><?xxe-sn 5rrmdpjfoi5 796n4wbk0j4d?>If maker-checker
+        functionality is enabled, an amended transaction submitted by maker is
+        sent for checker approval. This means that the transaction will be
+        listed in <guilabel role="bold"><?xxe-sn 5rrmdpjfoi5 796n4wbk0j4e?>Pending
+        Approval</guilabel> tab until the checker takes necessary action. Once
+        the checker approves the transaction, it is submitted to the bank.
+        Upon bank's approval the amended values/ items will take effect and
+        can be seen in transactions listed under <guilabel
+        role="bold"><?xxe-sn 5rrmdpjfoi5 796n4wbk0j4f?>Live</guilabel>
+        tab.</para>
+
+        <para><?xxe-sn 5rrmdpjfoi5 796n4wbk0j4g?>You can initiate multiple
+        parallel amends on a single transaction. Each amend is considered a
+        separate action which must be approved by the checker user and then by
+        the bank before it gets reflected in the master copy.</para>
+
+        <para><?xxe-sn 5rrmdpjfoi5 796n4wbk0j4h?>Transactions with an option
+        to <guilabel role="bold"><?xxe-sn 5rrmdpjfoi5 796n4wbk0j4i?>Amend</guilabel>
+        are available under <guilabel role="bold"><?xxe-sn 5rrmdpjfoi5 796n4wbk0j4j?>Live</guilabel>
+        tab.</para>
+      </section>
+
+      <section>
+        <?xxe-sn 5rrmdpjfoi5 796n4wbk0j4k?>
+
+        <title><?xxe-sn 5rrmdpjfoi5 796n4wbk0j4l?>Request for
+        Settlement</title>
+
+        <para><?xxe-sn 5rrmdpjfoi5 796n4wbk0j4m?>Click on this icon
+        <inlinemediaobject>
+            <?xxe-sn 5rrmdpjfoi5 796n4wbk0j4n?>
+
+            <imageobject>
+              <?xxe-sn 5rrmdpjfoi5 796n4wbk0j4o?>
+
+              <imagedata fileref="images/request_for_settlement_icon.png"
+                         width="8mm"><?xxe-sn 5rrmdpjfoi5 796n4wbk0j4p?></imagedata>
+            </imageobject>
+          </inlinemediaobject> to initiate a request for settlement for the
+        selected transaction. This feature is typically used when client
+        intends to settle in partial or full.</para>
+
+        <para><?xxe-sn 5rrmdpjfoi5 796n4wbk0j4q?>If maker-checker
+        functionality is enabled, then transaction submitted by maker is sent
+        for checker approval. This means that the transaction will be listed
+        in <guilabel role="bold"><?xxe-sn 5rrmdpjfoi5 796n4wbk0j4r?>Pending
+        Approval</guilabel> tab until the checker takes necessary action. Once
+        the checker approves the transaction, it is submitted to the bank.
+        Upon bank's approval the Letter of Credit is settled with appropriate
+        status.</para>
+
+        <para><?xxe-sn 5rrmdpjfoi5 796n4wbk0j4s?>Transaction available for
+        <guilabel role="bold"><?xxe-sn 5rrmdpjfoi5 796n4wbk0j4t?>Request for
+        Settlement</guilabel> are listed under <guilabel role="bold"><?xxe-sn 5rrmdpjfoi5 796n4wbk0j4u?>Live</guilabel>
+        tab.</para>
+      </section>
+
+      <section>
+        <?xxe-sn 5rrmdpjfoi5 796n4wbk0j4v?>
+
+        <title><?xxe-sn 5rrmdpjfoi5 796n4wbk0j4w?>Correspondence</title>
+
+        <para><?xxe-sn 5rrmdpjfoi5 796n4wbk0j4x?>Click on this icon
+        <inlinemediaobject>
+            <?xxe-sn 5rrmdpjfoi5 796n4wbk0j4y?>
+
+            <imageobject>
+              <?xxe-sn 5rrmdpjfoi5 796n4wbk0j4z?>
+
+              <imagedata fileref="images/correspondence_icon.png" width="7mm"><?xxe-sn 5rrmdpjfoi5 796n4wbk0j50?></imagedata>
+            </imageobject>
+          </inlinemediaobject> to initiate a correspondence on the
+        transaction. This feature is typically used in following two
+        scenarios: <itemizedlist>
+            <?xxe-sn 5rrmdpjfoi5 796n4wbk0j51?>
+
+            <listitem>
+              <?xxe-sn 5rrmdpjfoi5 796n4wbk0j52?>
+
+              <para><?xxe-sn 5rrmdpjfoi5 796n4wbk0j53?><guilabel
+              role="bold"><?xxe-sn 5rrmdpjfoi5 796n4wbk0j54?>Ask
+              queries</guilabel>: You may have queries on terms, conditions or
+              transaction status.</para>
+            </listitem>
+
+            <listitem>
+              <?xxe-sn 5rrmdpjfoi5 796n4wbk0j55?>
+
+              <para><?xxe-sn 5rrmdpjfoi5 796n4wbk0j56?><guilabel
+              role="bold"><?xxe-sn 5rrmdpjfoi5 796n4wbk0j57?>Provide
+              Information</guilabel>: You may provide information about
+              changes in transaction terms, conditions or aspects of
+              transaction.</para>
+            </listitem>
+          </itemizedlist></para>
+
+        <para><?xxe-sn 5rrmdpjfoi5 796n4wbk0j58?>Transaction available for
+        <guilabel role="bold"><?xxe-sn 5rrmdpjfoi5 796n4wbk0j59?>Correspondence</guilabel>
+        are listed under <guilabel role="bold"><?xxe-sn 5rrmdpjfoi5 796n4wbk0j5a?>Live</guilabel>
+        tab.</para>
+      </section>
+
+      <section>
+        <?xxe-sn 5rrmdpjfoi5 796n4wbk0j5b?>
+
+        <title><?xxe-sn 5rrmdpjfoi5 796n4wbk0j5c?>Set Entity</title>
+
+        <para><?xxe-sn 5rrmdpjfoi5 796n4wbk0j5d?>Click on this icon
+        <inlinemediaobject>
+            <?xxe-sn 5rrmdpjfoi5 796n4wbk0j5e?>
+
+            <imageobject>
+              <?xxe-sn 5rrmdpjfoi5 796n4wbk0j5f?>
+
+              <imagedata fileref="images/set_entity_icon.png" width="7mm"><?xxe-sn 5rrmdpjfoi5 796n4wbk0j5g?></imagedata>
+            </imageobject>
+          </inlinemediaobject> to update/assign the entity of transaction.
+        This provision is available under Live Tab. This option is available
+        only when you have required permission.</para>
+
+        <para><?xxe-sn 5rrmdpjfoi5 796n4wbk0j5h?>Transaction in which entity
+        can be set are listed under <guilabel role="bold"><?xxe-sn 5rrmdpjfoi5 796n4wbk0j5i?>Live</guilabel>
+        tab.</para>
+      </section>
+
+      <section>
+        <?xxe-sn 5rrmdpjfoi5 796n4wbk0j5j?>
+
+        <title><?xxe-sn 5rrmdpjfoi5 796n4wbk0j5k?>Set Reference</title>
+
+        <para><?xxe-sn 5rrmdpjfoi5 796n4wbk0j5l?>Click on this icon
+        <inlinemediaobject>
+            <?xxe-sn 5rrmdpjfoi5 796n4wbk0j5m?>
+
+            <imageobject>
+              <?xxe-sn 5rrmdpjfoi5 796n4wbk0j5n?>
+
+              <imagedata fileref="images/set_entity_icon.png" width="7mm"><?xxe-sn 5rrmdpjfoi5 796n4wbk0j5o?></imagedata>
+            </imageobject>
+          </inlinemediaobject> to assign the reference to the transaction for
+        which no customer reference is assigned, this option is available only
+        when you have required permission.</para>
+
+        <para><?xxe-sn 5rrmdpjfoi5 796n4wbk0j5p?>Transaction in which
+        reference can be set are listed under <guilabel role="bold"><?xxe-sn 5rrmdpjfoi5 796n4wbk0j5q?>Live</guilabel>
+        and <guilabel role="bold"><?xxe-sn 5rrmdpjfoi5 796n4wbk0j5r?>Closed</guilabel>
+        tab.</para>
+      </section>
+
+      <section>
+        <?xxe-sn 5rrmdpjfoi5 796n4wbk0j5s?>
+
+        <title><?xxe-sn 5rrmdpjfoi5 796n4wbk0j5t?>User Audit</title>
+
+        <para><?xxe-sn 5rrmdpjfoi5 796n4wbk0j5u?>Click on this icon
+        <inlinemediaobject>
+            <?xxe-sn 5rrmdpjfoi5 796n4wbk0j5v?>
+
+            <imageobject>
+              <?xxe-sn 5rrmdpjfoi5 796n4wbk0j5w?>
+
+              <imagedata fileref="images/audit_action.png" width="7mm"><?xxe-sn 5rrmdpjfoi5 796n4wbk0j5x?></imagedata>
+            </imageobject>
+          </inlinemediaobject> to view the audit trail of transaction. This
+        option shows all the users associated with the transaction since its
+        initiation.</para>
+      </section>
+
+      <section>
+        <?xxe-sn 5rrmdpjfoi5 796n4wbk0j5y?>
+
+        <title><?xxe-sn 5rrmdpjfoi5 796n4wbk0j5z?>Clear</title>
+
+        <para><?xxe-sn 5rrmdpjfoi5 796n4wbk0j60?>Click on this icon
+        <inlinemediaobject>
+            <?xxe-sn 5rrmdpjfoi5 796n4wbk0j61?>
+
+            <imageobject>
+              <?xxe-sn 5rrmdpjfoi5 796n4wbk0j62?>
+
+              <imagedata fileref="images/clear_icon.png" width="7mm"><?xxe-sn 5rrmdpjfoi5 796n4wbk0j63?></imagedata>
+            </imageobject>
+          </inlinemediaobject> to clear the transaction from list. Only
+        amendment / message rejected event can be cleared from the list,
+        however this event will still be available in enquiry.</para>
+
+        <note>
+          <?xxe-sn 5rrmdpjfoi5 796n4wbk0j64?>
+
+          <para><?xxe-sn 5rrmdpjfoi5 796n4wbk0j65?>You can select and clear or
+          delete multiple transactions in a single click, using the icon
+          <inlinemediaobject>
+              <?xxe-sn 5rrmdpjfoi5 796n4wbk0j66?>
+
+              <imageobject>
+                <?xxe-sn 5rrmdpjfoi5 796n4wbk0j67?>
+
+                <imagedata fileref="images/clear_delete_action.png"
+                           width="15mm"><?xxe-sn 5rrmdpjfoi5 796n4wbk0j68?></imagedata>
+              </imageobject>
+            </inlinemediaobject>. The transaction is cleared or deleted based
+          on the transaction type.</para>
+        </note>
+
+        <para><?xxe-sn 5rrmdpjfoi5 796n4wbk0j69?>Transactions which can be
+        cleared are listed under <guilabel role="bold"><?xxe-sn 5rrmdpjfoi5 796n4wbk0j6a?>Rejected</guilabel>
+        tab.</para>
+      </section>
+
+      <section>
+        <?xxe-sn 5rrmdpjfoi5 796n4wbk0j6b?>
+
+        <title><?xxe-sn 5rrmdpjfoi5 796n4wbk0j6c?>Delete</title>
+
+        <para><?xxe-sn 5rrmdpjfoi5 796n4wbk0j6d?>Click on this icon
+        <inlinemediaobject>
+            <?xxe-sn 5rrmdpjfoi5 796n4wbk0j6e?>
+
+            <imageobject>
+              <?xxe-sn 5rrmdpjfoi5 796n4wbk0j6f?>
+
+              <imagedata fileref="images/delete_icon.png" width="6mm"><?xxe-sn 5rrmdpjfoi5 796n4wbk0j6g?></imagedata>
+            </imageobject>
+          </inlinemediaobject> to delete a transaction or an event from the
+        list, making them no longer available in <xi:include
+        href="../entities_en.xml" xpointer="ent_appli"
+        xmlns:xi="http://www.w3.org/2001/XInclude"/>.</para>
+
+        <para><?xxe-sn 5rrmdpjfoi5 796n4wbk0j6h?>Transactions/events which can
+        be deleted are listed under <guilabel role="bold"><?xxe-sn 5rrmdpjfoi5 796n4wbk0j6i?>Draft</guilabel>,
+        <guilabel role="bold"><?xxe-sn 5rrmdpjfoi5 796n4wbk0j6j?>Rejected</guilabel>,
+        <guilabel role="bold"><?xxe-sn 5rrmdpjfoi5 796n4wbk0j6k?>Closed</guilabel>
+        and <guilabel role="bold"><?xxe-sn 5rrmdpjfoi5 796n4wbk0j6l?>Pending
+        Approval</guilabel> tab.</para>
+
+        <para><?xxe-sn 5rrmdpjfoi5 796n4wbk0j6m?>Transactions deleted from
+        <guilabel role="bold"><?xxe-sn 5rrmdpjfoi5 796n4wbk0j6n?>Draft</guilabel>,
+        <guilabel role="bold"><?xxe-sn 5rrmdpjfoi5 796n4wbk0j6o?>Closed</guilabel>
+        and <guilabel role="bold"><?xxe-sn 5rrmdpjfoi5 796n4wbk0j6p?>Pending
+        Approval</guilabel> tabs are hard deleted. Transactions deleted from
+        the <guilabel role="bold"><?xxe-sn 5rrmdpjfoi5 796n4wbk0j6q?>Rejected</guilabel>
+        tab are soft deleted unless they are new transactions, in which case
+        they are hard deleted.</para>
+
+        <note>
+          <?xxe-sn 5rrmdpjfoi5 796n4wbk0j6r?>
+
+          <itemizedlist>
+            <?xxe-sn 5rrmdpjfoi5 796n4wbk0j6s?>
+
+            <listitem>
+              <?xxe-sn 5rrmdpjfoi5 796n4wbk0j6t?>
+
+              <para><?xxe-sn 5rrmdpjfoi5 796n4wbk0j6u?>You can select and
+              clear or delete multiple transactions in a single click, using
+              the icon <inlinemediaobject>
+                  <?xxe-sn 5rrmdpjfoi5 796n4wbk0j6v?>
+
+                  <imageobject>
+                    <?xxe-sn 5rrmdpjfoi5 796n4wbk0j6w?>
+
+                    <imagedata fileref="images/clear_delete_action.png"
+                               width="15mm"><?xxe-sn 5rrmdpjfoi5 796n4wbk0j6x?></imagedata>
+                  </imageobject>
+                </inlinemediaobject>. The transaction is cleared or deleted
+              based on the transaction type.</para>
+            </listitem>
+
+            <listitem>
+              <?xxe-sn 5rrmdpjfoi5 796n4wbk0j6y?>
+
+              <para><?xxe-sn 5rrmdpjfoi5 796n4wbk0j6z?>If you do not see
+              delete icon under the tabs mentioned above, then you must check
+              with your bank administrator to ensure you have necessary
+              permissions to delete a transaction.</para>
+            </listitem>
+          </itemizedlist>
+        </note>
+
+        <section id="soft_hard">
+          <?xxe-sn 5rrmdpjfoi5 796n4wbk0j70?>
+
+          <title><?xxe-sn 5rrmdpjfoi5 796n4wbk0j71?>Soft and Hard
+          Delete</title>
+
+          <para><?xxe-sn 5rrmdpjfoi5 796n4wbk0j72?>This section describes the
+          soft and hard delete feature.</para>
+
+          <itemizedlist>
+            <?xxe-sn 5rrmdpjfoi5 796n4wbk0j73?>
+
+            <listitem>
+              <?xxe-sn 5rrmdpjfoi5 796n4wbk0j74?>
+
+              <para><?xxe-sn 5rrmdpjfoi5 796n4wbk0j75?><guilabel
+              role="bold"><?xxe-sn 5rrmdpjfoi5 796n4wbk0j76?>Soft
+              Delete</guilabel>: This means that a specific event will be
+              deleted from the system, but other events related to the
+              transaction will still be available for you to view in other
+              tabs. For example, if the bank rejects an amendment request, the
+              rejected event will be displayed in Rejected tab. If this event
+              is deleted, the master and history of the transaction, including
+              the rejected events, can be viewed in the Live tab.</para>
+            </listitem>
+
+            <listitem>
+              <?xxe-sn 5rrmdpjfoi5 796n4wbk0j77?>
+
+              <para><?xxe-sn 5rrmdpjfoi5 796n4wbk0j78?><guilabel
+              role="bold"><?xxe-sn 5rrmdpjfoi5 796n4wbk0j79?>Hard
+              Delete</guilabel>: The transaction is completely deleted from
+              <xi:include href="../entities_en.xml" xpointer="ent_appli"
+              xmlns:xi="http://www.w3.org/2001/XInclude"/>. This applies to
+              transactions that are saved but not yet submitted to the
+              bank.Once a transaction is submitted, a hard delete is applied
+              only if the transaction has crossed book-off date.</para>
+            </listitem>
+          </itemizedlist>
+        </section>
+      </section>
+    </section>
+  </section>
+
+  <section condition="TITLE=Request Letter of Indemnity;PERM=li_access;ACCESS=LI_RLC_UX"
+           role="TOPIC">
+    <?xxe-sn 5q44jrkdqun sn7vbdvh9omj?>
+
+    <title><?xxe-sn 5q44jrkdqun sn7vbdvh9omk?>Request Letter of
+    Indemnity</title>
+
+    <para role="TEXT"><?xxe-sn 5q44jrkdqun sn7vbdvh9oml?>This section
+    describes the <emphasis role="bold"><?xxe-sn 5q44jrkdqun sn7vbdvh9omm?>Request
+    Letter of Indemnity</emphasis> form. The form contains several functions
+    and allows you to initiate various types of <emphasis
+    role="bold"><?xxe-sn 5q44jrkdqun sn7vbdvh9omn?>Request Letter of
+    Indemnity</emphasis> request.</para>
+
+    <para role="TEXT"><?xxe-sn 5q44jrkdqun sn7vbdvh9omo?>You can view all the
+    sections of LI Initiation form and also navigate to any section from the
+    left pane of <emphasis role="bold"><?xxe-sn 5q44jrkdqun sn7vbdvh9omp?>Request
+    Letter of Indemnity</emphasis> form. The sections are marked with a green
+    tick <inlinemediaobject>
+        <?xxe-sn 5q44jrkdqun sn7vbdvh9omq?>
+
+        <imageobject>
+          <?xxe-sn 5q44jrkdqun sn7vbdvh9omr?>
+
+          <imagedata fileref="images/ILC_Generaldetails.gif" width="16mm"><?xxe-sn 5q44jrkdqun sn7vbdvh9oms?></imagedata>
+        </imageobject>
+      </inlinemediaobject> when all the mandatory fields of section are filled
+    with valid values.</para>
+
+    <note>
+      <?xxe-sn 5q44jrkdqun sn7vbdvh9omt?>
+
+      <para><?xxe-sn 5q44jrkdqun sn7vbdvh9omu?><itemizedlist>
+          <?xxe-sn 5q44jrkdqun sn7vbdvh9omv?>
+
+          <listitem>
+            <?xxe-sn 5q44jrkdqun sn7vbdvh9omw?>
+
+            <para><?xxe-sn 5q44jrkdqun sn7vbdvh9omx?>The <emphasis
+            role="bold"><?xxe-sn 5q44jrkdqun sn7vbdvh9omy?>Request Letter of
+            Indemnity</emphasis> feature is available only for a maker
+            user.</para>
+          </listitem>
+
+          <listitem>
+            <?xxe-sn 5q44jrkdqun sn7vbdvh9omz?>
+
+            <para><?xxe-sn 5q44jrkdqun sn7vbdvh9on0?><xi:include
+            href="../entities_en.xml" xpointer="ent_appli"
+            xmlns:xi="http://www.w3.org/2001/XInclude"/> provides a option to
+            save the transaction each time user clicks on Next or manually
+            saves the transaction.</para>
+          </listitem>
+        </itemizedlist></para>
+    </note>
+
+    <section condition="TITLE=General Details;PERM=li_access;ACCESS=LI_GD_UX"
+             role="TOPIC">
+      <?xxe-sn 5q44jrkdqun sn7vbdvh9on2?>
+
+      <title><?xxe-sn 5q44jrkdqun sn7vbdvh9on3?>General Details</title>
+
+      <para><?xxe-sn 5q44jrkdqun sn7vbdvh9on4?>This section lists all the
+      fields pertaining to general details section of <emphasis
+      role="bold"><?xxe-sn 5q44jrkdqun sn7vbdvh9on5?>Request Letter of
+      Indemnity</emphasis> form.</para>
+
+      <informaltable role="TEXT">
+        <?xxe-sn 5q44jrkdqun sn7vbdvh9on6?>
+
+        <tgroup cols="2">
+          <?xxe-sn 5q44jrkdqun sn7vbdvh9on7?>
+
+          <colspec colname="c1" colwidth="2.0*"><?xxe-sn 5q44jrkdqun sn7vbdvh9on8?></colspec>
+
+          <colspec colname="c3" colwidth="6.0*"><?xxe-sn 5q44jrkdqun sn7vbdvh9on9?></colspec>
+
+          <thead>
+            <?xxe-sn 5q44jrkdqun sn7vbdvh9ona?>
+
+            <row>
+              <?xxe-sn 5q44jrkdqun sn7vbdvh9onb?>
+
+              <entry valign="top"><?xxe-sn 5q44jrkdqun sn7vbdvh9onc?><para
+              role="TEXT"><?xxe-sn 5q44jrkdqun sn7vbdvh9ond?>Field</para></entry>
+
+              <entry valign="top"><?xxe-sn 5q44jrkdqun sn7vbdvh9one?><para
+              role="TEXT"><?xxe-sn 5q44jrkdqun sn7vbdvh9onf?>Description</para></entry>
+            </row>
+          </thead>
+
+          <tbody>
+            <?xxe-sn 5q44jrkdqun sn7vbdvh9ong?>
+
+            <row>
+              <?xxe-sn 5q44jrkdqun sn7vbdvh9onh?>
+
+              <entry valign="top"><?xxe-sn 5q44jrkdqun sn7vbdvh9oni?><para
+              role="TEXT"><?xxe-sn 5q44jrkdqun sn7vbdvh9onj?><guilabel
+              role="bold"><?xxe-sn 5q44jrkdqun sn7vbdvh9onk?> Create
+              From</guilabel></para></entry>
+
+              <entry valign="top"><?xxe-sn 5q44jrkdqun sn7vbdvh9onl?><para
+              role="TEXT"><?xxe-sn 5q44jrkdqun sn7vbdvh9onm?>Use this option
+              to create a Letter of Indemnity from an Existing LI, Existing LC
+              or Existing EL. Upon selection of this option a list of all the
+              templates/ existing LIs, LCs or ELs get displayed for user to
+              select from. <itemizedlist>
+                  <?xxe-sn 5q44jrkdqun sn7vbdvh9onn?>
+
+                  <listitem>
+                    <?xxe-sn 5q44jrkdqun sn7vbdvh9ono?>
+
+                    <para><?xxe-sn 5q44jrkdqun sn7vbdvh9onp?><guimenu><?xxe-sn 5q44jrkdqun sn7vbdvh9onq?>Existing
+                    LI</guimenu>: Create a Letter of Indemnity initiation from
+                    an existing Letter of Indemnity. This is typically where
+                    your company is the buyer and you are requesting an LI in
+                    favour of the shipper.</para>
+
+                    <para><?xxe-sn 5q44jrkdqun sn7vbdvh9onr?>This function
+                    displays a list of your company's existing Letters of
+                    Indemnity. "Existing" means, those transactions that have
+                    been approved by the bank.</para>
+                  </listitem>
+
+                  <listitem>
+                    <?xxe-sn 5q44jrkdqun sn7vbdvh9ons?>
+
+                    <para><?xxe-sn 5q44jrkdqun sn7vbdvh9ont?><guimenu><?xxe-sn 5q44jrkdqun sn7vbdvh9onu?>Existing
+                    LC</guimenu>: Create a Letter of Indemnity initiation from
+                    an existing Import Letter of Credit or Issued Standby
+                    Letter of Credit. This is typically where your company is
+                    the buyer and you are requesting an LI in favour of the
+                    shipper.</para>
+
+                    <para><?xxe-sn 5q44jrkdqun sn7vbdvh9onv?>This function
+                    displays a list of your company's existing Import Letters
+                    of Credit and Issued Standby Letters of Credit. "Existing"
+                    means, those transactions that have been approved by the
+                    bank. The two types can be distinguished by the product
+                    code that the system ID starts with - LC for an Import
+                    Letter of Credit, and SI for an Issued Standby Letter of
+                    Credit.</para>
+                  </listitem>
+
+                  <listitem>
+                    <?xxe-sn 5q44jrkdqun sn7vbdvh9onw?>
+
+                    <para><?xxe-sn 5q44jrkdqun sn7vbdvh9onx?><guimenu><?xxe-sn 5q44jrkdqun sn7vbdvh9ony?>Existing
+                    EL</guimenu>: Create a Letter of Indemnity initiation from
+                    an existing Export Letter of Credit or Received Standby
+                    Letter of Credit. This is typically where your company is
+                    the seller and you are requesting an LOI in favour of the
+                    buyer.</para>
+
+                    <para><?xxe-sn 5q44jrkdqun sn7vbdvh9onz?>This function
+                    displays a list of your company's existing Export Letters
+                    of Credit and Received Standby Letters of Credit.
+                    "Existing" means, those transactions that have been
+                    approved by the bank. The two types can be distinguished
+                    by the product code that the system ID starts with - EL
+                    for an Export Letter of Credit, and SR for a Received
+                    Standby Letter of Credit.</para>
+                  </listitem>
+                </itemizedlist></para><para><?xxe-sn 5q44jrkdqun sn7vbdvh9oo0?>Upon
+              selection of an existing Import/Export Letter of Credit or
+              Letter of Indemnity- Advised by clicking on Browse option. The
+              selected transaction is displayed in a "<guimenu><?xxe-sn 5q44jrkdqun sn7vbdvh9oo1?>Parent
+              Transaction Information</guimenu>" window. You can click on this
+              icon <inlinemediaobject>
+                  <?xxe-sn 5q44jrkdqun sn7vbdvh9oo2?>
+
+                  <imageobject>
+                    <?xxe-sn 5q44jrkdqun sn7vbdvh9oo3?>
+
+                    <imagedata fileref="images/parent_btb_win.png" width="5mm"><?xxe-sn 5q44jrkdqun sn7vbdvh9oo4?></imagedata>
+                  </imageobject>
+                </inlinemediaobject> to display complete parent transaction,
+              from where you can also download the transaction in PDF format,
+              by clicking on the following icon <inlinemediaobject>
+                  <?xxe-sn 5q44jrkdqun sn7vbdvh9oo5?>
+
+                  <imageobject>
+                    <?xxe-sn 5q44jrkdqun sn7vbdvh9oo6?>
+
+                    <imagedata fileref="images/btb_parent_dwnld.png"
+                               width="5mm"><?xxe-sn 5q44jrkdqun sn7vbdvh9oo7?></imagedata>
+                  </imageobject>
+                </inlinemediaobject>.</para></entry>
+            </row>
+
+            <row>
+              <?xxe-sn 5q44jrkdqun sn7vbdvh9oo8?>
+
+              <entry valign="top"><?xxe-sn 5q44jrkdqun sn7vbdvh9oo9?><para
+              role="TEXT"><?xxe-sn 5q44jrkdqun sn7vbdvh9ooa?> <guilabel
+              moreinfo="none"><?xxe-sn 5q44jrkdqun sn7vbdvh9oob?>Expiry
+              Date</guilabel> </para></entry>
+
+              <entry valign="top"><?xxe-sn 5q44jrkdqun sn7vbdvh9ooc?><para
+              role="TEXT"><?xxe-sn 5q44jrkdqun sn7vbdvh9ood?>Date on or before
+              which the documents for the LI must be presented. It must be a
+              valid date after the application date.</para></entry>
+            </row>
+
+            <row>
+              <?xxe-sn 5q44jrkdqun sn7vbdvh9ooe?>
+
+              <entry valign="top"><?xxe-sn 5q44jrkdqun sn7vbdvh9oof?><para
+              role="TEXT"><?xxe-sn 5q44jrkdqun sn7vbdvh9oog?> <guilabel
+              moreinfo="none"><?xxe-sn 5q44jrkdqun sn7vbdvh9ooh?>Customer
+              Reference</guilabel> </para></entry>
+
+              <entry valign="top"><?xxe-sn 5q44jrkdqun sn7vbdvh9ooi?><para
+              role="TEXT"><?xxe-sn 5q44jrkdqun sn7vbdvh9ooj?>Enter the name
+              for use within your company, for the LI you are creating. The
+              field allows a maximum of 34 characters.</para></entry>
+            </row>
+
+            <row>
+              <?xxe-sn 5q44jrkdqun sn7vbdvh9ook?>
+
+              <entry valign="top"><?xxe-sn 5q44jrkdqun sn7vbdvh9ool?><para
+              role="TEXT"><?xxe-sn 5q44jrkdqun sn7vbdvh9oom?> <guilabel
+              moreinfo="none"><?xxe-sn 5q44jrkdqun sn7vbdvh9oon?>Beneficiary
+              Reference</guilabel> </para></entry>
+
+              <entry valign="top"><?xxe-sn 5q44jrkdqun sn7vbdvh9ooo?><para
+              role="TEXT"><?xxe-sn 5q44jrkdqun sn7vbdvh9oop?>Enter reference
+              information for the beneficiary, if required. The field allows a
+              maximum of 34 characters.</para></entry>
+            </row>
+
+            <row>
+              <?xxe-sn 5q44jrkdqun sn7vbdvh9ooq?>
+
+              <entry valign="top"><?xxe-sn 5q44jrkdqun sn7vbdvh9oor?><para
+              role="TEXT"><?xxe-sn 5q44jrkdqun sn7vbdvh9oos?> <guilabel
+              moreinfo="none"><?xxe-sn 5q44jrkdqun sn7vbdvh9oot?>Related
+              Reference</guilabel> </para></entry>
+
+              <entry valign="top"><?xxe-sn 5q44jrkdqun sn7vbdvh9oou?><para
+              role="TEXT"><?xxe-sn 5q44jrkdqun sn7vbdvh9oov?>Enter related
+              reference information for the LI transaction, if required. The
+              field allows a maximum of 34 characters.</para></entry>
+            </row>
+
+            <row>
+              <?xxe-sn 5q44jrkdqun sn7vbdvh9oow?>
+
+              <entry valign="top"><?xxe-sn 5q44jrkdqun sn7vbdvh9oox?><para
+              role="TEXT"><?xxe-sn 5q44jrkdqun sn7vbdvh9ooy?><guilabel
+              moreinfo="none"><?xxe-sn 5q44jrkdqun sn7vbdvh9ooz?>Counter
+              Signature</guilabel></para></entry>
+
+              <entry valign="top"><?xxe-sn 5q44jrkdqun sn7vbdvh9op0?><para
+              role="TEXT"><?xxe-sn 5q44jrkdqun sn7vbdvh9op1?>Select whether a
+              counter signature is required. Select the value
+              <literal><?xxe-sn 5q44jrkdqun sn7vbdvh9op2?>Yes</literal> or
+              <literal><?xxe-sn 5q44jrkdqun sn7vbdvh9op3?>No</literal> from
+              the drop-down.</para></entry>
+            </row>
+
+            <row>
+              <?xxe-sn 5q44jrkdqun sn7vbdvh9op4?>
+
+              <entry valign="top"><?xxe-sn 5q44jrkdqun sn7vbdvh9op5?><para
+              role="TEXT"><?xxe-sn 5q44jrkdqun sn7vbdvh9op6?><guilabel
+              moreinfo="none"><?xxe-sn 5q44jrkdqun sn7vbdvh9op7?>Carrier
+              Name</guilabel></para></entry>
+
+              <entry valign="top"><?xxe-sn 5q44jrkdqun sn7vbdvh9op8?><para
+              role="TEXT"><?xxe-sn 5q44jrkdqun sn7vbdvh9op9?>Enter the name of
+              carrier or vessel responsible for the shipment. </para></entry>
+            </row>
+
+            <row>
+              <?xxe-sn 5q44jrkdqun sn7vbdvh9opa?>
+
+              <entry valign="top"><?xxe-sn 5q44jrkdqun sn7vbdvh9opb?><para
+              role="TEXT"><?xxe-sn 5q44jrkdqun sn7vbdvh9opc?><guilabel
+              moreinfo="none"><?xxe-sn 5q44jrkdqun sn7vbdvh9opd?>Transport
+              Document Type</guilabel></para></entry>
+
+              <entry valign="top"><?xxe-sn 5q44jrkdqun sn7vbdvh9ope?><para
+              role="TEXT"><?xxe-sn 5q44jrkdqun sn7vbdvh9opf?>Select the type
+              of document against which the guarantee is issued. Available
+              options are:<programlisting><?xxe-sn 5q44jrkdqun sn7vbdvh9opg?>Airway Bill
+Bill of Lading
+Sea way Bill
+Other</programlisting> </para></entry>
+            </row>
+
+            <row>
+              <?xxe-sn 5q44jrkdqun sn7vbdvh9oph?>
+
+              <entry valign="top"><?xxe-sn 5q44jrkdqun sn7vbdvh9opi?><para
+              role="TEXT"><?xxe-sn 5q44jrkdqun sn7vbdvh9opj?><guilabel
+              moreinfo="none"><?xxe-sn 5q44jrkdqun sn7vbdvh9opk?>Transport
+              Document Reference</guilabel></para></entry>
+
+              <entry valign="top"><?xxe-sn 5q44jrkdqun sn7vbdvh9opl?><para
+              role="TEXT"><?xxe-sn 5q44jrkdqun sn7vbdvh9opm?>Enter the
+              reference number of the Transport documentation type against
+              which the guarantee is issued. The field allows up to 20
+              characters. </para></entry>
+            </row>
+
+            <row>
+              <?xxe-sn 5q44jrkdqun sn7vbdvh9opn?>
+
+              <entry valign="top"><?xxe-sn 5q44jrkdqun sn7vbdvh9opo?><para
+              role="TEXT"><?xxe-sn 5q44jrkdqun sn7vbdvh9opp?><guilabel
+              moreinfo="none"><?xxe-sn 5q44jrkdqun sn7vbdvh9opq?>Transport
+              Document Date</guilabel></para></entry>
+
+              <entry valign="top"><?xxe-sn 5q44jrkdqun sn7vbdvh9opr?><para
+              role="TEXT"><?xxe-sn 5q44jrkdqun sn7vbdvh9ops?>Enter the
+              document issue date.</para></entry>
+            </row>
+
+            <row>
+              <?xxe-sn 5q44jrkdqun sn7vbdvh9opt?>
+
+              <entry valign="top"><?xxe-sn 5q44jrkdqun sn7vbdvh9opu?><para
+              role="TEXT"><?xxe-sn 5q44jrkdqun sn7vbdvh9opv?><guilabel
+              moreinfo="none"><?xxe-sn 5q44jrkdqun sn7vbdvh9opw?>Description
+              of Goods</guilabel></para></entry>
+
+              <entry valign="top"><?xxe-sn 5q44jrkdqun sn7vbdvh9opx?><para
+              role="TEXT"><?xxe-sn 5q44jrkdqun sn7vbdvh9opy?>Description of
+              the goods and/or services covered by the Letter of Indemnity. Up
+              to 300 lines of 65 characters each.</para></entry>
+            </row>
+          </tbody>
+        </tgroup>
+      </informaltable>
+    </section>
+
+    <section condition="TITLE=Applicant and Beneficiary Details;PERM=li_access;ACCESS=LI_AB_UX"
+             role="TOPIC">
+      <?xxe-sn 5q44jrkdqun sn7vbdvh9opz?>
+
+      <title><?xxe-sn 5q44jrkdqun sn7vbdvh9oq0?>Applicant and Beneficiary
+      Details</title>
+
+      <informaltable role="TEXT">
+        <?xxe-sn 5q44jrkdqun sn7vbdvh9oq1?>
+
+        <tgroup cols="2">
+          <?xxe-sn 5q44jrkdqun sn7vbdvh9oq2?>
+
+          <colspec colname="c1" colwidth="2.0*"><?xxe-sn 5q44jrkdqun sn7vbdvh9oq3?></colspec>
+
+          <colspec colname="c3" colwidth="6.0*"><?xxe-sn 5q44jrkdqun sn7vbdvh9oq4?></colspec>
+
+          <thead>
+            <?xxe-sn 5q44jrkdqun sn7vbdvh9oq5?>
+
+            <row>
+              <?xxe-sn 5q44jrkdqun sn7vbdvh9oq6?>
+
+              <entry valign="top"><?xxe-sn 5q44jrkdqun sn7vbdvh9oq7?><para
+              role="TEXT"><?xxe-sn 5q44jrkdqun sn7vbdvh9oq8?>Field</para></entry>
+
+              <entry valign="top"><?xxe-sn 5q44jrkdqun sn7vbdvh9oq9?><para
+              role="TEXT"><?xxe-sn 5q44jrkdqun sn7vbdvh9oqa?>Description</para></entry>
+            </row>
+          </thead>
+
+          <tbody>
+            <?xxe-sn 5q44jrkdqun sn7vbdvh9oqb?>
+
+            <row>
+              <?xxe-sn 5q44jrkdqun sn7vbdvh9oqc?>
+
+              <entry valign="top"><?xxe-sn 5q44jrkdqun sn7vbdvh9oqd?><para
+              role="TEXT"><?xxe-sn 5q44jrkdqun sn7vbdvh9oqe?><guilabel
+              moreinfo="none"><?xxe-sn 5q44jrkdqun sn7vbdvh9oqf?>Applicant</guilabel></para></entry>
+
+              <entry valign="top"><?xxe-sn 5q44jrkdqun sn7vbdvh9oqg?><para
+              role="TEXT"><?xxe-sn 5q44jrkdqun sn7vbdvh9oqh?>Name and address
+              of the applicant and optionally the entity (within the applicant
+              company) raising the application.</para></entry>
+            </row>
+
+            <row>
+              <?xxe-sn 5q44jrkdqun sn7vbdvh9oqi?>
+
+              <entry valign="top"><?xxe-sn 5q44jrkdqun sn7vbdvh9oqj?><para
+              role="TEXT"><?xxe-sn 5q44jrkdqun sn7vbdvh9oqk?><guilabel
+              role="bold"><?xxe-sn 5q44jrkdqun sn7vbdvh9oql?>
+              Entity</guilabel></para></entry>
+
+              <entry valign="top"><?xxe-sn 5q44jrkdqun sn7vbdvh9oqm?><para
+              role="TEXT"><?xxe-sn 5q44jrkdqun sn7vbdvh9oqn?>Entity making the
+              application. This field is only present if your company has
+              entities defined and you are attached to one or more entities.
+              If you are attached to more than one, click on the drop down
+              icon to select one. If you are attached to only one, the field
+              is preset to that entity and cannot be changed.</para></entry>
+            </row>
+
+            <row>
+              <?xxe-sn 5q44jrkdqun sn7vbdvh9oqo?>
+
+              <entry valign="top"><?xxe-sn 5q44jrkdqun sn7vbdvh9oqp?><para
+              role="TEXT"><?xxe-sn 5q44jrkdqun sn7vbdvh9oqq?> <guilabel
+              moreinfo="none"><?xxe-sn 5q44jrkdqun sn7vbdvh9oqr?>Name</guilabel>
+              </para></entry>
+
+              <entry valign="top"><?xxe-sn 5q44jrkdqun sn7vbdvh9oqs?><para
+              role="TEXT"><?xxe-sn 5q44jrkdqun sn7vbdvh9oqt?>Name of the
+              applicant. This field allows a maximum of 35 characters.
+              Defaults to the name of your company.</para></entry>
+            </row>
+
+            <row>
+              <?xxe-sn 5q44jrkdqun sn7vbdvh9oqu?>
+
+              <entry valign="top"><?xxe-sn 5q44jrkdqun sn7vbdvh9oqv?><para
+              role="TEXT"><?xxe-sn 5q44jrkdqun sn7vbdvh9oqw?> <guilabel
+              moreinfo="none"><?xxe-sn 5q44jrkdqun sn7vbdvh9oqx?>Address</guilabel>
+              </para></entry>
+
+              <entry valign="top"><?xxe-sn 5q44jrkdqun sn7vbdvh9oqy?><para
+              role="TEXT"><?xxe-sn 5q44jrkdqun sn7vbdvh9oqz?>Address of the
+              applicant. This field allows a maximum of 3 lines of 35
+              characters each. Defaults to the address of your company.<note>
+                  <?xxe-sn 5q44jrkdqun sn7vbdvh9or0?>
+
+                  <para><?xxe-sn 5q44jrkdqun sn7vbdvh9or1?>This field is
+                  available only when <guilabel><?xxe-sn 5q44jrkdqun sn7vbdvh9or2?>Structured
+                  and Hybrid Address</guilabel> feature is disabled.</para>
+                </note></para></entry>
+            </row>
+
+            <row>
+              <?xxe-sn 5s37rw3lxot 796n4wbk0lih?>
+
+              <entry nameend="c3" namest="c1" valign="top"><?xxe-sn 5s37rw3lxot 796n4wbk0lii?><para
+              id="Structured_Address_Fields" role="TEXT"><?xxe-sn 5s37rw3lxot 796n4wbk0lij?>Start
+              of <guilabel><?xxe-sn 5s37rw3lxot 796n4wbk0lik?>Structured and
+              Hybrid Address</guilabel> fields.</para><para><?xxe-sn 5s37rw3lxot 796n4wbk0lil?><note>
+                  <?xxe-sn 5s37rw3lxot 796n4wbk0lim?>
+
+                   Following fields are available only when Structured and Hybrid Address feature is enabled. 
+                </note></para></entry>
+            </row>
+
+            <row>
+              <?xxe-sn 5q44jrkdqun sn7vbdvh9orc?>
+
+              <entry valign="top"><?xxe-sn 5q44jrkdqun sn7vbdvh9ord?><para
+              role="TEXT"><?xxe-sn 5q44jrkdqun sn7vbdvh9ore?><xi:include
+              href="../structured_address_fields_en.xml"
+              xpointer="struct_address_street_name"
+              xmlns:xi="http://www.w3.org/2001/XInclude"/></para></entry>
+
+              <entry valign="top"><?xxe-sn 5q44jrkdqun sn7vbdvh9orf?><para
+              role="TEXT"><?xxe-sn 5q44jrkdqun sn7vbdvh9org?><xi:include
+              href="../structured_address_fields_en.xml"
+              xpointer="struct_address_street_name_desc"
+              xmlns:xi="http://www.w3.org/2001/XInclude"/></para></entry>
+            </row>
+
+            <row>
+              <?xxe-sn 5q44jrkdqun sn7vbdvh9orh?>
+
+              <entry valign="top"><?xxe-sn 5q44jrkdqun sn7vbdvh9ori?><para
+              role="TEXT"><?xxe-sn 5q44jrkdqun sn7vbdvh9orj?><xi:include
+              href="../structured_address_fields_en.xml"
+              xpointer="struct_address_town_name"
+              xmlns:xi="http://www.w3.org/2001/XInclude"/></para></entry>
+
+              <entry valign="top"><?xxe-sn 5q44jrkdqun sn7vbdvh9ork?><para
+              role="TEXT"><?xxe-sn 5q44jrkdqun sn7vbdvh9orl?><xi:include
+              href="../structured_address_fields_en.xml"
+              xpointer="struct_address_town_name_desc"
+              xmlns:xi="http://www.w3.org/2001/XInclude"/></para></entry>
+            </row>
+
+            <row>
+              <?xxe-sn 5q44jrkdqun sn7vbdvh9orm?>
+
+              <entry valign="top"><?xxe-sn 5q44jrkdqun sn7vbdvh9orn?><para
+              role="TEXT"><?xxe-sn 5q44jrkdqun sn7vbdvh9oro?><xi:include
+              href="../structured_address_fields_en.xml"
+              xpointer="struct_address_post_code"
+              xmlns:xi="http://www.w3.org/2001/XInclude"/></para></entry>
+
+              <entry valign="top"><?xxe-sn 5q44jrkdqun sn7vbdvh9orp?><xi:include
+              href="../structured_address_fields_en.xml"
+              xpointer="struct_address_post_code_desc"
+              xmlns:xi="http://www.w3.org/2001/XInclude"/></entry>
+            </row>
+
+            <row>
+              <?xxe-sn 5q44jrkdqun sn7vbdvh9orq?>
+
+              <entry valign="top"><?xxe-sn 5q44jrkdqun sn7vbdvh9orr?><para
+              role="TEXT"><?xxe-sn 5q44jrkdqun sn7vbdvh9ors?><xi:include
+              href="../structured_address_fields_en.xml"
+              xpointer="struct_address_district"
+              xmlns:xi="http://www.w3.org/2001/XInclude"/></para></entry>
+
+              <entry valign="top"><?xxe-sn 5q44jrkdqun sn7vbdvh9ort?><para
+              role="TEXT"><?xxe-sn 5q44jrkdqun sn7vbdvh9oru?><xi:include
+              href="../structured_address_fields_en.xml"
+              xpointer="struct_address_district_desc"
+              xmlns:xi="http://www.w3.org/2001/XInclude"/></para></entry>
+            </row>
+
+            <row>
+              <?xxe-sn 5q44jrkdqun sn7vbdvh9orv?>
+
+              <entry valign="top"><?xxe-sn 5q44jrkdqun sn7vbdvh9orw?><para
+              role="TEXT"><?xxe-sn 5q44jrkdqun sn7vbdvh9orx?><xi:include
+              href="../structured_address_fields_en.xml"
+              xpointer="struct_address_ctry_sub_div"
+              xmlns:xi="http://www.w3.org/2001/XInclude"/></para></entry>
+
+              <entry valign="top"><?xxe-sn 5q44jrkdqun sn7vbdvh9ory?><para
+              role="TEXT"><?xxe-sn 5q44jrkdqun sn7vbdvh9orz?><xi:include
+              href="../structured_address_fields_en.xml"
+              xpointer="struct_address_ctry_sub_div_desc"
+              xmlns:xi="http://www.w3.org/2001/XInclude"/></para></entry>
+            </row>
+
+            <row>
+              <?xxe-sn 5q44jrkdqun sn7vbdvh9os5?>
+
+              <entry valign="top"><?xxe-sn 5q44jrkdqun sn7vbdvh9os6?><para
+              role="TEXT"><?xxe-sn 5q44jrkdqun sn7vbdvh9os7?><xi:include
+              href="../structured_address_fields_en.xml"
+              xpointer="struct_address_add_detail"
+              xmlns:xi="http://www.w3.org/2001/XInclude"/></para></entry>
+
+              <entry valign="top"><?xxe-sn 5q44jrkdqun sn7vbdvh9os8?><para
+              role="TEXT"><?xxe-sn 5q44jrkdqun sn7vbdvh9os9?><xi:include
+              href="../structured_address_fields_en.xml"
+              xpointer="struct_address_add_detail_desc"
+              xmlns:xi="http://www.w3.org/2001/XInclude"/></para></entry>
+            </row>
+
+            <row>
+              <?xxe-sn 5q44jrkdqun sn7vbdvh9osa?>
+
+              <entry valign="top"><?xxe-sn 5q44jrkdqun sn7vbdvh9osb?><para
+              role="TEXT"><?xxe-sn 5q44jrkdqun sn7vbdvh9osc?><xi:include
+              href="../structured_address_fields_en.xml"
+              xpointer="struct_address_department"
+              xmlns:xi="http://www.w3.org/2001/XInclude"/></para></entry>
+
+              <entry valign="top"><?xxe-sn 5q44jrkdqun sn7vbdvh9osd?><para
+              role="TEXT"><?xxe-sn 5q44jrkdqun sn7vbdvh9ose?><xi:include
+              href="../structured_address_fields_en.xml"
+              xpointer="struct_address_department_desc"
+              xmlns:xi="http://www.w3.org/2001/XInclude"/></para></entry>
+            </row>
+
+            <row>
+              <?xxe-sn 5q44jrkdqun sn7vbdvh9osf?>
+
+              <entry valign="top"><?xxe-sn 5q44jrkdqun sn7vbdvh9osg?><para
+              role="TEXT"><?xxe-sn 5q44jrkdqun sn7vbdvh9osh?><xi:include
+              href="../structured_address_fields_en.xml"
+              xpointer="struct_address_sub_depart"
+              xmlns:xi="http://www.w3.org/2001/XInclude"/></para></entry>
+
+              <entry valign="top"><?xxe-sn 5q44jrkdqun sn7vbdvh9osi?><para
+              role="TEXT"><?xxe-sn 5q44jrkdqun sn7vbdvh9osj?><xi:include
+              href="../structured_address_fields_en.xml"
+              xpointer="struct_address_sub_depart_desc"
+              xmlns:xi="http://www.w3.org/2001/XInclude"/></para></entry>
+            </row>
+
+            <row>
+              <?xxe-sn 5q44jrkdqun sn7vbdvh9osk?>
+
+              <entry valign="top"><?xxe-sn 5q44jrkdqun sn7vbdvh9osl?><para
+              role="TEXT"><?xxe-sn 5q44jrkdqun sn7vbdvh9osm?><xi:include
+              href="../structured_address_fields_en.xml"
+              xpointer="struct_address_build_numb"
+              xmlns:xi="http://www.w3.org/2001/XInclude"/></para></entry>
+
+              <entry valign="top"><?xxe-sn 5q44jrkdqun sn7vbdvh9osn?><para
+              role="TEXT"><?xxe-sn 5q44jrkdqun sn7vbdvh9oso?><xi:include
+              href="../structured_address_fields_en.xml"
+              xpointer="struct_address_build_numb_desc"
+              xmlns:xi="http://www.w3.org/2001/XInclude"/></para></entry>
+            </row>
+
+            <row>
+              <?xxe-sn 5q44jrkdqun sn7vbdvh9osp?>
+
+              <entry valign="top"><?xxe-sn 5q44jrkdqun sn7vbdvh9osq?><para
+              role="TEXT"><?xxe-sn 5q44jrkdqun sn7vbdvh9osr?><xi:include
+              href="../structured_address_fields_en.xml"
+              xpointer="struct_address_build_name"
+              xmlns:xi="http://www.w3.org/2001/XInclude"/></para></entry>
+
+              <entry valign="top"><?xxe-sn 5q44jrkdqun sn7vbdvh9oss?><para
+              role="TEXT"><?xxe-sn 5q44jrkdqun sn7vbdvh9ost?><xi:include
+              href="../structured_address_fields_en.xml"
+              xpointer="struct_address_build_name_desc"
+              xmlns:xi="http://www.w3.org/2001/XInclude"/></para></entry>
+            </row>
+
+            <row>
+              <?xxe-sn 5q44jrkdqun sn7vbdvh9osu?>
+
+              <entry valign="top"><?xxe-sn 5q44jrkdqun sn7vbdvh9osv?><para
+              role="TEXT"><?xxe-sn 5q44jrkdqun sn7vbdvh9osw?><xi:include
+              href="../structured_address_fields_en.xml"
+              xpointer="struct_address_floor"
+              xmlns:xi="http://www.w3.org/2001/XInclude"/></para></entry>
+
+              <entry valign="top"><?xxe-sn 5q44jrkdqun sn7vbdvh9osx?><para
+              role="TEXT"><?xxe-sn 5q44jrkdqun sn7vbdvh9osy?><xi:include
+              href="../structured_address_fields_en.xml"
+              xpointer="struct_address_floor_desc"
+              xmlns:xi="http://www.w3.org/2001/XInclude"/></para></entry>
+            </row>
+
+            <row>
+              <?xxe-sn 5q44jrkdqun sn7vbdvh9osz?>
+
+              <entry valign="top"><?xxe-sn 5q44jrkdqun sn7vbdvh9ot0?><para
+              role="TEXT"><?xxe-sn 5q44jrkdqun sn7vbdvh9ot1?><xi:include
+              href="../structured_address_fields_en.xml"
+              xpointer="struct_address_post_box"
+              xmlns:xi="http://www.w3.org/2001/XInclude"/></para></entry>
+
+              <entry valign="top"><?xxe-sn 5q44jrkdqun sn7vbdvh9ot2?><para
+              role="TEXT"><?xxe-sn 5q44jrkdqun sn7vbdvh9ot3?><xi:include
+              href="../structured_address_fields_en.xml"
+              xpointer="struct_address_post_box_desc"
+              xmlns:xi="http://www.w3.org/2001/XInclude"/></para></entry>
+            </row>
+
+            <row>
+              <?xxe-sn 5q44jrkdqun sn7vbdvh9ot4?>
+
+              <entry valign="top"><?xxe-sn 5q44jrkdqun sn7vbdvh9ot5?><para
+              role="TEXT"><?xxe-sn 5q44jrkdqun sn7vbdvh9ot6?><xi:include
+              href="../structured_address_fields_en.xml"
+              xpointer="struct_address_room"
+              xmlns:xi="http://www.w3.org/2001/XInclude"/></para></entry>
+
+              <entry valign="top"><?xxe-sn 5q44jrkdqun sn7vbdvh9ot7?><para
+              role="TEXT"><?xxe-sn 5q44jrkdqun sn7vbdvh9ot8?><xi:include
+              href="../structured_address_fields_en.xml"
+              xpointer="struct_address_room_desc"
+              xmlns:xi="http://www.w3.org/2001/XInclude"/></para></entry>
+            </row>
+
+            <row>
+              <?xxe-sn 5q44jrkdqun sn7vbdvh9ot9?>
+
+              <entry valign="top"><?xxe-sn 5q44jrkdqun sn7vbdvh9ota?><para
+              role="TEXT"><?xxe-sn 5q44jrkdqun sn7vbdvh9otb?><xi:include
+              href="../structured_address_fields_en.xml"
+              xpointer="struct_address_town_loc_nam"
+              xmlns:xi="http://www.w3.org/2001/XInclude"/></para></entry>
+
+              <entry valign="top"><?xxe-sn 5q44jrkdqun sn7vbdvh9otc?><para
+              role="TEXT"><?xxe-sn 5q44jrkdqun sn7vbdvh9otd?><xi:include
+              href="../structured_address_fields_en.xml"
+              xpointer="struct_address_town_loc_nam_desc"
+              xmlns:xi="http://www.w3.org/2001/XInclude"/></para></entry>
+            </row>
+
+            <row>
+              <?xxe-sn 5q44jrkdqun sn7vbdvh9ote?>
+
+              <entry valign="top"><?xxe-sn 5q44jrkdqun sn7vbdvh9otf?><para
+              role="TEXT"><?xxe-sn 5q44jrkdqun sn7vbdvh9otg?><xi:include
+              href="../structured_address_fields_en.xml"
+              xpointer="struct_address_lei"
+              xmlns:xi="http://www.w3.org/2001/XInclude"/></para></entry>
+
+              <entry valign="top"><?xxe-sn 5q44jrkdqun sn7vbdvh9oth?><para
+              role="TEXT"><?xxe-sn 5q44jrkdqun sn7vbdvh9oti?><xi:include
+              href="../structured_address_fields_en.xml"
+              xpointer="struct_address_lei_desc"
+              xmlns:xi="http://www.w3.org/2001/XInclude"/></para></entry>
+            </row>
+
+            <row>
+              <?xxe-sn 5s78mej78b1 796n4wbk0jp0?>
+
+              <entry valign="top"><?xxe-sn 5s78mej78b1 796n4wbk0jp1?><para
+              role="TEXT"><?xxe-sn 5s78mej78b1 796n4wbk0jp2?><xi:include
+              href="../structured_address_fields_en.xml"
+              xpointer="struct_address_country"
+              xmlns:xi="http://www.w3.org/2001/XInclude"/></para></entry>
+
+              <entry valign="top"><?xxe-sn 5s78mej78b1 796n4wbk0jp3?><para
+              role="TEXT"><?xxe-sn 5s78mej78b1 796n4wbk0jp4?><xi:include
+              href="../structured_address_fields_en.xml"
+              xpointer="struct_address_country_desc"
+              xmlns:xi="http://www.w3.org/2001/XInclude"/></para></entry>
+            </row>
+
+            <row>
+              <?xxe-sn 5s78mej78b1 796n4wbk0jp5?>
+
+              <entry valign="top"><?xxe-sn 5s78mej78b1 796n4wbk0jp6?><para
+              role="TEXT"><?xxe-sn 5s78mej78b1 796n4wbk0jp7?><xi:include
+              href="../structured_address_fields_en.xml"
+              xpointer="hybrid_address"
+              xmlns:xi="http://www.w3.org/2001/XInclude"/></para></entry>
+
+              <entry valign="top"><?xxe-sn 5s78mej78b1 796n4wbk0jp8?><para
+              role="TEXT"><?xxe-sn 5s78mej78b1 796n4wbk0jp9?><xi:include
+              href="../structured_address_fields_en.xml"
+              xpointer="hybrid_address_desc"
+              xmlns:xi="http://www.w3.org/2001/XInclude"/> </para></entry>
+            </row>
+
+            <row>
+              <?xxe-sn 5q44jrkdqun sn7vbdvh9otj?>
+
+              <entry nameend="c3" namest="c1" valign="top"><?xxe-sn 5q44jrkdqun sn7vbdvh9otk?><para
+              role="TEXT"><?xxe-sn 5q44jrkdqun sn7vbdvh9otl?><xi:include
+              href="../structured_address_fields_en.xml"
+              xpointer="end_struct_address_fields"
+              xmlns:xi="http://www.w3.org/2001/XInclude"/></para></entry>
+            </row>
+
+            <row>
+              <?xxe-sn 5q44jrkdqun sn7vbdvh9otm?>
+
+              <entry valign="top"><?xxe-sn 5q44jrkdqun sn7vbdvh9otn?><para
+              role="TEXT"><?xxe-sn 5q44jrkdqun sn7vbdvh9oto?> <guilabel
+              moreinfo="none"><?xxe-sn 5q44jrkdqun sn7vbdvh9otp?>Beneficiary
+              Details</guilabel> </para></entry>
+
+              <entry valign="top"><?xxe-sn 5q44jrkdqun sn7vbdvh9otq?><para
+              role="TEXT"><?xxe-sn 5q44jrkdqun sn7vbdvh9otr?>Select the Type,
+              Name and address of the beneficiary. Click on the 'Name' field
+              drop down to select the associated beneficiary.</para></entry>
+            </row>
+
+            <row>
+              <?xxe-sn 5q44jrkdqun sn7vbdvh9ots?>
+
+              <entry valign="top"><?xxe-sn 5q44jrkdqun sn7vbdvh9ott?><para
+              role="TEXT"><?xxe-sn 5q44jrkdqun sn7vbdvh9otu?> <guilabel
+              moreinfo="none"><?xxe-sn 5q44jrkdqun sn7vbdvh9otv?>Beneficiary
+              Type</guilabel> </para></entry>
+
+              <entry valign="top"><?xxe-sn 5q44jrkdqun sn7vbdvh9otw?><para
+              role="TEXT"><?xxe-sn 5q44jrkdqun sn7vbdvh9otx?>Select the role
+              of beneficiary party from the available options:<programlisting><?xxe-sn 5q44jrkdqun sn7vbdvh9oty?>Transportation Company
+Buyer
+Other</programlisting><note>
+                  <?xxe-sn 5q44jrkdqun sn7vbdvh9otz?>
+
+                  <para><?xxe-sn 5q44jrkdqun sn7vbdvh9ou0?>Upon selecting
+                  'Other' as Beneficiary Type, you must fill the 'Other
+                  Beneficiary Type' field.</para>
+                </note></para></entry>
+            </row>
+
+            <row>
+              <?xxe-sn 5q44jrkdqun sn7vbdvh9ou1?>
+
+              <entry valign="top"><?xxe-sn 5q44jrkdqun sn7vbdvh9ou2?><para
+              role="TEXT"><?xxe-sn 5q44jrkdqun sn7vbdvh9ou3?> <guilabel
+              moreinfo="none"><?xxe-sn 5q44jrkdqun sn7vbdvh9ou4?>Name</guilabel>
+              </para></entry>
+
+              <entry valign="top"><?xxe-sn 5q44jrkdqun sn7vbdvh9ou5?><para
+              role="TEXT"><?xxe-sn 5q44jrkdqun sn7vbdvh9ou6?>Name of the
+              beneficiary. Click on the drop down for the list of
+              beneficiaries. This field allows a maximum of 35
+              characters.</para></entry>
+            </row>
+
+            <row>
+              <?xxe-sn 5q44jrkdqun sn7vbdvh9ou7?>
+
+              <entry valign="top"><?xxe-sn 5q44jrkdqun sn7vbdvh9ou8?><para
+              role="TEXT"><?xxe-sn 5q44jrkdqun sn7vbdvh9ou9?> <guilabel
+              moreinfo="none"><?xxe-sn 5q44jrkdqun sn7vbdvh9oua?>Address</guilabel>
+              </para></entry>
+
+              <entry valign="top"><?xxe-sn 5q44jrkdqun sn7vbdvh9oub?><para
+              role="TEXT"><?xxe-sn 5q44jrkdqun sn7vbdvh9ouc?>Address of the
+              beneficiary. This field allows a maximum of 3 lines of 35
+              characters each.<note>
+                  <?xxe-sn 5q44jrkdqun sn7vbdvh9oud?>
+
+                  <para><?xxe-sn 5q44jrkdqun sn7vbdvh9oue?>If
+                  <guilabel><?xxe-sn 5q44jrkdqun sn7vbdvh9ouf?>Structured and
+                  Hybrid Address</guilabel> feature is enabled, then Address
+                  field is replaced by Structured and Hybrid Address fields,
+                  as described above.<ulink
+                  url="FCC_modern_trade_client_en.import_lc.xml"><?xxe-sn 5q44jrkdqun sn7vbdvh9oug?><xref
+                  linkend="LI_Structured_Address_Fields"><?xxe-sn 5q44jrkdqun sn7vbdvh9ouh?></xref></ulink></para>
+                </note></para></entry>
+            </row>
+          </tbody>
+        </tgroup>
+      </informaltable>
+    </section>
+
+    <section condition="TITLE=Issuing Bank and Amount;PERM=li_access;ACCESS=LI_IBA_UX"
+             role="TOPIC">
+      <?xxe-sn 5q44jrkdqun sn7vbdvh9oui?>
+
+      <title><?xxe-sn 5q44jrkdqun sn7vbdvh9ouj?>Issuing Bank and
+      Amount</title>
+
+      <informaltable role="TEXT">
+        <?xxe-sn 5q44jrkdqun sn7vbdvh9ouk?>
+
+        <tgroup cols="2">
+          <?xxe-sn 5q44jrkdqun sn7vbdvh9oul?>
+
+          <colspec colname="c1" colwidth="2.0*"><?xxe-sn 5q44jrkdqun sn7vbdvh9oum?></colspec>
+
+          <colspec colname="c3" colwidth="6.0*"><?xxe-sn 5q44jrkdqun sn7vbdvh9oun?></colspec>
+
+          <thead>
+            <?xxe-sn 5q44jrkdqun sn7vbdvh9ouo?>
+
+            <row>
+              <?xxe-sn 5q44jrkdqun sn7vbdvh9oup?>
+
+              <entry valign="top"><?xxe-sn 5q44jrkdqun sn7vbdvh9ouq?><para
+              role="TEXT"><?xxe-sn 5q44jrkdqun sn7vbdvh9our?>Field</para></entry>
+
+              <entry valign="top"><?xxe-sn 5q44jrkdqun sn7vbdvh9ous?><para
+              role="TEXT"><?xxe-sn 5q44jrkdqun sn7vbdvh9out?>Description</para></entry>
+            </row>
+          </thead>
+
+          <tbody>
+            <?xxe-sn 5q44jrkdqun sn7vbdvh9ouu?>
+
+            <row>
+              <?xxe-sn 5q44jrkdqun sn7vbdvh9ouv?>
+
+              <entry valign="top"><?xxe-sn 5q44jrkdqun sn7vbdvh9ouw?><para
+              role="TEXT"><?xxe-sn 5q44jrkdqun sn7vbdvh9oux?> <guilabel
+              moreinfo="none"><?xxe-sn 5q44jrkdqun sn7vbdvh9ouy?>Issuing
+              Bank</guilabel> </para></entry>
+
+              <entry valign="top"><?xxe-sn 5q44jrkdqun sn7vbdvh9ouz?><para
+              role="TEXT"><?xxe-sn 5q44jrkdqun sn7vbdvh9ov0?>This section
+              specifies the bank to which you want to request your Letter of
+              Indemnity.</para></entry>
+            </row>
+
+            <row>
+              <?xxe-sn 5q44jrkdqun sn7vbdvh9ov1?>
+
+              <entry valign="top"><?xxe-sn 5q44jrkdqun sn7vbdvh9ov2?><para
+              role="TEXT"><?xxe-sn 5q44jrkdqun sn7vbdvh9ov3?> <guilabel
+              moreinfo="none"><?xxe-sn 5q44jrkdqun sn7vbdvh9ov4?>Bank
+              Name</guilabel> </para></entry>
+
+              <entry valign="top"><?xxe-sn 5q44jrkdqun sn7vbdvh9ov5?><para
+              role="TEXT"><?xxe-sn 5q44jrkdqun sn7vbdvh9ov6?>Name of the bank.
+              The lookup shows a list of banks that your company has a
+              relationship with.</para></entry>
+            </row>
+
+            <row>
+              <?xxe-sn 5q44jrkdqun sn7vbdvh9ov7?>
+
+              <entry valign="top"><?xxe-sn 5q44jrkdqun sn7vbdvh9ov8?><para
+              role="TEXT"><?xxe-sn 5q44jrkdqun sn7vbdvh9ov9?><guilabel
+              moreinfo="none"><?xxe-sn 5q44jrkdqun sn7vbdvh9ova?>Issuer's
+              Reference</guilabel></para></entry>
+
+              <entry valign="top"><?xxe-sn 5q44jrkdqun sn7vbdvh9ovb?><para><?xxe-sn 5q44jrkdqun sn7vbdvh9ovc?>The
+              reference (multi purpose string that for instance may identify
+              the liability line) under which the transaction should be
+              recorded. The drop-down list shows the references that are
+              defined for the above selected Issuing Bank.</para><note>
+                  <?xxe-sn 5q44jrkdqun sn7vbdvh9ovd?>
+
+                  <para><?xxe-sn 5q44jrkdqun sn7vbdvh9ove?>The references
+                  shown are defined and maintained by the bank. If the bank
+                  doesn't wish to define and use references per Bank, a non
+                  bank-specific Reference field appears in the Applicant
+                  Details section instead.</para>
+                </note></entry>
+            </row>
+
+            <row>
+              <?xxe-sn 5q44jrkdqun sn7vbdvh9ovf?>
+
+              <entry valign="top"><?xxe-sn 5q44jrkdqun sn7vbdvh9ovg?><para
+              role="TEXT"><?xxe-sn 5q44jrkdqun sn7vbdvh9ovh?><guilabel
+              moreinfo="none"><?xxe-sn 5q44jrkdqun sn7vbdvh9ovi?>Currency</guilabel></para></entry>
+
+              <entry valign="top"><?xxe-sn 5q44jrkdqun sn7vbdvh9ovj?><para
+              role="TEXT"><?xxe-sn 5q44jrkdqun sn7vbdvh9ovk?>Currency code
+              (three alphabetic characters), click the drop down to set the
+              currency code.</para></entry>
+            </row>
+
+            <row>
+              <?xxe-sn 5q44jrkdqun sn7vbdvh9ovl?>
+
+              <entry valign="top"><?xxe-sn 5q44jrkdqun sn7vbdvh9ovm?><para
+              role="TEXT"><?xxe-sn 5q44jrkdqun sn7vbdvh9ovn?><guilabel
+              moreinfo="none"><?xxe-sn 5q44jrkdqun sn7vbdvh9ovo?>LI
+              Amount</guilabel></para></entry>
+
+              <entry valign="top"><?xxe-sn 5q44jrkdqun sn7vbdvh9ovp?><para
+              role="TEXT"><?xxe-sn 5q44jrkdqun sn7vbdvh9ovq?>Enter the amount
+              of the Letter of Indemnity. The field allows a maximum of 15
+              characters including delimiters.</para></entry>
+            </row>
+          </tbody>
+        </tgroup>
+      </informaltable>
+    </section>
+
+    <section condition="TITLE=Instructions to Bank;PERM=li_access;ACCESS=LI_IB_UX"
+             role="TOPIC">
+      <?xxe-sn 5q44jrkdqun sn7vbdvh9ovr?>
+
+      <title><?xxe-sn 5q44jrkdqun sn7vbdvh9ovs?>Instructions to Bank</title>
+
+      <informaltable role="TEXT">
+        <?xxe-sn 5q44jrkdqun sn7vbdvh9ovt?>
+
+        <tgroup cols="2">
+          <?xxe-sn 5q44jrkdqun sn7vbdvh9ovu?>
+
+          <colspec colwidth="249*"><?xxe-sn 5q44jrkdqun sn7vbdvh9ovv?></colspec>
+
+          <colspec colwidth="751*"><?xxe-sn 5q44jrkdqun sn7vbdvh9ovw?></colspec>
+
+          <thead>
+            <?xxe-sn 5q44jrkdqun sn7vbdvh9ovx?>
+
+            <row>
+              <?xxe-sn 5q44jrkdqun sn7vbdvh9ovy?>
+
+              <entry valign="top"><?xxe-sn 5q44jrkdqun sn7vbdvh9ovz?><para
+              role="TEXT"><?xxe-sn 5q44jrkdqun sn7vbdvh9ow0?>Field</para></entry>
+
+              <entry valign="top"><?xxe-sn 5q44jrkdqun sn7vbdvh9ow1?><para
+              role="TEXT"><?xxe-sn 5q44jrkdqun sn7vbdvh9ow2?>Description</para></entry>
+            </row>
+          </thead>
+
+          <tbody>
+            <?xxe-sn 5q44jrkdqun sn7vbdvh9ow3?>
+
+            <row>
+              <?xxe-sn 5q44jrkdqun sn7vbdvh9ow4?>
+
+              <entry valign="top"><?xxe-sn 5q44jrkdqun sn7vbdvh9ow5?><para
+              role="TEXT"><?xxe-sn 5q44jrkdqun sn7vbdvh9ow6?> <guilabel
+              moreinfo="none"><?xxe-sn 5q44jrkdqun sn7vbdvh9ow7?>Principal
+              Account</guilabel> </para></entry>
+
+              <entry valign="top"><?xxe-sn 5q44jrkdqun sn7vbdvh9ow8?><para
+              role="TEXT"><?xxe-sn 5q44jrkdqun sn7vbdvh9ow9?>Account number
+              that you want the Issuing Bank to use to debit any principal
+              amount in the life of the transaction. Click the drop down to
+              select the account.</para></entry>
+            </row>
+
+            <row>
+              <?xxe-sn 5q44jrkdqun sn7vbdvh9owa?>
+
+              <entry valign="top"><?xxe-sn 5q44jrkdqun sn7vbdvh9owb?><para
+              role="TEXT"><?xxe-sn 5q44jrkdqun sn7vbdvh9owc?> <guilabel
+              moreinfo="none"><?xxe-sn 5q44jrkdqun sn7vbdvh9owd?>Fee
+              Account</guilabel> </para></entry>
+
+              <entry valign="top"><?xxe-sn 5q44jrkdqun sn7vbdvh9owe?><para
+              role="TEXT"><?xxe-sn 5q44jrkdqun sn7vbdvh9owf?>Account number
+              that you want the Issuing Bank to use to debit any charges and
+              commissions related to the transaction. Click the drop down to
+              select the account.</para></entry>
+            </row>
+
+            <row>
+              <?xxe-sn 5q44jrkdqun sn7vbdvh9owg?>
+
+              <entry valign="top"><?xxe-sn 5q44jrkdqun sn7vbdvh9owh?><para
+              role="TEXT"><?xxe-sn 5q44jrkdqun sn7vbdvh9owi?> <guilabel
+              moreinfo="none"><?xxe-sn 5q44jrkdqun sn7vbdvh9owj?>Other
+              Instructions</guilabel> </para></entry>
+
+              <entry valign="top"><?xxe-sn 5q44jrkdqun sn7vbdvh9owk?><para
+              role="TEXT"><?xxe-sn 5q44jrkdqun sn7vbdvh9owl?>Any additional
+              information that would not fit in any of the narratives above.
+              Maximum 100 lines of 65 characters. Click on the " button to the
+              right of this field, to select predefined phrases to insert into
+              this field.</para></entry>
+            </row>
+          </tbody>
+        </tgroup>
+      </informaltable>
+    </section>
+
+    <section condition="TITLE=Attachment;PERM=li_access;ACCESS=LI_AT_UX"
+             role="TOPIC">
+      <?xxe-sn 5q44jrkdqun sn7vbdvh9owm?>
+
+      <title><?xxe-sn 5q44jrkdqun sn7vbdvh9own?>Attachment</title>
+
+      <xi:include href="FCC_modern_trade_client_en.import_lc.xml"
+                  xpointer="lc_attachment"
+                  xmlns:xi="http://www.w3.org/2001/XInclude"/>
+    </section>
+
+    <section condition="TITLE=Preview;PERM=li_access;ACCESS=LI_PV_UX"
+             role="Topic">
+      <?xxe-sn 5q44jrkdqun sn7vbdvh9oxc?>
+
+      <title><?xxe-sn 5q44jrkdqun sn7vbdvh9oxd?>Preview</title>
+
+      <xi:include href="FCC_modern_trade_client_en.import_lc.xml"
+                  xpointer="lc_preview"
+                  xmlns:xi="http://www.w3.org/2001/XInclude"/>
+    </section>
+
+    <xi:include href="transaction_submitted_screen.xml"
+                xmlns:xi="http://www.w3.org/2001/XInclude"/>
+  </section>
+</chapter>
+<?xxe-revisions
+#14 2025-04-23T07:46:30Z anpande2
+#13 2025-04-21T09:29:29Z anpande2
+1sPEAAABhKgRAIFXhKlFAAFsY19zg4dNExYTBFMegxZTCRMHUxCDFmMEUxRTCjOBHUMVYyAjFhME
+gxSDCpMwM0FTFoMKkzDTYy8zHjMEEw4zEzMHY5dAMwRjNEMgQxYTBIMUgwpjgSRTFlMJcwdTECMW
+QwSDFIMKQzhDr3sz0HQAg4M+4iyCl1G+LoFcrm6+lRRdkjLQO4K9YYKwFDblPjlr+YKmB4HyH2v5
+ii3TRYOuWYKyVIMkgr5ugp5LtVLzNJdEr0aaP5J0OWuVX4OKNcVf3K5ughK0fzlrgr9Xgo42h30=
+
+#12 2025-04-17T11:40:36Z anpande2
+1sPEAAABhKkjAIF4hKUkAAh6b3I1cnJycmJ0c4OCUyMUE0xTFhMEYzQzBBMFEwdDClMoYxXWYwdD
+KccTCpMMYwZTEWM9ExSDFQEBQwRTCWMqQwgTCEMLYydjBIMlAQEzBEMsAQIjGWMGUwcjC2MGEwiT
+CGMHEw0TBgEBQwYzDFMLYwRjCEMLEwcz4EaTFJMIMzlTunAAg8Eqg4JznG7aShq0f4M8gUfNQoH0
+dBDofvtfgbMogYJGlGxMpgrdY45R3VvMgpBzqRGXf+USlwlFguobqiu8+W/raYJswH8egTWDqT+8
+Qt+oALJyiiWBwgKBx02xTKEUtjqNJZ8YgqsPTImDI0Q=
+#11 2025-04-16T09:32:58Z anpande2
+1sPEAAABhKUkABmEpRoAAgsFTElzrzkBAhMHQ4P1WACnX4dt
+#10 2025-04-15T16:33:19Z anpande2
+1sPEAAABhKUaAINJhK5BACSBYYE7OXZhcjk5OWEsZGVzSWhvaWN6aXo0aXp6ejd6OHp6Ynpia2V6
+c7A0EyXHQwRDBDMFEwdDECMWYwQBA1MEIwYjIAEBQwRDBCMiQwRTBxMEMzEBATMgkwdTBCMFIwZT
+FBMVAQFDDyMm32MSEwljBiMIUwQzE9NDBwEDEwVzBVMLAQETCBMMIxEjCQEEQxgjDyMEIwoTJxMU
+AQFDKAEDQxQzLuKDKQEBMwQTJQECYxNjCDMIQzYBApMVQwkzDIMLIypjBIMlAQFjBTMHYwcTCCME
+YwQjB4MIkwiDNr5zDSNMMwSDJQEBUwojBhMEu9djDIMIkwiDNq9TF4MJgwyDC2MgEwhTg/FvAIM8
+0ACzQXKbRoFckEw+JqldgdxKgoJ3pHv2fSqdeIG4Pp9sgc1jgaITnAC5KYEWMoNMhCCCM4KUIoKA
+SoRnmEThfaIvgotAsVyRd5l7XoMshUKFHcUzgdhpgoNug2IQhDCwKpp+qhZnpWvROx6OX5ptlC2R
+cYHTNoYnSwGsWx6BZaAVbb0ullSnCpcJxTr3foGAAA+mlMxKwYF5sGFts2jDJpEB7wfsEKVwD6aU
+93OJSpUBHoVxkkuMJQ==
+#9 2025-04-15T15:57:18Z anpande2
+1sPEAAABhK5BAFiErigABC0gemFld3OEqW8TCxMKUyxjHQECMwRjDzMKcwhDgTdTBQECgwqDLCMf
+UwSDD3MKExFTcwDZdoJVJIsHwHsshEtLg9wFhiNVeYI4s36lS4I5g/AI
+#8 2025-04-15T14:43:52Z anpande2
+1sPEAAABhK1iACiErUoAAhINX3NzyAkTBqMBARMHYzozE1OD5GEAgYN+nxiCWCGPUqlp
+#7 2025-04-15T14:17:17Z anpande2
+1sPEAAABhK1KAD2ErEoABhsVRnVuMT8+c5V8AQITBRMSU4KJTUMJQx8BBDMZYwljgowaAJgtjiuI
+RoL1foLEL4G1G5tige5d
+#6 2025-04-15T13:40:44Z anpande2
+1sPEAAABhKxKAIJuhLUsABuBMYEZenp6dyx6eCgpaXp5KHpqMDBjYSgwMDJmMG90c8cBEyXHQy0B
+AVMEYym7UyYBAWMKMwQTDUMMpWMMYwYTBUMFQwYjJWMVAQJjCDMLyVMNUwsBAVM3AQMTCJMLAQFT
+FCMEEwtzDCM6AQFTC5MLMwpDBEMbYznOppMLAQFjB1MMMwUjDSMKcwszKQEBYwRDJbMTBUMGMwgz
+CCMKQwRjDTME0xMHQwRTBjMSYz0BAVMEExcjFkMEQxsBAlMTExAzFjMEMzBDJxMHExNjg+Q9AJ48
+gTBUkBIyPok+J8AIqmkXoDGBpCiBkGOHeuAujxjmDpInri6EUoGNeeVp13aeEM4zoYdf0Xa/W5B+
+lXOhTvEElkkvuTakYKHIasI3mVSCb4GFAsKByljfcIGFNIGIboobrG+BoH66cIGTb4GjJeVSoxHs
+aocKbPRwqgWNNa0FrhIxjVeJXS6uda8JhnUqgeIdnjySS5hu
+#5 2025-04-15T13:15:53Z anpande2
+1sPEAAABhLUsABWEtFMAAAkFc41aExkThKZgAJV8jkw=
+#4 2025-04-14T10:29:18Z anpande2
+1sPEAAABhLRTAL8mhZQ2AIQ3oWiYfTk5OTk5bm9sb2c5ZDllOWY5aTlqOTlpemNvbHVtIFNES2Fh
+M0lhYWFMSVJhYWE5YWFhYWFlYWltYWFqYW1hYWFhdWFpYXpiYm9iYmJiNmI3PmJiIGJhdGJiYmct
+Ym94eWJiYmJnIGJsbmVic2lzICJOb3QgUHJvZWQiYnonIHRlYW1jYyBQCj5wLiBCLGNhcyBOZXcg
+bmV3bHlyYXJkY2MsNzg5YWJjPi50c0xJc2ZydGNjY2c6IGNqdG9jc2F2Y2NvdGFsY3RPbGFjbnVt
+ZXI6MnMgb2RjIEFsbGNjYWxsY2N6SWRkZGQzZGRkc2NvaXJlIDUwZG9tcHJlaGVuc2RkOT8+RGlh
+Ri5kZGRlIGEsZENvc2Ryb2ZmaXJkZG9sZnJvJ2RyYWQgZGRkOWRkZHVkZGRlMGUxZWUzZWU1ZWVl
+ZWVlZWVlZWVnZWVlZWVlcGVld2V5ZmZmZmZmNWZmZmZmZmZlYXJkZmtmbmZmZnZnZzFnZ2dnZ2dn
+OWdnZ2dnZ2dnZWFneWhoaGhoaGhoN2hocmVwTEloaGhoaD8+SG9saGlsbGhoaGhoaGhoc2VpaWlp
+aTRpaTZpaWlpaWJpaWllaWlpaWlraWlvaWlpaWlpaWlqampqamo1ampqamVqampqb1Rqampqampq
+a2sxa2tra2tra2trYmtra2trLy9ra2tra2tra3Fra3Rra2tsbDFsMmxsNGxsbGw5bGxsbGxobGxs
+bmxsbHhtbW1tbm1jbWRtbWZtbXOZOBMeExUBAVMEExGDFQEBYwQjBmMEUwQzBDMFEwszISMEExgj
+BYMEkwQTMQECIxtjgw1zHiMWQwSDEYMVuzMEAQVjG1MWUwUTPoMVAQIzNYMVAQJTRoMVAQIzUCMW
+UwRDBEMJUxwjJmMHQwVjI4MVAQJjPIMVAQJDcjMKkwgTETMVY4RIYxCDFQEBMxSDFQEBQwszBgEC
+YwZTCAEFQwRTBmMFMwUBBEMLkwdTiEKTEIMVAQFjFIMV1DMFUwojDBMSEwqTC5MHIwljC0MoIyYB
+AVOBMDNQAQFDY1MfExXgMzEBAVMEUyzzQxoBA0MFMzTfMzGTEIMVAQFDFIMV4jMEQwhjIYMVx2MU
+UxBDCkMIIw5TBmMHcwRTBIMLkwuTBzM5AQFTBEMt32MlAQFTBEM8AQJTDGM8AQFDBEMycwczCiME
+EwQzBEMGQwpTDxMIMwcTBEMGIwcBAmMFEwQjKFMEEyUBAVMEczwBAoMMYwlTBiNVIy4TBTMlQwRz
+PAECMwlTQpMJEwczJa8jDTN6Qw4zCTMJgwRjCmMHYwUzB3MKkygzBIMl30MYgxXHcxQjFjMEIyZD
+BHM8AQKDCTM+cwtzFCMWQwSDJQEBMwlTCUMjAQFjB3MFQwSDE5MEUwlTGkMWcw+TCRMHkwlzC0MQ
+Iy5DBGMmUwRzPAECUwkzB0MHczwBATMEIzHfkwkTCYN6UxczEVMFUwkjBLETBCMJMwmTJ6ODJQEB
+MwRzGIMVAQFzBHMUIxaTBIMlAQIzBFM4AQIzCUMEcwkBASMIcwQjEyMEMw5jPwEBkxSDFa9DBiME
+3RMJYwpTDGMJExCTIYMVAQFjBHMGIw1TJIMVAQJDFVMEsSMFAQRjCCMG9xMVMwUTBFMNcwtzFCMW
+gxSDFQEBQwRDMUMOIxZzD5MJkweTCXMLgxCTLQEBMwVDJOtzPAECUxEBASNCgwRjMlMFIwhzCYN6
+MxNDBSMIIxeTD0MuUwRjJoMEczwBAiMEYwcjPWMEUzIBASMQYwmDeiMHYwoBAVMEI4EGQwwjJzME
+QyYTByMFUwwzFVMFcwRjCpMLkweTCXMLYz4zBJMmcwRzPAECYw9DPXMJcwcjJlMFkwxjCRMTkwcj
+DiMFMwcTBGMGEwQjBAELEwQBA5MXkw8jLkMEkyZjBHM8vEMJkz1zBCMyAQEjgRgTDzMHYwQTBoMH
+IwwBASMIEwgBBWMJUwRTCTMIYwWDBDMFUwcjBTMHQw5TB4MFIwRTBBMEEwZDBiMEIwRjGBMnEyUB
+AUMHIwQzBCMh0xMFAQIjCTMFkwQBAiMLEwlDBHMIUwcBAZMLIwnlUwUBAVMGEwQjCnMOQwlzBDMK
+kwpTB3MHcwwzD5MhgxXfMwQBB0MGcwkzBwEFIwcjDUMFQwQTDCMFUwpjCWMEEwhjCCMFcwUzB0MJ
+EwYjChMEsFMFAQMTBTMOMw2TBJMMEwgTB5MHMy8BASMHIypTBGMGYwlDCjMHEwUjBmMEYwRzB2MG
+YweTIYMV00MQIwwBASM4MwQTCEMJgwwjOQEBIweTCYMMczkBAUMHUwdzCSM6AQFTBGMEM0UBAUMF
+Uw9zOQEBQw0jDhMEEyCDFQEBUwVjBCMEcwm+MwdjCVMHYwkjBmMFMwUTBrsBATMHIwwBA0MMMwQj
+BkMEAQJjCJMGgwRTBWMG+kMEIwoTCDMKIwhDByMHcwkTGoMV63MUgxXvEyUBAXMEcyAjFgEBYx4B
+AjMFkwdzCUMEEwQTBpMGYxUjBCMRIwqDP+8jJpMEcyCDFgEBgwZjDoMFIxQjBiMKUwSDCXMEEwQj
+FgECQwkjCyNAEwRjJoMEcyCDFQEBIwRzBIMOIwVjBhMGkwcTCAEDMwhzCVMFIwUjEmMcExCDFQEB
+kwRjGCMWkwRzFCMWEwQTJa8jBmMFYwkTCgEEMwsTBiMEEwYjNnMEUyZjBEMgExUBAlMPAQIzBgEB
+Iw5jBEMGkwUjDiMT4CMOgwRjBgEFEwQjBzMFIwtDBlMFcwYjBXMEIwZzCEMTUwZTB68jBIMG7zMF
+gwZzBFMSAQMjCUMFAQETBIMFgwdDBUMFcwVjCSNAEwSDJdMzBDMEYwsTBZMGMwlTBBMHUwQBBDM5
+AQFzBIMs62MaYwUBA2MOUxCDFeuTMCMNMwRzBmMOIwiTJ5MHEy0BAkMKgwiTDoMIQwcjBPsTG4MV
+73MUgxUBAUMUgxUBATMEcyCDFQECIwRzBTMEYwSDDiMGIwsjKQEBYx0jB3MJEwkjBiMEUwuTBhMH
+cwsjJ/ODJQEBIwcBA2MGQwUjBwEBUwRDBBMJEwcjCiMIEwhjB5MEIwQzBjMGkwljBiMEAQUjCCML
+cwgjFiMHgwdzBxMFgwcjBJMEYwUTBDMKUwVTFYMKYwSTDhMLpAEJMwSDByMFgxWTC5MHMz0BAVMU
+IxYzBHMggxUBBVMHgw4jCCMNgwQjCoMIEwhjD4MIkwYjCJMGEwQjBZMGkwWjUwSTBIMHIwyDCSMG
+QwUBAfgTBCMEAQEjL5MEcxRDFpMEgyUBAXMFkwaDBCMKMwcTDIMKIwRjBYM/AQFzFIMVAQIjBCMH
+gwqDCiMNIwoTBQECUwYTBSMIUwRjBVMFAQFDCiMEEwSTL3MLcxQjFnMEIyZjBHMggxUBAUMJQwSw
+gw4jDyMHMwgTB2MHQwcTBJMEEwRzBFMGUwczB+QjCBMHcxojFpMEcxQjFpMEMyYTBHMggxW8IwRT
+BiMGEw8TCAEBIwsjB1MHEwQjBjMEYwYBAmMFIwQjBCMEkwRjDbUTBDMEgz8BAYMEIyaTBHMggxUB
+AfhTB4MHgw6DCK8jBCMEIwQTBSMKYwwzByMFkwVDDbcTBSMHIwRzBFMHgwajMwdTCM2/EwoTBCMX
+k1PrIzIBAVMEgyy8QxmDBhMEYw0BAYMQgxUBAXMEQzljJJMIEweTJeuDEYMVAQIjF2MwAQFjCEMI
+EzMTeVMTU2SDFQEBcwRTGCMWYwRDBTMPQxZTBIMlAQFTBGNygxUBAkNWgxUBAmNngxUBAUMMQ1mD
+FQECM2WDFeuDJQECU4EPgxXfgywBAVMEM0CDFQEBUwSTMJMnMwdDDnMHkyUBAWMEQzDzUwRjQdQz
+TwEBgwRTMeszJAEBgwRTM+szMQECU0wBAUMEgzG7Y1IBAZMEIyUTBEM0gwSDMe8zJIMV02MPI0aT
+BIMlAQIzMyMWcwQjLXMFgxkTBGMHgw0jJjMEkzBTBUMFQw9TPQEBcwQjNJMEIzIzBFMJExeDFQEC
+cxMjRnMEgyUBApMzYxZDBIMsAQGDCUMVkwVTB2MMUyUBAWMEYzAzDRMGIwRDFiM+AQFzBJMzAQGT
+CXMHkyXrcwlzF4MVAQJDFSNFAQGTFIMVAQEzBDMwgxUBAZMEgyzrQyJzB5MMIyaTBJMwUwgjBJMI
+EwhzFVMEkwYjBUMQgwhTEyM/QzcBAYMJcwdjJnMEcySDFa9DEoNF6yMmMw6jQwVTB1MEIzqDG0MW
+kwUTGRMEAQNjOpMEkzAjByMGUzYBAiMLEwlTCCMEcwZzFCM+gwQjNIMEgzEBAlM91FMFcwsjRnME
+gyZjNDMWQzABAUMeYwUjM1M0Q4E6IxaTBIMlAQJTe4MWcwQjLXMEU0tDFlMEkzBjVzM1kwSTMwEB
+gwSDMQECcz0BAZMFEwQjUgEBkxSDFQEBYwxDKIMVAQFDBIMs8yNaAQGDBFM7IwgjBWMIEwljBzMN
+EwcTB0MUIxlTGiMWkxSDFQECc3tjFpMJIyiTBFNLQxaDBJMwg1cjNOsjNIMEgzEBAXMEcySDFQEB
+cwRjCFMOcwqDRQEBYwSDJccjRpMbMxaDBEMlIzODBDOBOSM9AQGDBCM0kwlzBzMlAQEjPgEBIwUB
+AkMEQxMjRnMUUxZDBSNFYwQzLWMEIxsjBEMGIzqTBJMwIwRTBEM3Iz4TBIM0cwQjMnMHMwZDIAEC
+QwsjFYNGEwlzIAEBUwyTKIMVAQFTBIMs04MakwUzBCM584M8cwhjRFMJgwkzCCM9AQEzBJMz84Mx
+AQFDPgECcwUzFHMLg0UBAUMUgxUBAWM0IxaTCSMokwRDI0MHkwwjJoMEYzwjBIMEYwVTDBMGIwQB
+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
+8T63TgtBgbku8t1XgppVlESB9Fc=
+#3 2025-03-16T21:34:56Z anpande2
+1sPEAAABhZQ2AIVXhaQzAHSCPoIcd3d3d3d3dnd4eHh4MmxlIFVweHg0YnkgJ0REcm9wJ2hvaW5n
+J2xvNTEgTWVnYSBCeXRleDU/PlBORywgSlBFRywgUlRGLCBDU1YsIFhMU1gsIERPQ1gsIFRYVCws
+IEdJRiwgWklQeHh4OHg5Pz54eGFyc3hzhZAyEw4TB1Ml30MwAQFjBDMIMz0BARMEYwuDCIMKYzMB
+ARMEczHTYyUzBEM0UzUBAjNNMzUBAkNWEwQjJRMEgzMBATM1AQFTBDM58AEFMwYzTwEBMzUBAkME
+cwRDDDMGQwcBBVMIAQVDBAECMwUjBEMFAQQTCSMEAQIzCEMIMwdDBgEBQwdDExMEQwQBC2MFYwgT
+BFMFQwpjBDMKYyABDCMFARAjBQEMIwUBAVMEAQoTDBM+o4MzAQFjNQECQz0BBJMGQ1IBATM1o0MG
+YwgjBTMHYwRTCBMGMwgzBmMFQwdzB7FTBTMFIwQTBKPgEwRjDDMIUw5DBVMTcxpjSDOBFRMFcwdz
+JchDBUMHQwVDBTMEEwQzBEMGUw2TCFMJYwVDB0MHEwdTBSMEYwVTDnMHUwVDBBMJMxcTChMRM3MA
+gq9ugVyuVbBygq58lnbPMc5urXKBh1pUERyuKS4xgtE6XCmBiwiDxH+xCYEEzHSCcrJUEYEWgXqC
+8xq9w1TPG64Dgu8E3oNFgQOBig6LYt4UtgQd5nilG4FnvUGFfoG5H4HsQIGFAAmXCZQenxDIHYs1
+gtJSiWGC1hmMH5w9BgULgvwBg4xFgepQmWwR0USBsiLKjDC/SfVoAbtWhSqoXAOCxkqHcIKOaIGh
+D4M4tgM4hGaBxQqDhiyFTYGPA5FEmVWRNIglBoL6DYFNgrVLUIHQZoMLgYEc3DGD7yiMNYKIG4HX
+HpcrgapWtSOBnhaSIYH5VrqBkgeDatRYge4fhFibAYQ1i1SC7S1M3WSBpVGzefUgkXKCOYGvVw==
+#2 2025-03-16T20:24:23Z anpande2
+1sPEAAAB7lAAmwvJYACEBo1FiTdDb2xsYWJTY0NTY3Jvc1B0czEweGMyZW1lIC0xMDhmcncxZmpm
+emVuc2w/PlNGa2Ugc3Qgc2NyZWVrZSBJTEMsIEVDaW4gYXNjIDM2bHkgd2h1cnNzIGh1cCBhcnJv
+d2dmPz5Hb2VlIG5hdnJlY2VhZGdvdG83Mm90dG9tdHR3bnVtYmVyd2lzaDkgQzhoYXZzYWFBZHZk
+aWNvbnRyb2xsYXBlcnR5Nz8+Li4KPiwgc2Vpc3RvICdUcnVlJ3NhYmRvbmxvZ2ltZWk0Pz5NcmVo
+ZW5zaXZjZXYvc3ViIChyZXBldGMuKWdzdGVwcyBhOjwwPz5PLCBkX2RkZHZpY2tfOGRxPz5XLCBu
+b3NBZGlhZ3JhcGhpY2Qvbj8+RW9uZGRkaj8+Tm9kOnJlIEVTdWItLHNoaW4gZGdhIHNvbGluZGRl
+Zy9ibGluIGlmdmNncmV5dWdnIGZ1IHBvc3NkOT8+ZDZpbSwgZDQ/PkZvcuKAmCArIE7igJkgdW50
+LHQgaS5fcmVxZEV5IGRVcHljY3k/PiBNYWNjY3ZpZGZpbGV2cGEsIGlmZmljY3RDbGFpbUQoYWwp
+ICZndDsgQVNldHRzZW1zLiBjcT8+U3RlcCBEbiBuZXRpbW1wY2xjaSBJSWZwIGFGbGFnLiBPZmlk
+ZGVjYyBMYzk/PlRvLOKAmFhidXR0Lwo+CnOBEgEGEwQjBMcTBgEBIwwzD8AjDUMFY1FTBWMEMwZD
+BGMFAQQjCKQBAhMcARdTB0MHIwUBATMIUwtjBBMEIwZDCFMOQwqTFTMWIwQTESMYAQRDB8kjMgEB
+gwQBA5MPUwsjBCMEIwkjBBMEQwwTBgEHMwUBCSMFAQFjBWMEIwkjDlMEQwQBBiMHUwUjCxMEEwQT
+BGMOYwcjB5MHMwQBAWMgkxYjBGMZkxZTBFMaIwdDDQECYxGTFjMEMzAjBBMHQwUBBSMEIwQBA1ME
+AQMTBJMEUwQjBWMFIwWTBgECEwQBBlMIQwQjCnMEgwSDBSMEIxQjEYMEkwozIJMWAQFTLAEFEwRD
+BGM6AQGDBAECIwtjCJMLgwTZUwYzCzMHAQMTBEMEtSMHMwZDBmMEMwSTBnMGMwQjNyMEkxmTFkME
+kxoBBJMNAQKTEZMWUwSTMBMJAQWDCJMGAQEjBVMUo/hjBSMEIwRDCpMFAQYjBQEEgwSDC5MKcyCT
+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
+EQ==
+#1 2024-09-25T10:36:51Z anpande2
+1sPEAAAByWAAsX+Bl2IAiBqZC5BQPHhpOmluY2x1ZGUKaC4uL19lbi54bWwiCnhwb2k9ImVudF9f
+UyIKeG1sbnM6eGk9dzMyMDAxL1hJLz4gTW9kdWxURVhUbWUgZW5obGV2ZWx1biBiZXR3ZWlmdG9y
+bmFscGVucXJ2YWlsZXJzJ21pZGRsZS0sYm9hc2gsZGxvYW4gbUNvdXBhcixTdXBwbHkgQ2hGaW4g
+KFNDRilJVEVNdj8+T3Zlcnc/PkFsaWNhej8+Q3Jlc3Rhc2tzbW0xdG9zeW91cmFueSwgdXB0cmVw
+b3JhdXRvYyBhbGVybTNhbnknc25lZWR1cnBtNDN0eXBlbTY3Pz5Qcml2YXNrIC1hdGFpbm5kIHZp
+d2hvIGMgaW05Pz5QdWJsaWNsdG90dHRhY2h0b3Nzb2NpYmFvIGVpc3R5bW46aXNzdXBpdHMsbWxp
+c3R5YW55bWg/PlR5cGljYWxsIHF1ZXJ5aW4uIEFueWFkc2NvcnJpbGFza21pPz5kZWZtbD8+V2hp
+bGVwbGFjY2hlY2sgbWFyazxndWltZW51bW10aWZ5ZXJlbWFpbDwvLWJveGUtYnlvdSwgdW9jY2lz
+bW9wZW08bTwvZCxscG1hbmlzdWJtaXQuIEZtb3JvenVzdGlsbGhlIGhpc3RvcidtbXQ/PlRhc2tt
+dWVmdGhyZXdiZC4gTGFsYXlpdndXaW5kb3cgKHMpeHVueSBmbGFiZWx5Pz5SYXpzYmVuMD8+U2xl
+ZndpcyBnZW5lcm4xaXNlbm4ybjMsbCBzbW40LiBBc3N1bW41Pz5MQ3JlRHJhZmFiZTZhdXRob3Ju
+N3JlOGVudHJ0OT8+QWRkIGVuLiBVaGFhbix0bnBlcnNvIGNhcnJpdCBvdW5hPz5FUGNhcmRyIG5v
+IGxvbmdwZW9wbm5uZG5lPz5JaW5wdW1ldidhLG5ubmg/PkRuaj8+VW5sbm5uPz5GaWVsZG5vcyB0
+ZXJtbj5wZmx0bnRncm91cApjb2xzPSIybnBlYz0iYzEiLjAqbjM1dGhlYWRucm93bgp2YWxpZ249
+InRvcG5ueApuei8vdGJvZG9vb29vNGxmLCAsaWdvbzZsZWN5cG9vOXlwb2FsZjwvOmJvZEN5OnNv
+b2o/PlRvbD8+RW89Im5vb3BvcnVpdHlvdz8+U211bHRpaWV3cDBwcDI/PlByZWNlbnBwND8+Qnlh
+dWwscHBwcDg/PkVwcHJhYm9wYiB2YWx1dXN1YWxwcm8uIElmbWFuZHljcG8gQmFucHBpcHBuPz5O
+LiBiZXBydHNlZXZ6cXExZXV0by1xcXE0cTVxcTcuIHFxYj8+Q3FxZGFkLy9xcWZxZ3FoPz4+ZWFy
+cXE3M3E2MjdxcXBxcnFxcXk/PlRyMCBMcmZiYXI6IFdibyBoaW0gYXI1Pz5yc4IyAQ0TBQEDIwQT
+BAENQwQBBhMNAQ0TDNcBByMG+iMLAQdDEGMGAQRzI8cBAiOBANkjBgEFIwQTBAECQwcBBmMIy7un
+IwUBARMFAQIjBCMEqCMLQxBDFgEBIwgjLWMEMwRjFHMWIxhzFgEBkxNzFgEBMwQTESMFAQRjBFMF
+UwVTBblTBgEHIwYBAXMFAQITBAEE/hMGAQYjBXMXMxRzFmMEIzIjBwEDgwQBA/4zBDMTYwQBCVME
+AQOTBAEGMycTB1MIMwcjBwEEcyNTBDMnAQdTBCM80b5DBRMEAQIzGJMtMwRzFHMWMwSTMgEGUwQz
+BAECcwUBBBMJIwVjKnMVAQEzCZMsAQIjBFMEIwcBAkMFAQETBAEEIwUBBCMFQwYBAxMMsCMGQwgB
+BTMHAQFDCDMEAQNTBAEGQxhzFHMVAQFjBCMyAQFDEpMIAQUzBwEBEwQjCEMEAQJDBCMEQwRjBan+
+MwRzB1MEYxIzJpMx8DMEMwQBAWML0YMFIxeTLAEBEwRzFCMWAQFTNQEHkwUBBflDBTMErAEFEwYT
+BTMHYwUBBSMGAQIjQRMEkzEBCiMPQwRjBBMFAQFjByMGIwingwRzBVMFUwRDBBMEIwRzBK8zBhMF
+AQUTBEMGYwwBAjMLIwWDBAEFMwSTKlMWEwSDMutzBHMEIyBTBQEBIwnRUwdzCv4jBAECcyIjFhME
+cxQjFhMEkzEBAfpjBoMFUwcjDKRDBQECIwaDCFMFYxZTCIMEgwUjBv5TBQECQwUBAxMHAQFTKSMW
+YwmTLKNTBGMFxyMEEwXLIwUjDoMIQw2DB5MFcwQBAjMIIw6DBEMFkw2DByMJgwQBA3MyUxCTMQEM
+kwQjCgEGYwaTBWMHgwUjBzMFAQITB0MEUwgjBJMLAQUjByMFEwUjBSMGMwQBAiMEMwRzBJMEEwYB
+ARMGMwQjBYMIkweDBBMEAQNjBZMHkwUBASMEkwiDBQECIwSTBgEDkwqTMQEEEwgBAyMEQwZzFzMt
+EwRzFIMWEwSTMQEJIwaTBCMGQwq4AQpDCAEIEyHi6fABByMJIwYBBDMGAQIjBCMH+CMEIwYBBhME
+tAEBkwYjCFMGAQJjDzMgYxZTNQECQwgjBmNYAQGDBEMFcwcBAWMwQw9zBxMXcxCTMaMTCAEBMwcT
+BEMFIxVTIAEBMxYBAoMHcwRDBjMGAQEjCfgjCAEB/JMEEwSDBiMFEwUzDOUjBCM0gwVjPTMHgwYT
+BJMEUwVzB0MGUwVjBxMJYwVzBYMFAQJTDIMHUxUTByMEkwwTBAEFIwSTB3MEAQNDBCMF8JMFIw8T
+BAED+TMGIwQjBoMEUwYBBUMJAQkTCZMLsSMGcwRzBJMLgwcjN+uDJgEIIzsBAv5DDZMFr1MEAQQz
+DBMGQwVDBmMGUweDCEMEUwRTBCMIAQEzBCMEcwUTBzMFAQEjBQEFEwSDByMHcwQTB3MEcwQzBiME
+AQP6QwhjEiMtAQEzKgEBgwRzDAEIIwQBAlMaIxYBAVMHkwS7AQQTByMHcwYzBZMMEwUjBAEFMyIB
+BFMHUxAzBSMHkwWTBCMEuxMEcwQjKwEBIwYBAXMFgwcTBQECIwWDKgEFEwZzBYMHIwgBAyMHEwcj
+BFMEcwcBASMGAQhTBRMFEwQjB4MqAQKDBBMMIwZzBYMHYwpjCQEBQwUBAiMEYwcjBiMHkwxDBGMG
+AQFTBDM+zIMIIwgjFIMGgyoBAiMJUwQjBYMHowEBcwWpQwQjBCMGgwaDKgECgwhzBYMHAQeTBJME
+IwlzBUMEkwRDBEMkAQYTC3MFcwSTBSMNQwQTBEMJkwrikwWDBTMFAQQjBAECMwUBASMKIwSDBSME
+MyoBAYMEYyAjBZMEkwVTDSMEEwSDBQEGcwQzD5MxAQJzBQECYwSDBCMFgwpDE1MEgwWTBCMrAQGD
+BnMEcwWDB3MEIwS5EweDBZMEIwlzBHMEcwYBAYMEgwaDKwEHEwQBAiMNAQMjBoMGAQJjB4MEcwTi
+UwSTCbCTBIMEcwRzBCMFYwwBATMIIwYzBKMjEiMIkwYjBHMEMwStAQYTBAEFIwuTMQEFYwQjBftT
+BzMHcweDBQEEcwdDBQEBIwWDBhMEQweTBlMFkwQjBYMEIxNDByMGEwSTBSMMAQgzBEMSuDMKYwsj
+ByMVgwdzN8eDJgEBYwQjFUM5AQKDD3MEcwQjBmMVYxOTMQEFMwYBBBMFAQFDBQECUwQTBSMEIwYT
+CHMEUweTC9NTBhMGIwgjB2MFMwYBAVMIcwQjBZMEIwQjBlMKUwpzCJMLAQETBGMLYwcjBXMJcyJz
+FQEBYwRzFHMVAQEzBJMxAQVTByMJkykjFhMEExBzFQEFIwZjBCMMkykjFoMEkzG0IwYzC2MQExyD
+BzMtAQFTFXMVAQkzClM58CMYAQYjBjMhcxUBATMEIwZDCQEBcwYTBoMEcwn9IwozByMEEwqTBgEB
+IwQjBpMFgwYzFFMIUwcBApMEIwdjIgEBMwQBDpMiAQETBCMEtVMEAQWTBBMIAQOTIgEBcwWTBFME
+UxQBAWMMAQFDJhMEUwsBBSMhAQETBAEDkyEBAUMEMwUBDJMiAQETCWMsAQIjBzMKcwUBASM2gwST
+MQECYwQjBBMFIxKxAQEjCAEEQw1zFQEBkwRzJMczMwEBcwSTMcczKAECUwQBBDMGAQFjBAECQwZD
+ByNEAQGTBJMx8AEDYwfMgwQTDHMGcyJzFQEBYwRzFCMWMwQTEHMVsgECMyLwutOxQwQjBoMEcweT
+KiMWcwSTMetzJgEBUwgzCsmDBUMF71MPUyojFjMJQy2TBHMmkwQjB3MGr1MIQw4TBQEBIwUTBDMG
+MwRjBFMmIw9jJRMEczPrgyBzFQEFQwSDBCMGgwkjP4MEgxBzFQEFgwmTBZMEMw0jNZMEIzRzNd8j
+CRMEgwQBBDMPcxUBAiMNgwSTBlMLM0WDCZMsAQIjDCMIQwdjQ3MEIzRzBIMgMxYBAYMFAQMjSnME
+gxBzFQEFYwVDBiMGIwRTBIMGgwVDDTMGAQVTBHMFAQJDCHMHAQEzBDMHUwWTDHMFIwSTBCMLgw9j
+JZMEYzSDBCMyEwRjOQECIx1TCINEAQGDCZMsAQVTBZMFYwqDByMFQwQjBAEE9zMEYwcjBCMFIwmT
+BDMIUwcTBFMFUwljEHMVAQGDBIMQcxUBBjMEAQNjByMNUwaTBAEBIweTBZMKIwQTBWMHgwaDEHME
+kwdzBCMHIwVzC4MHgxFjB3MkAQETBHMzAQFTNfOTOQEFMwmDCINEAQFDBJMxu3MEMwQBAWMHQwRz
+BJMEAQMjD3MKkzEBAlMFYwQBBUMFMwUBBSMHIwcTBUMGQwWTBam4MwWDBJMEYwVjBQEE/CMIIwYj
+BiM7AQFzHYMHIwcjBBMEkwQzDYMPIyUTBDM0gwkzLZMEkznzIwcBBVNSAQETBIMQcxUBAnMFcwZT
+ClMEgwQjPnMEQzMBAWMkIxYjBEMGQw1TPpMEgxBzFQEFkwSTB4MFIwxzBlMFYwRjBFMScwYBAiMM
+EwWDCEMHMwQBAhMEcwwjQ0MEYzQzBCMygwSTOQECMx+DCCNFcwQjMgEBUysBAkMEMwZzDZMHcwcB
+AVMocwSDEEMWAQEzakNbkwQjNJMEIzKDBCM6AQEzWAEBkwmTLAECQxCTB3MHAQFTCCMUIwhTBJMG
+QwoBBFMEYwxzByMJcwdDPutzMwEBgwSTMbRDBpMhAQKDCCMFcwYjRwEBgzUBAnMGIwxTEhMFEwkT
+BEMEAQIjPoMEUzRzBJMxAQETBDMKQzABBWMEUwZzBpNH65MxAQJTBCMQUwkBAnMFcwyDCHMaAQFD
+CAEBQwcTBXMEUwgjQe8TJgECgwZzBDMFcwRTOwECkweTBIMGYzYBBDMKgwkBAWMEgwQTBSMGMwRT
+ByMUkwVTDCMHIwQBA0MMQzXrkzABAXMEkwSTHAECYyMBARMEkx1jDQEDIyRDBFMxAQGTBCMlcwQz
+NHMEkzEBAnMHI0YzCZMsAQKDVQEBcwQjJXMEYzRzBCMycwQjCYMXcxXTMxZzRpMEgxBzFQEFMyAj
+BHMEUw6DEVMHIyYzQIMEgya0AQKDBiM7AQFDBBMHQwYzBmMEcwpjBVMEQwQjBCMFgwSDBQEBEwQj
+BCMGAQJTBHMHUw1zBHMGUwaDB4MQcxUBASMEIwRzBwED/SMEYwZjBBMIgwYjEkMvYwSDBCMIUyIj
+BRMHAQczBIMGYwyTLxMEgwRzCBMEIwZjBpMFYxFjDRMEgyBzFQEEQw4jBIMJYwaTBHMHUwsTC2MJ
+YxRzIO9jHgCHXpQzgkSHHoESPhZjT3KUao9R4YEwgUmOVo9rhiCDOINDlw6UTIIhmBSCZIEalxuG
+ZYEZo2+fLlWIFYJPg02Xf3Puknju2e5CgRSQd4JrlAeSPosFkk0MmTSimAQRlFmFCc2FEO6FW4VE
+mVx8RKF/hR6FCYZs55IrgmiQOjCEK+GbGCeVKIdsikGBeZYmhSGiFKeXIunugXmimDCFVU2GMqcN
+lkruhQSngmCoK4ETDYYRk1uZJpJkhT2eFIFSj1aRZIkrgl6OSIRV6e6Xd4F1M9mWdIZHi06LFoIk
+lj5cnn2ERXGTfJmNVJZWhTmikYteI4FoiSWXmT+nlhPpgx8XEoY0iiaDVK5Mq0KIaYR6i1E1hlut
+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
+dIZgE+6DW5VfE51SgjWvFZkOkBmGJON+x18=
+?>

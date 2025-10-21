@@ -1,0 +1,19 @@
+:host ::ng-deep .characterCountDivfield .ui-widget {
+    background: none;
+    display: flex;
+    right: 27em;
+  }
+
+  [dir="rtl"] :host ::ng-deep .characterCountDivfield .ui-widget {
+    background: none;
+    display: flex;
+    right: -26em;
+  }
+
+  :host ::ng-deep .fcc-common-narrative-character-count {
+    display: flex;
+  }
+
+  :host ::ng-deep .p-col-12.p-md-12.p-lg-12.p-sm-12.leftwrapper.padding_zero.ng-star-inserted {
+    width:auto;
+}

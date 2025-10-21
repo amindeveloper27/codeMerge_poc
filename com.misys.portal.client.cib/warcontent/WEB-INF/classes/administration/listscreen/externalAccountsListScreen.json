@@ -1,0 +1,37 @@
+{
+	"productcode": "EXT_ACCOUNT",
+	"buttons": [
+		{
+			"buttonName": "ADD_EXT_ACCT",
+			"permission": "modify_external_account_mc",
+			"buttonClass": "primaryButton",
+			"routerLink": "adminScreen?productCode=EX&tnxTypeCode=01&mode=INITIATE&category=CSF&option=ENTITY_EXT_ACCOUNT_MAINTENANCE_MC"
+		}
+	],
+	"tabs": [
+		{
+			"tabName": "exDraft",
+			"listdefName": "/adminModule/listdef/customer/EX/externalAccountsDraftList",
+			"permission": "modify_external_account_mc",
+			"index": 0,
+			"selected": "true",
+			"actionCode":"OpenChangeExternalAcctCSFMC"
+		},
+		{
+			"tabName": "exPendingApproval",
+			"listdefName": "/adminModule/listdef/customer/EX/externalAccountsPendingApprovalList",
+			"permission": "access_external_account_mc",
+			"index": 1,
+			"selected": "true",
+			"actionCode":"OpenChangeExternalAcctCSFMC"
+		},
+		{
+			"tabName": "exApproved",
+			"listdefName": "/adminModule/listdef/customer/EX/externalAccountsApprovedList",
+			"permission": "access_external_account_mc",
+			"index": 2,
+			"selected": "true",
+			"actionCode":"OpenChangeExternalAcctCSFMC"
+		}
+	]
+}

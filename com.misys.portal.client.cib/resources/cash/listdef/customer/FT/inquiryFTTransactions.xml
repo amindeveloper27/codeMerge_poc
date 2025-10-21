@@ -1,0 +1,349 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<listdef ordered="y" huge="y" help="LIST_HELP_INQUIRY" default_order="ref_id" default_order_type="d" page="50" js_binding="misys.binding.common.listdef_mc">
+
+	<column name="action" width="3%">
+		<url action="y">
+			<parameter name="SCREEN" value="FT_SCREEN"/>
+			<parameter name="REFERENCE_ID" column="ref_id"/>
+			<parameter name="PRODUCT_CODE" column="product_code"/>
+			<parameter name="OPTION_CODE" binding_code="OPTION_FULL"/>
+		</url>
+	</column>
+	<column name="ref_id" align="center" width="10%" loca_key="FT_REFERENCE_NUMBER"/>
+	<column name="applicant_act_no" align="center" width="10%" loca_key="FT_ORDERING_ACCOUNT"/>
+		<column name="applicant_act_name" align="center" width="10%" loca_key="FT_ORDERING_ACCOUNT_NAME"/>
+		<column name="applicant_act_cur_code" align="center" width="7%" loca_key="FT_DEBIT_CURRENCY_CODE" />
+		<column name="Counterparty@counterparty_act_no" align="center" width="10%" loca_key="FT_BENEFICIARY_ACC" />
+		<column name="Counterparty@counterparty_name" align="center" width="10%" loca_key="FT_BENEF_ACCOUNT_NAME" />	
+		<column name="Counterparty@counterparty_cur_code" align="center" width="7%" loca_key="FT_CREDIT_CURRENCY_CODE" />
+		<column name="amt" align="right" width="8%" loca_key="AMOUNT" />
+		<column name="appl_date" align="right" width="8%" loca_key="FT_Input"/>
+
+ 	
+	<column name="Counterparty@cpty_bank_swift_bic_code" align="center" width="10%" loca_key="FT_BIC_CODE_XSL" /> 
+	<column name="iss_date" align="right" width="7%" loca_key="FT_EXECUTION"/>
+		<!-- <column name="full_name" computation="sum" align="center" width="15em" loca_key="FT_Input">
+		<column name="Inputter@first_name"/>
+		<column name="Inputter@last_name"/>
+		</column>
+		<column name="Inputter@first_name" hidden="y"/>
+		<column name="Inputter@last_name" hidden="y"/>
+		
+		<column name="full_name_releaser" computation="sum" align="center" width="15em" loca_key="XSL_FT_AUTHORIZER">
+		<column name="Releaser@first_name"/>
+		<column name="Releaser@last_name"/>
+		</column>
+		<column name="Releaser@first_name" hidden="y"/>
+		<column name="Releaser@last_name" hidden="y"/> -->
+		 
+	 	<!-- <column name="users" width="1em" loca_key="USERS" >
+		<url usersAction="y">
+		Mandatory:- REFERENCE_ID,TRANSACTION_ID,PRODUCT_CODE
+			 Optional :- TRANSACTION_TYPE_CODE
+			<parameter name="REFERENCE_ID" column="ref_id"/>
+			<parameter name="TRANSACTION_ID" column="tnx_id"/>
+			<parameter name="PRODUCT_CODE" column="product_code"/>
+			<parameter name="TRANSACTION_TYPE_CODE" column="tnx_type_code"/>
+		</url>
+	</column> -->
+	<!-- 
+	<column name="counterparty_name" align="left" width="19%" loca_key="COUNTERPARTY">
+		<script>
+			if (value.equals(""))
+			{
+				var subProductCode = row.getColumnValue("sub_product_code");
+				if(("BILLP").equals(""+subProductCode+"") || ("BILLS").equals(""+subProductCode+""))
+				{
+					value = row.getColumnValue("ObjectDataString@payee_name");
+				}
+			}
+			value;
+		</script>
+	</column> 
+	<column name="account_name" align="center" width="19%" loca_key="ACCOUNTNUMBER"/>
+	<column name="ObjectDataString@pre_approved_status" align="center" width="5%" loca_key="PRE_APPROVED_STATUS">
+		<script>
+			if (value != null &amp;&amp; !value.equals(""))
+			{
+				value = com.misys.portal.common.localization.Localization.getDecode(language, "N034", value);;
+			}
+			value;
+		</script>
+	</column>
+	<column name="prod_stat_code" align="center" width="13%" loca_key="STATUS"/>-->
+
+	<column name="entity" align="left" loca_key="ENTITY" hidden="y"/>	
+	<column name="ObjectDataString@payee_name" hidden="y"/>
+	<column name="sub_product_code" hidden="y"/>
+	<column name="bo_ref_id" hidden="y"/>
+	<column name="product_code" hidden="y"/>
+
+
+<!-- parameters -->
+	<parameter
+		name="entity"
+		size="20"
+		max_length="34"
+		loca_key="ENTITY"
+		input="y"
+		type="Entity"
+		default=""/>
+	<parameter
+		name="ref_id"
+		size="20"
+		max_length="20"
+		loca_key="FT_REFERENCE_NUMBER"
+		input="y"
+		default=""/>
+		
+		<parameter
+		name="applicant_act_no"
+		size="20"
+		max_length="20"
+		loca_key="FT_ORDERING_ACCOUNT"
+		input="y"
+		default=""/>
+		
+		<parameter
+		name="counterparty_act_no"
+		size="20"
+		max_length="20"
+		loca_key="FT_BENEFICIARY_ACC"
+		input="y"
+		default=""/>
+		
+		
+	
+	<parameter
+		name="applicant_act_cur_code"
+		loca_key="FT_DEBIT_CURRENCY_CODE"
+		size="3"
+		max_length="3"
+		input="y"
+		type="Currency"/>
+		
+		
+	
+	<!-- DOWNLOAD OPTION PARAMETER (START) -->	
+	<parameter
+		name="export_list"
+		file_name="FT_Inquiry"
+		type="export"/>		
+	<!-- DOWNLOAD OPTION PARAMETER (END) -->		
+
+<!-- 	
+	<parameter
+		name="prod_stat_code"
+		type="AvaliableProductStatus"
+		loca_key="FT_Output_Format"
+		input="y"
+		multiple_values="03,04,06,07,11,35"/>
+
+ -->
+
+	
+	
+	<!-- candidates -->	
+	<candidate name="fund_transfer_master">
+		<filter>
+			<criteria>
+				<column name="ref_id"/>
+				<operator type="like"/>
+				<value type="parameter">
+					ref_id
+				</value>
+			</criteria>
+			<criteria>
+				<column name="bo_ref_id"/>
+				<operator type="like"/>
+				<value type="parameter">
+					bo_ref_id
+				</value>
+			</criteria>
+			<criteria>
+				<column name="entity"/>
+				<operator type="like"/>
+				<value type="parameter">
+					entity
+				</value>
+			</criteria>
+			<criteria>
+				<column name="applicant_act_cur_code"/>
+				<operator type="like"/>
+				<value type="parameter">
+					applicant_act_cur_code
+				</value>
+			</criteria>
+			<criteria>
+				<column name="Counterparty@counterparty_act_no"/>
+				<operator type="like"/>
+				<value type="parameter">
+					counterparty_act_no
+				</value>
+			</criteria>
+		
+			
+			
+			<criteria>
+		   		<column name="applicant_act_no"/>
+		   		<operator type="like"/>
+		  		<value type="parameter">
+				   applicant_act_no
+				</value>
+			</criteria>
+			<criteria>
+		   		<column name="tnx_stat_code"/>
+		   		<operator type="equal"/>
+		  		<value type="parameter">
+				   tnx_stat_code
+				</value>
+			</criteria>
+<!-- 		<criteria>
+				<column name="prod_stat_code"/>
+				<operator type="like"/>
+				<value type="parameter">
+					prod_stat_code
+				</value>
+			</criteria>
+			 -->	
+			<criteria>
+				<column name="counterparty_name"/>
+				<operator type="like"/>
+				<value type="parameter">
+					counterparty_name
+				</value>
+			</criteria>
+			
+		<!-- 	<criteria>
+			  <column name="sub_product_code"/>
+			  <operator type="like"/>
+				<value type="parameter">
+					sub_product_code
+				</value>
+			</criteria> -->
+			<criteria>
+				<column name="sub_product_code"/>
+				<operator type="not in"/>
+				<value type="vector">
+					<value type="code">
+						N047_TRADE_INTERNAL_TRANSFER
+					</value>
+					<value type="code">
+						N047_TRADE_OUTGOING_TRANSFER
+					</value>
+					<value type="code">
+						N047_TREASURY_TRANSFER_INTERNAL
+					</value>
+					<value type="code">
+						N047_TREASURY_PAYMENT_EXTERNAL
+					</value>
+					
+				</value>
+			</criteria>
+		</filter>
+	</candidate>
+	<candidate name="secure_email_master">
+		<filter>
+			<criteria>
+				<column name="ref_id"/>
+				<operator type="like"/>
+				<value type="parameter">
+					ref_id
+				</value>
+			</criteria>
+			<criteria>
+				<column name="bo_ref_id"/>
+				<operator type="like"/>
+				<value type="parameter">
+					bo_ref_id
+				</value>
+			</criteria>
+				<criteria>
+				<column name="Counterparty@counterparty_act_no"/>
+				<operator type="like"/>
+				<value type="parameter">
+					counterparty_act_no
+				</value>
+			</criteria>	
+				<criteria>
+				<column name="applicant_act_cur_code"/>
+				<operator type="like"/>
+				<value type="parameter">
+					applicant_act_cur_code
+				</value>
+			</criteria>			
+			<criteria>
+				<column name="entity"/>
+				<operator type="like"/>
+				<value type="parameter">
+					entity
+				</value>
+			</criteria>
+			<criteria>
+				<column name="cur_code"/>
+				<operator type="like"/>
+				<value type="parameter">
+					cur_code
+				</value>
+			</criteria>
+			<criteria>
+				<column name="counterparty_name"/>
+				<operator type="like"/>
+				<value type="parameter">
+					counterparty_name
+				</value>
+			</criteria>
+			
+			<criteria>
+				<column name="applicant_act_no"/>
+				<operator type="equal"/>
+				<value type="parameter">
+					applicant_act_no
+				</value>
+			</criteria>
+			
+		
+			<criteria>
+		   		<column name="tnx_stat_code"/>
+		   		<operator type="equal"/>
+		  		<value type="parameter">
+				   tnx_stat_code
+				</value>
+			</criteria>
+			<criteria>
+				<column name="prod_stat_code"/>
+				<operator type="like"/>
+				<value type="parameter">
+					prod_stat_code
+				</value>
+			</criteria>
+			<criteria>
+			  <column name="sub_product_code"/>
+			  <operator type="like"/>
+				<value type="parameter">
+					sub_product_code
+				</value>
+			</criteria>
+			<criteria>
+				<column name="sub_product_code"/>
+				<operator type="in"/>
+				<value type="vector">
+					<value type="code">
+						N047_COCQS
+					</value>
+					<value type="code">
+						N047_CQBKR
+					</value>					
+				</value>
+			</criteria>
+		</filter>
+	</candidate>
+	<filter>
+		<criteria>
+		 	 <column name="prod_stat_code"/>
+		 	 <operator type="different"/>
+		  	 <value type="code">N005_PENDING</value>
+		</criteria>
+   </filter>	
+</listdef>
+	

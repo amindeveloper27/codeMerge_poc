@@ -1,0 +1,17 @@
+{
+    "global": {
+        "bucket": {
+            "size": "25",
+            "refill-time": "5000"
+        }
+    },
+    "end-points": [
+        {
+            "end-point": ".*/reset-password$",
+            "bucket": {
+                "size": "5",
+                "refill-time": "10000"
+            }
+        }
+    ]
+}

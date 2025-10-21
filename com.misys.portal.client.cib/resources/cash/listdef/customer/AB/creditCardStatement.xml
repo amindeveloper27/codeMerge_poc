@@ -1,0 +1,104 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<listdef ordered="y" huge="y" help="LIST_HELP_INQUIRY_MF2" default_order="ref_id" default_order_type="d" page="50" js_binding="misys.binding.common.listdef_mc">
+
+	<column name="mf_trans_date" align="center" width="10%" loca_key="MF_TRANSACTION_DATE"/>
+	<column name="mf_type" align="center" width="10%" loca_key="MF_TYPE"/>
+	<column name="mf_order_no" align="center" width="10%" loca_key="MF_ORDER_NUMBER"/>
+	<column name="mf_cus_no" align="center" width="10%" loca_key="MF_CUSTOMER_NO"/>
+	<column name="mf_quantity" align="center" width="10%" loca_key="MF_QUANTITY"/>
+	<column name="mf_nav" align="center" width="10%" loca_key="MF_NAV"/>
+	<column name="mf_total_value" align="center" width="10%" loca_key="MF_TOTAL_VALUE"/>
+	
+	<!-- parameters -->
+
+ 	<parameter
+		name="mf_cus_no"
+		input="y"
+		size="10"
+		max_length="15"
+		loca_key="MF_CUSTOMER_NO"/>
+		
+	<parameter
+	    name="mf_mutual_fund"
+	    loca_key="MF_MUTUAL_FUND"
+	    type="AvaliableProductStatus"
+	    input="y"
+	    size="15"
+	    multiple_values="100,101,102,103,104,105"/>
+ 
+<!-- 
+       <parameter
+            name="mutual_fund_mf"
+            type="AvailableProducts"
+            size=""
+            max_length=""
+            loca_key="MUTUAL_FUND_MF"
+            input="y"
+            default=""/>
+ -->
+
+	<parameter
+		name="mf_no_units"
+		input="y"
+		size="6"
+		max_length="10"
+		loca_key="MF_NO_UNITS_HELD"/>
+	    		
+	<parameter
+		name="mf_unit_price"
+		input="y"
+		size="10"
+		max_length="15"
+		loca_key="MF_UNIT_PRICE"/>
+		
+	<parameter
+		name="mf_equi_amt"
+		input="y"
+		size="10"
+		max_length="15"
+		loca_key="MF_EQUIVALNT_AMOUNT"/>
+		
+	<!-- DOWNLOAD OPTION PARAMETER (START) -->	
+	<parameter
+		name="export_list"
+		file_name="MF_Account_Summary"
+		type="export"/>		
+	<!-- DOWNLOAD OPTION PARAMETER (END) -->
+	
+	<!-- candidates -->	
+	<candidate name="mutual_fund_master">
+		<filter>
+			<criteria>
+				<column name="mf_cus_no"/>
+				<operator type="like"/>
+				<value type="parameter">
+					mf_cus_no
+				</value>
+			</criteria>
+			
+			<criteria>
+				<column name="mf_no_units"/>
+				<operator type="like"/>
+				<value type="parameter">
+					mf_no_units
+				</value>
+			</criteria>
+			
+			<criteria>
+				<column name="mf_unit_price"/>
+				<operator type="like"/>
+				<value type="parameter">
+					mf_unit_price
+				</value>
+			</criteria>
+			
+			<criteria>
+				<column name="mf_equi_amt"/>
+				<operator type="like"/>
+				<value type="parameter">
+					mf_equi_amt
+				</value>
+			</criteria>
+		</filter>
+	</candidate>
+</listdef>

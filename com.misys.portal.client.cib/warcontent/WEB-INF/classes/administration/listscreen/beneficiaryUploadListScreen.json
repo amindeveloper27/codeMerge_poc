@@ -1,0 +1,45 @@
+{
+	"productcode": "N502_BENEFICIARYUPLOAD",
+	"enableMultipeDownloadFormat": true,
+	"colFilterIconDisabled" : false,
+	"buttons": [
+		{
+			"buttonName": "beneficiaryFileUpload",
+			"permission": "modify_beneficiary_file_upload_mc",
+			"buttonClass": "primaryButton",
+			"routerLink": "",
+			"listdefPopupEnable": "true",
+			"buttonDescription":"initiateBeneficiaryDescrip",
+			"productCode": "BU",
+			"dataSource": "codeData"
+		}
+	],
+	"tabs": [
+		{
+			"tabName": "buDraft",
+			"listdefName": "/beneficiary/listdef/beneficiaryUploadDraftList",
+			"permission": "modify_beneficiary_file_upload_mc",
+			"index": 0,
+			"selected": "true",
+			"actionCode":"OpenAddBeneficiaryFileUploadBSFMC"
+			
+		},
+		{
+			"tabName": "buPendingApproval",
+			"listdefName": "/beneficiary/listdef/beneficiaryUploadPendingApprovalList",
+			"permission": "access_beneficiary_file_upload_mc",
+			"index": 1,
+			"selected": "true",
+			"actionCode":"OpenAddBeneficiaryFileUploadBSFMC"
+		},
+		{
+			"tabName": "buUploadedFiles",
+			"listdefName": "/beneficiary/listdef/beneficiaryUploadFilesList",
+			"permission": "access_beneficiary_file_upload_mc",
+			"index": 2,
+			"selected": "true",
+			"actionCode":"OpenAddBeneficiaryFileUploadBSFMC"
+		}
+	
+	]
+}

@@ -1,0 +1,38 @@
+<div class="p-col-12" *ngIf="auditData?.length > 0">
+  <div class="m-2">
+    <div class="p-grid p-col-12 p-md-12 p-lg-12 p-sm-12 accordion-header-container">
+      <ng-container>
+        <mat-accordion class="audit-trails">
+          <mat-expansion-panel [expanded]="true" (closed)="panelOpenState = true" (opened)="panelOpenState = false" hideToggle="true"
+            #auditexpansion>
+            <mat-expansion-panel-header>
+              <mat-panel-title class="subheader-title">
+                {{ 'auditTails' | translate}}
+              </mat-panel-title>
+              <mat-panel-description class="panelDescription">
+                <mat-icon *ngIf="!auditexpansion.expanded">keyboard_arrow_right</mat-icon>
+                <mat-icon *ngIf="auditexpansion.expanded">keyboard_arrow_down</mat-icon>
+              </mat-panel-description>
+            </mat-expansion-panel-header>
+            <div class="ui-table">
+              <table>
+                <tr>
+                  <th>{{ 'usernameheader' | translate}}</th>
+                  <th>{{ 'datetimeheader' | translate}}</th>
+                  <th>{{ 'descriptionheader' | translate}}</th>
+                </tr>
+                <tr *ngFor="let data of auditData">
+                  <td>{{data.username}}</td>
+                  <td>{{data.datetime}}</td>
+                  <td>{{data.description}}</td>
+                </tr>
+
+              </table>
+            </div>
+          </mat-expansion-panel>
+        </mat-accordion>
+      </ng-container>
+
+    </div>
+  </div>
+</div>

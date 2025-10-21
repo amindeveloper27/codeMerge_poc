@@ -1,0 +1,177 @@
+@import './../../../../../../../styles/variables.scss';
+
+:host ::ng-deep .attachment-details-button{
+    margin-bottom : 2em;
+    color: $FUCHSIA-F100;
+    padding: 0 16px;
+    min-width: 64px;
+    line-height: 36px;
+    font-size: 14px;
+    font-weight: $fontWeight-500;
+    cursor: pointer;
+    outline: 0;
+    border: 0.0625em solid $FUCHSIA-F100;
+    border-color: $FUCHSIA-F100;
+    display: inline-block;
+    text-decoration: none;
+    vertical-align: baseline;
+    text-align: center;
+    background-color: $WHITE;
+    margin-left: 0.5em;
+}
+
+:host ::ng-deep #ftDemandNote {
+  margin-top: -50px;
+}
+
+:host ::ng-deep #ftNote {
+  margin-top: -2em;
+}
+
+:host ::ng-deep fcc-banner .grid-style {
+    border: 2px solid $AMBER-O10;
+    padding: 0.5em;
+    background: $GOLD-Y10;
+
+    .text-style{
+      display: flex;
+      align-items: center;
+      color: $BLACK_03;
+
+      .dialogImage {
+        margin-right: 1em;
+      }
+    }
+}
+
+
+:host ::ng-deep.removeLabelStyle{
+    text-decoration: underline;
+    cursor: pointer;
+    font-size: 0.75em;
+    margin: 2.4em 0 0 -10em;
+    max-width: 5em;
+    z-index: 2;
+    text-align: left;
+    position: relative;
+
+}
+
+:host ::ng-deep[dir=rtl] .removeLabelStyle{
+    text-decoration: underline;
+    cursor: pointer;
+    font-size: 0.75em;
+    margin: 2.4em -10em 0 0;
+    max-width: 5em;
+    z-index: 2;
+    text-align: left;
+    position: absolute;
+    padding-left: 13em;
+}
+
+:host ::ng-deep .fetchedRefValueStyle {
+  pointer-events: none;
+  bottom: 0.3em;
+  right: 7em;
+}
+
+[dir=rtl] :host ::ng-deep .fetchedRefValueStyle {
+  pointer-events: none;
+  bottom: 0.3em;
+  right: -10em;
+}
+
+:host ::ng-deep .removeLabelStyle {
+  text-decoration: underline;
+  cursor: pointer;
+  font-size: 0.75em;
+  position: relative;
+}
+
+[dir=rtl] :host ::ng-deep .removeLabelStyle {
+  text-decoration: underline;
+  cursor: pointer;
+  font-size: 0.75em;
+  position: relative;
+  right: -11em;
+  top: -0.5em;
+}
+
+//Portrait Mode for iPad
+@media screen and (min-width: 768px) and (max-width: 1023px ){
+  :host ::ng-deep .fetchedRefValueStyle {
+    right: 2em;
+    top: -0.8em;
+  }
+}
+
+@media screen and (min-width: 768px) and (max-width: 1023px ){
+  [dir=rtl] :host ::ng-deep .fetchedRefValueStyle {
+    right: -1em;
+    top: -0.1em;
+  }
+}
+
+@media screen and (min-width: 768px) and (max-width: 1023px ){
+  [dir=ltr] :host ::ng-deep .removeLabelStyle {
+    top: -10.8em;
+    left: 53em;
+  }
+}
+
+@media screen and (min-width: 768px) and (max-width: 1023px ){
+  [dir=rtl] :host ::ng-deep .removeLabelStyle {
+    right: 55em;
+    top: -10em;
+  }
+}
+
+//Landscape Mode for iPad
+@media screen and (width: 1024px) {
+  [dir=ltr] :host ::ng-deep .fetchedRefValueStyle {
+    right: 5.5em;
+    bottom: 0.8em;
+  }
+}
+
+@media screen and (width: 1024px) {
+  [dir=rtl] :host ::ng-deep .fetchedRefValueStyle {
+    right: -5em;
+    bottom: 0.7em;
+  }
+}
+
+@media screen and (width: 1024px) {
+  [dir=ltr] :host ::ng-deep .removeLabelStyle {
+    left: 3em;
+    bottom: 0.5em;
+  }
+}
+
+@media screen and (width: 1024px) {
+  [dir=rtl] :host ::ng-deep .removeLabelStyle {
+    right: 3em;
+    top: -0.2em;
+  }
+}
+
+@media screen and (width: 1024px) {
+  :host ::ng-deep .textarea.characterCountDivfield .characterCountValueField {
+  position: relative;
+  top: 1em;
+  left: 4em;     
+  }
+}
+
+@media screen and (width: 1024px) {
+  [dir=rtl] :host ::ng-deep .textarea.characterCountDivfield .characterCountValueField {
+  position: relative;
+  top: 1em;
+  right: 4em;     
+  }
+}
+
+:host ::ng-deep .ftPaymentDetailsForBene{
+  position: relative;
+  top: 0.8em;
+}

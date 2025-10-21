@@ -1,0 +1,130 @@
+{
+	"productcode": "N001_FT_MF",
+	"buttons": [
+		{
+			"buttonName": "initiateBuyMF",
+			"permission": "ft_save",
+			"buttonClass": "primaryButton",
+			"productCode": "FT",
+			"subProductCode": "MF",
+			"routerLink": "productScreen?productCode=FT&subProductCode=MF&mode=INITIATE&tnxTypeCode=01&category=CASH&option=BUY_MF"
+		},
+		{
+			"buttonName": "initiateSellMF",
+			"permission": "ft_save",
+			"buttonClass": "primaryButton",
+			"productCode": "FT",
+			"subProductCode": "MF",
+			"routerLink": "productScreen?productCode=FT&subProductCode=MF&mode=INITIATE&tnxTypeCode=01&category=CASH&option=SELL_MF"
+		}
+	],
+	"tabs": [
+		{
+			"tabName": "ftDraft",
+			"listdefName": "/cash/listdef/customer/FT/customerDraftCashFTMFList",
+			"permission": "ft_save",
+			"index": 0,
+			"selected": "true",
+			"severalSubmit": "ft_unsigned_maintain",
+			"commentsRequired": "false",
+			"buttonList": [
+				{
+					"name": "delete",
+					"type": "submit",
+					"styleClass": "primaryButton deleteButton",
+					"permission": "ft_unsigned_maintain",
+					"localizationKey": "delete"
+				}
+			]
+		},
+		{
+			"tabName": "ftPendingApproval",
+			"listdefName": "/cash/listdef/customer/FT/customerPendingClientCashFTMFList",
+			"permission": "ft_access",
+			"index": 1,
+			"selected": "true",
+			"severalSubmit": "cash_ft_approve",
+			"commentsRequired": "true",
+			"buttonList": [
+				{
+					"name": "delete",
+					"type": "submit",
+					"styleClass": "secondaryButton deleteButton",
+					"permission": "ft_unsigned_maintain",
+					"localizationKey": "delete"
+				},
+				{
+					"name": "return",
+					"type": "submit",
+					"styleClass": "secondaryButton rejectButton",
+					"permission": "cash_ft_approve",
+					"localizationKey": "return"
+				},
+				{
+					"name": "approve",
+					"type": "submit",
+					"styleClass": "primaryButton approveButton",
+					"permission": "cash_ft_approve",
+					"localizationKey": "approve"
+				}
+			]
+		},
+		{
+			"tabName": "ftPendingAtBank",
+			"listdefName": "/cash/listdef/customer/FT/customerPendingBankCashFTMFList",
+			"permission": "ft_access",
+			"index": 2,
+			"selected": ""
+		},
+		{
+			"tabName": "ftApproved",
+			"listdefName": "/cash/listdef/customer/FT/customerApprovedCashFTMFList",
+			"permission": "ft_access",
+			"index": 0,
+			"selected": ""
+		},
+		{
+			"tabName": "ftRejectedCancelled",
+			"listdefName": "/cash/listdef/customer/FT/customerRejectedCashFTMFList",
+			"permission": "ft_access",
+			"index": 3,
+			"selected": "",
+			"severalSubmit": "ft_rejected_maintain",
+			"commentsRequired": "false",
+			"buttonList": [
+				{
+					"name": "delete",
+					"type": "submit",
+					"styleClass": "primaryButton deleteButton",
+					"permission": "ft_rejected_maintain",
+					"localizationKey": "delete"
+				}
+			]
+		},
+		{
+			"tabName": "ftRecurring",
+			"listdefName": "/cash/listdef/customer/FT/customerRecurringCashFTMFList",
+			"permission": "ft_recurringpayment_access",
+			"index": 4,
+			"selected": ""
+		},
+		{
+			"tabName": "ftFutureDated",
+			"listdefName": "/cash/listdef/customer/FT/customerFutureDatedCashFTMFList",
+			"permission": "ft_postdated_transaction_access",
+			"index": 5,
+			"selected": "",
+			"severalSubmit": "ft_postdated_transaction_cancel",
+			"commentsRequired": "false",
+			"buttonList": [
+				{
+					"name": "cancelTransaction",
+					"type": "submit",
+					"styleClass": "primaryButton approveButton",
+					"permission": "ft_postdated_transaction_cancel",
+					"localizationKey": "multiCancelTransactions"
+				}
+			]
+		}
+	]
+}

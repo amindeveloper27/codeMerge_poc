@@ -1,0 +1,14 @@
+{
+"template": {
+		"fields": [
+					customerReference,
+					requestedIssueDateSelect,
+					tfTenorDays,
+					maturityDateSelect,
+					finAmount,
+					attachments,
+					license
+				],
+		"sections": []
+	}
+}

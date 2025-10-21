@@ -1,0 +1,27 @@
+/*
+ * XML Type:  ExtendedCardBrandEnumType
+ * Namespace: http://www.cibeg.com/esb/common/v5.0/enums
+ * Java type: com.cibeg.www.esb.common.v5_0.enums.ExtendedCardBrandEnumType
+ *
+ * Automatically generated - do not modify.
+ */
+package com.cibeg.www.esb.common.v5_0.enums.impl;
+/**
+ * An XML ExtendedCardBrandEnumType(@http://www.cibeg.com/esb/common/v5.0/enums).
+ *
+ * This is an atomic type that is a restriction of com.cibeg.www.esb.common.v5_0.enums.ExtendedCardBrandEnumType.
+ */
+public class ExtendedCardBrandEnumTypeImpl extends org.apache.xmlbeans.impl.values.JavaStringHolderEx implements com.cibeg.www.esb.common.v5_0.enums.ExtendedCardBrandEnumType
+{
+    private static final long serialVersionUID = 1L;
+    
+    public ExtendedCardBrandEnumTypeImpl(org.apache.xmlbeans.SchemaType sType)
+    {
+        super(sType, false);
+    }
+    
+    protected ExtendedCardBrandEnumTypeImpl(org.apache.xmlbeans.SchemaType sType, boolean b)
+    {
+        super(sType, b);
+    }
+}

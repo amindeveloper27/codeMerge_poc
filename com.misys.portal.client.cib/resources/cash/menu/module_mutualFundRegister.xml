@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="iso-8859-1"?>
+<!-- Copyright (c) 2000-2008 Misys (http://www.misys.com), All Rights Reserved. -->
+<module>
+	<!-- Description-->
+	<module_name>module_mutualFundRegister</module_name>
+	<menu>
+	<entry>
+	<entry_name>MENU_SE_MFREG</entry_name>
+			<entry_actioncode/>
+			<subentry>
+				<subentry_name>MENU_SE_MF_FROM_REGISTER</subentry_name>
+				<subentry_actioncode>InitMFREGSEFromScratch</subentry_actioncode>
+			</subentry>
+	</entry>
+	</menu>
+</module>

@@ -1,0 +1,16 @@
+input::-webkit-outer-spin-button,
+input::-webkit-inner-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+:host ::ng-deep .mat-form-field-disabled {
+  color: rgba(0,0,0,0.38);
+}
+
+.fcc-input-txt{
+  text-overflow: ellipsis;
+}
+
+:host ::ng-deep .material-icons{
+  margin: 0.5em 0em 0 0.3em;
+}

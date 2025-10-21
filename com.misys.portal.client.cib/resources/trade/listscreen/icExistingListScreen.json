@@ -1,0 +1,13 @@
+{
+    "productcode" : "N001_IC",
+	"buttons": [
+	],
+	"tabs": [{
+			"tabName": "allList",
+			"listdefName": "core/listdef/customer/MC/openExistingICMasterList",
+			"permission": "ic_access",
+			"index": 0,
+			"selected": "true"
+		}
+	]
+}

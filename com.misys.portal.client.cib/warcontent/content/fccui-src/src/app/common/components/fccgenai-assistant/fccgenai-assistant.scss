@@ -1,0 +1,225 @@
+
+@import '../../../../styles/variables.scss';
+.genai-assisstant-textarea {
+  padding-top: 1%;
+  .mat-form-field-wrapper{
+    padding-bottom: 0 !important;
+  }
+ }
+
+ [dir=rtl] .mat-form-field-label, [dir=rtl] .mat-input-element{
+  padding-right: 2.7em !important;
+  padding-left: 0em !important;
+}
+
+ .vertical-line {
+  border-left: 2px solid $LightGrey-3;
+  z-index: 1;
+  position: relative;
+  left: 2em;
+  top: -1em;
+}
+
+[dir=rtl] .vertical-line{
+  right: 2em !important;
+}
+
+
+.send-icon, .record-icon{
+ position: relative;
+ color:$VIOLET-F100;
+ &:focus{
+  background: $Link-Water;
+  border-radius: 5px;
+  border: none;
+ }
+}
+.send-icon{
+  right: 0.5em;
+}
+.record-icon{
+  right: 2em;
+}
+
+[dir=rtl] .send-icon{
+  left: 0.5em !important;
+  right: auto !important;
+  transform: rotate(180deg);
+}
+
+[dir=rtl] .record-icon{
+  left: 2em !important;
+  right: auto !important;
+}
+
+.new-chat-icon{
+  position: relative;
+  color:$VIOLET-F100;
+   background: $Link-Water;
+   border-radius: 50%;
+   z-index: 1;
+   border: none;
+ }
+.like-dislike-icon{
+  border: none;
+  border-radius: 50%;
+  background: none;
+  &:hover{
+    background: transparent;
+    cursor: pointer;
+  }
+}
+.summary{
+  padding-left: 1.6em;
+  p{
+    line-height: 1.5em;
+  }
+}
+.mat-card:not([class*='mat-elevation-z']) {box-shadow: none !important;}
+.genai-diclaimer{
+  font-size: $font-size-10;
+  color: $LightGrey-3;
+  font-weight: $fontWeight-500;
+}
+.padding-bottom-enable{
+  padding: 3em 1em 0.5em 1.5em;
+}
+.padding-bottom-disable{
+  padding: 1em 1em 0em 1.5em;
+}
+
+[dir=rtl] .chat-icon-reply{
+  display: flex;
+    float: left;
+    img{
+    margin: auto;
+    position: relative;
+    padding-left: 1em;
+    padding-bottom: 1em;
+    }
+}
+
+.chat-icon-reply{
+  display: flex;
+    float: left;
+    img{
+    margin: auto;
+    position: relative;
+    padding-right: 1em;
+    padding-bottom: 1em;
+    }
+}
+
+.chat-reply{
+  display: flex;
+}
+
+.genai-dialog-minimize{
+  float: right;
+  z-index: 1;
+  right: 3.5%;
+  border-radius: 50%;
+  color:$VIOLET-F100-dark !important;
+  &:hover{
+    background-color: $LIGHTGREY !important;
+  }
+
+}
+.static-query{
+  padding-left: 1em;
+  padding-right: 1em;
+}
+.mdc-dialog__surface{
+  position: static;
+}
+
+.pulse-ring {
+  content: "";
+  width: 20px;
+  height: 20px;
+  background: $VIOLET-F100;
+  border: 5px solid $VIOLET-F100;
+  border-radius: 50%;
+  position: absolute;
+  top: 0.6em;
+  right: 3em;
+  float: right;
+  animation: pulsate infinite 1.5s;
+}
+
+
+@keyframes pulsate {
+  0% {
+    -webkit-transform: scale(1, 1);
+    opacity: 1;
+  }
+  100% {
+    -webkit-transform: scale(1.3, 1.3);
+    opacity: 0;
+  }
+}
+
+
+.dialog[dir="rtl"] {
+  direction: rtl;
+}
+
+.dialog[dir="rtl"] .genai-dialog-close,
+.dialog[dir="rtl"] .genai-dialog-minimize {
+  float: left; /* Adjust icons to the left for RTL */
+}
+
+.dialog[dir="rtl"] .genai-assisstant-content {
+  text-align: right; /* Align text to the right for RTL */
+}
+
+.dialog[dir="rtl"] .genai-dialog-close {
+  left: 1.5% !important;/* Adjust margin for RTL */
+  right: auto !important;
+}
+.dialog[dir="rtl"] .genai-dialog-minimize {
+  left: 3.5% !important;
+  right: auto !important;
+}
+
+ .genai-assisstant-chat[dir="rtl"]{
+  ::ng-deep  .mat-form-field{
+    padding-right: 1em;
+    padding-left: 0em;
+    .mat-form-field-infix {
+        .mat-form-field-label{
+          padding-right: 2.7em;
+          width: 90%;
+        }
+      }
+    }
+    .mat-error{
+      padding-right: 1.5em;
+      padding-left: 0em;
+    }
+}
+
+.genai-assisstant-chat[dir="ltr"]{
+  ::ng-deep .mat-form-field{
+    padding-right: 0em;
+    padding-left: 1em;
+    .mat-form-field-infix {
+        .mat-form-field-label{
+          padding-left: 2.7em;
+          width: 90%;
+        }
+      }
+    }
+    .mat-error{
+      padding-left: 1.5em;
+      padding-right:0em;
+    }
+}
+
+.margin-top{
+  margin-top: -2.5%;
+}
+
+
+
+

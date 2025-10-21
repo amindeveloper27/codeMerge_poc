@@ -1,0 +1,29 @@
+
+@import '../../../client_variable.scss';
+
+
+@mixin common_class_selectBtn_mixin($bgStepperColor, $textColor, $progressBarColor) {
+    fcc-product-component .tabButton.ui-selectbutton .ui-button.ui-state-active, .taskButton.ui-selectbutton .ui-button.ui-state-active {
+        background-color: $bgStepperColor !important;
+        border: 0.0625em solid $bgStepperColor !important;
+        color: $textColor !important;
+    }
+    .mat-progress-bar-fill::after {
+        background-color: $progressBarColor !important;
+    }
+    fcc-product-component .mat-step-header .mat-step-icon-state-done.mat-step-icon{
+        background-color: $bgStepperColor!important;
+        color: $textColor!important;
+    }
+    fcc-product-component .progressBarItem{
+        color:$progressBarColor!important;
+    }
+}
+
+.cib {
+    // primary color
+    $bgStepperColor: $primaryColor;
+    $textColor: $WHITE;
+    $progressBarColor: $primaryColor;
+    @include common_class_selectBtn_mixin($bgStepperColor, $textColor, $progressBarColor);
+}

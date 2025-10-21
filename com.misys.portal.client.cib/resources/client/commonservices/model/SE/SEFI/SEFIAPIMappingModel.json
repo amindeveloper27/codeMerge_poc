@@ -1,0 +1,1100 @@
+{
+	"companyName": {
+		"write_api_field": "company_name",
+		"read_api_field": {
+			"type": "additionalFields",
+			"section": "additionalFields",
+			"field": "company_full_name"
+		}
+	},
+	"transactionType": "tnx_type_code",
+	"channelsId": {
+		"read_api_field": "ref_id"
+	},
+	"bankComments": {
+		"write_api_field": "bo_comment",
+		"read_api_field": {
+			"type": "complex",
+			"section": "bo_comment",
+			"field": "text"
+		}
+	},
+	"returnComments": {
+		"write_api_field": "return_comments",
+		"read_api_field": {
+			"type": "complex",
+			"section": "return_comments",
+			"field": "text"
+		}
+	},
+	"applicantEntity": "entity",
+	"applicantName": "applicant_name",
+	"applicationDate": "appl_date",
+	"seBankNameList": {
+		"write_api_field": "issuing_bank",
+		"read_api_field": {
+			"type": "complex",
+			"section": "issuing_bank",
+			"field": "name"
+		}
+	},
+	"issuingBankName": {
+		"read_api_field": {
+			"type": "complex",
+			"section": "issuing_bank",
+			"field": "name"
+		}
+	},
+	"issuerReferenceList": "applicant_reference",
+	"feesAndCharges": {
+		"read_api_field": {
+			"type": "array",
+			"section": "charges",
+			"field": {
+				"type": "array",
+				"section": "charge",
+				"fieldsMap": {
+					"feesChargeType": {
+						"name": "chrg_code",
+						"codeId": "N006"
+					},
+					"description": "additional_comment",
+					"cur": "cur_code",
+					"amount": "amt",
+					"Status": {
+						"name": "status",
+						"codeId": "N057"
+					}
+				}
+			}
+		}
+	},
+	"subProdCode": "sub_product_code",
+	"typeSubSe": {
+		"write_api_field": "type_sub_se",
+		"read_api_field": {
+			"type": "additionalFields",
+			"section": "additionalFields",
+			"field": "type_sub_se"
+		}
+	},
+	"seSubTypeFI": {
+		"write_api_field": "type_sub_se_fi",
+		"read_api_field": {
+			"type": "additionalFields",
+			"section": "additionalFields",
+			"field": "type_sub_se_fi"
+		}
+	},
+	"otherSubProductText": {
+		"write_api_field": "sub_product_code_text",
+		"read_api_field": {
+			"type": "additionalFields",
+			"section": "additionalFields",
+			"field": "sub_product_code_text"
+		}
+	},
+	"issueDate": "iss_date",
+	"bankReferenceView": "bo_ref_id",
+	"boReleaseDate": "bo_release_dttm",
+	"boInpDttm": "bo_inp_dttm",
+	"releaseDate": "release_dttm",
+	"customerReference": "cust_ref_id",
+	"reportingStatus": "prod_stat_code",
+	"inpDttm": "inp_dttm",
+	"systemID": "ref_id",
+	"transactionStatus": "transactionStatus",
+	"Entity": "entity",
+	"TnxTypeCode": "tnx_type_code",
+	"issuingBankApproveName": {
+		"read_api_field": {
+			"type": "complexSuccess",
+			"section": "issuing_bank",
+			"field": "name"
+		}
+	},
+	"tnxTypeCode": "tnx_type_code",
+	"tnxStatCode": "tnx_stat_code",
+	"customerReleaseDate": "release_dttm",
+
+	
+  "strikeRate": {
+    "write_api_field": "del_opt_strike_rate",
+    "read_api_field": {
+      "type": "additionalFields",
+      "section": "additionalFields",
+      "field": "del_opt_strike_rate"
+    }
+  },
+  "expiryDate": {
+    "write_api_field": "del_opt_exp_date",
+    "read_api_field": {
+      "type": "additionalFields",
+      "section": "additionalFields",
+      "field": "del_opt_exp_date"
+    }
+  },
+  "premiumDate": {
+    "write_api_field": "del_opt_pre_date",
+    "read_api_field": {
+      "type": "additionalFields",
+      "section": "additionalFields",
+      "field": "del_opt_pre_date"
+    }
+  },
+  "options": {
+    "write_api_field": "del_opt_option",
+    "read_api_field": {
+      "type": "additionalFields",
+      "section": "additionalFields",
+      "field": "options"
+    }
+  },
+  "premiumAmount": {
+    "write_api_field": "premium_del_amount",
+    "read_api_field": {
+      "type": "additionalFields",
+      "section": "additionalFields",
+      "field": "premium_del_amount"
+    }
+  },
+  "transactionAmount": {
+    "write_api_field": "transaction_amount_derivative",
+    "read_api_field": {
+      "type": "additionalFields",
+      "section": "additionalFields",
+      "field": "transaction_amount_derivative"
+    }
+  },
+  "optionType": {
+    "write_api_field": "del_opt_option_type",
+    "read_api_field": {
+      "type": "additionalFields",
+      "section": "additionalFields",
+      "field": "del_opt_option_type"
+    }
+  },
+  "optionStyle": {
+    "write_api_field": "del_opt_option_style",
+    "read_api_field": {
+      "type": "additionalFields",
+      "section": "additionalFields",
+      "field": "del_opt_option_style"
+    }
+  },
+  "cutOffTime": {
+    "write_api_field": "del_opt_option_cutoff",
+    "read_api_field": {
+      "type": "additionalFields",
+      "section": "additionalFields",
+      "field": "del_opt_option_cutoff"
+    }
+  },
+  "putCCYcurrSold": {
+    "write_api_field": "put_ccy_currr_cur_code",
+    "read_api_field": {
+      "type": "additionalFields",
+      "section": "additionalFields",
+      "field": "put_ccy_currr_cur_code"
+    }
+  },
+  "CallCCYcurrBuy": {
+    "write_api_field": "call_ccy_cur_code",
+    "read_api_field": {
+      "type": "additionalFields",
+      "section": "additionalFields",
+      "field": "call_ccy_cur_code"
+    }
+  },
+  "fxDerivative": {
+    "write_api_field": "fx_derivative",
+    "read_api_field": {
+      "type": "additionalFields",
+      "section": "additionalFields",
+      "field": "fx_derivative"
+    }
+  },
+  "swapDeals": {
+    "write_api_field": "swap_deals",
+    "read_api_field": {
+      "type": "additionalFields",
+      "section": "additionalFields",
+      "field": "swap_deals"
+    }
+  },
+  "creditAcc": {
+    "write_api_field": "fwd_credit_act_name",
+    "read_api_field": {
+      "type": "additionalFields",
+      "section": "additionalFields",
+      "field": "fwd_credit_act_name"
+    }
+  },
+  "forwardDeals": {
+    "write_api_field": "forward_deals",
+    "read_api_field": {
+      "type": "additionalFields",
+      "section": "additionalFields",
+      "field": "forward_deals"
+    }
+  },
+  "DebitAcc": {
+    "write_api_field": "fwd_debit_act_name",
+    "read_api_field": {
+      "type": "additionalFields",
+      "section": "additionalFields",
+      "field": "fwd_debit_act_name"
+    }
+  },
+  "dealerName": {
+    "write_api_field": "dealer_name_fwd_deal",
+    "read_api_field": {
+      "type": "additionalFields",
+      "section": "additionalFields",
+      "field": "dealer_name_fwd_deal"
+    }
+  },
+  "rate": {
+    "write_api_field": "rate_fwd_deal",
+    "read_api_field": {
+      "type": "additionalFields",
+      "section": "additionalFields",
+      "field": "rate_fwd_deal"
+    }
+  },
+  "euroBuyAccNumber": {
+    "write_api_field": "cust_acc_euro_buy_act_name",
+    "read_api_field": {
+      "type": "additionalFields",
+      "section": "additionalFields",
+      "field": "cust_acc_euro_buy_act_name"
+    }
+  },
+  "euroSellAccountNumber": {
+    "write_api_field": "cust_acc_euro_sell_act_name",
+    "read_api_field": {
+      "type": "additionalFields",
+      "section": "additionalFields",
+      "field": "cust_acc_euro_sell_act_name"
+    }
+  },
+  "securityName": {
+    "write_api_field": "secure_name_euro_buy",
+    "read_api_field": {
+      "type": "additionalFields",
+      "section": "additionalFields",
+      "field": "secure_name_euro_buy"
+    }
+  },
+  "secureNameEuroBuy": {
+    "write_api_field": "secure_name_euro_buy",
+    "read_api_field": {
+      "type": "additionalFields",
+      "section": "additionalFields",
+      "field": "secure_name_euro_buy"
+    }
+  },
+   "secureNameEuroSell": {
+    "write_api_field": "secure_name_euro_sell",
+    "read_api_field": {
+      "type": "additionalFields",
+      "section": "additionalFields",
+      "field": "secure_name_euro_buy"
+    }
+  },
+  "IsinNoEuroBuy": {
+    "write_api_field": "isin_no_euro_buy",
+    "read_api_field": {
+      "type": "additionalFields",
+      "section": "additionalFields",
+      "field": "isin_no_euro_buy"
+    }
+  },
+  "IsinNoEuroSell": {
+    "write_api_field": "isin_no_euro_sell",
+    "read_api_field": {
+      "type": "additionalFields",
+      "section": "additionalFields",
+      "field": "isin_no_euro_sell"
+    }
+  },
+  "euroFaceAmountBuy": {
+    "write_api_field": "face_amt_euro_buy",
+    "read_api_field": {
+      "type": "additionalFields",
+      "section": "additionalFields",
+      "field": "face_amt_euro_buy"
+    }
+  },
+  "euroFaceAmountSell": {
+    "write_api_field": "face_amt_euro_sell",
+    "read_api_field": {
+      "type": "additionalFields",
+      "section": "additionalFields",
+      "field": "face_amt_euro_buy"
+    }
+  },
+  "tradeDateEuroBuy": {
+    "write_api_field": "date_trade_euro_buy",
+    "read_api_field": {
+      "type": "additionalFields",
+      "section": "additionalFields",
+      "field": "date_trade_euro_buy"
+    }
+  },
+  "tradeDateEuroSell": {
+    "write_api_field": "date_trade_euro_sell",
+    "read_api_field": {
+      "type": "additionalFields",
+      "section": "additionalFields",
+      "field": "date_trade_euro_buy"
+    }
+  },
+  "settlementDateEuroBuy": {
+    "write_api_field": "date_settle_euro_buy",
+    "read_api_field": {
+      "type": "additionalFields",
+      "section": "additionalFields",
+      "field": "date_settle_euro_buy"
+    }
+  },
+   "settlementDateEuroSell": {
+    "write_api_field": "date_settle_euro_sell",
+    "read_api_field": {
+      "type": "additionalFields",
+      "section": "additionalFields",
+      "field": "date_settle_euro_buy"
+    }
+  },
+  "maturityDateEuroBuy": {
+    "write_api_field": "maturity_date_euro_buy",
+    "read_api_field": {
+      "type": "additionalFields",
+      "section": "additionalFields",
+      "field": "maturity_date_euro_buy"
+    }
+  },
+  "maturityDateEuroSell": {
+    "write_api_field": "maturity_date_euro_sell",
+    "read_api_field": {
+      "type": "additionalFields",
+      "section": "additionalFields",
+      "field": "maturity_date_euro_sell"
+    }
+  },
+  "couponEuroBuy": {
+    "write_api_field": "coupon_euro_buy",
+    "read_api_field": {
+      "type": "additionalFields",
+      "section": "additionalFields",
+      "field": "coupon_euro_buy"
+    }
+  },
+   "couponEuroSell": {
+    "write_api_field": "coupon_euro_sell",
+    "read_api_field": {
+      "type": "additionalFields",
+      "section": "additionalFields",
+      "field": "coupon_euro_sell"
+    }
+  },
+  "dealPriceEuroBuy": {
+    "write_api_field": "deal_price_euro_buy",
+    "read_api_field": {
+      "type": "additionalFields",
+      "section": "additionalFields",
+      "field": "deal_price_euro_buy"
+    }
+  },
+  "dealPriceEuroSell": {
+    "write_api_field": "deal_price_euro_sell",
+    "read_api_field": {
+      "type": "additionalFields",
+      "section": "additionalFields",
+      "field": "deal_price_euro_sell"
+    }
+  },
+  "totalSettlementAmountBuy": {
+    "write_api_field": "settle_amt_euro_buy_amt",
+    "read_api_field": {
+      "type": "additionalFields",
+      "section": "additionalFields",
+      "field": "settle_amt_euro_buy_amt"
+    }
+  },
+  "totalSettlementAmountSell": {
+    "write_api_field": "settle_amt_euro_sell_amt",
+    "read_api_field": {
+      "type": "additionalFields",
+      "section": "additionalFields",
+      "field": "settle_amt_euro_sell_amt"
+    }
+  },
+  "counterpartyNameEuroBuy": {
+    "write_api_field": "counterparty_name_euro_buy",
+    "read_api_field": {
+      "type": "additionalFields",
+      "section": "additionalFields",
+      "field": "counterparty_name_euro_buy"
+    }
+  },
+   "counterpartyNameEuroSell": {
+    "write_api_field": "counterparty_name_euro_sell",
+    "read_api_field": {
+      "type": "additionalFields",
+      "section": "additionalFields",
+      "field": "counterparty_name_euro_sell"
+    }
+  },
+  "counterpartySettlementDetailsEuroBuy": {
+    "write_api_field": "cpty_settle_details_euro_buy",
+    "read_api_field": {
+      "type": "additionalFields",
+      "section": "additionalFields",
+      "field": "cpty_settle_details_euro_buy"
+    }
+  },
+  "counterpartySettlementDetailsEuroSell": {
+    "write_api_field": "cpty_settle_details_euro_sell",
+    "read_api_field": {
+      "type": "additionalFields",
+      "section": "additionalFields",
+      "field": "cpty_settle_details_euro_sell"
+    }
+  },
+  "ratingEuroBuy": {
+    "write_api_field": "rating_euro_buy",
+    "read_api_field": {
+      "type": "additionalFields",
+      "section": "additionalFields",
+      "field": "rating_euro_buy"
+    }
+  },
+   "ratingEuroSell": {
+    "write_api_field": "rating_euro_sell",
+    "read_api_field": {
+      "type": "additionalFields",
+      "section": "additionalFields",
+      "field": "rating_euro_sell"
+    }
+  },
+  "mobileNumberEuroBuy": {
+    "write_api_field": "cust_mob_euro_buy",
+    "read_api_field": {
+      "type": "additionalFields",
+      "section": "additionalFields",
+      "field": "cust_mob_euro_buy"
+    }
+  },
+   "mobileNumberEuroSell": {
+    "write_api_field": "cust_mob_euro_sell",
+    "read_api_field": {
+      "type": "additionalFields",
+      "section": "additionalFields",
+      "field": "cust_mob_euro_sell"
+    }
+  },
+  "maximumAmountAvailable": {
+    "write_api_field": "max_cost_euro_buy_amt",
+    "read_api_field": {
+      "type": "additionalFields",
+      "section": "additionalFields",
+      "field": "max_cost_euro_buy_amt"
+    }
+  },
+  "purchasedSecurities": {
+    "write_api_field": "custody_name_euro_buy",
+    "read_api_field": {
+      "type": "additionalFields",
+      "section": "additionalFields",
+      "field": "custody_name_euro_buy"
+    }
+  },
+  "counterpartyContactDetails": {
+    "write_api_field": "cpty_contact_details_euro_buy",
+    "read_api_field": {
+      "type": "additionalFields",
+      "section": "additionalFields",
+      "field": "cpty_contact_details_euro_buy"
+    }
+  },
+  "maturityDate": {
+    "write_api_field": "maturity_date",
+    "read_api_field": {
+      "type": "additionalFields",
+      "section": "additionalFields",
+      "field": "maturity_date"
+    }
+  },
+  "orderCleanPrice": {
+    "write_api_field": "order_clean_price",
+    "read_api_field": {
+      "type": "additionalFields",
+      "section": "additionalFields",
+      "field": "order_clean_price"
+    }
+  },
+
+  "pleaseSpecify": {
+    "write_api_field": "other_price_sell",
+    "read_api_field": {
+      "type": "additionalFields",
+      "section": "additionalFields",
+      "field": "other_price_sell"
+    }
+  },
+  "customerPhoneNumberEuroBuy": {
+    "write_api_field": "cust_phone_euro_buy",
+    "read_api_field": {
+      "type": "additionalFields",
+      "section": "additionalFields",
+      "field": "cust_phone_euro_buy"
+    }
+  },
+   "customerPhoneNumberEuroSell": {
+    "write_api_field": "cust_phone_euro_sell",
+    "read_api_field": {
+      "type": "additionalFields",
+      "section": "additionalFields",
+      "field": "cust_phone_euro_sell"
+    }
+  },
+  "euroBondSell": {
+    "write_api_field": "euro_bond_sell",
+    "read_api_field": {
+      "type": "additionalFields",
+      "section": "additionalFields",
+      "field": "euro_bond_sell"
+    }
+  },
+  "euroBondBuy": {
+    "write_api_field": "euro_bond_buy",
+    "read_api_field": {
+      "type": "additionalFields",
+      "section": "additionalFields",
+      "field": "euro_bond_buy"
+    }
+  },
+  "faceValue": {
+    "write_api_field": "max_cost_euro_sell_amt",
+    "read_api_field": {
+      "type": "additionalFields",
+      "section": "additionalFields",
+      "field": "max_cost_euro_sell_amt"
+    }
+  },
+  "telephoneNumber": {
+    "write_api_field": "telephone_number",
+    "read_api_field": {
+      "type": "additionalFields",
+      "section": "additionalFields",
+      "field": "telephone_number"
+    }
+  },
+  "issueDateTbar": {
+    "write_api_field": "date_issue",
+    "read_api_field": {
+      "type": "additionalFields",
+      "section": "additionalFields",
+      "field": "date_issue"
+    }
+  },
+  "maturityDateTBAR": {
+    "write_api_field": "date_maturity",
+    "read_api_field": {
+      "type": "additionalFields",
+      "section": "additionalFields",
+      "field": "date_maturity"
+    }
+  },
+  "faceValueTBAR": {
+    "write_api_field": "face_value_tbar",
+    "read_api_field": {
+      "type": "additionalFields",
+      "section": "additionalFields",
+      "field": "face_value_tbar"
+    }
+  },
+  "rateTBAR": {
+    "write_api_field": "rate_bill_auc",
+    "read_api_field": {
+      "type": "additionalFields",
+      "section": "additionalFields",
+      "field": "rate_bill_auc"
+    }
+  },
+  "debitAccTBAR": {
+    "write_api_field": "deb_accnt_tbills_act_name",
+    "read_api_field": {
+      "type": "additionalFields",
+      "section": "additionalFields",
+      "field": "deb_accnt_tbills_act_name"
+    }
+  },
+  "telephoneNumberTBAR": {
+    "write_api_field": "tel_fx_bill_auc",
+    "read_api_field": {
+      "type": "additionalFields",
+      "section": "additionalFields",
+      "field": "tel_fx_bill_auc"
+    }
+  },
+  "emailTBAR": {
+    "write_api_field": "email_fx_bill_auc",
+    "read_api_field": {
+      "type": "additionalFields",
+      "section": "additionalFields",
+      "field": "email_fx_bill_auc"
+    }
+  },
+  "remarksTBAR": {
+    "write_api_field": "remarks_tr_fx_inc",
+    "read_api_field": {
+      "type": "additionalFields",
+      "section": "additionalFields",
+      "field": "remarks_tr_fx_inc"
+    }
+  },
+  "treasuryBondType": {
+    "write_api_field": "bonds_type_km",
+    "read_api_field": {
+      "type": "additionalFields",
+      "section": "additionalFields",
+      "field": "bonds_type_km"
+    }
+  },
+  "auctionDate": {
+    "write_api_field": "issue_date_km_fx_temp2",
+    "read_api_field": {
+      "type": "additionalFields",
+      "section": "additionalFields",
+      "field": "issue_date_km_fx_temp2"
+    }
+  },
+  "faceValueTBAUCR": {
+    "write_api_field": "_amt",
+    "read_api_field": {
+      "type": "additionalFields",
+      "section": "additionalFields",
+      "field": "_amt"
+    }
+  },
+  "rateTBAUCR": {
+    "write_api_field": "arate_km_fx_temp2",
+    "read_api_field": {
+      "type": "additionalFields",
+      "section": "additionalFields",
+      "field": "arate_km_fx_temp2"
+    }
+  },
+  "debitAccTBAUCR": {
+    "write_api_field": "deb_accnt_treasury_bills_act_name",
+    "read_api_field": {
+      "type": "additionalFields",
+      "section": "additionalFields",
+      "field": "deb_accnt_treasury_bills_act_name"
+    }
+  },
+  "unifiedCodeTBAUCR": {
+    "write_api_field": "unif_code_treasury_bills",
+    "read_api_field": {
+      "type": "additionalFields",
+      "section": "additionalFields",
+      "field": "unif_code_treasury_bills"
+    }
+  },
+  "bookKeeperNameTBAUCR": {
+    "write_api_field": "book_keep_name_treasury_bills",
+    "read_api_field": {
+      "type": "additionalFields",
+      "section": "additionalFields",
+      "field": "book_keep_name_treasury_bills"
+    }
+  },
+  "bookKeeperUnifiedCodeTBAUCR": {
+    "write_api_field": "book_keep_code_treasury_bills",
+    "read_api_field": {
+      "type": "additionalFields",
+      "section": "additionalFields",
+      "field": "book_keep_code_treasury_bills"
+    }
+  },
+  "emailTBAUCR": {
+    "write_api_field": "email_tbaucr",
+    "read_api_field": {
+      "type": "additionalFields",
+      "section": "additionalFields",
+      "field": "email_tbaucr"
+    }
+  },
+  "telephoneNumberTBAUCR": {
+    "write_api_field": "telephone_number_tbaucr",
+    "read_api_field": {
+      "type": "additionalFields",
+      "section": "additionalFields",
+      "field": "telephone_number_tbaucr"
+    }
+  },
+  "treasuryBillMaturityDate": {
+    "write_api_field": "bills_maturity_mkt_req",
+    "read_api_field": {
+      "type": "additionalFields",
+      "section": "additionalFields",
+      "field": "bills_maturity_mkt_req"
+    }
+  },
+  "buySell": {
+    "write_api_field": "select_sb_bills_secondary",
+    "read_api_field": {
+      "type": "additionalFields",
+      "section": "additionalFields",
+      "field": "select_sb_bills_secondary"
+    }
+  },
+  "faceValueTBS": {
+    "write_api_field": "face_value_mkt_req_secondary_bills_amt",
+    "read_api_field": {
+      "type": "additionalFields",
+      "section": "additionalFields",
+      "field": "face_value_mkt_req_secondary_bills_amt"
+    }
+  },
+  "rateTBS": {
+    "write_api_field": "rate_mkt_req",
+    "read_api_field": {
+      "type": "additionalFields",
+      "section": "additionalFields",
+      "field": "rate_mkt_req"
+    }
+  },
+  "remarksTBS": {
+    "write_api_field": "remarks_mkt_req",
+    "read_api_field": {
+      "type": "additionalFields",
+      "section": "additionalFields",
+      "field": "remarks_mkt_req"
+    }
+  },
+  "debitAccTBS": {
+    "write_api_field": "debit_acc_mkt_req_act_name",
+    "read_api_field": {
+      "type": "additionalFields",
+      "section": "additionalFields",
+      "field": "debit_acc_mkt_req_act_name"
+    }
+  },
+  "emailTBS": {
+    "write_api_field": "email_mkt_req_secondary_bills",
+    "read_api_field": {
+      "type": "additionalFields",
+      "section": "additionalFields",
+      "field": "email_mkt_req_secondary_bills"
+    }
+  },
+  "telephoneNumberTBS": {
+    "write_api_field": "tel_mkt_req_secondary_bills",
+    "read_api_field": {
+      "type": "additionalFields",
+      "section": "additionalFields",
+      "field": "tel_mkt_req_secondary_bills"
+    }
+  },
+  "settlementDateTBS": {
+    "write_api_field": "settle_date",
+    "read_api_field": {
+      "type": "additionalFields",
+      "section": "additionalFields",
+      "field": "settle_date"
+    }
+  },
+  "issueDateTBSM": {
+    "write_api_field": "issue_date_tbsm",
+    "read_api_field": {
+      "type": "additionalFields",
+      "section": "additionalFields",
+      "field": "issue_date_tbsm"
+    }
+  },
+  "settlementDateTBSM": {
+    "write_api_field": "settlement_date_tbsm",
+    "read_api_field": {
+      "type": "additionalFields",
+      "section": "additionalFields",
+      "field": "settlement_date_tbsm"
+    }
+  },
+  "treasuryBillMaturityDateTBSM": {
+    "write_api_field": "treasury_bill_maturity_date_tbsm",
+    "read_api_field": {
+      "type": "additionalFields",
+      "section": "additionalFields",
+      "field": "treasury_bill_maturity_date_tbsm"
+    }
+  },
+  "treasuryBillDealDate": {
+    "write_api_field": "treasury_bill_deal_date",
+    "read_api_field": {
+      "type": "additionalFields",
+      "section": "additionalFields",
+      "field": "treasury_bill_deal_date"
+    }
+  },
+  "buySellTBSM": {
+    "write_api_field": "buy_sell_tbsm",
+    "read_api_field": {
+      "type": "additionalFields",
+      "section": "additionalFields",
+      "field": "buy_sell_tbsm"
+    }
+  },
+  "faceValueTBSM": {
+    "write_api_field": "face_value_tbsm",
+    "read_api_field": {
+      "type": "additionalFields",
+      "section": "additionalFields",
+      "field": "face_value_tbsm"
+    }
+  },
+  "rateTBSM": {
+    "write_api_field": "rate_tbsm",
+    "read_api_field": {
+      "type": "additionalFields",
+      "section": "additionalFields",
+      "field": "rate_tbsm"
+    }
+  },
+  "debitAccTBSM": {
+    "write_api_field": "debit_acc_tbsm",
+    "read_api_field": {
+      "type": "additionalFields",
+      "section": "additionalFields",
+      "field": "debit_acc_tbsm"
+    }
+  },
+  "unifiedCodeTBSM": {
+    "write_api_field": "unified_code_tbsm",
+    "read_api_field": {
+      "type": "additionalFields",
+      "section": "additionalFields",
+      "field": "unified_code_tbsm"
+    }
+  },
+  "bookKeeperNameTBSM": {
+    "write_api_field": "book_keeper_name_tbsm",
+    "read_api_field": {
+      "type": "additionalFields",
+      "section": "additionalFields",
+      "field": "book_keeper_name_tbsm"
+    }
+  },
+  "bookKeeperUnifiedCodeTBSM": {
+    "write_api_field": "book_keeper_unified_code_tbsm",
+    "read_api_field": {
+      "type": "additionalFields",
+      "section": "additionalFields",
+      "field": "book_keeper_unified_code_tbsm"
+    }
+  },
+  "emailTBSM": {
+    "write_api_field": "email_tbsm",
+    "read_api_field": {
+      "type": "additionalFields",
+      "section": "additionalFields",
+      "field": "email_tbsm"
+    }
+  },
+  "telephoneNumberTBSM": {
+    "write_api_field": "telephone_number_tbsm",
+    "read_api_field": {
+      "type": "additionalFields",
+      "section": "additionalFields",
+      "field": "telephone_number_tbsm"
+    }
+  },
+  "stockSymbolSS": {
+    "write_api_field": "stock_symbol_ss",
+    "read_api_field": {
+      "type": "additionalFields",
+      "section": "additionalFields",
+      "field": "stock_symbol_ss"
+    }
+  },
+  "orderingAccountSS": {
+    "write_api_field": "ordering_account_ss",
+    "read_api_field": {
+      "type": "additionalFields",
+      "section": "additionalFields",
+      "field": "ordering_account_ss"
+    }
+  },
+  "fullNameSS": {
+    "write_api_field": "full_name_ss",
+    "read_api_field": {
+      "type": "additionalFields",
+      "section": "additionalFields",
+      "field": "full_name_ss"
+    }
+  },
+  "addressSS": {
+    "write_api_field": "address_ss",
+    "read_api_field": {
+      "type": "additionalFields",
+      "section": "additionalFields",
+      "field": "address_ss"
+    }
+  },
+  "telephoneNumberSS": {
+    "write_api_field": "telephone_number_ss",
+    "read_api_field": {
+      "type": "additionalFields",
+      "section": "additionalFields",
+      "field": "telephone_number_ss"
+    }
+  },
+  "unifiedCodeSS": {
+    "write_api_field": "unified_code_ss",
+    "read_api_field": {
+      "type": "additionalFields",
+      "section": "additionalFields",
+      "field": "unified_code_ss"
+    }
+  },
+  "stockNameSS": {
+    "write_api_field": "stock_name_ss",
+    "read_api_field": {
+      "type": "additionalFields",
+      "section": "additionalFields",
+      "field": "stock_name_ss"
+    }
+  },
+  "currencySS": {
+    "write_api_field": "currency_ss",
+    "read_api_field": {
+      "type": "additionalFields",
+      "section": "additionalFields",
+      "field": "currency_ss"
+    }
+  },
+  "subscriptionAmountSS": {
+    "write_api_field": "subscription_amount_ss",
+    "read_api_field": {
+      "type": "additionalFields",
+      "section": "additionalFields",
+      "field": "subscription_amount_ss"
+    }
+  },
+  "capitalIncreaseSS": {
+    "write_api_field": "capital_increase_ss",
+    "read_api_field": {
+      "type": "additionalFields",
+      "section": "additionalFields",
+      "field": "capital_increase_ss"
+    }
+  },
+  "subscriptionNumberofSharesSS": {
+    "write_api_field": "subscription_numberof_shares_ss",
+    "read_api_field": {
+      "type": "additionalFields",
+      "section": "additionalFields",
+      "field": "subscription_numberof_shares_ss"
+    }
+  },
+  "paidAmountSS": {
+    "write_api_field": "paid_amount_ss",
+    "read_api_field": {
+      "type": "additionalFields",
+      "section": "additionalFields",
+      "field": "paid_amount_ss"
+    }
+  },
+  "methodOfPaymentSS": {
+    "write_api_field": "method_of_payment_ss",
+    "read_api_field": {
+      "type": "additionalFields",
+      "section": "additionalFields",
+      "field": "method_of_payment_ss"
+    }
+  },
+  "customUnicodeSS": {
+    "write_api_field": "custom_unicode_ss",
+    "read_api_field": {
+      "type": "additionalFields",
+      "section": "additionalFields",
+      "field": "custom_unicode_ss"
+    }
+  },
+  "dealerNameSwap": {
+    "write_api_field": "dealer_name_swap",
+    "read_api_field": {
+      "type": "additionalFields",
+      "section": "additionalFields",
+      "field": "dealer_name_swap"
+    }
+  },
+  "debitAccNL": {
+    "write_api_field": "debit_acc_nl",
+    "read_api_field": {
+      "type": "additionalFields",
+      "section": "additionalFields",
+      "field": "debit_acc_nl"
+    }
+  },
+  "creditAccNL": {
+    "write_api_field": "credit_acc_nl",
+    "read_api_field": {
+      "type": "additionalFields",
+      "section": "additionalFields",
+      "field": "credit_acc_nl"
+    }
+  },
+  "tradeDateNL": {
+    "write_api_field": "trade_date_nl",
+    "read_api_field": {
+      "type": "additionalFields",
+      "section": "additionalFields",
+      "field": "trade_date_nl"
+    }
+  },
+  "rateNL": {
+    "write_api_field": "rate_nl",
+    "read_api_field": {
+      "type": "additionalFields",
+      "section": "additionalFields",
+      "field": "rate_nl"
+    }
+  },
+  "debitAccFL": {
+    "write_api_field": "debit_acc_fl",
+    "read_api_field": {
+      "type": "additionalFields",
+      "section": "additionalFields",
+      "field": "debit_acc_fl"
+    }
+  },
+  "creditAccFL": {
+    "write_api_field": "credit_acc_fl",
+    "read_api_field": {
+      "type": "additionalFields",
+      "section": "additionalFields",
+      "field": "credit_acc_fl"
+    }
+  },
+  "tradeDateFL": {
+    "write_api_field": "trade_date_fl",
+    "read_api_field": {
+      "type": "additionalFields",
+      "section": "additionalFields",
+      "field": "trade_date_fl"
+    }
+  },
+  "rateFL": {
+    "write_api_field": "rate_fl",
+    "read_api_field": {
+      "type": "additionalFields",
+      "section": "additionalFields",
+      "field": "rate_fl"
+    }
+  }
+
+	
+}

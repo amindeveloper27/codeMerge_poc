@@ -1,0 +1,25 @@
+{
+	"exEntity":"entity",
+	"companyID": "company_id",
+	"description": "description",
+	"accountFormat": "format",
+	"routingCode":"routing_bic",
+	"exActiveFlag": "actv_flag",
+	"accountName":"acct_name",
+	"accountNumber":"account_no",
+	"alternateAccountNumber": "alternative_acct_no",
+	"currency": {
+		"read_api_field":"cur_code",
+		"write_api_field":"account_cur_code"
+	},
+	"customerReference": "bo_cust_number",
+	"exswiftCode": {
+		"read_api_field":"iso_code",
+		"write_api_field":"bank_iso_code"
+	},
+	"exName": "bank_name",
+	"exFirstAddress": "bank_address_line_1",
+	"exSecondAddress": "bank_address_line_2",
+	"exThirdAddress": "bank_dom",
+	"excountry": "country"
+}

@@ -1,0 +1,215 @@
+## Sample.
+#set ($LogoFile = $config.getConfiguration().getString("site.header.logo"))
+#set ($LoginScreen = $config.getConfiguration().getString("screen.login"))
+#set ($LogoutScreen = $config.getConfiguration().getString("action.logout"))
+#set ($language = $gtpapp.getLanguage())
+#set ($message = $l10n.getGTPString($language,"WELCOME_MESSAGE"))
+#set ($skiplink = $l10n.getGTPString($language,"SKIPTO_CONTENT"))
+#set ($welcome = $l10n.getGTPString($language,"MAINMENU_WELCOMEMSG"))
+#set ($manageProfile = $l10n.getGTPString($language,"MANAGE_PROFILE"))
+#set ($myPendingText = $l10n.getGTPString($language,"MODULE_MY_PENDING"))
+#set ($skipmenulink = $l10n.getGTPString($language,"SKIPTO_MENU"))
+#set ($login = $l10n.getGTPString($language,"LOGIN"))
+#set ($logout = $l10n.getGTPString($language,"LOGOUT"))
+#set ($lastLogin = $l10n.getGTPString($language,"HOME_PAGE_HEADER_LAST_LOGIN"))
+#set ($LastLoginDuration = $l10n.getGTPString($language,"HOME_PAGE_HEADER_LAST_LOGIN_DURATION"))
+#set ($user = $l10n.getString($language,"USER"))
+#set ($home = $l10n.getString($language,"HOME"))
+#set ($contextPath = $gtpapp.getContextPath())
+#set ($servletPath = $gtpapp.getServletPath())
+#set ($mainMenu = $gtpapp.getMainMenu("main"))
+#set ($version = $gtpapp.getVersion())
+#set ($contactHelpDesk = $l10n.getGTPString($language,"HOME_PAGE_CONTACT_HELPDESK"))
+#set ($ajaxtoken = $securityUtils.generateSecurityToken($data))
+#set ($languages = $gtpapp.getLanguages())
+#set ($png = ".png")
+#set ($displayStyle = $config.getConfiguration().getInt("username.display.style.mode"))
+
+#if ($data.User.hasLoggedIn())
+	## MPS-20110 : Prevent persistent XSS issues with the user name 
+	#set ($userFirstName = $securityUtils.encodeHTML($data.User.getFirstName()))
+	#set ($userLastName = $securityUtils.encodeHTML($data.User.getLastName()))
+	#set ($userLastLogin = $gtpapp.getLastLogin())
+	#set ($LastLoginDuration = $gtpapp1.getLastLoginDuration())
+	#set ($getLastUnsucessfullAttempts = $gtpapp1.getLastUnsucessfullAttempts())
+	#set ($getFailedAttemptDateTime = $gtpapp1.getFailedAttemptDateTime())
+	#set ($bookmarkMenu = $gtpapp.getBookmarkMenu())
+	#set ($hasMyPendingPermission = $security.hasPermission($data,"todo_list_access"))
+	#set ($hasHelpDeskPermission = $security.hasPermission($data,"se_ctchp_access"))
+	##
+	## This is the top navigation bar displayed for a logged in user
+	#set ($companyType = $data.User.getCompanyType())
+	#if ($companyType == "03" || $companyType == "06")
+		#set ($featuresScreen = "CustomerSystemFeaturesScreen")
+	#else
+		#set ($featuresScreen = "BankSystemFeaturesScreen")
+	#end
+	#set ($myPendingLink = "$contextPath$servletPath/screen/MessageCenterScreen?option=TODO&operation=LIST_SUBMIT")
+	<!-- BEGIN WELCOME BAR  -->
+	<script type="text/javascript">
+		dojo.ready(function(){
+			
+			dojo.addOnLoad(function(){
+				setTimeout(function(){
+					var menubar = dijit.byId("portalMenuBar");
+					if(menubar)
+					{
+						menubar.set('isActive',true);
+						dojo.connect(menubar,"onBlur",fncActivate);
+						misys.animate("fadeIn", dojo.byId("portalMenuBar"));
+					}
+					if(dojo.byId("bookmarkMenu"))
+					{
+						misys.toggleClassInlineBlock("bookmarkMenu",true);
+					}
+				},100);
+			});
+			fncActivate = function(){
+				this.set('isActive',true);
+			};
+			#if ($gtpapp.isTopElementToBeFocussed())
+				window.isTopElementToBeFocussed = true;				
+			#else 
+				window.isTopElementToBeFocussed = false;
+			#end
+			
+			#if($gtpapp.isTopElementFirstH1())
+			 	window.isTopElementFirstH1 = true;	
+			#else
+				window.isTopElementFirstH1 = false;	
+			#end
+			
+			#if($gtpapp.isAccessibilityEnabled())
+			 	window.isAccessibilityEnabled = true;	
+			#else
+				window.isAccessibilityEnabled = false;	
+			#end  
+		});
+	</script>
+	<!-- version: $version -->
+	<ul style="display:none">
+	 <li><a href="#MenuBuilder" title="$skipmenulink">$skipmenulink</a></li>
+	 <li><a href="#GTPRootPortlet" title="$skiplink">$skiplink</a></li>
+	</ul>
+	<div class="header">
+	  <div class="panel2">
+	  	<a href='$link' class="logo" style="background-image:url('$contextPath$LogoFile');background-repeat: no-repeat;background-size:130px;height:85px;"></a>
+	  	<div class="headerRight">
+	  		<!-- last login + Helpdesk-->
+		  	<div class="lastLoginContainer">
+		  		<span style="font-weight:bold;">$lastLogin</span> $userLastLogin
+		  		#if ($companyType == "03" && $hasHelpDeskPermission)
+		  			&nbsp;&nbsp;|
+				#end
+				$LastLoginDuration | <a id="helpDesk" href='$contextPath$servletPath/screen/SecureEmailScreen?tnxtype=01&operation=HELP_DESK'>$contactHelpDesk</a>
+				<br />				
+				$getLastUnsucessfullAttempts | $getFailedAttemptDateTime 
+				
+			</div>
+			
+			
+		  	<div class="headerContent">
+		    	<div class="widgetContainer">
+		    		<div class="userHeaderContent">
+		    		<span class="panel3span">
+		    		<table>
+		    			<tr>
+		    				<td><span id="welcome" aria-live="polite">$welcome</span>
+			    				#if($displayStyle == 0)
+			    					<span id="userId" aria-live="polite">$userFirstName $userLastName / $!data.User.Company</span>
+			    				#end
+			    				#if($displayStyle == 1)
+			    					<span id="userId" aria-live="polite">$userFirstName $userLastName / $!data.User.Company</span>
+			    				#end	
+			    				#if($displayStyle == 2)
+			    					<span id="userId" aria-live="polite">$userLastName, $userFirstName / $!data.User.Company</span>
+			    				#end
+		    				</td>
+		    				<td><span><a href='$contextPath$servletPath/screen/$featuresScreen?option=PROFILE_MAINTENANCE' id="manageProfile" title='$manageProfile'><img alt='$manageProfile' src='$contextPath/content/images/Contacts-50.svg' style="width: 22px ;padding-left: 5px ; height: 22px"></img></a></span></td>
+					    	#if ($hasMyPendingPermission)
+					  		<td><span><a href='$myPendingLink' id='myPending' alt='$myPendingText'><img src='$contextPath/content/images/List-64.svg' title='$myPendingText' style="width:28px ; padding-left: 5px ; height: 28px"></img></a></span></td>
+							#end	
+							<!-- Start of languages dropdown and tooltip --> 
+							<style>
+								.languagesImage { background-image: url('$contextPath/content/images/languages.svg'); background-repeat: no-repeat; width: 28px; height:28px; }
+								.demobank .languagesMenu .dijitDropDownButton .dijitButtonNode { border:none; background-image: none; background-color: transparent; box-shadow:none; } 
+		     					.demobank .languagesMenu .dijitArrowButtonInner { display: none; }
+		     					.languagesToolTip { width:200px; text-decoration:none; size:0.8em;}
+		     					.languagesToolTip a { cursor: pointer; }
+		     					.languagesToolTip .currentLang { font-weight: bold; }  
+							</style>
+							<td><span id='languagesMenu' class='widgetContainer languagesMenu'>
+								<div dojoType='dijit.form.DropDownButton' iconClass="languagesImage" showLabel="false">
+									<span class="dijitHidden"></span>
+									<div dojoType='dijit.TooltipDialog' class="languagesToolTip">
+										<ul>
+											#foreach ($lang in $languages)
+												#if ($gtpapp.isLanguageImagesEnabled())
+													#if ($lang == $language) 
+			   											<li class="currentLang""><img src='$contextPath/content/mobile/content/images/flags/$lang$png'></img>&nbsp;$l10n.getDecode($language, 'N061', $lang)</li>
+			   										#else
+			   											<li><a onclick="fncChangeLanguage('$lang')"><img src='$contextPath/content/mobile/content/images/flags/$lang$png'></img>&nbsp;$l10n.getDecode($language, 'N061', $lang)</a></li>
+			   										#end
+			   									#else
+			   										#if ($lang == $language) 
+			   											<li class="currentLang">$l10n.getDecode($language, 'N061', $lang)</li>
+			   										#else
+			   											<li><a onclick="fncChangeLanguage('$lang')">$l10n.getDecode($language, 'N061', $lang)</a></li>
+			   										#end
+			   									#end 
+			   								#end
+			   							</ul>
+									</div>
+								</div>
+							</span>
+							<script>
+								function fncChangeLanguage(lang) {
+									var urlCurrent = document.location.href;
+									var urlChangeLanguage = '$contextPath$servletPath/screen/AjaxScreen/action/ChangeLanguageAction?language=';
+									urlChangeLanguage = urlChangeLanguage + lang;
+									dojo.xhrPost({
+										url: urlChangeLanguage,
+										handleAs: "json",
+										// The success handler
+										load: function(jsonData) {
+												window.location.replace(urlCurrent); 
+											}
+										});
+								}
+							</script>
+							</td>
+							<td><div class="homepageButtons" dojoType="dijit.form.Button" onclick="document.location.href='$link.setAction($LogoutScreen)'">$logout</div></td>
+						</tr>
+						</table>	
+						<!-- end of languages dropdown and tooltip -->
+					</span>
+					</div>
+		    	</div>   
+		    </div>
+	    </div>
+	  </div>
+	  <div class="panel1">
+	  	<a href='$link'>
+	  		<img class="menubarImg" src="$contextPath/content/images/home.svg" alt="$home"/></a>
+	  $mainMenu $bookmarkMenu</div>
+	</div>
+
+ 	<input type="hidden" id="_token" value="$ajaxtoken" />
+ 	<input type="hidden" id="_userType" value="$companyType" />
+#else
+	##
+	## This is the top navigation bar displayed for the anonymous user, i.e. they are not logged in
+	##
+	<!-- BEGIN WELCOME BAR -->
+	<div class="header">
+		<div class="panel2">
+			<div class="header-panel-top">
+				<a href='$link' class="logo" style="background-image:url('$contextPath$LogoFile');background-repeat: no-repeat;background-size: 130px;height:85px;"></a>
+			</div>
+			<div class="header-panel-strip">
+			</div>
+			<div class="header-panel-bottom">
+			</div>
+		</div>
+	</div>
+#end

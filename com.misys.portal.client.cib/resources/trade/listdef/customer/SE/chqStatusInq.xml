@@ -1,0 +1,188 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<listdef  huge="y"  ordered="y" default_order= "cheque_number" default_order_type = "a"
+	js_binding="misys.client.binding.cash.create_chqService_custom"
+	source="com.misys.portal.cib.report.processor.se.ChequeInquiryInputSource" viewer="com.misys.portal.client.report.viewer.ViewerDojoDisableSorting">
+	<column name="cheque_number" align="left" width="6em" loca_key="CHQ_NUMBER" />
+	<column name="cheque_date" align="left" width="6em" loca_key="XSL_GENERALDETAILS_CHQ_DATE" />
+	<column name="input_date" align="center" width="6em" loca_key="CHQ_CHQ_INPUT_DATE_LABEL" />
+	<column name="value_date" align="center" width="8em" loca_key="TRANS_DATE" />
+	<column name="status" align="center" width="6em" loca_key="CHQ_STATUS" />
+	<column name="account_no" align="center" width="6em" loca_key="ACCT_NO" />
+	<column name="currency" align="center" width="6em" loca_key="CHQ_CUR_COL" />
+	<column name="amount" align="center" width="6em" loca_key="CHQ_AMT_COL" />
+	<column name="customer_number" align="center" width="6em" loca_key="CHQ_CUSTOMER_NUMBER_LABEL" />
+	<column name="reference_number" align="center" width="6em" loca_key="CHQ_REFERENCE_NUMBER_LABEL" />
+	<column name="maturity_date" align="center" width="6em" loca_key="MAT_DATE" />
+	<column name="immediate" align="center" width="6em" loca_key="CHQ_IMM_COL" />
+	<column name="return_flag" align="center" width="6em" loca_key="CHQ_RET_COL" />
+	<column name="return" align="center" width="6em" loca_key="CHQ_RET_SES_COL" />
+	<column name="branch_code" align="center" width="6em" loca_key="XSL_CHQ_BRANCH_CODE" />
+	<column name="branch_name" align="center" width="6em" loca_key="XSL_CHQ_BRANCH_NAME" />
+	<column name="customer_name" align="center" width="6em" loca_key="XSL_CHQ_CUST_NAME" />
+	<column name="cheque_amount" align="center" width="6em" loca_key="XSL_CHQ_AMT" />
+	<column name="drawee_bank" align="center" width="6em" loca_key="XSL_CHQ_DRAW_BANK" />
+	<column name="drawee_b_name" align="center" width="6em" loca_key="XSL_CHQ_DRAW_BANK_NAME" />
+	<column name="drawee_code_no" align="center" width="6em" loca_key="XSL_CHQ_DRAW_BANK_CODE" />
+	<column name="drawee_code_name" align="center" width="6em" loca_key="XSL_CHQ_DRAW_NAME_CODE" />
+	<column name="cheque_tenor" align="center" width="6em" loca_key="XSL_CHQ_TENOR" />
+	<column name="cheque_tenor_by_maturity" align="center" width="6em" loca_key="XSL_CHQ_TENOR_MATURITY" />
+	<column name="transaction_number" align="center" width="6em" loca_key="XSL_CHQ_TNX_NO" /> 
+	<column name="entry_branch" align="center" width="6em" loca_key="XSL_CHQ_ENTRY_BRCH" />
+	<column name="batch_number" align="center" width="6em" loca_key="XSL_CHQ_BATCH_NUM" />
+	<column name="batch_date" align="center" width="6em" loca_key="XSL_CHQ_BATCH_DATE" />
+	<column name="product_type" align="center" width="6em" loca_key="XSL_CHQ_PROD_TYPE" />
+	<column name="collection_type" align="center" width="6em" loca_key="XSL_CHQ_COLL_TYPE" />
+	<column name="contingent_acc" align="center" width="6em" loca_key="XSL_CHQ_CONT_ACCT" />
+	<column name="account_currency" align="center" width="6em" loca_key="XSL_CHQ_ACCT_CCY" /> 
+	
+	<column name="presenter_bank" align="center" width="6em" loca_key="XSL_CHQ_PRESENT_BANK" />
+	<column name="presenter_name" align="center" width="6em" loca_key="XSL_CHQ_PRESENT_NAME" />
+	<column name="cash" align="center" width="6em" loca_key="XSL_CHQ_CASH" />
+	<column name="remark1" align="center" width="6em" loca_key="XSL_CHQ_REMARK1" />
+	<column name="entry_source" align="center" width="6em" loca_key="XSL_CHQ_ENTRY_SRC" />
+	<column name="drawee_account" align="center" width="6em" loca_key="XSL_CHQ_DRAWEE_ACCT" />
+	<column name="withdrawn" align="center" width="6em" loca_key="XSL_CHQ_WITHDRAWN" /> 
+	
+	<column name="exchange_rate" align="center" width="6em" loca_key="XSL_CHQ_EXCHG_RATE" />
+	<column name="exmd" align="center" width="6em" loca_key="XSL_CHQ_EXMD" />
+	<column name="settlement_type" align="center" width="8em" loca_key="XSL_CHQ_SETTLE_TYPE" />
+	<column name="settlement_disc" align="center" width="8em" loca_key="XSL_CHQ_SETTLE_DISC" />
+	<column name="remark2" align="center" width="6em" loca_key="XSL_CHQ_REMARK2" /> 
+	
+	
+	
+	
+	<!-- <column name="printout" align="center" width="15em" loca_key="CHQ_PRINT_COL" /> -->	
+	<column name="ft_cheque_number" hidden="y"/>
+	<column name="product_code" hidden="y"/>
+	<column name="cocqi_account_no" hidden="y"/>
+	<column name="sub_product_code" hidden="y"/>
+	<column name="chq_status_code" hidden="y"/>
+	
+	<column name="action" width="10em">
+		<url action="y">
+			<parameter name="SCREEN" binding_code="FT_SCREEN"/>
+			<parameter name="REFERENCE_ID" column="ft_cheque_number"/>
+			<parameter name="TRANSACTION_ID" column="cocqi_account_no"/>
+			<parameter name="TRANSACTION_STAT_CODE" business_code="N004_ACKNOWLEDGED"/>
+			<parameter name="PRODUCT_CODE" column="product_code"/>
+			<parameter name="OPTION_CODE" binding_code="OPTION_FULL"/>
+		</url>
+	</column>
+ <!-- 
+	<parameter name='export_list' file='AccountMFBalanceSummary'
+		type='export' file_name='MFBalanceSummary' hidden="true" />
+ -->
+	<!-- parameters -->
+	<parameter name="entity" size="20" max_length="34" loca_key="ENTITY"
+		input="y" type="Entity" default="" />
+
+	<parameter name="account_no" size="20" max_length="34"
+		loca_key="ACCOUNTNUMBER" input="y" type="AccountNo"
+		 productType="SE:COCQI"
+		default=""/> 
+		<!-- productType="SE:COCQI" -->
+		
+
+	<parameter name="cheque_range" type="range" input="y"
+		range_from_label="XSL_GENERALDETAILS_ISSUE_DATE_RANGE" range_to_label="LAST_MODIFY_DATE_TO"
+		default="blank" />
+
+	<parameter name="cheque_date" type="date" input="y"
+		loca_key="XSL_GENERALDETAILS_CHQ_DATE" default="blank" />
+		
+		
+		<parameter name="cheque_number_from" type="text" size="12" max_length="20" loca_key="CHQ_NUMBER_FROM"
+		input="y"/>
+		
+		<parameter name="cheque_number_to" type="text" size="12" max_length="20" loca_key="CHQ_NUMBER_TO"
+		input="y" />
+		
+	<parameter name="cheque_type" loca_key="XSL_CHEQUEDETAILS_CHEQUE_TYPE"
+		type="AvaliableProductStatus" input="y" max_length="30"
+		multiple_values="Post Dated,Under Collection,Collected,Returned" default=""/>
+
+	<parameter name="value_date" type="date" input="y"
+		loca_key="XSL_GENERALDETAILS_VALUE_DATE_CHQ" default="blank" />
+
+	<parameter name="maturity_date" type="range" input="y"
+		range_from_label="XSL_GENERALDETAILS_MATURITY_RANGE" range_to_label="LAST_MODIFY_DATE_TO"
+		default="blank" />
+
+	<parameter name="customer_number" loca_key="XSL_GENERALDETAILS_CUST_NO"
+		type="text" input="y" required="y" />
+
+	<parameter name="return_cheque" loca_key="XSL_CHEQUEDETAILS_RETURN_CHEQUE_TYPE"
+		type="AvaliableProductStatus" input="y"  multiple_values="Y,N" />
+
+	<parameter name="reference_number" type="text" input="y"
+		loca_key="XSL_GENERALDETAILS_INQUIRY_CUSTOMER_REF_NO" />
+
+ 	<parameter name='export_list' file='ChequeInquiry' type='export'
+		file_name='ChequeInquiry' hidden="true" />
+	<!--  description> </description>-->
+		
+	<!-- candidates -->
+	<candidate name="secure_email">
+		<filter>
+			<criteria>
+				<column name="account_no" />
+				<operator type="like" />
+				<value type="parameter">account_no</value>
+			</criteria>
+			<criteria>
+				<column name="entity" />
+				<operator type="like" />
+				<value type="parameter">
+					entity
+				</value>
+			</criteria>
+			<criteria>
+				<column name="reference_number" />
+				<operator type="like" />
+				<value type="parameter">
+					reference_number
+				</value>
+			</criteria>
+			<criteria>
+				<column name="cheque_number_from" />
+				<operator type="like" />
+				<value type="parameter">
+					cheque_number_from
+				</value>
+			</criteria>
+			<criteria>
+				<column name="cheque_number_to" />
+				<operator type="like" />
+				<value type="parameter">
+					cheque_number_to
+				</value>
+			</criteria>
+			<criteria>
+				<column name="cheque_type" />
+				<operator type="like" />
+				<value type="parameter">
+					cheque_type
+				</value>
+			</criteria>
+			<criteria>
+				<column name="customer_number" />
+				<operator type="like" />
+				<value type="parameter">
+					customer_number
+				</value>
+			</criteria>
+		</filter>
+	</candidate>
+
+	<aggregate type='sum' align="right" name="amount" loca_key="CHQ_TOTAL_AMOUNT">
+		<column name='amount' />
+		<description>Total Amount</description>
+	</aggregate>
+
+	<aggregate type='count' align="right" name="input_date" loca_key="CHQ_TOTAL_NO">
+		<column name='input_date' />
+		<description>Total No of Cheque</description>
+	</aggregate>
+
+</listdef>

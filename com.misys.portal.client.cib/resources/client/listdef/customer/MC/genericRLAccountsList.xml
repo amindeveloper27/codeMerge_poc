@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<listdef page="5" source="GenericInputSource"
+ parentNodePath="accountsList/data" customInterfaceService="RetailLedgerAccountDetails" customComponentName="getAccountList" filterParam=""
+    ordered="y" default_order="account_no" default_order_type="d" actionListName="LIST_WIDGET_ACTIONS_CURRENT_ACCOUNTS">
+     
+    <column name="account_no" align="left" width="15%" loca_key="accountNumber"/>
+    <column name="acct_name" align="left" width="20%" loca_key="acct_name"/>
+    <column name="cur_code" align="left" width="10%" loca_key="CURCODE" columnFilterType="input-multiselect"/>
+    <column name="ledger_balance" align="right" width="15%" loca_key="ledger_balance"/>
+    <column name="available_balance" align="right" width="15%" loca_key="available_balance"/>
+    <column name="equivalent_available_balance" align="right" width="15%" loca_key="equivalent_available_balance"/>
+    <column name="abbv_name" align="left" width="15%" loca_key="entity" hidden="y"/>
+    <column name="account_type" hidden="y"/>
+    <column name="account_id" align="left" width="5%" loca_key="ACCOUNT_ID" hidden="y"/>
+     
+    <column name="action" align="right" width="10%" loca_key="ACTIONS">
+    <url action="y" actionName="ACTIONS_LIST">
+        <parameter name="ACCOUNT_NO" column="account_no"/>
+        <parameter name="ENTITY" column="abbv_name"/>
+    </url>
+    </column>
+     
+</listdef>

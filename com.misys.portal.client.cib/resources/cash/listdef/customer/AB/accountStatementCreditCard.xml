@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<listdef source="com.misys.portal.cib.report.processor.cc.CreditCardMovementWebService">
+    <column name="ref_id" align="center" width="15%" loca_key="TRANSACTION_DATE_LABEL_CC"/>
+    <column name="beneficiary_name" align="center" width="20%" loca_key="TRANSACTION_ID_CC"/>
+    <column name="cur_code" align="left" width="15%" loca_key="KM_DESC_NAME"/>
+    <column name="tnx_amt" align="center" width="20%" loca_key="WITHDRAWAL"/>
+    <column name="appl_date" align="center" width="10%" loca_key="CC_DEPOSIT"/>
+    <parameter name="account_id" hidden="true"/>
+    <parameter name="transaction_amt_from" hidden="true"/>
+    <parameter name="transaction_amt_to" hidden="true"/>
+    <parameter name="trantype" hidden="true"/>
+	<parameter name="description" hidden="true"/>
+	<parameter name="create_date" hidden="true"/>
+	<parameter name="create_date2" hidden="true"/>    
+    
+</listdef>

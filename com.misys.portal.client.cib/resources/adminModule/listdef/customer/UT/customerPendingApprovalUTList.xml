@@ -1,0 +1,120 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<listdef ordered="y" default_order="maker_dttm" default_order_type="d" page="20" data_key="tnx_id">
+	<column name="template_name" align="left" width="20%" loca_key="TEMPLATE_ID">
+		<url>
+			<parameter name="SCREEN" value="AdminScreen"/>
+			<parameter name="TRANSACTION_TYPE_CODE" business_code="N002_NEW"/>
+			<parameter name="OPTION_CODE" binding_code="OPTION_TEMPLATE"/>
+			<parameter name="TEMPLATE_ID" column="template_id"/>
+			<parameter name="PRODUCT_CODE" column="product_code"/>
+		</url>
+	</column>
+	<column name="entity" align="left" width="15%" loca_key="ENTITY" columnFilterType="input-multiselect"/>
+	<column name="bank_abbv_name" align="left" width="10%" loca_key="BANK_NAME" columnFilterType="input-multiselect"/>
+	<!-- 	<column name="applicant_name" align="left" width="15%" loca_key="ENTITY_NAME_APPLICANT"/> -->
+	<column name="tnx_id" hidden="y"/>
+	<column name="tnx_type_code" hidden="y"/>
+	<column name="tnx_stat_code" hidden="y"/>
+	<column name="product_code" hidden="y" showCode="y"/>
+	
+	<column name="bk_Type" align="left" width="15%" loca_key="PRODUCT_GROUP" columnFilterType="input-multiselect">
+	<script>
+		value = com.misys.portal.common.localization.Localization.getDecode(language,"N089",value);
+		value;
+	</script>
+	</column>
+	<column name="feature_id" hidden = "y">
+		<script>
+			value = row.getColumnValue("template_id"); 
+			value;
+		</script>	
+	</column>
+	<column name="template_sub_product_code" align="left" width="20%" loca_key="PRODUCT_TYPE" columnFilterType="input-multiselect" showCode="y"  >
+	<script>
+		var uploadFormat = row.getColumnValue("upload_format");
+		var templateSubProductCode = row.getColumnValue("template_sub_product_code");
+		var bkType = row.getColumnValue("bk_Type");
+		if (!("Multi".equals(""+uploadFormat+""))){
+			value = com.misys.portal.common.localization.Localization.getDecode(language,"N047",value);
+		}
+		else{
+			value = com.misys.portal.common.localization.Localization.getDecode(language,"N460",""+bkType+"")+" "+
+					com.misys.portal.common.localization.Localization.getDecode(language,"N090",""+templateSubProductCode+"");
+		}
+		value;
+	</script>
+	</column>
+	<column name="upload_format" align="left" width="15%" loca_key="utUploadFormatOptions" columnFilterType="input-multiselect">
+		<script>
+			value = com.misys.portal.common.localization.Localization.getDecode(language,"utUploadFormatOptions",value);
+			value;
+		</script>
+	</column>
+	<column name="maker_dttm" hidden="y" />
+	<column name="template_id" hidden="y" />
+	<column name="event" align="left" width="7%" loca_key="EVENT" columnFilterType="input-multiselect" callback_function_name="UploadTemplateListCallBacks-getEvent"/>
+	<column name="action" align="right" width="8%" loca_key="ACTIONS">
+		<url action="y">
+			<parameter name="PRODUCT_MODULE" value="bulk_upload_template"/>
+			<parameter name="PRODUCT_CODE" column="product_code"/>
+			<parameter name="SUB_PRODUCT_CODE" column="sub_product_code"/>
+			<parameter name="TRANSACTION_TYPE_CODE" column="tnx_type_code"/>
+			<parameter name="TRANSACTION_STAT_CODE" business_code="N004_UNCONTROLLED"/>
+			<parameter name="ACTION_FILTER_ADMIN_CDA" value="ADMIN_CDARR"/>
+		</url>
+	</column>
+	<parameter name="entity" size="35" max_length="35" loca_key="ENTITY" input="y" default="" multiple="y" type="Entity"/>
+	<parameter name="bank_abbv_name" loca_key="BANK_NAME" size="20" max_length="65" input="y" multiple="y" type='Bank' default=""/>
+	<parameter name="template_name" size="35" max_length="35" loca_key="TEMPLATE_NAME" input="y" default=""/>
+	<parameter name="upload_format" size="6" max_length="6" loca_key="utUploadFormatOptions" input="y" multiple="y" default="" showCode="y" isCodeField="y" codeId="C822"/>
+	<parameter name="bk_Type" size="5" max_length="5" loca_key="PRODUCT_GROUP" input="y" multiple="y" default="" showCode="y" isCodeField="y" codeId="C820"/>
+	<candidate name="upload_template">
+		<filter>
+			<criteria>
+				<column name="tnx_stat_code"/>
+				<operator type="equal"/>
+				<value type="code">
+					N004_UNCONTROLLED
+				</value>
+			</criteria>
+		</filter>
+	</candidate>
+	<filter>
+		<criteria>
+			<column name="template_name"/>
+			<operator type="like"/>
+			<value type="parameter">
+					template_name
+			</value>
+		</criteria>
+		<criteria>
+			<column name="entity"/>
+			<operator type="in"/>
+			<value type="parameter">
+					entity
+				</value>
+		</criteria>
+		<criteria>
+			<column name="bank_abbv_name"/>
+			<operator type="in"/>
+			<value type="parameter">
+					bank_abbv_name
+				</value>
+		</criteria>
+		<criteria>
+			<column name="upload_format"/>
+			<operator type="in"/>
+			<value type="parameter">
+					upload_format
+				</value>
+		</criteria>
+		
+			<criteria>
+				<column name="bk_Type"/>
+				<operator type="in"/>
+				<value type="parameter">
+					bk_Type
+				</value>
+		</criteria>
+	</filter>
+</listdef>

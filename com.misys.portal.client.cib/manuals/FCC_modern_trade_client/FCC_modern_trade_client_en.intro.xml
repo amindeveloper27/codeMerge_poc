@@ -1,0 +1,146 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE chapter PUBLIC "-//OASIS//DTD DocBook XML V4.3//EN"
+"http://www.oasis-open.org/docbook/xml/4.3/docbookx.dtd">
+<chapter>
+  <title>Introduction</title>
+
+  <para>This document provides information on the new user experience that
+  <xi:include href="../entities_en.xml" xpointer="ent_appli"
+  xmlns:xi="http://www.w3.org/2001/XInclude"/> offers to Trade Services
+  corporate users in 6.0 and later versions. The new dashboard is built using
+  Angular. <xi:include href="../entities_en.xml" xpointer="ent_appli"
+  xmlns:xi="http://www.w3.org/2001/XInclude"/> consists of a set of modules
+  (or functions) giving the corporate user online access to various Trade
+  services offered by the bank.</para>
+
+  <para>The Trade Services menu on the toolbar, provides facilities to manage
+  trade instruments through <productname id="ent_appli">Fusion Corporate
+  Channels</productname>.<note>
+      <para>The availability of the Trade Services menu and its functions is
+      dependent on the permissions assigned to the user. The menu displays
+      only those functions that the user is authorised to use.</para>
+    </note></para>
+
+  <para>List of options available under the menu are:<variablelist>
+      <varlistentry>
+        <term><guimenuitem moreinfo="none">Import Letter of
+        Credit</guimenuitem></term>
+
+        <listitem>
+          <para role="TEXT">Create and manage Import Letters of credit.</para>
+        </listitem>
+      </varlistentry>
+
+      <varlistentry>
+        <term><guimenuitem moreinfo="none">Export Letter of
+        Credit</guimenuitem></term>
+
+        <listitem>
+          <para>Manage Export Letters of credit.</para>
+        </listitem>
+      </varlistentry>
+
+      <varlistentry>
+        <term><guimenuitem moreinfo="none">Import
+        Collection</guimenuitem></term>
+
+        <listitem>
+          <para>Manage Import Collections.</para>
+        </listitem>
+      </varlistentry>
+
+      <varlistentry>
+        <term><guimenuitem moreinfo="none">Export
+        Collection</guimenuitem></term>
+
+        <listitem>
+          <para>Create and manage Export Collections.</para>
+        </listitem>
+      </varlistentry>
+
+      <varlistentry>
+        <term><guimenuitem moreinfo="none">Undertaking
+        Issued</guimenuitem></term>
+
+        <listitem>
+          <para>Create and manage <application
+          id="ent_Issued_undertaking">Undertaking Issued</application>.</para>
+        </listitem>
+      </varlistentry>
+
+      <varlistentry>
+        <term><guimenuitem moreinfo="none">Undertaking
+        Advised</guimenuitem></term>
+
+        <listitem>
+          <para>Create and manage <application
+          id="ent_Received_undertaking">Undertaking
+          Advised</application>.</para>
+        </listitem>
+      </varlistentry>
+
+      <varlistentry>
+        <term><guimenuitem moreinfo="none">Financing
+        Request</guimenuitem></term>
+
+        <listitem>
+          <para>Create and manage Financing Requests.</para>
+        </listitem>
+      </varlistentry>
+
+      <varlistentry>
+        <term><guimenuitem moreinfo="none">Shipping
+        Guarantee</guimenuitem></term>
+
+        <listitem>
+          <para>Create and manage Shipping Guarantees.</para>
+        </listitem>
+      </varlistentry>
+
+      <varlistentry>
+        <term><guimenuitem moreinfo="none">Issued Standby
+        LC</guimenuitem></term>
+
+        <listitem>
+          <para>Create and manage Issued Standby Letters of Credit.</para>
+        </listitem>
+      </varlistentry>
+
+      <varlistentry>
+        <term><guimenuitem moreinfo="none">Received Standby
+        LC</guimenuitem></term>
+
+        <listitem>
+          <para>Create and manage Received Standby Letters of Credit.</para>
+        </listitem>
+      </varlistentry>
+
+      <varlistentry>
+        <term><guimenuitem moreinfo="none">Inward
+        Remittance</guimenuitem></term>
+
+        <listitem>
+          <para>Receive incoming notifications of remittances and do
+          correspondence with the bank.</para>
+        </listitem>
+      </varlistentry>
+
+      <varlistentry>
+        <term><guimenuitem moreinfo="none">Funds
+        Transfers</guimenuitem></term>
+
+        <listitem>
+          <para>Request for funds transfer.</para>
+        </listitem>
+      </varlistentry>
+
+      <varlistentry>
+        <term><guimenuitem moreinfo="none">Letter of
+        Indemnity</guimenuitem></term>
+
+        <listitem>
+          <para>Create and manage Letters of Indemnity.</para>
+        </listitem>
+      </varlistentry>
+    </variablelist></para>
+</chapter>

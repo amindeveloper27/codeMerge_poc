@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="iso-8859-1"?>
+<resources>
+    <!-- Localization -->
+	<!-- Core Application -->
+ 	<resource type="localization">client/localization/client</resource>
+ 	<!-- Codes -->
+	<resource type="localization">client/localization/client_codes</resource>
+<resource type="menu">
+          default/home_menu_customer.xml
+            </resource>
+
+</resources>

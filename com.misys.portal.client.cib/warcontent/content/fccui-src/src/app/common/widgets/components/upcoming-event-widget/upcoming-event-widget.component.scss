@@ -1,0 +1,44 @@
+@import '../../../../../styles/variables.scss';
+
+.spinnerStyle {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 3em 0em;
+}
+.viewTransaction {
+  color: #C139A3;
+  padding-top: 0.2em;
+  padding-right: 1em;
+}
+
+.viewAllTransactions{
+  text-align: right;
+}
+
+.listingContainer{
+  padding: .5em;
+  padding-top: 1em;
+}
+
+.viewAllTransactions span {
+  color: $secondaryColor;
+  font-size: 0.75rem;
+  line-height: 0.75rem;
+  font-weight: 400;
+  font-style: normal;
+  cursor: pointer;
+  cursor: hand;
+}
+
+[dir="rtl"] .viewAllTransactions span {
+  color: #c139a3;
+  font-size: 0.75rem;
+  line-height: 0.75rem;
+  font-weight: 400;
+  font-style: normal;
+  cursor: pointer;
+  cursor: hand;
+  float: left;
+}

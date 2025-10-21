@@ -1,0 +1,87 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<listdef ordered="n" huge="y" help="LIST_HELP_SUMMARY_MF" default_order_type="d" page="200" js_binding="misys.client.binding.customer.cash.summary_ft_mf" source="com.misys.portal.cib.common.actions.MFAccountViewListInputSource">
+
+<column name="type_mf" align="center" width="10%" loca_key="TYPE_MF"/>
+<column name="cust_number_mf" align="left" width="15%" loca_key="CUST_NUMBER_MF"/>
+<column name="quantity_mf" align="center" width="8%" loca_key="QUANTITY_MF"/>
+<column name="NAV_mf" align="center" width="10%" loca_key="NAV_MF"/>
+<column name="totalk_value_mf" align="center" width="15%" loca_key="TOTAL_VALUE_MF"/>
+<column name="ObjectDataString@bact_send" hidden="y"/>
+	
+	<!-- parameters -->
+	<parameter
+		name="entity"
+		size="20"
+		max_length="34"
+		loca_key="ENTITY"
+		input="y"
+		type="Entity"
+		default=""/>
+
+	<parameter 
+		name="cust_number_mf" 
+		loca_key="CUST_NUMBER_MF" 
+	    type="AvaliableProductStatus"
+		input="y" 
+		max_length="34" 
+		multiple_values="1,2"/>
+
+	<parameter
+	    name="mutual_fund_mf"
+	    loca_key="MUTUAL_FUND_MF"
+	    type="AvaliableProductStatus"
+	    input="y"
+	    max_length="10"
+	    multiple_values="101,102,103,104,105,106,107"/>
+	
+	<parameter name='export_list' file='AccountMFBalanceSummary' type='export'
+		file_name='MFBalanceSummary' hidden="true"/>
+<!-- candidates -->	
+	<candidate name="Mutual_Fund_Summary">
+	<filter>
+	<criteria>
+	<column name="ref_id_mf"/>
+	<operator type="like"/>
+	<value type="parameter">ref_id_mf</value>
+	</criteria>
+	<!-- Farhan MF Start 20160712 -->
+	<criteria>
+	<column name="mutual_fund_mf"/>
+	<operator type="like"/>
+	<value type="parameter">mutual_fund_mf</value>
+	</criteria>
+	<criteria>
+	<column name="ObjectDataString@mf_mode"/>
+	<operator type="like"/>
+	<value type="parameter">mf_mode</value>
+	</criteria>
+	<criteria>
+	<column name="number_units_mf"/>
+	<operator type="like"/>
+	<value type="parameter">number_units_mf</value>
+	</criteria>
+	<criteria>
+	<column name="unit_price_mf"/>
+	<operator type="like"/>
+	<value type="parameter">unit_price_mf</value>
+	</criteria>
+	<criteria>
+	<column name="equivlnt_amount_mf"/>
+	<operator type="like"/>
+	<value type="parameter">equivlnt_amount_mf</value>
+	</criteria>
+	<criteria>
+	<column name="cust_number_mf"/>
+	<operator type="like"/>
+	<value type="parameter">cust_number_mf</value>
+	</criteria>
+	<criteria>
+		<column name="entity"/>
+		<operator type="like"/>
+		<value type="parameter">
+			entity
+		</value>
+	</criteria>
+	</filter>
+	</candidate>
+</listdef>

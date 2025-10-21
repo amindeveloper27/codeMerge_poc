@@ -1,0 +1,341 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE chapter PUBLIC "-//OASIS//DTD DocBook XML V4.3//EN"
+"http://www.oasis-open.org/docbook/xml/4.3/docbookx.dtd">
+<chapter>
+  <?xxe-sn 5ghzeny9eq5 796n4wbk0jlk?>
+
+  <title><?xxe-sn 5ghzeny9eq5 796n4wbk0jll?>Content reused across Trade
+  guide</title>
+
+  <para role="TEXT"><?xxe-sn 5ghzeny9eq5 796n4wbk0jlm?>This is a place where
+  common data which is repeated over various places in the same file is
+  written and then its reused at all the places. This file itself is not used
+  any where. Beware before making any change to this file since this would
+  impact change at all places where ever an element is called.</para>
+
+  <note id="swift2023_note">
+    <?xxe-sn 5rt8mnukbf1 796n4wbk0iyp?>
+
+    <para><?xxe-sn 5rt8mnukbf1 796n4wbk0iyq?>If Swift 2023 is enabled then
+    this field allows up to 140 characters. If Mode of Transmission is
+    selected as "Swift" then this field undergoes 'z' character
+    validation.</para>
+  </note>
+
+  <section condition="TITLE=Narrative Details" role="TOPIC">
+    <?xxe-sn 5rt69v7cszx 796n4wbk0jn1?>
+
+    <title><?xxe-sn 5rt69v7cszx 796n4wbk0jn2?>Narrative Details</title>
+
+    <para role="TEXT"><?xxe-sn 5rt69v7cszx 796n4wbk0jn3?>You can click the
+    button at the top right of each field to select predefined phrases to
+    insert.</para>
+
+    <informaltable role="TEXT">
+      <?xxe-sn 5rt69v7cszx 796n4wbk0jn4?>
+
+      <tgroup cols="2">
+        <?xxe-sn 5rt69v7cszx 796n4wbk0jn5?>
+
+        <colspec colname="c1" colwidth="2.0*"><?xxe-sn 5rt69v7cszx 796n4wbk0jn6?></colspec>
+
+        <colspec colname="c3" colwidth="6.0*"><?xxe-sn 5rt69v7cszx 796n4wbk0jn7?></colspec>
+
+        <thead>
+          <?xxe-sn 5rt69v7cszx 796n4wbk0jn8?>
+
+          <row>
+            <?xxe-sn 5rt69v7cszx 796n4wbk0jn9?>
+
+            <entry valign="top"><?xxe-sn 5rt69v7cszx 796n4wbk0jna?><para
+            role="TEXT"><?xxe-sn 5rt69v7cszx 796n4wbk0jnb?>Field</para></entry>
+
+            <entry valign="top"><?xxe-sn 5rt69v7cszx 796n4wbk0jnc?><para
+            role="TEXT"><?xxe-sn 5rt69v7cszx 796n4wbk0jnd?>Description</para></entry>
+          </row>
+        </thead>
+
+        <tbody>
+          <?xxe-sn 5rt69v7cszx 796n4wbk0jne?>
+
+          <row>
+            <?xxe-sn 5rt69v7cszx 796n4wbk0jnf?>
+
+            <entry valign="top"><?xxe-sn 5rt69v7cszx 796n4wbk0jng?><para
+            role="TEXT"><?xxe-sn 5rt69v7cszx 796n4wbk0jnh?> <guilabel
+            moreinfo="none"><?xxe-sn 5rt69v7cszx 796n4wbk0jni?>Description of
+            Goods</guilabel> </para></entry>
+
+            <entry valign="top"><?xxe-sn 5rt69v7cszx 796n4wbk0jnj?><para
+            id="goods_description_p1_lc" role="TEXT"><?xxe-sn 5rt69v7cszx 796n4wbk0jnk?>Description
+            of the goods and/or services covered by the Letter of Credit. Up
+            to 300 lines of 65 characters each. Automatically limited to 100
+            lines if you select the SWIFT send mode. Click the <emphasis
+            role="bold"><?xxe-sn 5rt69v7cszx 796n4wbk0jnl?>"</emphasis> button
+            to the right of this field, to select predefined phrases to insert
+            in the description.</para><para id="goods_description_p2_lc"
+            role="TEXT"><?xxe-sn 5rt69v7cszx 796n4wbk0jnm?>You can also create
+            a new phrase by clicking on <emphasis role="bold"><?xxe-sn 5rt69v7cszx 796n4wbk0jnn?>Create
+            New Phrase</emphasis> button at the bottom of List of Phrases
+            screen. Fill all the mandatory fields presented on the screen to
+            save the phrase.</para><para role="TEXT"><?xxe-sn 5rt69v7cszx 796n4wbk0jno?>Click
+            the Amend Narrative button to the right of this field which opens
+            a pop up window to perform any of the following
+            actions:<itemizedlist>
+                <?xxe-sn 5rt69v7cszx 796n4wbk0jnp?>
+
+                <listitem>
+                  <?xxe-sn 5rt69v7cszx 796n4wbk0jnq?>
+
+                  <para><?xxe-sn 5rt69v7cszx 796n4wbk0jnr?>ADD: This radio
+                  button allows the user to add content to the current
+                  'Description of goods' narrative field.</para>
+                </listitem>
+
+                <listitem>
+                  <?xxe-sn 5rt69v7cszx 796n4wbk0jns?>
+
+                  <para><?xxe-sn 5rt69v7cszx 796n4wbk0jnt?>DELETE: This radio
+                  button allows the user to delete the content from the
+                  current 'Description of goods' narrative field.</para>
+                </listitem>
+
+                <listitem>
+                  <?xxe-sn 5rt69v7cszx 796n4wbk0jnu?>
+
+                  <para><?xxe-sn 5rt69v7cszx 796n4wbk0jnv?>REPALL: This radio
+                  button allows the user to replace the complete content from
+                  the current 'Description of goods' narrative field.</para>
+                </listitem>
+              </itemizedlist><note id="good_desc_note">
+                <?xxe-sn 5rt69v7cszx 796n4wbk0jnw?>
+
+                <itemizedlist>
+                  <?xxe-sn 5rt69v7cszx 796n4wbk0jnx?>
+
+                  <listitem>
+                    <?xxe-sn 5rt69v7cszx 796n4wbk0jny?>
+
+                    <para><?xxe-sn 5rt69v7cszx 796n4wbk0jnz?>'ADD', 'DELETE'
+                    and 'REPALL' options are available only on 'Amendment'
+                    screen.</para>
+                  </listitem>
+
+                  <listitem>
+                    <?xxe-sn 5rt69v7cszx 796n4wbk0jo0?>
+
+                    <para><?xxe-sn 5rt69v7cszx 796n4wbk0jo1?>Upon selection of
+                    any of the above actions, write the content in the space
+                    provided below the radio buttons. Click Save to advance
+                    the content to next step. Click OK to reflect the content
+                    on the Narrative box with the selected action. However,
+                    this action and content will not be reflected in the
+                    master view of the 'Description of goods' and LC
+                    inquiry.</para>
+                  </listitem>
+                </itemizedlist>
+              </note></para> <para><?xxe-sn 5rt69v7cszx 796n4wbk0jo2?>An
+            Extended Narrative icon is available which enables the user to
+            view the 'Description of the goods' narrative box in an elaborated
+            view.</para> <para id="goods_description_p3_lc"><?xxe-sn 5rt69v7cszx 796n4wbk0jo3?>The
+            length of the fields Description of goods, Documents required,
+            Additional Conditions and Special Payment Conditions for
+            Beneficiary is extended to 800*65 characters for all four fields
+            put together, when Swift 2018 feature is enabled.</para> <para
+            id="goods_description_p4_lc"><?xxe-sn 5rt69v7cszx 796n4wbk0jo4?>Valid
+            Character set: a-z A-Z 0-9 . , - ( ) / = ' + : ? ! " % &amp; *
+            &lt; &gt; ; { @ # _</para></entry>
+          </row>
+        </tbody>
+      </tgroup>
+    </informaltable>
+  </section>
+</chapter>
+<?xxe-revisions
+#8 2025-04-16T09:07:00Z anpande2
+#7 2025-04-16T08:34:51Z anpande2
+1sPEAAABqwYAlhiBtF4AhGOLIYYKb283bzg/PkFkZCBQdXJjaE9yZGVyb2FnbCB0YWJiLG9uZSBv
+ciAgcG9zYXYgKFBPKVBPZGlzcGxheWFscm1hdHJleHB0byBlaSA6ZGVvZj8+IE51bWJvaD8+RW5p
+a2xEYXRlbW4/PlNJc3N1ZW9xb3JvdHZ3b3g/PlF1YW50aXR5IENvb3pkcm9wIGRvd3BwcDJwM3Bw
+NXFwOHA5Pz5Ub2xlcigrLy0pcGJ0dmFwcGY/PlVuaXQgUHJpY3BwcGVyIHVwcHJvZHVjcHBwbHBu
+cHBwcj8+VGF4ZXBwdGF4IGFtb3VudCxhcHBsaWNwcHg/Pk8gRGVwem8gZHFxcXEzPz5ScXhpOmlu
+Y2x1ZGUKaHJlZj0iIgp4cG9peG1sbnM6eGk9dzMyMDAxL1hJLz4gcTdxcXFxYnFjcXFlcXFocWlx
+cWtxbD8+V3FxbnFxcUluc3RycXFmdXJxdXZxd3hxenIwcnIyMzRycnI4cnJhcmJyY3JkcnJyZ3Jo
+Pz5wcnJqbnRvIGJiYXNlZHJrcmxybXJycnEncnN0dXJ5cnMwczFzMnMzc3NzNnM3Pz5QZXJpb2RQ
+c3M5Pz5kYXlzIGFmb2Ygc2hpcGlkbXVzLCBhY2NlcHRvciBuZWdvdGk0M3NhPz4odGFnIHZhbGVu
+dDogNDgpc2Jzc2ZEYXlzc2hpZmluc3Nzc25wc29zcHNxc3M/PkZzLC4uaXRpZXNfZW4ueG1sZW50
+X2lkZnlpbiBub24tdmlzaWNvbmZpZ3VydGhyb3VnaHJvcGVybWVzdD8+Li5maWx0ZXIudmFsdS4g
+IHRoYWlzplwTgiFDgRUTJKNjMwEBMwQTHEMWAQFDPQENQwQBBUNSAQETBHMFIyEBAVMUMwQBAkMJ
+Qw0TBxMUAQRDCUMoAQFDBxMFEwQjDgEBMwUzBGMEAQczBAECIwgBAfxTBEMEAQKDBSMPAQVTBGME
+YwVTBNcBBzMGr6PdAQJzBYMKIwTWUwUBBfoTBCMEMwuDDhMEcwxTByMOkwdjBAEBEwlTCWMHIyVj
+BEM0AQFDNQEBkz0BBIMOAQVTVRMJEyABBhMEYwQjFYMLcwZjLgEBYzdTCRMXgxYBATM+AQEzEQEE
+I1MBAVMpAQQTBUMUAQUTBDMLQzUBAXM3UwmDF4MWAQGTPQECUw9DCSNIYykBAiMMYwtDBYMOUz9j
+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
+SA==
+
+#6 2025-04-16T08:20:38Z anpande2
+1sPEAAABilkAFYcRAAQJAi8KPgpzhwYBARMHAQMACg==
+#5 2025-04-16T08:14:53Z anpande2
+1sPEAAABhxEAtDSBmSIAjD+YYo8JPHhpOmluY2x1ZGUKaHJlZj0iLi4vZW50aXRpZXNfZW4ueG1s
+Igp4cG9pbnRlcj0iZW50X0NvbGxhYm9yX1MiCnhtbG5zOnhpPXczMjAwMS9YSS8+dWxlIGVuaGFu
+bGV2ZWx1bmljIGJldHdlZSBkaWZmZXJhY3RvcnNuYWwgdG9wZXNubz8+PGl0ZW1pemVkbGlzdHFy
+IFN1aXRhdmFpbCBmb3JjdXN0b21lcnMncnNtaWRkbGUtb2ZmaWNlLGJvdGggY2FzaCxsb2FuIG0v
+c3Q/PkZvciBDb3VwYXIsIGlhcHBsaWMgb25seVN1cHBseSBDaGFpbiBGaW4gKFNDRikvc2VjSVRF
+TXV2Pz5PdmVydmlld3c/PkFjbGkgeW91IGNhbjp4eXo/PkNyIGEgdGFza3NldmVudG0wbTFzaWdu
+dG95b3VycGFueSxmb29uIGVhY2h0aGVzZXRocm91Z2hvcnRhIHN5c3RlbWF1dG9tYXRpYyBhbGVy
+dG0yMydzIGJhbmtlIGZyZWVseSB3aXRoZHVycHJlIHBoYXNhbnNhbTQzdHlwZW01bTZtNz8+UHJp
+diAtIGQsIG1haW50YWlubmQgdmlzaWJ5IHdobyBjZCBpOG05Pz5QdWJsaWNhbiBpbml0aWFsdG9v
+bnRhY2hzc29jaW1hYmFvIGVpdGhlcnR5bWNtZG1lPz5Bbm86IGlzdG9jYW4gdXBkc3RhdHVzLG1m
+bWcgZXhsICwgdGhheWFsc29taD8+VHlwaSBxdWVyeSBmcm9tdXJpbiBvcmRsZS4gQW55YWNjZXNh
+ZHRlbnJlY2NvcmRyaWxhc2ttaT8+WSBkZWZpbWptbWw/PldoLGEgY2hlY2sgbWFyazxndWltZW51
+bT8+Tm90aWZ5IGlzc3VlcmVtYWlsPC8tYm94ZS1iZSBzdG8sIHVwb24gb2NjbW9wZWVxZSA8bTwv
+Cj4sbHByIG1hbmFnbnN1Y2ggYXNpbnN0LCBhbWVuZG8gdW50aXN1Ym0uIEZvZXJvemVuIGJ1J3Nz
+dGlsbGhlIGhpc3RvcicvbW10Pz5UYXNrbXVlZmhyZW9wIGRlc2NyaWJlc3dheWZlYXR1YS4gTGEg
+bGF5b3V0ZGV0YWlsdncgV2luZG93IChzKXhlZnVudGxpa2xhYmVseT8+UmVxdWVzdCBMZXRvZmRp
+dGFlbnN6cyB0YWIgYmVzaWRuMD8+U2xlZnQgbmF2aWd3aXMgZ2VuZXJyZWZlcnJuMS4gY2xpY2tp
+c2Vvcm5ld24yPz5UYTMsbGEgc21zdWItNC4gQXNzdW1xNzk1OGw2ZHZ4aGg/PkxDIElzYXZyZURy
+YWZhYm42bnkgYXV0aG9yN3JlOGVudHJkaXNwbGF5OT8+QWRkIC4gVXRoYWFuLHRtbnZlcnNvIHBl
+cnNvbmFycml0IG91bmE/PkVQZW5BY2FyZHJhc09pcyBkb25hbiBubyBsb25nZXJwZW9wbmJuY25k
+bmU/PklpbnB1dG12cHJvZHVjdCdzcyBzY3Isbm5nbmg/PkRuaW5qPz5Vbm5sbm1ubj8+RkRzbm9z
+IHRlcm08ZW1pc2JvbGRucHM8Lz5zcHJlZCBiZWxvd25hbHRudGdyb3VwCmNvbHM9IjJucj8+PHBl
+Y25hbWU9ImMxIndpZHRoPSIzLjAqbi8zNXR0aGVhZHJvdwpnbj0idG9wbnd4Cm56Ly90Ym9kb28x
+b28zPz5vNGxmLCAsaWdvbzZ5cHdpc2g3bzl5cG9hbGY8LzogVG9vb2RDYW55ZTp5b2hvb2o/PlRs
+Pz5Fbz0ibm9ub3Bvcm91aXR5dz8+U3BlY25tdWx0aWxsbHNvb3pwMHBwMj8+UHJlY2VpdmVpZnA0
+Pz5CeWF1bGlzLHBwcDg/PkVwcmFib3BidXVzdWFsLCBpZnByb25vbWFuZHlpY3BwbyBCYW5waXBw
+ZXBwbj8+TnkuIGlzIGJlcHJwdHNlZXZ6cXExZXV0by1xcXE0aXFxN2Nsby4gcWo/PkNxcWQ/PkNh
+ZC9xcWZTcWdxaD8+PmVhcnFxNzNxNjI3cXFwcXJxcXF5Pz5UZXh0cjAgTG5ncmVhcmZiYTpuOiBX
+cW8gaGltIGFyb25yNT8+LmJ1dHRyCj4Kc4FQATwjBQENEwwBAlMFAQcjBmMEAQEjC68BAhNCAQIj
+gQABBTMEMwQBBVMEEwQBBHMFAQYzBQEIEwQBBnMEUwUBAXMFAQQzBQEDUwYBATMPEyEBAVMIYy0B
+ECMiQwQjBCMEcyIBAZMTExa7YwsBBUMFAQVjBAEEUwUBCmMEAQJjBQEOIwUBCkMHYwQBBiMFQwsB
+ATMLcyoBAZMIgy0BCmMEAQNjBAEDMwUBBpMEAQWDBQEQUwQBBpMKQwwBAXMPYxABA2MEMwcBBIMj
+AQETKgELUzzQ7SMEAQkjCSMNgy0BATMtAQGTCIMtAQUzBO1jBAEFgwVDBAEFkwqDNQECkwiDLLIB
+BCMH10MFAQRDBAEFUwUBAkMEMwQBB3MEAQVzBwEHEwS3AQhzBAEPcwuDNQECkwgjLQEBUxJDBGMH
+AQeDBYMEYwYBDSMFQwUBA2MEkwSpcwQBBWMFAQGTBAEDMwWTCoMMYxBzMQECQwRTBPwzCwEEQwUj
+BSNDAQJzLAECkwiDLAEIIwRzBAEDIwYBC2MEAQdjCQECIwWDBAEGMwUBA2NBAQGTCIMsAQojD2ME
+AQozBSMIYwingwZTBhMGgwcjBWMFMwRTBqbQYwZjCyMEEwYjBHMEEwUBBSMEkwqDNQECkwgzLetT
+BJMEIyCDBQEBIwkBCFMIIwaDBIMFYwQBAnMXcyABAnMsAQKTCIMsAQcjBYMEUw2DBwECQwQjBeSD
+CAECMxlTBkMGEwVDBoMGAQeTBBMEAQeTCnMLcykBApMIgyyy2rMBBZMEIwQjBlMOgwhjDRMMgwUB
+ATMIIw4jBAEEIxUjCYMHkwojDJMRcwuTEHMxAQhTBIMEIwoBC5MGAQJjBYMEkwiTBQEGIwaDBAEC
+UwRDDgEFgwczBAEFIwUjByMEAQJDBIMEcwQjBMcjBIMEygECIwwjBIMHAQWDBCMHEwXTkwiDBbJT
+BgEDkwpzMQEFYwYBBVMEQwVzQwECcyyjczEBBmMEQwWDBSMFAQFTCBMHAQxTBHMEAQgjIgEQIwQB
+ByMJIwYBBBMGAQIjBCMHIwQBBHMEAQIzBAEJIwYBAXMFQwRjBUMEEwUjDoM2YzUBAjMIIwZjWAEB
+QwlzBwEBUzAzD3MHAQGTClNO73MFAQNTB3MEEwUzFXMgAQFTFgECkwdzBAECYwsjCXMEAQEjCLuv
+EwRzBftjBpMLAQZDBAEBEzWTBRM9AQeDBvaTBDMIcwQBB0MHUwSjEwWTBXMEIwQzC1MLMxEBBRMG
+kwuTBAEEEwRTCZMEAQNDBiME6/8TDxMEAQhDBoMHAQJTCwEFYwkBCTMFcw+xIwaDBFMEkwoBAWMI
+YzYBAWMEEyYBCHM78AEBUw1DBQEB+lMFAQJjDAECcwQjBTMGUwZDB5MHAQqTC+eTBQEF9zMEgwXc
+kwczB5MEEwcjCCMFQwQBByMEAQaTCkM1AQFDKuszCwEJgwQBAnMPIyHv1EMEMwWqQwczBccjDQED
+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
+#4 2025-04-15T15:46:10Z anpande2
+1sPEAAABgZkiAFmBmgQAHyESY29uZGk9IlRJVExFPTtQRVJNPWM7QUNDRVNTPUNTInOBAQEFIwQB
+CBMNUwYBB1MNYwYBC0MFgw0zBVMiE4GYAQC5HYIEhHcBlmmIDwSEdxiBIQ==
+#3 2025-04-15T15:37:46Z anpande2
+1sPEAAABgZoEAByBmg4ABQsFdGVzdCJzizMTBAEFQ4GOUgCBS4ln
+#2 2025-03-18T12:47:24Z anpande2
+1sPEAAABgZoOABGBmgQAAAcDc4szE4GOUQCLPQ==
+#1 2024-09-25T10:36:51Z anpande2
+1sPEAAABgZoEAIERgZdiAAdQM241NXFiMyBztlATBBMkAQJDFHMEkwVjx2NTBlMiAQETCDMFgwZD
+gm6DBhMxAQIzDYMGY49dEwVDQTMvUwRjC1M/EwUjIQEBYw9TVIMFY4EwAQEzDEOBBgCqEKIMjGgQ
+DBvhdNgtjSSGeIfyDIfcVIMmhxKfMo9hLJUdgXsXg0J0gU4bwn2BgyqBPQ==
+?>

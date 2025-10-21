@@ -1,0 +1,267 @@
+{
+	"screen": "CustomerSystemFeaturesScreen",
+	"isAccordionView": "true",
+	"CSFStatementUploadGeneralDetails": {
+		"stmtUploadPreviousAttachment": {
+			"name": "stmtUploadPreviousAttachment",
+			"type": "text",
+			"layoutClass": "p-col-12 p-md-12 p-lg-12 p-sm-12 padding_zero",
+			"styleClass": [
+				"mainSubHeader"
+			],
+			"rendered": false,
+			"groupChildren": [
+				"uploadedFileName",
+				"downloadFileIcon"
+			]
+		},
+		"uploadedFileName": {
+			"name": "uploadedFileName",
+			"type": "view-mode",
+			"layoutClass": "p-col-6 p-md-6 p-lg-6 p-sm-12 p-xs-12 leftwrapper padding_zero left-padding fileNameMargin",
+			"rendered": true,
+			"showLabel": true,
+			"previewScreen": true,
+			"displayDownloadIcon" : true,
+			"grouphead": "stmtUploadPreviousAttachment"
+		},
+		"space3": {
+			"noofspacers": "2",
+			"prefix": "one",
+			"sectionType": "spacerModel",
+			"layoutClass": "p-col-12 p-md-12 p-lg-12 p-sm-12 padding_zero"
+		},
+		"stmtDescription": {
+			"name": "stmtDescription",
+			"type": "input-text",
+			"layoutClass": "p-col-4 p-md-4 p-lg-4 p-sm-12 leftwrapper padding_zero accountNo",
+			"styleClass": [
+				"bene-field-style-class"
+			],
+			"previewScreen": false,
+			"rendered": true,
+			"maxlength": 35,
+			"required": false,
+            "applicableScreens": [
+	            {
+                    "mode": "view",
+                    "rendered": true
+	            }
+            ]
+		},
+		"stmtUploadAttachment": {
+			"name": "stmtUploadAttachment",
+			"type": "text",
+			"layoutClass": "p-col-12 p-md-12 p-lg-12 p-sm-12 padding_zero",
+			"styleClass": [
+				"mainSubHeader marginHeader"
+			],
+			"rendered": false,
+			"groupChildren": [
+				"previousAttachementNote"
+			],
+			"previewScreen": false
+		},
+		"previousAttachementNote": {
+			"name": "previousAttachementNote",
+			"type": "text",
+			"layoutClass": "p-col-12 p-md-12 p-lg-12 p-sm-12 padding_zero",
+			"styleClass": [
+				"fileMaxLimits extensionStyle noteStyle"
+			],
+			"previewScreen": false
+		},
+		"euUploadFormat": {
+	      "name": "euUploadFormat",
+	      "type": "text",
+	      "rendered": true,
+	      "previewScreen": false,
+	      "layoutClass": "p-col-12 p-md-12 p-lg-12 p-sm-12 padding_bottom_zero",
+	      "styleClass": [
+	        "subheader-title uploadFormat"
+	      ]
+	    },
+		"euUploadFormatOptions": {
+	      "name": "euUploadFormatOptions",
+	      "sortDisabled": true,
+	      "source": "codeData",
+	      "codeID" : "C110",
+	      "rendered": true,
+	      "required": false,
+	      "previewScreen": true,
+	      "options": [],
+	      "defautValue": "MT940",
+	      "type": "input-radio",
+	      "translate": true,
+	      "translateValue": "euUploadFormatOptions_",
+	      "styleClass": [
+	        "issuance_radio p-grid"
+	      ],
+	      "layoutClass": "p-col-6 p-md-6 p-lg-6 p-sm-6 padding_zero"     
+	    },
+		"fileMaxLimits": {
+			"name": "fileMaxLimits",
+			"type": "text",
+			"layoutClass": "p-col-12 p-md-12 p-lg-12 p-sm-12 padding_zero",
+			"styleClass": [
+				"fileMaxLimits extensionStyle"
+			],
+			"previewScreen": false
+		},
+		"fileExtnText": {
+			"name": "fileExtnText",
+			"type": "text",
+			"layoutClass": "p-col-12 p-md-12 p-lg-12 p-sm-12 padding_zero",
+			"styleClass": [
+				"fileMaxLimits extensionStyle"
+			],
+			"previewScreen": false
+		},
+		"fileDragDrop": {
+			"name": "fileUploadDragDrop",
+			"type": "fileUpload-dragdrop",
+			"layoutClass": "p-col-12 dragDropStyle p-md-12 p-lg-12 p-sm-12 padding_zero",
+			"styleClass": [
+				"DragDropArea"
+			],
+			"previewScreen": false
+		},
+		"browseButton": {
+			"name": "browseButton",
+			"type": "rounded-button",
+			"styleClass": [
+				"browseButton"
+			],
+			"layoutClass": "p-col-2 p-md-2 p-lg-2 p-sm-12 margin-left-radio",
+			"btndisable": false,
+			"previewScreen": false
+		},
+		"makerName": {
+			"name": "makerName",
+			"type": "input-text",
+			"layoutClass": "p-col-6 p-md-6 p-lg-6 p-sm-12 leftwrapper filter_dropdown_msg",
+			"rendered": true,
+			"previewScreen": true
+		},
+		"fileName": {
+            "name": "fileName",
+            "type": "input-text",
+            "hidden": true,
+            "rendered": true,
+			"previewScreen": true
+        },
+        "uploadDate": {
+            "name": "uploadDate",
+            "type": "input-text",
+            "hidden": true,
+            "rendered": true,
+			"previewScreen": true
+        },
+		"buDesc": {
+			"name": "buDesc",
+			"type": "input-text",
+			"layoutClass": "p-col-6 p-md-6 p-lg-6 p-sm-12 leftwrapper filter_dropdown_msg",
+			"rendered": true,
+			"previewScreen": true
+		},
+		"fileUploadDate": {
+			"name": "fileUploadDate",
+			"type": "input-text",
+			"layoutClass": "p-col-6 p-md-6 p-lg-6 p-sm-12 leftwrapper filter_dropdown_msg",
+			"rendered": true,
+			"previewScreen": true
+		},
+		"stmtfileUploadTable": {
+			"name": "stmtfileUploadTable",
+			"columns": [],
+			"label": "hideControl",
+			"defaultValue": "specialPayment",
+			"type": "input-table",
+			"rendered": true,
+			"required" : true,
+			"previewScreen": true,
+			"displayInPdf": true,
+			"showLabelView" : true,
+			"data": [],
+			"styleClass": [
+				"fileUploadTable"
+			],
+			"layoutClass": "p-col-12"
+		},
+		"attachments": {
+			"name": "attachments",
+			"rendered": false,
+			"type": "json-obj",
+			"previewScreen": false,
+			"hideIfEmpty": true,
+			"required": true
+		},
+		"extAccountNumber": {
+            "name": "extAccountNumber",
+            "type": "input-text",
+            "hideIfEmpty": true,
+            "layoutClass": "p-col-6 p-md-6 p-lg-6 p-sm-12 leftwrapper filter_dropdown_msg"
+        },
+		"noOfStmtProcessed": {
+            "name": "noOfStmtProcessed",
+            "type": "input-text",
+            "hideIfEmpty": true,
+            "layoutClass": "p-col-6 p-md-6 p-lg-6 p-sm-12 leftwrapper filter_dropdown_msg"
+        },
+		"beneUploadErrRecordsTable": {
+			  "name": "beneUploadErrRecordsTable",
+			  "type": "mat-input-table",
+			  "rendered": false,
+			  "required": false,
+			  "data": [],
+			  "columns": [],
+			  "previewScreen": true,
+			  "applicableScreens": [
+			    {
+			      "mode": "view",
+			      "rendered": true
+			    },
+			    {
+			      "mode": "INITIATE",
+			      "previewScreen": false
+			    }
+			  ],
+			  "styleClass": [
+			    "accountListTable"
+			  ],
+			  "displayInPDF": true
+			},
+		"space1": {
+			"noofspacers": "2",
+			"prefix": "one",
+			"sectionType": "spacerModel",
+			"layoutClass": "p-col-12 p-md-12 p-lg-12 p-sm-12 padding_zero"
+		},
+		"space2": {
+			"noofspacers": "1",
+			"prefix": "two",
+			"sectionType": "spacerModel",
+			"layoutClass": "p-col-12 p-md-12 p-lg-12 p-sm-12 padding_zero"
+		},
+		"attachmentHidden": {
+			"name": "attachmentHidden",
+			"type": "input-text",
+			"layoutClass": "p-col-6 p-lg-6 p-md-6 p-sm-6 rightwrapper padding_zero",
+			"required": false,
+			"hidden": true,
+			"previewScreen": false
+		},
+		"noOfAttachments": {
+			"name": "noOfAttachments",
+			"type": "input-text",
+			"hidden": true
+		},
+		"attachmentsList": {
+			"name": "attachmentsList",
+			"type": "input-text",
+			"hidden": true
+		},
+		"id": "CSFStatementUploadGeneralDetailsComponent",
+		"helpId": "GD"
+	}
+}

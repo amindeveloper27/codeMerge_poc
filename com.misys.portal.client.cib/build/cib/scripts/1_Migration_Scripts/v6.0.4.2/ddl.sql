@@ -1,0 +1,49 @@
+-- *********************************************************************
+-- Update Database Script
+-- *********************************************************************
+-- Change Log: /__w/10/s/XmlToDatabase/clients/tempChangelog/ORACLE/v6.0.4.2/ddl.xml
+-- Ran at: 7/31/25, 4:01 AM
+-- Against: null@offline:oracle?changeLogFile=changelogfile_oracle.csv
+-- Liquibase version: 4.3.5
+-- *********************************************************************
+
+-- Changeset __w/10/s/XmlToDatabase/clients/tempChangelog/ORACLE/v6.0.4.2/ddl.xml::1::admin
+CREATE TABLE GTP_CUSTOMIZED_COLUMN (CUSTOMIZED_COLUMN_ID NUMBER(22, 0) NOT NULL, USER_ID NUMBER(22, 0) NOT NULL, COMPANY_ID NUMBER(22, 0), PRODUCT_CODE NVARCHAR2(10), SUB_PRODUCT_CODE NVARCHAR2(10), WIDGET_CODE NVARCHAR2(50), OPTION_NAME NVARCHAR2(50), LIST_NAME NVARCHAR2(200), TAB_NAME NVARCHAR2(64), COLUMN_DETAILS BLOB NOT NULL, MODIFIED TIMESTAMP);
+
+COMMENT ON TABLE GTP_CUSTOMIZED_COLUMN IS 'This table stores the customized column details per tab(list).';
+
+COMMENT ON COLUMN GTP_CUSTOMIZED_COLUMN.CUSTOMIZED_COLUMN_ID IS 'Unique id for column details';
+
+COMMENT ON COLUMN GTP_CUSTOMIZED_COLUMN.USER_ID IS 'Logged in users Id';
+
+COMMENT ON COLUMN GTP_CUSTOMIZED_COLUMN.COMPANY_ID IS 'Logged in users Company Id';
+
+COMMENT ON COLUMN GTP_CUSTOMIZED_COLUMN.PRODUCT_CODE IS 'Product Code.';
+
+COMMENT ON COLUMN GTP_CUSTOMIZED_COLUMN.SUB_PRODUCT_CODE IS 'Sub Product Code.';
+
+COMMENT ON COLUMN GTP_CUSTOMIZED_COLUMN.WIDGET_CODE IS 'Widget Code.';
+
+COMMENT ON COLUMN GTP_CUSTOMIZED_COLUMN.OPTION_NAME IS 'Option Name';
+
+COMMENT ON COLUMN GTP_CUSTOMIZED_COLUMN.LIST_NAME IS 'ListDef xml name for selected tab/listing page';
+
+COMMENT ON COLUMN GTP_CUSTOMIZED_COLUMN.TAB_NAME IS 'selected tab name';
+
+COMMENT ON COLUMN GTP_CUSTOMIZED_COLUMN.COLUMN_DETAILS IS 'Blob which stores details of column values.';
+
+COMMENT ON COLUMN GTP_CUSTOMIZED_COLUMN.MODIFIED IS 'Last Updated On.';
+
+ALTER TABLE GTP_CUSTOMIZED_COLUMN ADD CONSTRAINT GTP_CUSTOMIZED_COLUMN_PK PRIMARY KEY (CUSTOMIZED_COLUMN_ID);
+
+CREATE INDEX CC_PRODUCT_CODE_INDEX ON GTP_CUSTOMIZED_COLUMN(PRODUCT_CODE);
+
+CREATE INDEX GTP_CC_LIST_NAME_INDEX ON GTP_CUSTOMIZED_COLUMN(LIST_NAME);
+
+CREATE INDEX GTP_CC_USER_ID_INDEX ON GTP_CUSTOMIZED_COLUMN(USER_ID);
+
+CREATE SEQUENCE GTP_CUSTOMIZED_COLUMN_SEQ START WITH 1 MINVALUE 1;
+
+-- Changeset __w/10/s/XmlToDatabase/clients/tempChangelog/ORACLE/v6.0.4.2/ddl.xml::1111::admin
+COMMIT;
+

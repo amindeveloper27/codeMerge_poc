@@ -1,0 +1,11 @@
+{
+	"productcode" : "N001_LN",
+	"tabs": [{
+			"tabName": "allList",
+			"listdefName": "/loan/listdef/customer/LN/lnFacilityOutstandingListing",
+			"permission": "ln_access",
+			"index": 0,
+			"selected": "true"
+		}		
+	]
+}

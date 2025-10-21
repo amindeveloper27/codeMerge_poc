@@ -1,0 +1,1214 @@
+{
+	"screen": "BankSystemFeaturesScreen",
+	"isAccordionView": "true",
+	"alertGeneralDetails": {
+		"generalDetailsText": {
+			"name": "generalDetailsText",
+			"type": "text",
+			"layoutClass": "p-col-12 p-md-12 p-lg-12 p-sm-12 padding_bottom_zero",
+			"styleClass": [
+				"fcc-form-header"
+			],
+			"groupChildren": [
+				"typeOfAlert",
+				"alertName",
+				"alertDescription",
+				"templateName",
+				"alertTemplateDescription",
+				"alertCustomer",
+				"alertCustomerEntity"
+				]
+		},
+		"typeOfAlert": {
+			"name": "typeOfAlert",
+			"type": "input-dropdown",
+			"showValue": "true",
+			"grouphead": "generalDetailsText",
+			"layoutClass": "p-col-6 p-md-6 p-lg-6 p-sm-12 leftwrapper",
+			"styleClass": [
+				"margin-all-side"
+			],
+			"required": true,
+			"source": "paramData",
+			"options": [],
+			"defaultValue": "",
+			"previewScreen": true
+		},
+		"alertName": {
+			"name": "alertName",
+			"grouphead": "generalDetailsText",
+			"type": "input-text",
+			"required": true,
+			"maxlength": 65,
+			"layoutClass": "p-col-6 p-md-6 p-lg-6 p-sm-12 rightwrapper"
+		},
+			"alertDescription": {
+			"name": "alertDescription",
+			"grouphead": "generalDetailsText",
+			"type": "narrative-textarea",
+			"rendered": true,
+			"maxRowCount": 1,
+			  "enteredCharCount": 0,
+			  "rowCount": 0,
+			  "rows": 1,
+			  "cols": 130,
+			  "allowedCharCount": 130,
+			  "maxlength": 130,
+			"layoutClass": "p-col-12 p-md-12 p-lg-12 p-sm-12 alertDiscriptionPadding leftwrapper",
+			"styleClass": [
+			"indented-text-area-field-65"
+			],
+			"fullWidthView": true
+			},
+		"templateName": {
+			"name": "templateName",
+			"grouphead": "generalDetailsText",
+			"type": "input-text",
+			"layoutClass": "p-col-6 p-md-6 p-lg-6 p-sm-12 rightwrapper",
+			"maxlength": 65,
+			"rendered": false,
+			"required": false
+		},
+		"defaultFlag": {
+			"name": "defaultFlag",
+			"grouphead": "generalDetailsText",
+			"type": "text",
+			"layoutClass": "p-col-1 p-md-1 p-lg-1 p-sm-1 rightwrapper",
+			"rendered": false,
+			"required": false,
+			"previewScreen": false
+		},
+		"alertTemplateDescription": {
+			"name": "alertTemplateDescription",
+			"grouphead": "generalDetailsText",
+			"type": "narrative-textarea",
+			"rendered": false,
+			"maxRowCount": 1,
+			  "enteredCharCount": 0,
+			  "rowCount": 0,
+			  "rows": 1,
+			  "cols": 200,
+			  "allowedCharCount": 200,
+			  "maxlength": 200,
+			"layoutClass": "p-col-12 p-md-12 p-lg-12 p-sm-12 alertDiscriptionPadding leftwrapper",
+			"styleClass": [
+			"indented-text-area-field-65"
+			],
+			"fullWidthView": true
+			},
+		"alertToText": {
+			"name": "alertTo",
+			"type": "text",
+			"layoutClass": "p-col-12 p-md-12 p-lg-12 p-sm-12 padding_zero",
+			"styleClass": [
+				"subheader-title"
+			],
+			"previewScreen": false
+		},
+		"alertTo": {
+			"name": "alertToOptions",
+			"source": "codeData",
+			"options": [
+				{
+					"value": "01",
+					"valueStyleClass": "p-col-6 p-lg-6 p-md-6 p-sm-6 leftwrapper padding_zero alertTo"
+				},
+				{
+					"value": "02",
+					"valueStyleClass": "p-col-6 p-lg-6 p-md-6 p-sm-6 rightwrapper padding_zero alertTo"
+				}
+			],
+			"defautValue": "01",
+			"type": "input-radio",
+			"styleClass": [
+				"radiocontainer p-grid"
+			],
+			"showLabel": true,
+			"rendered": true,
+			"layoutClass": "p-col-12 p-md-12 p-lg-12 p-sm-12 padding_zero"
+		},
+		"includeAllCorporates": {
+			"name": "includeAllCorporates",
+			"defaultValue": "Y",
+			"type": "checkbox",
+			"layoutClass": "p-col-12 p-md-12 p-lg-12 p-sm-12 leftwrapper padding_zero",
+			"styleClass": "margin-all-side radio-label",
+			"rendered": true,
+			"disabled": false
+		},
+		"alertCorporate": {
+			"name": "alertCorporate",
+			"type": "input-text",
+			"layoutClass": "p-col-6 p-md-6 p-lg-6 p-sm-12 leftwrapper padding_zero",
+			"styleClass": [
+				"margin-all-side"
+			],
+			"required": false,
+			"rendered": true
+		},
+		"alertCorporateIcons": {
+			"name": "alertCorporateIcons",
+			"type": "icon",
+			"iconName": "search",
+			"rendered": true,
+			"layoutClass": "layoutIcon",
+			"styleClass": "iconStyle",
+			"parentStyleClass": "parentIconStyle",
+			"previewScreen": false
+		},
+		"alertCorporateEntity": {
+			"name": "alertCorporateEntity",
+			"type": "input-dropdown-filter",
+			"layoutClass": "p-col-6 p-md-6 p-lg-6 p-sm-12 leftwrapper filter_dropdown_msg",
+			"styleClass": [
+        		"applicant_bene_entity_class"
+      		],
+			"required": false,
+			"rendered": false,
+			"options": [],
+			"previewValueAttr": "value",
+      		"labelClass": "p-col-6",
+      		"valueClass": "p-col-6",
+			"previewScreen": true
+		},
+    "alertCustomer": {
+              "name": "alertCustomer",
+              "type": "input-text",
+              "grouphead": "generalDetailsText",
+              
+              "layoutClass": "p-col-12 p-md-6 p-lg-6 p-sm-12 leftwrapper padding_zero",
+              "styleClass": [
+                "margin-all-side"
+              ],
+              "required": false,
+              "rendered": true
+            },
+            "alertCustomerIcons": {
+              "name": "alertCustomerIcons",
+              "type": "icon",
+              "iconName": "search",
+              "rendered": true,
+              "layoutClass": "layoutIcon",
+              "styleClass": "iconStyle",
+              "parentStyleClass": "parentIconStyle",
+              "previewScreen": false
+            },
+            "alertCustomerEntity": {
+              "name": "alertCustomerEntity",
+              "grouphead": "generalDetailsText",
+             "type": "input-dropdown-filter",
+			"showValue": "true",
+			"options": [],
+			"layoutClass": "p-col-6 p-md-6 p-lg-6 p-sm-12 rightwrapper filter_dropdown_msg",
+			"styleClass": [
+        		"applicant_bene_entity_class"
+      		],
+			"multiple": false,
+			"required": false,
+			"rendered": true,
+			"previewValueAttr": "value",
+      		"labelClass": "p-col-6",
+      		"valueClass": "p-col-6",
+			"previewScreen": true
+		},
+		"parameterText": {
+			"name": "parameterText",
+			"type": "text",
+			"rendered": true,
+			"layoutClass": "p-col-12 p-md-12 p-lg-12 p-sm-12",
+			"styleClass": [
+				"fcc-form-header"
+			],
+			"previewScreen": false
+		},
+		"product": {
+			"name": "productCodes",
+			"type": "input-dropdown",
+			"localizationkey": "product",
+			"showValue": "true",
+			"layoutClass": "p-col-6 p-md-6 p-lg-6 p-sm-12 leftwrapper dropdown-multiselect",
+			"styleClass": "margin-side",
+			"source": "codeData",
+			"codeID": "N001",
+			"options": [],
+			"previewScreen": true,
+			"translateByCode" : true,
+			"multiple": true,
+			"required": true,
+			"ShowRequired": true
+		},
+		"subProductCode": {
+			"name": "subProductCode",
+			"type": "input-dropdown",
+			"showValue": "true",
+			"layoutClass": "p-col-6 p-md-6 p-lg-6 p-sm-12 rightwrapper",
+			"styleClass": "margin-side",
+			"source": "codeData",
+			"codeID": "N047",
+			"translateByCode" : true,
+			"options": [],
+			"defaultValue": "",
+			"previewScreen": true,
+			"multiple": false,
+			"disabled": true
+		},
+		"eventType": {
+			"name": "eventType",
+			"type": "input-dropdown",
+			"showValue": "true",
+			"layoutClass": "p-col-6 p-md-6 p-lg-6 p-sm-12 leftwrapper dropdown-multiselect",
+			"styleClass": "margin-side",
+			"options": [],
+			"source":"codeData",
+			"codeID": "N002",
+			"translateByCode" : true,
+			"previewScreen": true,
+			"multiple": false,
+			"disabled": true
+		},
+		"productStatus": {
+			"name": "productStatus",
+			"type": "input-dropdown",
+			"showValue": "true",
+			"layoutClass": "p-col-6 p-md-6 p-lg-6 p-sm-12 rightwrapper",
+			"styleClass": "margin-side",
+			"source": "codeData",
+			"codeID": "N005",
+			"translateByCode" : true,
+			"options": [],
+			"defaultValue": "",
+			"previewScreen": true,
+			"multiple": false,
+			"disabled": true
+		},
+		"transactionSubStatus": {
+			"name": "transactionSubStatus",
+			"type": "input-dropdown",
+			"showValue": "true",
+			"layoutClass": "p-col-6 p-md-6 p-lg-6 p-sm-12 leftwrapper dropdown-multiselect",
+			"styleClass": [
+				"margin-side"
+			],
+			"source":"codeData",
+			"codeID": "N015",
+			"translateByCode" : true,
+			"options": [],
+			"previewScreen": true,
+			"multiple": false,
+			"disabled": true
+		},
+		"calendarDateType": {
+			"name": "calendarDateType",
+			"type": "input-dropdown",
+			"showValue": "true",
+			"layoutClass": "p-col-6 p-md-6 p-lg-6 p-sm-12 rightwrapper",
+			"styleClass": [
+				"margin-side"
+			],
+			"options": [],
+			"previewScreen": true,
+			"multiple": false,
+			"disabled": true
+		},
+			"space5": {
+			"noofspacers": "1",
+			"prefix": "five",
+			"name": "Space",
+			"type": "spacer",
+			"layoutClass": "p-col-6 p-md-6 p-lg-6 p-sm-12 rightwrapper",
+			"sectionType": "spacerModel"
+		},
+		"offsetheader": {
+			"name": "offsetheader",
+			"type": "text",
+			"styleClass": [
+				"subheader-title"
+			],
+			"layoutClass": "p-col-12 p-md-12 p-lg-12 p-sm-12 rightwrapper",
+			"groupChildren": [
+				"nbDays",
+				"offsetTypeValue"
+			],
+			"hideGrpHeaderInView": true,
+			"hidden": true
+		},
+			"offsetTypeValue": {
+			"name": "offsetType",
+			"source": "codeData",
+			"options": [
+				{
+					"value": "01",
+					"valueStyleClass": "p-col-2 p-lg-2 p-md-2 p-sm-2 leftwrapper"
+				},
+				{
+					"value": "02",
+					"valueStyleClass": "p-col-2 p-lg-2 p-md-2 p-sm-2 leftwrapper"
+				}
+				],
+			"defautValue": "01",
+			"previewScreen": false,
+			"rendered": true,
+			"type": "input-radio",
+			"styleClass": [
+				"radiocontainer p-grid"
+			],
+			"clubbedHeaderText": "offsetheader",
+			  "clubbedList": [
+				"inputValNum",
+				"offsetTypeValue"
+			   ],			
+			"applicableScreens": [
+				{
+					"tnxTypeCode": "01",
+					"showLabel": false
+				}
+			],
+			"showLabel": false,
+			"layoutClass": "p-col-4 p-md-4 p-lg-4 p-sm-12 rightwrapper"
+		},
+		    "nbDays": {
+			  "name": "nbDays",
+			  "grouphead": "offsetheader",
+			  "type": "input-text",
+			  "layoutClass": "p-col-2 p-lg-2 p-md-2 p-sm-2 leftwrapper nbDays",
+			  "styleClass": [
+				"offsetheader"
+			  ],
+			  "rendered": true,
+			  "previewScreen": false,
+			  "maxlength": 3,
+		  "clubbed": true
+		   },
+	
+		"amountheader": {
+			"name": "amountheader",
+			"type": "text",
+			"styleClass": [
+				"subheader-title"
+			],
+			"layoutClass": "p-col-12 p-md-12 p-lg-12 p-sm-12 rightwrapper",
+			"groupChildren": [
+				"amountRangeValue",
+				"currency",
+				"amount"
+			],
+			"hideGrpHeaderInView": true,
+			"hidden": true
+		},
+		"amountRangeValue": {
+			"name": "amountRange",
+			"source": "codeData",
+			"options": [
+				{
+					"value": "03",
+					"valueStyleClass": "p-col-2 p-lg-2 p-md-2 p-sm-2 leftwrapper amountRange"
+				},
+				{
+					"value": "01",
+					"valueStyleClass": "p-col-2 p-lg-2 p-md-2 p-sm-2 leftwrapper amountRange"
+				},
+				{
+					"value": "02",
+					"valueStyleClass": "p-col-2 p-lg-2 p-md-2 p-sm-2 leftwrapper amountRange"
+				}
+				
+			],
+			"defautValue": "03",
+			"type": "input-radio",
+			"translateByCode" : true,
+			"styleClass": [
+				"radiocontainer p-grid"
+			],
+			"grouphead": "amountheader",
+			"applicableScreens": [
+				{
+					"tnxTypeCode": "01",
+					"showLabel": false
+				}
+			],
+			"showLabel": false,
+			"layoutClass": "p-col-6 p-md-6 p-lg-6 p-sm-12 rightwrapper"
+		},
+		"currency": {
+			"name": "ccy",
+			"type": "input-dropdown-filter",
+			"options": {},
+			"layoutClass": "p-col-3 p-md-3 p-lg-3 p-sm-6 alertAmt leftwrapper",
+			"styleClass": [
+				"no-margin-multiselect",
+				"alertCcy"
+			],
+			"grouphead": "amountheader",
+			"isRequiredForAmendComparison": true,
+			"clubbedHeaderText": "amountheader",
+			"clubbedList": [
+				"currency",
+				"amount"
+			],
+			"previewValueAttr": "shortName"
+		},
+		"amount": {
+			"name": "amount",
+			"type": "fcc-currency",
+			"layoutClass": "p-col-3 p-md-3 p-lg-3 p-sm-12 leftwrapper",
+			"styleClass": [
+				"amt"
+			],
+			"maxlength":15,
+			"grouphead": "amountheader",
+			"clubbed": true,
+			"isRequiredForAmendComparison": true,
+			"feildType": "amount",
+			"previewScreen": true,
+			"rendered": true
+		},
+		"amountHeaderText": {
+			"name": "amountHeaderText",
+			"type": "input-text",
+			"rendered": false,
+			"layoutClass": "p-col-6 p-md-6 p-lg-6 p-sm-12 leftwrapper",
+			"styleClass": [
+				"subheader-title"
+			],
+			 "applicableScreens": [
+			{
+				"mode": "view",
+				"fieldValueType": "view-mode",
+				"layout": "p-col-6 p-md-6 p-lg-6 p-sm-12 leftwrapper",
+				"previewScreen": true,
+				"showLabel": false
+			}]			
+		},
+		"offSetHeaderText": {
+			"name": "offSetHeaderText",
+			"type": "input-text",
+			"rendered": false,
+			"layoutClass": "p-col-6 p-md-6 p-lg-6 p-sm-12 leftwrapper",
+			"styleClass": [
+				"subheader-title"
+			],
+			 "applicableScreens": [
+			{
+				"mode": "view",
+				"fieldValueType": "view-mode",
+				"layout": "p-col-6 p-md-6 p-lg-6 p-sm-12 leftwrapper",
+				"previewScreen": true,
+				"showLabel": false
+			}]			
+		},
+		"actionsText": {
+			"name": "actionsText",
+			"type": "text",
+			"rendered": true,
+			"layoutClass": "p-col-12 p-md-12 p-lg-12 p-sm-12 padding_zero",
+			"styleClass": [
+				"subheader-title"
+			],
+			"previewScreen": false
+		},
+		"alertChannelsAndLanguageText": {
+			"name": "alertChannelsAndLanguageText",
+			"type": "text",
+			"rendered": false,
+			"layoutClass": "p-col-12 p-md-12 p-lg-12 p-sm-12 padding_zero",
+			"styleClass": [
+				"fcc-form-header"
+			],
+			"previewScreen": false
+		},
+		"alertRecipients": {
+			"name": "alertRecipients",
+			"type": "input-dropdown",
+			"showValue": "true",
+			"layoutClass": "p-col-6 p-md-6 p-lg-6 p-sm-12 leftwrapper dropdown-multiselect",
+			"styleClass": "margin-side",
+			"source": "codeData",
+			"options": {
+				"value": [
+					"01",
+					"02",
+					"03",
+					"04",
+					"05"
+				]
+			},
+			"multiple": true,
+			"previewScreen": true,
+			"rendered": true,
+			"required" : true
+		},
+		"createAlertLanguages": {
+			"name": "createAlertLanguages",
+			"type": "input-dropdown",
+			"showValue": "true",
+			"layoutClass": "p-col-6 p-md-6 p-lg-6 p-sm-12 rightwrapper",
+			"rendered": false,
+			"options": {
+				"value": []
+			},
+			"required": false,
+			"previewScreen": true,
+			"multiple": false
+		},
+		"alertChannels": {
+			"name": "alertChannels",
+			"type": "input-dropdown",
+			"showValue": "true",
+			"layoutClass": "p-col-6 p-md-6 p-lg-6 p-sm-12 rightwrapper",
+			"styleClass": "margin-side",
+			"rendered": false,
+			"source": "codeData",
+			"codeID": "N050",
+			"translateByCode" : true,
+			"options": [],
+			"defaultValue": "",
+			"previewScreen": true,
+			"multiple": true
+		},
+		"alertChannelsNoteMessage": {
+			"itemId": "alertChannelsNoteMessage",
+			"name": "alertChannelsNoteMessage",
+			"type": "text",
+			"layoutClass": "p-col-6 p-md-6 p-lg-6 p-sm-12 rightwrapper",
+			"styleClass": [
+				"noteForNarrative"
+			],
+			"rendered": false,
+			"previewScreen": false
+		},
+		"alertLanguages": {
+			"name": "alertLanguages",
+			"type": "input-dropdown",
+			"showValue": "true",
+			"layoutClass": "p-col-6 p-md-6 p-lg-6 p-sm-12 rightwrapper",
+			"rendered": false,
+			"options": {
+				"value": []
+			},
+			"previewScreen": true,
+			"multiple": true
+		},
+		"alertChannelsText": {
+			"name": "alertChannelsText",
+			"type": "text",
+			"rendered": true,
+			"required": true,
+			"layoutClass": "p-col-12 p-md-12 p-lg-12 p-sm-12 padding_zero",
+			"styleClass": [
+				"subheader-title"
+			],
+			"groupChildren": [
+				"emailAddress",
+				"phoneNumbers"
+			],
+			"previewScreen": false
+		},
+		"emailAddress": {
+			"name": "emailAddress",
+			"grouphead": "alertChannelsText",
+			"defaultValue": "N",
+			"type": "checkbox",
+			"layoutClass": "p-col-1 p-md-1 p-lg-1 p-sm-12 padding_zero",
+			"styleClass": [
+				"margin-all-side radio-label",
+				"noLabel"
+			],
+			"showLabel": false,
+			"clubbedHeaderText": "alertChannelsText",
+			"clubbedList": [
+				"emailAddress",
+				"phoneNumbers"
+			],
+			"groupChildren": [
+				"emailAddressTextDummy",
+				"emailAddressInputBox",
+				"emailAddressAddButton",
+				"emailAddressChips"
+			]
+		},
+        "emailAddressTextDummy": {
+			"name": "emailAddressTextDummy",
+			"type": "text",
+			"layoutClass": "p-col-1 leftwrapper",
+			"rendered": true,
+			"required": false,
+			"maxlength": 2000,
+			"previewScreen": false,
+			"shortDescription": "",
+			"grouphead": "emailAddress",
+			"styleClass": [
+				"emailAddressText"
+			]
+		},
+		"emailAddressInputBox": {
+			"name": "emailAddressText",
+			"type": "input-text",
+			"layoutClass": "p-col-6 p-md-6 p-lg-6 p-sm-12 leftwrapper",
+			"grouphead": "emailAddress",
+			"styleClass": [
+				"subheader-title"
+			],
+			"maxlength": 255,
+			"rendered": false,
+			"previewScreen": true,
+			"shortDescription": ""
+		},
+		"emailAddressAddButton": {
+			"name": "emailAddressAddButton",
+			"type": "icon",
+			"required": false,
+			"iconName": "add_circle",
+			"layoutClass": "layoutIcon",
+			"rendered": false,
+			"styleClass": "iconStyleFtTransfer",
+			"parentStyleClass": "iconStyleFtTransfer",
+			"previewScreen": false,
+			"grouphead": "emailAddress"
+		},
+		"emailAddressChips": {
+			"name": "emailAddressChips",
+			"source": "codeData",
+			"options": {
+				"value": [],
+				"crossIcon": "cancel"
+			},
+			"type": "select-button",
+			"required": false,
+			"styleClass": "toggle-chip",
+			"grouphead": "emailAddress",
+			"layoutClass": "p-grid p-col-12 p-md-12 p-lg-12 p-sm-12 chipMargin",
+			"previewScreen": true,
+			"previewMultiple": true
+		},
+		"contactPersonEmailErrMessage": {
+			"itemId": "contactPersonEmailErrMessage",
+			"name": "contactPersonEmailErrMessage",
+			"type": "text",
+			"layoutClass": "p-col-6 p-md-6 p-lg-6 p-sm-12 fullWidth",
+			"styleClass": [
+				"contactPersonErrMessage"
+			],
+			"rendered": false,
+			"required": false,
+			"previewScreen": false
+		},
+		"phoneNumbers": {
+			"name": "phoneNumbers",
+			"grouphead": "alertChannelsText",
+			"defaultValue": "N",
+			"type": "checkbox",
+			"layoutClass": "p-col-1 p-md-1 p-lg-1 p-sm-12 padding_zero",
+			"styleClass": [
+				"margin-all-side radio-label",
+				"noLabel"
+			],
+			"showLabel": false,
+			"clubbedHeaderText": "alertChannelsText",
+			"clubbedList": [
+				"emailAddress",
+				"phoneNumbers"
+			],
+			"groupChildren": [
+				"phoneNumbersDummy",
+				"phoneNumbersInputBox",
+				"phoneNumberAddButton",
+				"phoneNumberChips"
+			]
+		},
+		
+		"phoneNumbersDummy": {
+			"name": "phoneNumbersDummy",
+			"type": "text",
+			"layoutClass": "p-col-1 leftwrapper",
+			"rendered": true,
+			"required": false,
+			"maxlength": 2000,
+			"previewScreen": false,
+			"shortDescription": "",
+			"grouphead": "phoneNumbers",
+			"styleClass": [
+				"phoneNumbersText"
+			]
+		},
+		
+		"phoneNumbersInputBox": {
+			"name": "phoneNumbersInputBox",
+			"grouphead": "phoneNumbers",
+			"type": "input-text",
+			"rendered": false,
+			"layoutClass": "p-col-6 p-md-6 p-lg-6 p-sm-12 leftwrapper",
+			"styleClass": [
+				"subheader-title"
+			]
+		},
+		"phoneNumberAddButton": {
+			"name": "phoneNumberAddButton",
+			"type": "icon",
+			"required": false,
+			"rendered": false,
+			"iconName": "add_circle",
+			"layoutClass": "layoutIcon",
+			"styleClass": "iconStyleFtTransfer",
+			"parentStyleClass": "iconStyleFtTransfer",
+			"previewScreen": false,
+			"grouphead": "phoneNumbers"
+		},
+		"phoneNumberChips": {
+			"name": "phoneNumberChips",
+			"source": "codeData",
+			"options": {
+				"value": [],
+				"crossIcon": "cancel"
+			},
+			"type": "select-button",
+			"required": false,
+			"styleClass": "toggle-chip",
+			"grouphead": "phoneNumbers",
+			"layoutClass": "p-grid p-col-12 p-md-12 p-lg-12 p-sm-12 chipMargin",
+			"previewScreen": true,
+			"previewMultiple": true
+		},
+		"contactPersonPhoneErrMessage": {
+			"itemId": "contactPersonPhoneErrMessage",
+			"name": "contactPersonPhoneErrMessage",
+			"type": "text",
+			"layoutClass": "p-col-12 p-md-12 p-lg-12 p-sm-12 fullWidth",
+			"styleClass": [
+				"contactPersonErrMessage"
+			],
+			"rendered": false,
+			"required": false,
+			"previewScreen": false
+		},
+		"addTemplateText": {
+			"name": "addTemplateText",
+			"type": "text",
+			"rendered": true,
+			"layoutClass": "p-col-12 p-md-12 p-lg-12 p-sm-12 padding_zero",
+			"styleClass": [
+				"subheader-title"
+			],
+			"previewScreen": false
+		},
+		"chooseTemplateButton": {
+			"name": "chooseTemplateButton",
+			"type": "button",
+			"layoutClass": "p-md-3 p-lg-3 p-sm-12 leftwrapper rightDirect",
+			"styleClass": "browseButton",
+			"previewScreen": false,
+			"required": false
+		},
+		"templateOverrideError": {
+		"name": "templateOverrideError",
+	      "type": "text",
+	      "layoutClass": "p-col-3 p-sm-12  templateOverrideErrorLayout",
+	      "styleClass": "templateOverrideError",
+	      "rendered": false,
+	      "required": false,
+	      "previewScreen": false
+	    },
+		"templateNameLabel": {
+							"name": "templateNameLabel",
+							"rendered": false,
+							"previewScreen": false,
+							"type": "text-value",
+							"layoutClass": "p-col-4 p-sm-6 languageLayout",
+							"parentStyleClass": "languageClass",
+							"labelStyleClass": "templateNameLabel",
+							"valueStyleClass": "templateValueClass"
+						},
+		"removeLabel": {
+			"itemId": "removeLabel",
+			"name": "removeLabel",
+			"type": "text",
+			"layoutClass": "p-grid p-col-3 p-md-3 p-lg-3 p-sm-3",
+			"styleClass": [
+				"removeLabelStyle"
+			],
+			"rendered": false,
+			"previewScreen": false
+   		 },
+		"tabbedPanel": {
+			"name": "templateDetailsTab",
+			"type": "tabbedPanel",
+			"rendered": false,
+			"layoutClass": "p-col-12 p-md-12 p-lg-12 p-sm-12 padding_zero",
+			"styleClass": [
+				"subheader-title"
+			],
+			"tabComponentList": [
+				"email",
+				"sms"
+			],
+			"tabs": [
+				{
+					"email": {
+						 "emailPanel": {
+					     	  "name": "emailPanel",
+				              "rendered": false,
+				             "groupChildren": [
+				              	"subjectOfEmail",
+				                "bodyOfEmail",
+				                "signatureOfEmail",
+				                "fileUploadSuccess"
+				              ],
+				              "applicableScreens": []
+				            },
+				            "multiLanguageEmail": {
+							"name": "multiLanguageEmail",
+							"rendered": true,
+							"previewScreen": true,
+							"fullWidthView": true,
+							"isEmail": true,
+							"isSMS": false,
+							"type": "multi-language-alert",
+							"layoutClass": "p-col-4 p-sm-6 languageLayout",
+							"parentStyleClass": "languageClass",
+							"labelStyleClass": "languageLabelClass",
+							"valueStyleClass": "languageValueClass",
+							"controlDetails":[
+									{
+									"languageLabel": {
+										"name": "languageLabel",
+										"rendered": true,
+										"previewScreen": false,
+										"type": "text-value",
+										"layoutClass": "p-col-4 p-sm-6 languageLayout",
+										"parentStyleClass": "languageClass",
+										"labelStyleClass": "languageLabelClass",
+										"valueStyleClass": "languageValueClass"
+									},
+									"space9": {
+										"noofspacers": "1",
+										"prefix": "nine",
+										"name": "Space",
+										"type": "spacer",
+										"layoutClass": "p-col-12 p-md-12 p-lg-12 p-sm-12 rightwrapper padding_zero",
+										"sectionType": "spacerModel"
+									},
+									"subjectOfEmail": {
+										"name": "subjectOfEmail",
+										"type": "alert-editor",
+										"rendered": true,
+										"fieldSize": 65,
+										"grouphead": "emailPanel",
+										"rows": 1,
+										"maxRowCount": 1000,
+										"enteredCharCount": 0,
+										"rowCount": 0,
+										"cols": 65,
+										"allowedCharCount": 65000,
+										"maxlength": 65000,
+										"minLength": 5,
+										"required": false,
+										"resize": false,
+										"phraseEnabled": false,
+										"addFieldAvailable": true,
+										"addFieldName": "addField",
+										"showToolbar": false,
+										"hideRichTextFeatures": true,
+										"options": [],
+										"layoutClass": "p-col-12 p-md-12 p-lg-12 p-sm-12 editorPadding"
+									},
+									"bodyOfEmail": {
+										"name": "bodyOfEmail",
+										"type": "alert-editor",
+										"rendered": true,
+										"fieldSize": 65,
+										"grouphead": "emailPanel",
+										"rows": 1,
+										"maxRowCount": 1000,
+										"enteredCharCount": 0,
+										"rowCount": 0,
+										"cols": 65,
+										"allowedCharCount": 65000,
+										"maxlength": 65000,
+										"minLength": 5,
+										"required": false,
+										"resize": false,
+										"phraseEnabled": false,
+										"addFieldAvailable": true,
+										"addFieldName": "addField",
+										"showToolbar": false,
+										"hideRichTextFeatures": false,
+										"options": [],
+										"layoutClass": "p-col-12 p-md-12 p-lg-12 p-sm-12 editorPadding"
+									},
+									"signatureOfEmail": {
+										"name": "signatureOfEmail",
+										"type": "alert-editor",
+										"rendered": true,
+										"grouphead": "emailPanel",
+										"fieldSize": 65,
+										"rows": 1,
+										"maxRowCount": 1000,
+										"enteredCharCount": 0,
+										"rowCount": 0,
+										"cols": 65,
+										"allowedCharCount": 65000,
+										"maxlength": 65000,
+										"required": false,
+										"resize": false,
+										"phraseEnabled": false,
+										"addFieldAvailable": true,
+										"addFieldName": "addField",
+										"showToolbar": false,
+										"hideRichTextFeatures": false,
+										"options": [],
+										"layoutClass": "p-col-12 p-md-12 p-lg-12 p-sm-12 editorPadding"
+									}
+							}
+						]
+						},
+					     "fileUploadSuccess": {
+					      "name": "fileUploadSuccess",
+					      "type": "text",
+					      "grouphead": "emailPanel",
+					      "layoutClass": "p-col-12 p-xl-12",
+					      "styleClass": "fileUploadSuccess",
+					      "rendered": false
+					    },
+					    "imageUploadError": {
+					    	"name": "imageUploadError",
+					    	"previewScreen": false,
+							"type": "text-value",
+							"labelStyleClass": "imageErrorLabelClass",
+							"valueStyleClass": "imageErrorValueClass",
+					      	"layoutClass": "p-col-12 p-xl-12",
+					      	"styleClass": "imageUploadError",
+					      	"rendered": false
+					    },
+					    "uploadLogoButton": {
+					      "name": "uploadLogoButton",
+					      "type": "rounded-button",
+					      "styleClass": [
+					        "browseButton"
+					      ],
+					      "layoutClass": "p-col-2 p-md-2 p-lg-2 p-sm-12 margin-left-radio",
+					      "btndisable": false,
+					      "previewScreen": false,
+					      "rendered": true
+					      },
+					       "space11": {
+							"noofspacers": "1",
+							"prefix": "ten",
+							"name": "Space",
+				      		"type": "spacer",
+							"layoutClass": "p-col-1 p-md-1 p-lg-1 p-sm-12 rightwrapper padding_zero",
+							"sectionType": "spacerModel"
+						},
+					      "deleteLogoButton": {
+					      "name": "deleteLogoButton",
+					      "type": "rounded-button",
+					      "styleClass": [
+					        "browseButton"
+					      ],
+					      "layoutClass": "p-col-2 p-md-2 p-lg-2 p-sm-12 margin-left-radio",
+					      "btndisable": false,
+					      "previewScreen": false,
+					      "rendered": false
+					      }
+					},
+					"rendered": false,
+					"controlName": "email"
+				},
+				{
+					"sms": {
+						"smsPanel": {
+					     	  "name": "smsPanel",
+				              "rendered": false,
+				             "groupChildren": [
+				              	"bodyOfSMS"
+				              ],
+				              "applicableScreens": []
+				            },
+				            "multiLanguageSMS": {
+							"name": "multiLanguageSMS",
+							"rendered": true,
+							"previewScreen": true,
+							"fullWidthView": true,
+							"type": "multi-language-alert",
+							"isEmail": false,
+							"isSMS": true,
+							"layoutClass": "p-col-4 p-sm-6 languageLayout",
+							"parentStyleClass": "languageClass",
+							"labelStyleClass": "languageLabelClass",
+							"valueStyleClass": "languageValueClass",
+							"controlDetails":[
+									{
+										"languageLabel": {
+											"name": "languageLabel",
+											"rendered": true,
+											"previewScreen": false,
+											"type": "text-value",
+											"layoutClass": "p-col-4 p-sm-6 languageLayout",
+											"parentStyleClass": "languageClass",
+											"labelStyleClass": "languageLabelClass",
+											"valueStyleClass": "languageValueClass"
+										},
+										"space10": {
+											"noofspacers": "1",
+											"prefix": "ten",
+											"name": "Space",
+								      		"type": "spacer",
+											"layoutClass": "p-col-12 p-md-12 p-lg-12 p-sm-12 rightwrapper padding_zero",
+											"sectionType": "spacerModel"
+										},
+										"bodyOfSMS": {
+											"name": "bodyOfSMS",
+											"type": "alert-editor",
+											"rendered": true,
+											"grouphead": "smsPanel",
+											"fieldSize": 65,
+											"rows": 1,
+											"maxRowCount": 1000,
+											"enteredCharCount": 0,
+											"rowCount": 0,
+											"cols": 65,
+											"allowedCharCount": 160,
+											"maxlength": 160,
+											"required": false,
+											"resize": false,
+											"phraseEnabled": false,
+											"addFieldAvailable": true,
+											"addFieldName": "addField",
+											"showToolbar": false,
+											"hideRichTextFeatures": false,
+											"options": [],
+											"layoutClass": "p-col-12 p-md-12 p-lg-12 p-sm-12 editorPadding"
+										}
+									}]
+									}
+					},
+					"rendered": false,
+					"controlName": "sms"
+				}
+			]
+		},
+		"templateDetails" : {
+        "name": "templateDetails",
+        "rendered": false,
+        "type": "input-text"
+    },
+    "companyAlertsTemplate" : {
+        "name": "companyAlertsTemplate",
+        "rendered": false,
+        "type": "input-text"
+    },
+    "createdTimestamp" : {
+        "name": "createdTimestamp",
+        "rendered": false,
+        "type": "input-text"
+    },
+    "createdBy" : {
+        "name": "createdBy",
+        "rendered": false,
+        "type": "input-text"
+    },
+    "updatedTimestamp" : {
+        "name": "updatedTimestamp",
+        "rendered": false,
+        "type": "input-text"
+    },
+    "productCodeList" : {
+        "name": "productCodeList",
+        "rendered": false,
+        "type": "input-text"
+    },
+    "templateId" : {
+        "name": "templateId",
+        "rendered": false,
+        "type": "input-text"
+    },
+    "productCodesList" : {
+        "name": "productCodesList",
+        "rendered": false,
+        "type": "input-text",
+        "source": "codeData",
+		"codeID": "N001"
+    },
+    "alertChannelsList" : {
+            "name": "alertChannelsList",
+        "rendered": false,
+        "type": "input-text",
+        "source": "codeData",
+		"codeID": "N050"
+    },
+    "alertLanguagesList" : {
+            "name": "alertLanguagesList",
+        "rendered": false,
+        "type": "input-text"
+    },
+    "alertRecipientsList" : {
+        "name": "alertRecipientsList",
+        "rendered": false,
+        "type": "input-text"
+    },
+    "customRecipientsList" : {
+            "name": "customRecipientsList",
+        "rendered": false,
+        "type": "input-text"
+    },
+    "alertId" : {
+        "name": "alertId",
+        "rendered": false,
+        "type": "input-text"
+    },
+     "alertCustomersList" : {
+        "name": "alertCustomersList",
+        "rendered": false,
+        "type": "input-text"
+    },
+    "customRecipient" : {
+        "name": "customRecipient",
+        "rendered": false,
+        "type": "input-text"
+    },
+    "alertCustomerComp" : {
+        "name": "alertCustomerComp",
+        "rendered": false,
+        "type": "input-text"
+    },
+    "alertTemplateId" : {
+        "name": "alertTemplateId",
+        "rendered": false,
+        "type": "input-text"
+    },
+    "currencyValue" : {
+        "name": "currencyValue",
+        "rendered": false,
+        "type": "input-text"
+	},
+	"customRecipientEmail" : {
+        "name": "customRecipientEmail",
+        "rendered": false,
+        "type": "input-text"
+    },
+    "customRecipientSMS" : {
+        "name": "customRecipientSMS",
+        "rendered": false,
+        "type": "input-text"
+    },
+		"saveTemplateButton": {
+			"name": "saveTemplateButton",
+			"type": "button",
+			"layoutClass": "p-md-4 p-lg-4 p-sm-12 leftwrapper rightDirect",
+			"styleClass": "secondaryButton NewPurchase",
+			"previewScreen": false,
+			"required": false,
+			"rendered": false
+		},
+		"activeFlag": {
+			"name": "activeFlag",
+			"defaultValue": "N",
+			"type": "checkbox",
+			"layoutClass": "p-col-12 p-md-12 p-lg-12 p-sm-12 padding_zero",
+			"styleClass": "margin-all-side radio-label",
+			"rendered": false,
+			"disabled": false,
+			"fullWidthView": true
+		},
+		"id": "AlertGeneralDetailsComponent",
+		"helpId": "AGD"
+	}
+}

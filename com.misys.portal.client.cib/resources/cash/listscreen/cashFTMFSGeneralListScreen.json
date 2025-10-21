@@ -1,0 +1,27 @@
+{
+	"productcode": "N001_FT_MF",
+	"buttons": [
+
+	],
+	"tabs": [
+		{
+			"tabName": "MutualFundSummary",
+			"listdefName": "/cash/listdef/customer/FT/customerCashMFS",
+			"permission": "ft_save",
+			"index": 0,
+			"selected": "true",
+			"severalSubmit": "ft_unsigned_maintain",
+			"commentsRequired": "false",
+			"buttonList": [
+				{
+					"name": "delete",
+					"type": "submit",
+					"styleClass": "primaryButton deleteButton",
+					"permission": "ft_unsigned_maintain",
+					"localizationKey": "delete"
+				}
+			]
+		}
+
+	]
+}

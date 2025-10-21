@@ -1,0 +1,459 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<listdef ordered="y" help="DRAFT_HELP_TEXT" default_order="ref_id" default_order_type="d" page="50" identifier="ref_id">
+
+
+	<!-- columns -->
+	<column name="action" width="1.5em">
+		<url action="y">
+			<parameter name="REFERENCE_ID" column="ref_id"/>
+			<parameter name="TRANSACTION_ID" column="tnx_id"/>
+			<parameter name="TRANSACTION_STAT_CODE" column="tnx_stat_code"/>
+			<parameter name="PRODUCT_CODE" column="product_code"/>
+			<parameter name="OPTION_CODE" binding_code="OPTION_FULLORSUMMARY"/>
+			<parameter name="TRANSACTION_TYPE_CODE" column="tnx_type_code"/>
+			<parameter name="OPTION_KEY" column="product_code:sub_product_code"/>
+			<parameter name="SCREEN" value="FT_SCREEN"/>
+		</url>
+	</column>
+
+	<column name="ref_id" align="center" width="13%" loca_key="FT_REFERENCE_NUMBER"/>
+	<column name="entity" align="left" loca_key="ENTITY" hidden="y"/>	
+	<column name="sub_product_code" align="center" width="5em" loca_key="TYPE"/>
+	<column name="status" align="left" width="10%" loca_key="STATUS">
+
+	
+	
+	<!-- <column name="tnx_stat_code" align="center" width="20%" loca_key="STATUS"/>  -->
+	
+		<script>
+			if (value.equals(""))
+			{
+				var tnxStatCode = row.getColumnValue("tnx_stat_code");
+				var subTnxStatCode = row.getColumnValue("sub_tnx_stat_code");
+				if(("99").equals(""+subTnxStatCode+"")|| ("").equals(""+subTnxStatCode+""))
+				{
+					value = com.misys.portal.common.localization.Localization.getDecode(language,"N004",""+tnxStatCode+"");
+				}
+				else
+				{
+					value = com.misys.portal.common.localization.Localization.getDecode(language,"N004",""+tnxStatCode+"") +" ("+ com.misys.portal.common.localization.Localization.getDecode(language,"N015",""+subTnxStatCode+"")+")";
+				}
+			}
+			value;
+		</script>
+	</column>
+	<column name="tnx_amt" align="center" width="10%" loca_key="FT_ORDERING_AMOUNT" hidden="y"/>
+	<column name="tnx_amt" align="right" width="5%" loca_key="AMOUNT"/>
+	<column name="applicant_act_no" align="center" width="10%" loca_key="FT_ORDERING_ACCOUNT"/>
+	<column name="applicant_act_name" align="center" width="10%" loca_key="FT_ORDERING_ACCOUNT_NAME"/>	
+	<column name="applicant_act_cur_code" align="center" width="5%" loca_key="FT_DEBIT_CURRENCY_CODE"/>
+	<column name="Counterparty@counterparty_act_no" align="center" width="10%" loca_key="FT_BENEFICIARY_ACC"/>
+ 	<column name="counterparty_name" align="center" width="10%" loca_key="FT_BENEF_ACCOUNT_NAME"/>
+	<column name="Counterparty@counterparty_cur_code" align="center" width="5%" loca_key="FT_CREDIT_CURRENCY_CODE" />
+	<column name="Counterparty@cpty_bank_swift_bic_code" align="center" width="10%" loca_key="FT_BIC_CODE_XSL"/>
+	<column name="iss_date" align="right" width="5%" loca_key="FT_EXECUTION"/>
+		<column name="inp_dttm" hidden="y"/>
+		<column name="Inputter@login_id" hidden="y"/>
+
+		<column name="full_name" align="center" width="10%" loca_key="FT_Input">
+			<script>
+				var inpuser = "" ;
+				var inpdtvalue = "" ;
+				if(!"".equals(row.getColumnValue("Inputter@login_id").toString()))
+				{
+					inpuser = row.getColumnValue("Inputter@login_id").toString();
+					
+				}
+
+				if(!"".equals(row.getColumnValue("inp_dttm").toString()))
+				{
+					inpvalue = com.misys.portal.report.tools.AccountPostingsTools.getDateFromTimeStamp(row, "inp_dttm") + " " + com.misys.portal.report.tools.AccountPostingsTools.getTimeFromDate(row, "inp_dttm");
+					
+				}
+				
+				value = inpuser + " " + inpvalue;
+			</script>
+		</column>
+		
+<!-- 
+		<column name="Inputter@first_name" hidden="y"/>
+		<column name="Inputter@last_name" hidden="y"/>
+	 -->	
+		<column name="release_dttm" hidden="y"/>
+		<column name="Releaser@login_id" hidden="y"/>
+		<column name="full_name_releaser" align="center" width="10%" loca_key="XSL_FT_AUTHORIZER">
+			<script>
+			var relesuser="";
+			var relesdtvalue="";
+			if(!("").equals(row.getColumnValue("Releaser@login_id")))
+			{
+				relesuser = row.getColumnValue("Releaser@login_id");
+			}
+			if(!("").equals(row.getColumnValue("release_dttm").toString()))
+			{
+				if(row.getColumnValue("release_dttm").toString() != null)
+				{
+					relesdtvalue = com.misys.portal.report.tools.AccountPostingsTools.getDateFromTimeStamp(row, "release_dttm") + " " + com.misys.portal.report.tools.AccountPostingsTools.getTimeFromDate(row, "release_dttm");
+				} 
+			}
+			value = relesuser + " " + relesdtvalue;
+			</script>
+		</column>
+
+		<column name="Releaser@last_name" hidden="y"/>
+		
+	<!-- <column name="users" width="1em" loca_key="USERS" >
+		<url usersAction="y">
+		Mandatory:- REFERENCE_ID,TRANSACTION_ID,PRODUCT_CODE
+			 Optional :- TRANSACTION_TYPE_CODE
+			<parameter name="REFERENCE_ID" column="ref_id"/>
+			<parameter name="TRANSACTION_ID" column="tnx_id"/>
+			<parameter name="PRODUCT_CODE" column="product_code"/>
+			<parameter name="TRANSACTION_TYPE_CODE" column="tnx_type_code"/>
+		</url>
+	</column> -->
+	
+	<column name="cust_ref_id" align="left" width="11%" loca_key="CUSTOMER_REFERENCEID" hidden="y"/>
+	<column name="iss_date" align="center" width="8%" loca_key="VALUE_DATE" hidden="y"/>
+	<column name="counterparty_name" align="left" width="15%" loca_key="COUNTERPARTY" hidden="y"/>
+	<column name="account_name" align="center" width="11%" loca_key="ACCOUNTNUMBER" hidden="y"/>
+	
+	<column name="ObjectDataString@pre_approved_status" align="center" width="3%" loca_key="PRE_APPROVED_STATUS">
+		<script>
+				if (value.equals("N"))
+				{
+					value = "N";
+				}
+				else if(value.equals("Y"))
+				{
+					value = "Y";
+				}
+				else
+				{
+				   value = "";  
+				}
+				value;
+		</script>
+	</column>
+		<column name="status" align="left" width="7%" loca_key="STATUS" hidden="y">
+		<script>
+			if (value.equals(""))
+			{
+				var tnxStatCode = row.getColumnValue("tnx_stat_code");
+				var subTnxStatCode = row.getColumnValue("sub_tnx_stat_code");
+				
+				if("05".equals(""+tnxStatCode+"") || "06".equals(""+tnxStatCode+""))
+				{
+					value = com.misys.portal.common.localization.Localization.getDecode(language,"N004","03") +" ("+ com.misys.portal.common.localization.Localization.getDecode(language,"N015","05")+")";
+				}
+				else if(("99").equals(""+subTnxStatCode+"")|| ("").equals(""+subTnxStatCode+""))
+				{
+					value = com.misys.portal.common.localization.Localization.getDecode(language,"N004",""+tnxStatCode+"");
+				}
+				else
+				{
+					value = com.misys.portal.common.localization.Localization.getDecode(language,"N004",""+tnxStatCode+"") +" ("+ com.misys.portal.common.localization.Localization.getDecode(language,"N015",""+subTnxStatCode+"")+")"; 
+				}
+			}
+			value;
+		</script>
+	</column>
+	
+	<column name="users" width="1em" loca_key="USERS"  hidden="y">
+		<url usersAction="y">
+		<!-- Mandatory:- REFERENCE_ID,TRANSACTION_ID,PRODUCT_CODE
+			 Optional :- TRANSACTION_TYPE_CODE -->
+			<parameter name="REFERENCE_ID" column="ref_id"/>
+			<parameter name="TRANSACTION_ID" column="tnx_id"/>
+			<parameter name="PRODUCT_CODE" column="product_code"/>
+			<parameter name="TRANSACTION_TYPE_CODE" column="tnx_type_code"/>
+		</url>
+	</column>
+	
+	<!--<column name="ObjectDataString@recurring_payment_enabled" align="center" width="5%" loca_key="XSL_RECURRING_PAYMENT">
+	<script>
+			if (value.equals("N"))
+			{
+				value = com.misys.portal.common.localization.Localization.getDecode(language, "N034","N");
+			}
+			else if(value.equals("Y"))
+			{
+				value = com.misys.portal.common.localization.Localization.getDecode(language, "N034","Y");
+			}
+			else
+			{
+			   value = "";  
+			}
+			value;
+	</script>
+	</column>	-->
+	
+	<column name="inp_dttm" hidden="y" />
+	<column name="tnx_id" hidden="y"/>
+	<column name="product_code" hidden="y"/>
+	<column name="Inputter@last_name" hidden="y"/>
+	<column name="Inputter@first_name" hidden="y"/>
+	<column name="tnx_stat_code" hidden="y"/>
+	<column name="sub_tnx_stat_code" hidden="y"/>		
+	<column name="tnx_type_code" hidden="y"/>
+	<column name="sub_tnx_type_code" hidden="y"/>
+
+	<!-- parameters -->
+	<!--<parameter
+		name="entity"
+		size="20"
+		max_length="34"
+		loca_key="ENTITY"
+		input="y"
+		type="Entity"
+		default=""/>-->
+		
+		<parameter
+		name="ref_id"
+		size="20"
+		max_length="20"
+		loca_key="FT_REFERENCE_NUMBER"
+		default=""
+		input="y"/>
+		
+		<parameter
+		name="applicant_act_no"
+		size="20"
+		max_length="20"
+		loca_key="FT_ORDERING_ACCOUNT"
+		default=""
+		input="y"/>
+		
+		<parameter
+		name="counterparty_act_no"
+		size="20"
+		max_length="50"
+		loca_key="FT_BENEFICIARY_ACC"
+		default=""
+		input="y"/>
+		<!-- 
+		loca_key="FT_ORDERING_ACCOUNT"
+				loca_key="FT_BENEFICIARY_ACC"
+				
+		
+		 -->
+		<parameter
+		name="applicant_act_cur_code"
+		loca_key="FT_DEBIT_CURRENCY_CODE"
+		size="3"
+		max_length="3"
+		input="y"
+		type="Currency"/>
+
+
+	<!-- DOWNLOAD OPTION PARAMETER (START) -->	
+	<parameter
+		name="export_list"
+		file_name="FT_Pending"
+		type="export"/>		
+	<!-- DOWNLOAD OPTION PARAMETER (END) -->	
+
+<!-- 		
+	<parameter
+		name="tnx_stat_code"
+		type="AvaliableTransactionStatus"
+		loca_key="FT_Output_Format"
+		input="y"
+		multiple_values="01,02,03,04"/>
+ -->
+	<!-- candidates -->	
+	<candidate name="fund_transfer">
+			<filter>
+				<criteria>
+				<column name="ref_id"/>
+				<operator type="like"/>
+				<value type="parameter">
+					ref_id
+				</value>
+			</criteria>
+			<criteria>
+				<column name="entity"/>
+				<operator type="like"/>
+				<value type="parameter">
+					entity
+				</value>
+			</criteria>
+			<criteria>
+				<column name="applicant_act_cur_code"/>
+				<operator type="like"/>
+				<value type="parameter">
+					applicant_act_cur_code
+				</value>
+			</criteria>
+			
+			<criteria>
+				<column name="applicant_act_no"/>
+				<operator type="like"/>
+				<value type="parameter">
+					applicant_act_no
+				</value>
+			</criteria>
+			
+			<criteria>
+				<column name="Counterparty@counterparty_act_no"/>
+				<operator type="like"/>
+				<value type="parameter">
+					counterparty_act_no
+				</value>
+			</criteria>
+			
+			<criteria>
+				<column name="tnx_type_code"/>
+				<operator type="different"/>
+				<value type="code">
+					N002_IN_BULK
+				</value>
+			</criteria>
+			
+			<criteria>
+				<column name="tnx_type_code"/>
+				<operator type="different"/>
+				<value type="code">
+					N004_CONTROLLED
+				</value>
+			</criteria>
+			
+<!-- 			
+			<criteria>
+				<column name="tnx_stat_code"/>
+				<operator type="different"/>
+				<value type="code">
+					N004_CANCEL
+				</value>
+			</criteria>			
+ -->			
+			<criteria>
+		   		<column name="tnx_stat_code"/>
+		   		<operator type="like"/>
+		  		<value type="parameter">
+				   tnx_stat_code
+				</value>
+			</criteria>
+			<criteria>
+		   		<column name="sub_product_code"/>
+		   		<operator type="like"/>
+		  		<value type="parameter">
+				  sub_product_code
+				</value>
+			</criteria>
+			<criteria>
+				<column name="sub_product_code"/>
+				<operator type="not in"/>
+				<value type="vector">
+					<value type="code">
+						N047_TRADE_INTERNAL_TRANSFER
+					</value>
+					<value type="code">
+						N047_TRADE_OUTGOING_TRANSFER
+					</value>
+					<value type="code">
+						N047_TREASURY_TRANSFER_INTERNAL
+					</value>
+					<value type="code">
+						N047_TREASURY_PAYMENT_EXTERNAL
+					</value>					
+				</value>
+			</criteria>
+			<criteria>
+				<column name="sub_tnx_stat_code"/>
+				<operator type="different"/>
+				<value type="code">
+					N015_POST_DATED
+				</value>
+			</criteria>
+
+			</filter>
+	</candidate>
+	<candidate name="secure_email">
+		<filter>
+			<criteria>
+				<column name="ref_id"/>
+				<operator type="like"/>
+				<value type="parameter">
+					ref_id
+				</value>
+			</criteria>
+			
+			<criteria>
+				<column name="bo_ref_id"/>
+				<operator type="like"/>
+				<value type="parameter">
+					bo_ref_id
+				</value>
+			</criteria>
+			<criteria>
+				<column name="entity"/>
+				<operator type="like"/>
+				<value type="parameter">
+					entity
+				</value>
+			</criteria>
+			<criteria>
+				<column name="applicant_act_cur_code"/>
+				<operator type="like"/>
+				<value type="parameter">
+					applicant_act_cur_code
+				</value>
+			</criteria>
+			
+		
+			<criteria>
+		   		<column name="tnx_stat_code"/>
+		   		<operator type="equal"/>
+		  		<value type="parameter">
+				   tnx_stat_code
+				</value>
+			</criteria>
+			<criteria>
+				<column name="prod_stat_code"/>
+				<operator type="like"/>
+				<value type="parameter">
+					prod_stat_code
+				</value>
+			</criteria>
+			<criteria>
+				<column name="Counterparty@counterparty_act_no"/>
+				<operator type="like"/>
+				<value type="parameter">
+					counterparty_act_no
+				</value>
+			</criteria>
+			<criteria>
+				<column name="sub_product_code"/>
+				<operator type="in"/>
+				<value type="vector">
+					<value type="code">
+						N047_COCQS
+					</value>
+					<value type="code">
+						N047_CQBKR
+					</value>					
+				</value>
+			</criteria>
+		</filter>
+	</candidate>	
+  <filter or="y">
+    <criteria>
+      <column name="tnx_stat_code"/>
+      <operator type="different"/>
+      <value type="code">
+        N004_ACKNOWLEDGED
+      </value>
+    </criteria>
+    <criteria>
+      <column name="prod_stat_code"/>
+      <operator type="equal"/>
+      <value type="code">
+        N005_INPROGRESS
+      </value>
+    </criteria>
+
+  </filter>
+
+
+</listdef>

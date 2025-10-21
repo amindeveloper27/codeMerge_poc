@@ -1,0 +1,228 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<registry>
+	<portlets>
+	<!--Kazim Account Summary Portlet Start-->
+		<entry type="instance" name="AccountSummaryCreditCardListPortlet">
+				<classname>com.misys.portal.cib.product.ab.portlets.CIBGenericAccountSummaryListPortlet</classname>
+				<parameter name="title_key" value="PORTLET_accountSummaryCreditCard"/>
+				<parameter name="viewer" value="com.misys.portal.report.viewer.ViewerDojoAccountSummary"/>
+		</entry>	
+	
+		<entry type="instance" name="AccountSummaryExternalAccountListPortlet">
+				<classname>com.misys.portal.cib.product.ab.portlets.CIBGenericAccountSummaryListPortlet</classname>
+				<parameter name="title_key" value="PORTLET_accountsExternalList"/>
+				<parameter name="viewer" value="com.misys.portal.report.viewer.ViewerDojoAccountSummary"/>
+		</entry>
+		
+		<entry type="instance" name="AccountSummaryInquiryListPortlet">
+				<classname>com.misys.portal.cib.product.ab.portlets.CIBGenericAccountSummaryListPortlet</classname>
+				<parameter name="title_key" value="PORTLET_accountsInquiryList"/>
+				<parameter name="viewer" value="com.misys.portal.report.viewer.ViewerDojoAccountSummary"/>
+		</entry>
+
+		<entry type="instance" name="MFSummaryListPortlet">
+			<classname>com.misys.portal.product.ab.portlets.MFSummaryListPortlet</classname>
+		</entry>
+		
+		<entry type="instance" name="MFSummaryHomeList">
+			<classname>com.misys.portal.client.common.homescreen.portlet.MFHomeScreenPortlet</classname>
+			<parameter name="title_key" value="PORTLET_MF"/>
+			<parameter name="listdef_folder" value="client/listdef/customer/"/>
+                  <parameter name="listdef_name" value="accountMFBalanceHomeScreen.xml"/>
+                  <parameter name="permission" value="mf_account_summary_access"/>
+		</entry>
+		<entry type="instance" name="MFTransactionListPortlet">
+			<classname>com.misys.portal.product.ab.portlets.MFTransactionListPortlet</classname>
+		</entry>
+		
+		<!--Kazim Account Summary Portlet End-->
+
+		<entry type="instance" name="BulkFileListPortlet">
+			<classname>com.misys.portal.openaccount.product.bk.portlets.BulkFileListPortlet</classname>
+		</entry>
+		<!-- ReportingPopupPortlet of client side change for audit trail -->
+		<entry type="instance" name="ReportingPopupPortlet">
+			<classname>com.misys.portal.client.common.popup.portlets.ClientReportingPopupPortlet</classname>
+		</entry>
+		<entry type="instance" name="CrossCCYRatePortlet">
+			<classname>com.misys.portal.client.common.currency.portlet.CrossCurrencyRatePortlet</classname>
+			<parameter name="title_key" value="PORTLET_CRS_RATE_TITLE"/>
+			<parameter name="description_key" value="PORTLET_CRS_RATE_DESCRIPTION"/>
+			<parameter name="permission" value="xch_rate_portlet"/>
+			<parameter name="display_currency_name" value="false"/>
+		</entry>
+		
+		<entry type="instance" name="CustomerSystemFeaturesPortlet">
+			<classname>com.misys.portal.cib.systemfeatures.customer.portlets.CIBCustomerSystemFeaturesPortlet</classname>
+		</entry>
+
+		<!-- Maker Checker Portlets for customer Beneficiary Master Portlets-->
+		<entry type="instance" name="BSFCustomerBeneficiaryMasterListPortlet">
+			<classname>com.misys.portal.client.systemfeatures.makerchecker.bank.portlets.ClientBSFCustomerBeneficiaryMasterListPortlet</classname>
+		</entry>
+		
+		<!-- Maker Checker Portlets for customer users -->
+		<entry type="instance" name="BSFCustomerUserMCPortlet">
+			<classname>com.misys.portal.cib.systemfeatures.makerchecker.bank.portlets.CIBBSFCustomerUserMCPortlet</classname>
+		</entry>
+		
+		<!-- CIB Customization -->
+		<entry type="instance" name="RatePortlet">
+			<classname>com.misys.portal.common.currency.portlet.RatePortlet</classname>
+			<parameter name="title_key" value="PORTLET_RATE_TITLE"/>
+			<parameter name="description_key" value="PORTLET_RATE_DESCRIPTION"/>
+			<parameter name="currencies" value="AED,AUD,BHD,CAD,CHF,CYP,DKK,EGP,EUR,GBP,JPY,KWD,NOK,OMR,QAR,SAR,SEK,USD"/>
+			<parameter name="dec_number" value="3"/>
+			<parameter name="display_user_currency" value="false"/>
+			<parameter name="display_company_currency" value="false"/>
+			<parameter name="permission" value="xch_rate_portlet"/>
+			<parameter name="display_currency_name" value="false"/>
+			<parameter name="rate_type" value="direct"/>
+			<parameter name="display_mid_rate" value="false"/>
+			<parameter name="display_buy_rate" value="true"/>
+			<parameter name="display_sell_rate" value="true"/>
+		</entry>
+			<!--Kazim Start -->		
+		
+		
+		<entry type="instance" name="AccountSummaryMutualFundsListPortlet">
+	        <classname>com.misys.portal.client.product.ab.portlets.AccountSummaryMutualFundsListPortlet</classname>
+	        <parameter name="title_key" value="PORTLET_MutualFunds"/>
+	        <parameter name="viewer" value="com.misys.portal.report.viewer.ViewerDojoAccountSummary"/>
+		</entry>
+		
+		<!--Kazim END-->
+		
+		<!-- define the new java code here -->
+		<entry type="instance" name="AccountHistorySearchPortlet">
+				<classname>com.misys.portal.product.ab.portlets.AccountHistorySearchPortlet</classname>
+		</entry>
+		
+		<!-- End -->
+		
+		<!--Kazim External Statement Portlet-->
+		
+		<!--External Accounts Statement-->
+		<entry type="instance" name="AccountStatementExternalPortlet">
+				<classname>com.misys.portal.product.ab.portlets.AccountStatementExternalPortlet</classname>
+		</entry>
+		
+		<!--Credit Card Statement-->
+		<entry type="instance" name="AccountStatementCCPortlet">
+				<classname>com.misys.portal.product.ab.portlets.AccountStatementCCPortlet</classname>
+		</entry>
+
+
+		<!--Kazim End-->
+		<!-- Furqan Start -->
+		<entry type="instance" name="AccountStatementCCDetailsPortlet">
+				<classname>com.misys.portal.client.product.ab.portlets.AccountStatementCCDetailsPortlet</classname>
+				<parameter name="title_key" value="PORTLET_ACCOUNT_DETAILS_SUMMARY"/>
+		</entry>
+		<!-- Furqan End -->
+		
+		<entry type="instance" name="AlertsListPortlet">
+			<classname>com.misys.portal.common.portlets.AlertsListPortlet</classname>
+			<parameter name="title_key" value="PORTLET_ALERTS"/>
+			<parameter name="max_alert" value="10"/>
+			<parameter name="permission" value="sy_alert_balance_view"/>
+		</entry>
+		<!--SDK Work -->
+		<entry type="abstract" name="AbstractEventsPortlet">
+				<classname>com.misys.portal.cib.calendar.portlets.CIBTradeEventsPortlet</classname>
+		</entry>
+		<entry type="ref" name="TradeEventsPortlet">
+				<classname>com.misys.portal.cib.calendar.portlets.CIBTradeEventsPortlet</classname>
+				<parameter name="max_event" value="0" type="int"/>
+				<parameter name="max_pending" value="5" type="int"/>
+				<parameter name="max_notification" value="5" type="int"/>
+				<parameter name="title_key" value="PORTLET_TRADE_EVENTS_TITLE"/>
+		</entry>
+		<entry type="instance" name="FundTransferPortlet">
+			<classname>com.misys.portal.cib.cash.product.ft.portlets.CIBFundTransferPortlet</classname>
+		</entry>
+		<entry type="instance" name="TermDepositPortlet">
+			<classname>com.misys.portal.cib.cash.product.td.portlets.CIBTermDepositPortlet</classname>
+		</entry>
+		<entry type="instance" name="BSFCustomerBeneficiaryMasterPortlet">
+			<classname>com.misys.portal.cib.systemfeatures.makerchecker.bank.portlets.CIBBSFCustomerBeneficiaryMasterPortlet</classname>
+		</entry>
+		<entry type="instance" name="AccountDetailsPortlet">
+         	<classname>com.misys.portal.cib.product.ab.portlets.CIBAccountDetailsPortlet</classname>
+        </entry>
+        <entry type="instance" name="AccountStatementExportPortlet">
+				<classname>com.misys.portal.cib.product.ab.portlets.CIBAccountStatementExportPortlet</classname>
+		</entry>
+		<entry type="instance" name="AccountStatementDetailsPortlet">
+				<classname>com.misys.portal.cib.product.ab.portlets.CIBAccountStatementDetailsPortlet</classname>
+				<parameter name="title_key" value="PORTLET_ACCOUNT_DETAILS_SUMMARY"/>
+		</entry>
+		<entry type="instance" name="AccountStatementExternalMovementsPortlet">
+				<classname>com.misys.portal.cib.product.ab.portlets.CIBAccountStatementExternalMovementsPortlet</classname>
+				<parameter name="title_key" value="PORTLET_EXTERNAL_ACCOUNT_STATEMENT_MOVEMENTS"/>
+		</entry>
+		<entry type="instance" name="AccountStatementListPortlet">
+				<classname>com.misys.portal.cib.product.ab.portlets.CIBAccountStatementListPortlet</classname>
+				<parameter name="title_key" value="PORTLET_ACCOUNT_STATEMENT"/>
+				<parameter name="viewer" value="com.misys.portal.report.viewer.ViewerDojoAccountStatement"/>
+		</entry>
+		<entry type="instance" name="AccountStatementSearchPortlet">
+				<classname>com.misys.portal.cib.product.ab.portlets.CIBAccountStatementSearchPortlet</classname>
+		</entry>
+		<entry type="instance" name="AccountSummaryExportPortlet">
+				<classname>com.misys.portal.cib.product.ab.portlets.CIBAccountSummaryExportPortlet</classname>
+		</entry>
+		<entry type="instance" name="AccountStatementSearchPortlet">
+				<classname>com.misys.portal.cib.product.ab.portlets.CIBAccountStatementSearchPortlet</classname>
+		</entry>
+		<entry type="instance" name="AccountSummarySearchPortlet">
+				<classname>com.misys.portal.cib.product.ab.portlets.CIBAccountSummarySearchPortlet</classname>
+		</entry>
+		<entry type="instance" name="AccountSummarySavingsListPortlet">
+				<classname>com.misys.portal.cib.product.ab.portlets.CIBGenericAccountSummaryListPortlet</classname>
+				<parameter name="title_key" value="PORTLET_ACCOUNT_SAVINGS_SUMMARY"/>
+				<parameter name="viewer" value="com.misys.portal.report.viewer.ViewerDojoAccountSummary"/>
+		</entry>
+		<entry type="instance" name="AccountSummaryLoanListPortlet">
+				<classname>com.misys.portal.cib.product.ab.portlets.CIBGenericAccountSummaryListPortlet</classname>
+				<parameter name="title_key" value="PORTLET_ACCOUNT_LOAN_SUMMARY"/>
+				<parameter name="viewer" value="com.misys.portal.report.viewer.ViewerDojoAccountSummary"/>
+		</entry>
+		<entry type="instance" name="AccountSummaryTreasuryListPortlet">
+				<classname>com.misys.portal.cib.product.ab.portlets.CIBGenericAccountSummaryListPortlet</classname>
+				<parameter name="title_key" value="PORTLET_ACCOUNT_TREASURY_SUMMARY"/>
+				<parameter name="viewer" value="com.misys.portal.report.viewer.ViewerDojoAccountSummary"/>
+		</entry>
+		<entry type="instance" name="AccountSummaryFixedTermListPortlet">
+				<classname>com.misys.portal.cib.product.ab.portlets.CIBGenericAccountSummaryListPortlet</classname>
+				<parameter name="title_key" value="PORTLET_ACCOUNT_TERM_DEPOSIT_SUMMARY"/>
+				<parameter name="viewer" value="com.misys.portal.report.viewer.ViewerDojoAccountSummary"/>
+		</entry>
+		<entry type="instance" name="AccountSummaryCurrentListPortlet">
+				<classname>com.misys.portal.cib.product.ab.portlets.CIBGenericAccountSummaryListPortlet</classname>
+				<parameter name="title_key" value="PORTLET_ACCOUNT_SUMMARY"/>
+				<parameter name="viewer" value="com.misys.portal.report.viewer.ViewerDojoAccountSummary"/>
+		</entry>
+		<entry type="instance" name="AccountSummaryExternalListPortlet">
+				<classname>com.misys.portal.cib.product.ab.portlets.CIBGenericAccountSummaryListPortlet</classname>
+				<parameter name="title_key" value="PORTLET_EXTERNAL_ACCOUNT_SUMMARY"/>
+				<parameter name="viewer" value="com.misys.portal.report.viewer.ViewerDojoAccountSummary"/>
+		</entry>
+		<entry type="instance" name="SecureEmailPortlet">
+			<classname>com.misys.portal.cib.product.se.portlets.CIBSecureEmailPortlet</classname>
+		</entry>
+		<entry type="instance" name="BaselineUploadTemplatePortlet">
+			<classname>com.misys.portal.cib.openaccount.product.baseline.portlet.CIBBaselineUploadTemplatePortlet</classname>
+		</entry>
+		<entry type="instance" name="CSFCustomerBeneficiaryMasterListPortlet">
+            <classname>com.misys.portal.cib.systemfeatures.makerchecker.customer.portlets.CIBCSFCustomerBeneficiaryMasterListPortlet</classname>
+        </entry>
+		<entry type="instance" name="ImportCollectionPortlet">
+			<classname>com.misys.portal.cib.product.ic.portlets.ImportCollectionPortlet</classname>
+		</entry>
+		
+		<entry type="instance" name="ImportCollectionListPortlet">
+			<classname>com.misys.portal.cib.product.ic.portlets.ImportCollectionListPortlet</classname>
+		</entry>
+	</portlets>
+</registry>

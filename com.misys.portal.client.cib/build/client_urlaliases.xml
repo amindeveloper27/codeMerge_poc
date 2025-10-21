@@ -1,0 +1,87 @@
+<?xml version="1.0" encoding="iso-8859-1"?>
+<!--
+    Add <override name="key">path to XSL</override> to override default values from the standard urlaliases.xml
+    E.g. <override name="STYLESHEET_LC_SAVE_URL">/xsl/products/lc.xsl</override>
+    Add <alias name="key">path to XSL</alias> to specify entries that don't exist in the standard urlaliases.xml
+    E.g. <alias name="STYLESHEET_SY_ENTITY_TOKEN_MC_URL">/xsl/system/sy_entity_token_mc.xsl</alias>
+-->
+<aliases>
+
+<alias name="LISTSCREEN_SE_MFREG_GENERAL">/commonservices/listscreen/seMFREGGeneralListScreen.json</alias>
+<alias name="LISTSCREEN_SE_SEFI_GENERAL">/commonservices/listscreen/seSEFIGeneralListScreen.json</alias>
+	<!-- <override name="STYLESHEET_SUMMARY_URL">/client/xsl/common/trade_summary_rep.xsl</override>
+    <alias name="STYLESHEET_FT_MEPS_CREATE_URL">/client/xsl/cash_create_ft_meps.xsl</alias>
+    <alias name="STYLESHEET_FT_NEFT_CREATE_URL">/client/xsl/cash_create_ft_neft.xsl</alias>
+    <alias name="STYLESHEET_FT_NEFT_BANK_URL">/client/xsl/bank_ft_neft_reporting.xsl</alias>
+    <alias name="STYLESHEET_FT_NEFT_DETAILS_URL">/client/xsl/cash_create_ft_neft.xsl</alias>
+    <alias name="STYLESHEET_COLLABORATION_BANK_FT_NEFT_CREATE_REP_URL">/client/xsl/cash_create_ft_neft.xsl</alias>
+    <override name="STYLESHEET_EXTENDED_USER_SAVE_URL">/client/xsl/products/extended_user.xsl</override> -->
+    <alias name="STYLESHEET_FT_CRD_CREATE_URL">/client/xsl/cash_create_ft_crd.xsl</alias>	
+	<alias name="STYLESHEET_SE_IPO_CREATE_URL">/client/cash/xsl/cash_create_se_ipo.xsl</alias>
+	<alias name="STYLESHEET_IC_CREATE_CUST_URL">/client/xsl/trade_create_ic.xsl</alias>
+	<alias name="STYLESHEET_IC_TEMPLATE_SAVE_URL">/trade/xsl/products/ic_template.xsl</alias>
+	<alias name="STYLESHEET_IC_TEMPLATE_MODIFY_URL">/trade/xsl/trade_template_ic.xsl</alias>
+	<alias name="STYLESHEET_BK_UPLOAD_TEMPLATE_URL">C</alias> 
+	<alias name="STYLESHEET_BK_UPLOAD_TEMPLATE_AMEND_URL">/client/core/xsl/bk_upload_template_amend.xsl</alias>   
+    <alias name="STYLESHEET_SE_FI_URL">/client/xsl/cash_create_se_sefi.xsl</alias>
+    <alias name="STYLESHEET_FT_CRD_BANK_URL">/client/xsl/bank_ft_crd_reporting.xsl</alias>
+    <alias name="STYLESHEET_FT_CRD_DETAILS_URL">/client/xsl/cash_create_ft_crd.xsl</alias>
+    <alias name="STYLESHEET_COLLABORATION_BANK_FT_CRD_CREATE_REP_URL">/client/xsl/cash_create_ft_crd.xsl</alias>    
+    <alias name="STYLESHEET_SE_SSPOT_DETAILS_URL">/client/xsl/cash_create_se_sefi.xsl</alias>
+    <alias name="STYLESHEET_SE_SSWAP_DETAILS_URL">/client/xsl/cash_create_se_sefi.xsl</alias>         
+    <alias name="STYLESHEET_SE_SFWD_DETAILS_URL">/client/xsl/cash_create_se_sefi.xsl</alias>
+    <alias name="STYLESHEET_SE_DEL_DETAILS_URL">/client/xsl/cash_create_se_sefi.xsl</alias>
+    <alias name="STYLESHEET_SE_DERI_DETAILS_URL">/client/xsl/cash_create_se_sefi.xsl</alias>
+    <alias name="STYLESHEET_SE_EBBO_DETAILS_URL">/client/xsl/cash_create_se_sefi.xsl</alias>
+    <alias name="STYLESHEET_SE_TBIA_DETAILS_URL">/client/xsl/cash_create_se_sefi.xsl</alias>
+    <alias name="STYLESHEET_SE_TBOA_DETAILS_URL">/client/xsl/cash_create_se_sefi.xsl</alias>
+    <alias name="STYLESHEET_SE_TBSI_DETAILS_URL">/client/xsl/cash_create_se_sefi.xsl</alias>
+    <alias name="STYLESHEET_SE_TBSO_DETAILS_URL">/client/xsl/cash_create_se_sefi.xsl</alias>   
+    <alias name="STYLESHEET_SE_EBSO_DETAILS_URL">/client/xsl/cash_create_se_sefi.xsl</alias>
+    <alias name="STYLESHEET_SE_SSUB_DETAILS_URL">/client/xsl/cash_create_se_sefi.xsl</alias>
+    <alias name="STYLESHEET_SE_FI_BANK_URL">/client/xsl/bank_se_sefi_reporting.xsl</alias>         
+	<alias name="STYLESHEET_FT_MF_CREATE_URL">/client/xsl/cash_create_ft_mf.xsl</alias>
+    <alias name="STYLESHEET_FT_MF_BANK_URL">/client/xsl/bank_ft_mf_reporting.xsl</alias>
+    <alias name="STYLESHEET_FT_MF_SELL_CREATE_URL">/client/xsl/cash_create_ft_mf.xsl</alias>
+    <alias name="STYLESHEET_FT_MF_DETAILS_URL">/client/xsl/cash_create_ft_mf.xsl</alias> 
+	<alias name="STYLESHEET_COLLABORATION_BANK_FT_MF_CREATE_REP_URL">/client/xsl/cash_create_ft_mf.xsl</alias>
+	<alias name="STYLESHEET_FT_MF_SELL_BANK_URL">/client/xsl/bank_ft_mf_reporting.xsl</alias>
+	<alias name="STYLESHEET_FT_MF_SELL_DETAILS_URL">/client/xsl/cash_create_ft_mf.xsl</alias>
+	<alias name="STYLESHEET_COLLABORATION_BANK_FT_MF_SELL_CREATE_REP_URL">/client/xsl/cash_create_ft_mf.xsl</alias>
+	<alias name="STYLESHEET_SE_REGISTER_CREATE_URL">/client/cash/xsl/create_mf_register.xsl</alias>
+	<alias name="STYLESHEET_SE_REGISTER_DETAILS_URL">/client/cash/xsl/create_mf_register.xsl</alias>
+	<alias name="STYLESHEET_SE_REGISTER_BANK_URL">/client/cash/xsl/bank_se_bact_reporting.xsl</alias>
+	<alias name="STYLESHEET_SE_MFREG_DETAILS_URL">/client/xsl/cash_create_se_mfreg.xsl</alias>
+	<alias name="STYLESHEET_SE_MFREG_BANK_DETAILS_URL">/client/xsl/bank_se_mfreg_reporting.xsl</alias>
+	<alias name="STYLESHEET_FT_MF_UNREGISTERED_CUSTOMER">/client/xsl/cash_create_ft_unreg.xsl</alias>
+	<alias name="STYLESHEET_SE_MF_REGISTERED_CUSTOMER">/client/xsl/cash_create_ft_registered.xsl</alias>
+	<alias name="STYLESHEET_SE_MFREG_CREATE_URL">/client/xsl/cash_create_se_mfreg.xsl</alias>
+	<alias name="LISTSCREEN_SE_USERACCOUNT">/cash/listscreen/accountLookupListScreen.json</alias>
+	<!-- For VASCO Registration -->
+		<alias name="STYLESHEET_SY_VASCO_REG_TOKE_ONE_URL">/client/xsl/system/sy_vasco_toke_reg_one.xsl</alias>  
+		<alias name="STYLESHEET_SY_VASCO_REG_TOEK_TWO_URL">/client/xsl/system/sy_vasco_toke_reg_two.xsl</alias>  
+		<alias name="STYLESHEET_SY_VASCO_REG_TOEK_THREE_URL">/client/xsl/system/sy_vasco_toke_reg_three.xsl</alias>  
+	<!-- End VASCO Registration -->	
+	<alias name="STYLESHEET_AC_STMT_ADVICE_FO_URL">/cash/xsl/fo/account_statement_advice_fo.xsl</alias>
+	<alias name="STYLESHEET_AC_STMT_ADVICE_URL">/client/cash/xsl/account_statement_advise.xsl</alias>
+	<alias name="STYLESHEET_CHEQUE_INQ_FO_URL">/client/cash/xsl/fo/cheque_service_cocqi_fo.xsl</alias>
+	<alias name="STYLESHEET_CHEQUE_INQ_URL">/client/cash/xsl/cheque_service_cocqi.xsl</alias>
+
+	<!-- Counterparty company Association  xsl's -->
+	
+	<!-- <alias name="STYLESHEET_TF_EDILC_BANK_DETAILS_URL">/trade/xsl/trade_create_tf.xsl</alias> -->
+	<alias name="LISTDEF_LIST_OF_SWIFT_BANKS_MT103_DIALOG"> core/listdef/systemfeatures/MT103swiftBanks.xml</alias>
+	
+	<alias name="LISTSCREEN_IC_TEMPLATE">/trade/listscreen/icTemplateListScreen.json</alias>
+	<alias name="LISTSCREEN_IC_EXISTING">/trade/listscreen/icExistingListScreen.json</alias>
+
+	<alias name="LIST_WIDGET_ACTIONS_CREDIT_ACCOUNTS">/client/listdef/listwidgetactions/creditAccountsListActions.json</alias>
+	<alias name="LIST_WIDGET_ACTIONS_EXTERNAL_ACCOUNTS">/client/listdef/listwidgetactions/externalAccountsListActions.json</alias>
+	<alias name="LIST_WIDGET_ACTIONS_RETAIL_LEDGER_ACCOUNTS">/client/listdef/listwidgetactions/retailLedgerAccountsListActions.json</alias>
+
+	
+	<alias name="LISTSCREEN_FT_MF_CASH_GENERAL">/cash/listscreen/cashFTMFGeneralListScreen.json</alias>
+	<alias name="LISTSCREEN_FT_MFS_CASH_GENERAL">/cash/listscreen/cashFTMFSGeneralListScreen.json</alias>
+	<alias name="LISTSCREEN_FT_CRD_CASH_FTCOPYFROM">/cash/listscreen/cashFTCRDCopyFromListScreen.json</alias>
+
+</aliases>

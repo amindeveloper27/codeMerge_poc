@@ -1,0 +1,20 @@
+{
+	"productcode" : "listingForCustomerAlert",
+	"buttons": [
+		{
+			"buttonName": "createAlert",
+            "permission": "sy_alert_access",
+            "buttonClass": "primaryButton",
+            "routerLink": "administration?productCode=AL&tnxTypeCode=01&mode=INITIATE&option=ALERT&category=CSF"
+		}
+	],
+	"tabs": [
+		{
+			"tabName": "allList",
+			"listdefName": "/administration/listdef/customer/alertAllList",
+			"permission": "sy_alert_access",
+			"index": 0,
+			"selected": "true"
+		}
+	]
+}

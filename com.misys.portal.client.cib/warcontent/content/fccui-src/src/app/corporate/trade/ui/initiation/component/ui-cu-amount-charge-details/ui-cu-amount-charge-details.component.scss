@@ -1,0 +1,30 @@
+:host ::ng-deep .characterCountDivfield .ui-widget {
+    background: none;
+    left: 22em;
+    top: 10vh;
+    left: 10vw; 
+    display: block;
+    width: 46vw; 
+    min-width: 200px; 
+    z-index: 1000; 
+  }
+
+  [dir="rtl"] :host ::ng-deep .characterCountDivfield .ui-widget {
+    background: none;
+    display: block;
+    left: 22em;
+    top: 10vh;
+    left: 10vw; 
+    display: block;
+    width: 47vw; 
+    min-width: 200px; 
+    z-index: 1000; 
+  }
+
+  :host ::ng-deep .fcc-common-narrative-character-count {
+    display: flex;
+  }
+  :host ::ng-deep .widthForCur{
+    width: 30% !important;
+  }
+  

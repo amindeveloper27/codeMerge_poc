@@ -1,0 +1,26 @@
+/*
+ * XML Type:  C_12Type
+ * Namespace: http://www.cibeg.com/esb/common/v2.0/simpletypes
+ * Java type: com.cibeg.www.esb.common.v2_0.simpletypes.C12Type
+ *
+ * Automatically generated - do not modify.
+ */
+package com.cibeg.www.esb.common.v2_0.simpletypes.impl;
+/**
+ * An XML C_12Type(@http://www.cibeg.com/esb/common/v2.0/simpletypes).
+ *
+ * This is an atomic type that is a restriction of com.cibeg.www.esb.common.v2_0.simpletypes.C12Type.
+ */
+public class C12TypeImpl extends org.apache.xmlbeans.impl.values.JavaStringHolderEx implements com.cibeg.www.esb.common.v2_0.simpletypes.C12Type
+{
+    
+    public C12TypeImpl(org.apache.xmlbeans.SchemaType sType)
+    {
+        super(sType, false);
+    }
+    
+    protected C12TypeImpl(org.apache.xmlbeans.SchemaType sType, boolean b)
+    {
+        super(sType, b);
+    }
+}

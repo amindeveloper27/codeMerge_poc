@@ -1,0 +1,138 @@
+<?xml version="1.0" encoding="UTF-8"?><project-modules id="moduleCoreId" project-version="1.5.0">
+                                
+    
+    
+    
+    
+    
+    
+    <wb-module deploy-name="com.misys.portal.client.cib">
+                
+        <wb-resource deploy-path="/" source-path="/doc_root" tag="defaultRootSource"/>
+                
+        <wb-resource deploy-path="/WEB-INF/classes" source-path="/src"/>
+                
+        <wb-resource deploy-path="/WEB-INF/classes" source-path="/resources"/>
+                
+        <wb-resource deploy-path="/config" source-path="/app_data/config"/>
+                
+        <wb-resource deploy-path="/" source-path="/warcontent"/>
+                
+        <wb-resource deploy-path="/" source-path="/wasclientsrc"/>
+        <wb-resource deploy-path="/WEB-INF/classes" source-path="/wasclientsrc/common"/>
+        <wb-resource deploy-path="/WEB-INF/classes" source-path="/wasclientsrc/mutual_funds_fulfilment"/>
+        <wb-resource deploy-path="/WEB-INF/classes" source-path="/wasclientsrc/card_fulfilment"/>
+        <wb-resource deploy-path="/WEB-INF/classes" source-path="/wasclientsrc/chequeprocessing"/>
+        <wb-resource deploy-path="/WEB-INF/classes" source-path="/wasclientsrc/correspondence"/>
+        <wb-resource deploy-path="/WEB-INF/classes" source-path="/wasclientsrc/crdr_advise"/>
+        <wb-resource deploy-path="/WEB-INF/classes" source-path="/wasclientsrc/mt940_download"/>
+        <wb-resource deploy-path="/WEB-INF/classes" source-path="/wasclientsrc/swift_confirmation"/>
+        <wb-resource deploy-path="/WEB-INF/classes" source-path="/wasclientsrc/cardpayment"/>
+        <wb-resource deploy-path="/WEB-INF/classes" source-path="/wasclientsrc/position_keeping"/>
+        <wb-resource deploy-path="/WEB-INF/classes" source-path="/wasclientsrc/vasco"/>
+        <wb-resource deploy-path="/WEB-INF/classes" source-path="/wasclientsrc/mutual_funds_administrative"/>
+        <wb-resource deploy-path="/WEB-INF/classes" source-path="/wasclientsrc/valid_account"/>
+                
+        <dependent-module archiveName="mutual_funds_administrative.jar" deploy-path="/WEB-INF/lib" handle="module:/classpath/lib/com.misys.portal.client.cib/build/lib/misys/resourcejarfile/mutual_funds_administrative.jar">
+                        
+            <dependency-type>uses</dependency-type>
+                    
+        </dependent-module>
+                
+        <dependent-module archiveName="position_keeping.jar" deploy-path="/WEB-INF/lib" handle="module:/classpath/lib/com.misys.portal.client.cib/build/lib/misys/resourcejarfile/position_keeping.jar">
+                        
+            <dependency-type>uses</dependency-type>
+                    
+        </dependent-module>
+                
+        <dependent-module archiveName="correspondence.jar" deploy-path="/WEB-INF/lib" handle="module:/classpath/lib/com.misys.portal.client.cib/build/lib/misys/resourcejarfile/correspondence.jar">
+                        
+            <dependency-type>uses</dependency-type>
+                    
+        </dependent-module>
+                
+        <dependent-module archiveName="mt940_download.jar" deploy-path="/WEB-INF/lib" handle="module:/classpath/lib/com.misys.portal.client.cib/build/lib/misys/resourcejarfile/mt940_download.jar">
+                        
+            <dependency-type>uses</dependency-type>
+                    
+        </dependent-module>
+                
+        <dependent-module archiveName="mutual_funds_fulfilment.jar" deploy-path="/WEB-INF/lib" handle="module:/classpath/lib/com.misys.portal.client.cib/build/lib/misys/resourcejarfile/mutual_funds_fulfilment.jar">
+                        
+            <dependency-type>uses</dependency-type>
+                    
+        </dependent-module>
+                
+        <dependent-module archiveName="cardpayment.jar" deploy-path="/WEB-INF/lib" handle="module:/classpath/lib/com.misys.portal.client.cib/build/lib/misys/resourcejarfile/cardpayment.jar">
+                        
+            <dependency-type>uses</dependency-type>
+                    
+        </dependent-module>
+                
+        <dependent-module archiveName="vasco.jar" deploy-path="/WEB-INF/lib" handle="module:/classpath/lib/com.misys.portal.client.cib/build/lib/misys/resourcejarfile/vasco.jar">
+                        
+            <dependency-type>uses</dependency-type>
+                    
+        </dependent-module>
+                
+        <dependent-module archiveName="valid_account.jar" deploy-path="/WEB-INF/lib" handle="module:/classpath/lib/com.misys.portal.client.cib/build/lib/misys/resourcejarfile/valid_account.jar">
+                        
+            <dependency-type>uses</dependency-type>
+                    
+        </dependent-module>
+                
+        <dependent-module archiveName="chequeprocessing.jar" deploy-path="/WEB-INF/lib" handle="module:/classpath/lib/com.misys.portal.client.cib/build/lib/misys/resourcejarfile/chequeprocessing.jar">
+                        
+            <dependency-type>uses</dependency-type>
+                    
+        </dependent-module>
+                
+        <dependent-module archiveName="crdr_advise.jar" deploy-path="/WEB-INF/lib" handle="module:/classpath/lib/com.misys.portal.client.cib/build/lib/misys/resourcejarfile/crdr_advise.jar">
+                        
+            <dependency-type>uses</dependency-type>
+                    
+        </dependent-module>
+                
+        <dependent-module archiveName="swift_confirmation.jar" deploy-path="/WEB-INF/lib" handle="module:/classpath/lib/com.misys.portal.client.cib/build/lib/misys/resourcejarfile/swift_confirmation.jar">
+                        
+            <dependency-type>uses</dependency-type>
+                    
+        </dependent-module>
+                
+        <dependent-module archiveName="card_fulfilment.jar" deploy-path="/WEB-INF/lib" handle="module:/classpath/lib/com.misys.portal.client.cib/build/lib/misys/resourcejarfile/card_fulfilment.jar">
+                        
+            <dependency-type>uses</dependency-type>
+                    
+        </dependent-module>
+                                                                
+        
+        
+        
+        
+        
+        
+        <property name="context-root" value="com.misys.portal.client.cib"/>
+                                                                
+        
+        
+        
+        
+        
+        
+        <property name="java-output-path" value="/com.misys.portal.client.cib/bin"/>
+                                                            
+    
+    
+    
+    
+    
+    
+    </wb-module>
+                            
+
+
+
+
+
+
+</project-modules>

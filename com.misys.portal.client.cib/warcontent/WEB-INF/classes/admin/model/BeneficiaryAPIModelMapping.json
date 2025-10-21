@@ -1,0 +1,173 @@
+{
+	"Entity":"entity",
+	"companyID": "company_id",
+	"benePaymentType":{
+		"read_api_field": "product_type"
+	},
+	"benePaymentTypeDummy": "product_type",
+	"beneficiaryDetails": "description",
+	"beneficiaryActiveFlag": "active_flag",
+	"beneCounterpartyName":"counterparty_name",
+	"beneCounterpartyMiddleName": "counterparty_name_2",
+	"beneCounterpartyLastName": "counterparty_name_3",
+	"beneAccountDetails":"account_no",
+	"beneAccountCurCode":{
+		"write_api_field": "account_cur_code",
+		"read_api_field": "cur_code"
+	},
+	"beneficiaryPreApproved": "pre_approved",
+	"beneficiaryThresholdCurCode": "threshold_cur_code",
+	"beneficiaryThresholdAmount": "threshold_amt",
+	"beneId": "beneficiary_id",
+	"benePayeeRef": "payee_ref",
+	"beneCustRef": "cust_ref",
+	"beneEmail1": "email_1",
+	"beneEmail2": "email_2",
+	"beneFax": "fax",
+	"benePhone": "phone",
+	"beneMailingName": "mailing_name",
+	"beneAddress1": "mailing_address_line_1",
+	"beneAddress2": "mailing_address_line_2",
+	"beneAddress3": "mailing_address_line_3",
+	"beneAddress4": "mailing_address_line_4",
+	"beneAddress5": "mailing_address_line_5",
+	"beneCountry": "beneficiary_country",
+	"benePostalCode": "postal_code",
+	"beneLeiCode": "lei_code",
+	"beneDescription": "description",
+	"beneBankName": "bank_name",
+	"beneBankBranchCode": {
+	  "write_api_field": "",
+	  "read_api_field": {
+	  	  "type": "clubbed",
+	      "delimiter" : "/",
+	      "fields": [
+			  "bank_code",
+		      "brch_code"
+		  ]	
+	    }
+  	},
+	"beneBranchName": "branch_name",
+	"beneBankCode": "bank_code",
+	"beneBranchCode": "brch_code",
+	"beneficiaryFirstAddress": "address_line_1",
+	"beneficiaryfirstAddress": "address_line_1",
+	"beneCounterpartyAddress1": "address_line_1",
+	"beneficiaryhybridLine1": "hybrid_line_1",
+	"beneficiarySecondAddress": "address_line_2",
+	"beneCounterpartyAddress2": "address_line_2",
+	"beneficiaryThirdAddress": "dom",
+	"beneCounterpartyAddress3": "address_line_3",
+	"beneficiarysecondAddress": "address_line_2",
+	"beneCounterpartyDom": "dom",
+	"beneficiaryhybridLine2": "hybrid_line_2",
+	"beneBranchFirstAddress": "branch_address_line_1",
+	"beneBranchSecondAddress": "branch_address_line_2",
+	"beneBranchThirdAddress": "branch_dom",
+	"beneBankswiftCode": "bank_iso_code",
+	"beneBankFirstAddress": "bank_address_line_1",
+	"beneBankfirstAddress": "bank_address_line_1",
+	"beneBankhybridLine1": "bank_hybrid_line_1",
+	"beneBankSecondAddress": "bank_address_line_2",
+	"beneBanksecondAddress": "bank_address_line_2",
+	"beneBankhybridLine2": "bank_hybrid_line_2",
+	"beneBankThirdAddress": "bank_dom",
+	"beneBankcountry": "country",
+	"beneBankstreetName": "bank_street_name",
+	"beneBanktownName": "bank_town_name",
+	"beneBankpostCode": "bank_post_code",
+	"beneBankpostBox": "bank_post_box",
+	"beneBankroom": "bank_room",
+	"beneBankdistrictName": "bank_district_name",
+	"beneBankcountrySubDiv": {
+	  "write_api_field": "bank_country_sub_div",
+	  "read_api_field": "bank_country_sub_division"
+	  },
+	"beneBankdepartment": "bank_department",
+	"beneBanksubDepartment": "bank_sub_department",
+	"beneBankbuildingName": "bank_building_name",
+	"beneBankbuildingNumber": "bank_building_number",
+	"beneBankfloor":"bank_floor",
+	"beneBanktownLocation": "bank_town_location_name",
+	"intBankswiftCode": "intermediary_bank_swift_bic_code",
+	"intBankName": "intermediary_bank_name",
+	"intBankclubbedAddress": "intermediary_bank_dom",
+	"intBankFirstAddress": "intermediary_bank_address_line_1",
+	"intBankfirstAddress": "intermediary_bank_address_line_1",
+	"intBankhybridLine1": "int_bank_hybrid_line_1",
+	"intBankSecondAddress": "intermediary_bank_address_line_2",
+	"intBankThirdAddress": "intermediary_bank_dom",
+	"intBanksecondAddress": "intermediary_bank_address_line_2",
+	"intBankhybridLine2": "int_bank_hybrid_line_2",
+	"intBankcountry": "intermediary_bank_country",
+	"intBankstreetName": "int_bank_street_name",
+	"intBanktownName": "int_bank_town_name",
+	"intBankpostCode": "int_bank_post_code",
+	"intBankdistrictName": "int_bank_district_name",
+	"intBankcountrySubDiv": {
+	  "write_api_field": "int_bank_country_sub_div",
+	  "read_api_field": "int_bank_country_sub_division"
+	  },
+	"intBankdepartment": "int_bank_department",
+	"intBanksubDepartment": "int_bank_sub_department",
+	"intBankbuildingNumber": "int_bank_building_number",
+	"intBankbuildingName": "int_bank_building_name",
+	"intBankfloor": "int_bank_floor",
+	"intBankpostBox": "int_bank_post_box",
+	"intBankroom": "int_bank_room",
+	"intBanktownLocation": "int_bank_town_location_name",
+	"beneficiarystreetName": {
+	  "write_api_field": "postal_street_name",
+	  "read_api_field": "street_name"
+	  },
+	"beneficiarytownName": {
+	  "write_api_field": "postal_town_name",
+	  "read_api_field": "town_name"
+	  },
+	"beneficiarypostCode": {
+	  "write_api_field": "postal_post_code",
+	  "read_api_field": "post_code"
+	  },
+	"beneficiarydistrictName": {
+	  "write_api_field": "postal_district_name",
+	  "read_api_field": "district_name"
+	  },
+	"beneficiarycountrySubDiv": {
+	  "write_api_field": "postal_country_sub_div",
+	  "read_api_field": "country_sub_division"
+	  },
+	"beneficiarycountry": "bene_details_country",
+	"beneficiaryPostalCode": "bene_details_postal_code",
+	"beneficiarydepartment": {
+	  "write_api_field": "postal_department",
+	  "read_api_field": "department"
+	  },
+	"beneficiarysubDepartment": {
+	  "write_api_field": "postal_sub_department",
+	  "read_api_field": "sub_department"
+	  },
+	"beneficiarybuildingNumber": {
+	  "write_api_field": "postal_building_number",
+	  "read_api_field": "building_number"
+	  },
+	"beneficiarybuildingName": {
+	  "write_api_field": "postal_building_name",
+	  "read_api_field": "building_name"
+	  },
+	"beneficiaryfloor": {
+	  "write_api_field": "postal_floor",
+	  "read_api_field": "floor"
+	  },
+	"beneficiarypostBox": {
+	  "write_api_field": "postal_post_box",
+	  "read_api_field": "post_box"
+	  },
+	"beneficiaryroom": {
+	  "write_api_field": "postal_room",
+	  "read_api_field": "room"
+	  },
+	"beneficiarytownLocation": {
+	  "write_api_field": "postal_town_location_name",
+	  "read_api_field": "town_location_name"
+	  }
+}

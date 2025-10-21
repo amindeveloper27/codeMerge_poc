@@ -1,0 +1,357 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<listdef ordered="y" help="LIST_HELP_MAINTAIN" default_order="ref_id" default_order_type="d" page="50" identifier="ref_id" crossPageSelection="y">
+	
+	<batch type="delete">
+		<parameter name="SCREEN" value="FT_SCREEN"/>
+		<parameter name="OPERATION_CODE" binding_code="OPERATION_TRANSACTION_DELETE"/>
+		<parameter name="PRODUCT_CODE" column="product_code"/>
+		<parameter name="OPTION_CODE" binding_code="OPTION_REBUILD_LIST_REJECTED"/>
+		<parameter name="REFERENCE_ID" column="ref_id"/>
+		<parameter name="TRANSACTION_ID" column="tnx_id"/>
+	</batch>
+	<column name="action" width="3em">
+		<url action="y">
+			<parameter name="REFERENCE_ID" column="ref_id"/>
+			<parameter name="TRANSACTION_ID" column="tnx_id"/>
+			<parameter name="TRANSACTION_STAT_CODE" column="tnx_stat_code"/>
+			<parameter name="PRODUCT_CODE" column="product_code"/>
+			<parameter name="OPTION_CODE" binding_code="OPTION_FULLORSUMMARY"/>
+			<parameter name="TRANSACTION_TYPE_CODE" column="tnx_type_code"/>
+			<parameter name="SCREEN" column="product_code"/>
+		</url>
+	</column>
+	<column name="ref_id" align="center" width="13%" loca_key="FT_REFERENCE_NUMBER"/>
+	<column name="applicant_act_no" align="left" width="7%" loca_key="FT_ORDERING_ACCOUNT"/>
+	<column name="applicant_act_name" align="center" width="10%" loca_key="FT_ORDERING_ACCOUNT_NAME"/>
+	
+	<column name="Counterparty@counterparty_act_no" align="center" width="10%" loca_key="FT_BENEFICIARY_ACC"/>
+	<column name="Counterparty@counterparty_name" align="center" width="10%" loca_key="FT_BENEF_ACCOUNT_NAME"/>
+	<column name="Counterparty@cpty_bank_swift_bic_code" align="center" width="7%" loca_key="FT_BIC_CODE_XSL"/> 
+	
+	<column name="applicant_act_cur_code" align="center" width="5%" loca_key="FT_DEBIT_CURRENCY_CODE"/>
+		<column name="Counterparty@counterparty_cur_code" align="center" width="5%" loca_key="FT_CREDIT_CURRENCY_CODE" />
+		<column name="tnx_amt" align="right" width="10%" loca_key="AMOUNT"/>
+		
+		<column name="tnx_val_date" align="center" width="10em" loca_key="FT_EXECUTION"/>
+		
+		<column name="inp_dttm" hidden="y"/>
+		<column name="Inputter@login_id" hidden="y"/>
+
+		<column name="full_name" align="center" width="10%" loca_key="FT_Input">
+			<script>
+				var inpuser = "" ;
+				var inpdtvalue = "" ;
+				if(!"".equals(row.getColumnValue("Inputter@login_id").toString()))
+				{
+					inpuser = row.getColumnValue("Inputter@login_id").toString();
+					
+				}
+
+				if(!"".equals(row.getColumnValue("inp_dttm").toString()))
+				{
+					inpvalue = com.misys.portal.report.tools.AccountPostingsTools.getDateFromTimeStamp(row, "inp_dttm") + " " + com.misys.portal.report.tools.AccountPostingsTools.getTimeFromDate(row, "inp_dttm"); 
+					
+				}
+				
+				value = inpuser + " " + inpvalue;
+			</script>
+		</column>
+		
+<!-- 
+		<column name="Inputter@first_name" hidden="y"/>
+		<column name="Inputter@last_name" hidden="y"/>
+	 -->	
+		<column name="release_dttm" hidden="y"/>
+		<column name="Releaser@login_id" hidden="y"/>
+		<column name="full_name_releaser" align="center" width="10%" loca_key="XSL_FT_AUTHORIZER">
+			<script>
+			var relesuser="";
+			var relesdtvalue="";
+			if(!("").equals(row.getColumnValue("Releaser@login_id")))
+			{
+				relesuser = row.getColumnValue("Releaser@login_id");
+			}
+			if(!("").equals(row.getColumnValue("release_dttm").toString()))
+			{
+				if(row.getColumnValue("release_dttm").toString() != null)
+				{
+					relesdtvalue = com.misys.portal.report.tools.AccountPostingsTools.getDateFromTimeStamp(row, "release_dttm") + " " + com.misys.portal.report.tools.AccountPostingsTools.getTimeFromDate(row, "release_dttm");
+				} 
+			}
+			value = relesuser + " " + relesdtvalue;
+			</script>
+		</column>
+
+		<column name="Releaser@last_name" hidden="y"/>
+		
+
+		
+<column name="" align="center" width="10em" loca_key="XSL_FT_AUTHORIZER" hidden="y"/> 
+
+
+		<column name="iss_date" align="right" width="5%" loca_key="FT_EXECUTION" hidden="y"/>
+	
+ 	<!-- <column name="users" width="1em" loca_key="USERS" >
+		<url usersAction="y">
+		Mandatory:- REFERENCE_ID,TRANSACTION_ID,PRODUCT_CODE
+			 Optional :- TRANSACTION_TYPE_CODE
+			<parameter name="REFERENCE_ID" column="ref_id"/>
+			<parameter name="TRANSACTION_ID" column="tnx_id"/>
+			<parameter name="PRODUCT_CODE" column="product_code"/>
+			<parameter name="TRANSACTION_TYPE_CODE" column="tnx_type_code"/>
+		</url>
+	</column> -->
+	
+	<column name="tnx_id" hidden="y"/>
+	<column name="tnx_type_code" hidden="y"/>
+	<column name="prod_stat_code" hidden="y"/>
+	<column name="product_code" hidden="y"/>
+	<column name="sub_product_code" hidden="y"/>
+	<column name="tnx_stat_code" hidden="y"/>
+	<column name="ObjectDataNumber@counterparty_nb" hidden="y"/>
+
+	<!-- parameters -->
+	<parameter
+		name="ref_id"
+		size="20"
+		max_length="20"
+		loca_key="REFERENCEID"
+		input="y"
+		default="">
+	</parameter>
+	<!-- <parameter
+		name="entity"
+		size="20"
+		max_length="35"
+		loca_key="ENTITY"
+		input="y"
+		default=""
+		type="entity"/> -->
+	<!-- <parameter
+		name="applicant_name"
+		size="35"
+		max_length="35"
+		loca_key="ENTITY_NAME_APPLICANT"
+		input="y"
+		default=""
+		/> -->
+	<parameter
+		name="applicant_act_cur_code"
+		input="y"
+		size="3"
+		max_length="3"
+		loca_key="FT_DEBIT_CURRENCY_CODE"
+		type="currency"/>
+	<!-- candidates -->	
+	<candidate name="fund_transfer">
+		<filter>
+			<criteria>
+				<column name="ref_id"/>
+				<operator type="like"/>
+				<value type="parameter">
+					ref_id
+				</value>
+			</criteria>
+			<criteria>
+				<column name="entity"/>
+				<operator type="like"/>
+				<value type="parameter">
+					entity
+				</value>
+			</criteria>
+			<criteria>
+				<column name="applicant_name"/>
+				<operator type="like"/>
+				<value type="parameter">
+					applicant_name
+				</value>
+			</criteria>
+			<criteria>
+				<column name="applicant_act_cur_code"/>
+				<operator type="like"/>
+				<value type="parameter">
+					applicant_act_cur_code
+				</value>
+			</criteria>
+			<criteria>
+				<column name="prod_stat_code"/>
+				<operator type="equal"/>
+				<value type="code">
+					N005_REJECTED
+				</value>
+			</criteria>
+			<criteria>
+				<column name="tnx_type_code"/>
+				<operator type="equal"/>
+				<value type="code">
+					N002_NEW
+				</value>
+			</criteria>
+			<criteria>
+				<column name="tnx_stat_code"/>
+				<operator type="equal"/>
+				<value type="code">
+					N004_ACKNOWLEDGED
+				</value>
+			</criteria>	
+			<criteria>
+				<column name="sub_product_code"/>
+				<operator type="not in"/>
+				<value type="vector">
+					<value type="code">
+						N047_TRADE_INTERNAL_TRANSFER
+					</value>
+					<value type="code">
+						N047_TRADE_OUTGOING_TRANSFER
+					</value>					
+				</value>
+			</criteria>		
+		</filter>
+		<filter>
+			<criteria>
+				<column name="ref_id"/>
+				<operator type="like"/>
+				<value type="parameter">
+					ref_id
+				</value>
+			</criteria>
+			<criteria>
+				<column name="entity"/>
+				<operator type="like"/>
+				<value type="parameter">
+					entity
+				</value>
+			</criteria>
+			<criteria>
+				<column name="applicant_act_cur_code"/>
+				<operator type="like"/>
+				<value type="parameter">
+					applicant_act_cur_code
+				</value>
+			</criteria>			
+			<criteria>
+				<column name="prod_stat_code"/>
+				<operator type="equal"/>
+				<value type="code">
+					N005_LAST_RECURRING_TRANSFER_REJECTED
+				</value>
+			</criteria>
+			<criteria>
+				<column name="tnx_type_code"/>
+				<operator type="equal"/>
+				<value type="code">
+					N002_REPORTING
+				</value>
+			</criteria>
+			<criteria>
+				<column name="tnx_stat_code"/>
+				<operator type="equal"/>
+				<value type="code">
+					N004_ACKNOWLEDGED
+				</value>
+			</criteria>	
+			<criteria>
+				<column name="sub_product_code"/>
+				<operator type="not in"/>
+				<value type="vector">
+					<value type="code">
+						N047_TRADE_INTERNAL_TRANSFER
+					</value>
+					<value type="code">
+						N047_TRADE_OUTGOING_TRANSFER
+					</value>					
+				</value>
+			</criteria>		
+		</filter>
+	</candidate>
+	<candidate name="secure_email">
+		<filter>
+			<criteria>
+				<column name="ref_id"/>
+				<operator type="like"/>
+				<value type="parameter">
+					ref_id
+				</value>
+			</criteria>
+			<criteria>
+				<column name="entity"/>
+				<operator type="like"/>
+				<value type="parameter">
+					entity
+				</value>
+			</criteria>
+			<criteria>
+				<column name="applicant_act_cur_code"/>
+				<operator type="like"/>
+				<value type="parameter">
+					applicant_act_cur_code
+				</value>
+			</criteria>
+			<criteria>
+				<column name="prod_stat_code"/>
+				<operator type="equal"/>
+				<value type="code">
+					N005_REJECTED
+				</value>
+			</criteria>
+			<criteria>
+				<column name="tnx_type_code"/>
+				<operator type="equal"/>
+				<value type="code">
+					N002_NEW
+				</value>
+			</criteria>
+			<criteria>
+				<column name="tnx_stat_code"/>
+				<operator type="equal"/>
+				<value type="code">
+					N004_ACKNOWLEDGED
+				</value>
+			</criteria>			
+		</filter>
+		<filter>
+			<criteria>
+				<column name="ref_id"/>
+				<operator type="like"/>
+				<value type="parameter">
+					ref_id
+				</value>
+			</criteria>
+			<criteria>
+				<column name="entity"/>
+				<operator type="like"/>
+				<value type="parameter">
+					entity
+				</value>
+			</criteria>
+			<criteria>
+				<column name="cur_code"/>
+				<operator type="like"/>
+				<value type="parameter">
+					cur_code
+				</value>
+			</criteria>			
+			<criteria>
+				<column name="prod_stat_code"/>
+				<operator type="equal"/>
+				<value type="code">
+					N005_LAST_RECURRING_TRANSFER_REJECTED
+				</value>
+			</criteria>
+			<criteria>
+				<column name="tnx_type_code"/>
+				<operator type="equal"/>
+				<value type="code">
+					N002_REPORTING
+				</value>
+			</criteria>
+			<criteria>
+				<column name="tnx_stat_code"/>
+				<operator type="equal"/>
+				<value type="code">
+					N004_ACKNOWLEDGED
+				</value>
+			</criteria>			
+		</filter>
+	</candidate>
+</listdef>

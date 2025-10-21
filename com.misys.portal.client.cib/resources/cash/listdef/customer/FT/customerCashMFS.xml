@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Simplified per request: only three input parameters (Entity, MUTUAL_FUND_MF, CUST_NUMBER_MF)
+	 and table columns (Type, Customer Number, Quantity, NAV, Total Value). All other
+	 columns, parameters, filters and candidates removed. Assumed backend data field
+	 names for new columns: type, customer_number, quantity, nav, total_value. Adjust
+	 if actual dataset uses different names. -->
+<listdef ordered="y" default_order="tnx_id" default_order_type="d" page="20" data_key="tnx_id">
+	<!-- Keep batch block minimal (no change to core processing if required); adjust if unnecessary -->
+	<batch type="submit">
+		<parameter name="SCREEN" value="FT_SCREEN"/>
+	</batch>
+
+	<!-- Hidden key column -->
+	<column name="tnx_id" hidden="y" />
+
+	<!-- Display columns required in the table -->
+	<column name="type" align="left" width="15%" loca_key="TYPE" />
+	<column name="customer_number" align="left" width="15%" loca_key="CUSTOMER_NUMBER" />
+	<column name="quantity" align="right" width="10%" loca_key="QUANTITY" />
+	<column name="nav" align="right" width="10%" loca_key="NAV" />
+	<column name="total_value" align="right" width="15%" loca_key="TOTAL_VALUE" />
+
+	<!-- Input parameters retained -->
+	<parameter name="entity" size="35" max_length="35" loca_key="ENTITY" input="y" default="" multiple="y" type="Entity"/>
+	<parameter name="mutual_fund_mf" loca_key="MUTUAL_FUND_MF" type="AvaliableProductStatus" input="y" max_length="10" multiple_values="101,102,103,104,105,106,107"/>
+	<parameter name="cust_number_mf" loca_key="CUST_NUMBER_MF" type="AvaliableProductStatus" input="y" max_length="34" multiple_values="1,2"/>
+
+	<!-- Optional simple filter binding parameters (remove if backend auto-handles) -->
+	<filter>
+		<criteria>
+			<column name="entity"/>
+			<operator type="in"/>
+			<value type="parameter">entity</value>
+		</criteria>
+		<criteria>
+			<column name="mutual_fund_mf"/>
+			<operator type="like"/>
+			<value type="parameter">mutual_fund_mf</value>
+		</criteria>
+		<criteria>
+			<column name="cust_number_mf"/>
+			<operator type="like"/>
+			<value type="parameter">cust_number_mf</value>
+		</criteria>
+	</filter>
+</listdef>

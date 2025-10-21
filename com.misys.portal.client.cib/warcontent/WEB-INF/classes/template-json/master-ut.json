@@ -1,0 +1,35 @@
+{
+	"ut_master_details": [
+		{
+			"com.misys.portal.product.common.MasterUploadTemplate": [
+				{
+					"keys": [
+						"template_id"
+					],
+					"direct_fields": [
+						"company_id",
+						"bank_abbv_name",
+						"company_abbv_name",
+						"entity",
+						"template_name",
+						"bk_Type",
+						"template_description",
+						"upload_format",
+						"tnx_type_code",
+						"tnx_stat_code",
+						"product_code",
+						"template_payroll_type",
+						"template_sub_product_code",
+						"template_product_code",
+						"delimitter",
+						"processing_mode",
+						"category",
+						"date_format"
+					],
+					"derived_fields": [],
+					"additional_fields": []
+				}
+			]
+		}
+	]
+}

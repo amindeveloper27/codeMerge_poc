@@ -1,0 +1,41 @@
+{
+	"productcode": "EU_STATEMENT_UPLOAD",
+	"enableMultipeDownloadFormat": true,
+	"colFilterIconDisabled" : false,
+	"buttons": [
+		{
+			"buttonName": "externalStatementUpload",
+			"permission": "modify_mt940_file_upload_mc",
+			"buttonClass": "primaryButton",
+			"routerLink": "adminScreen?productCode=EU&tnxTypeCode=01&mode=INITIATE&category=CSF&option=MT940_FILE_UPLOAD_MC"
+		}
+	],
+	"tabs": [
+		{
+			"tabName": "euDraft",
+			"listdefName": "/adminModule/listdef/customer/EU/EUStatementUploadDraftList",
+			"permission": "modify_mt940_file_upload_mc",
+			"index": 0,
+			"selected": "true",
+			"actionCode":"OpenAddExternalAccountsFileUPloadAcctCSFMC"
+			
+		},
+		{
+			"tabName": "euPendingApproval",
+			"listdefName": "/adminModule/listdef/customer/EU/EUStatementUploadPendingApprovalList",
+			"permission": "access_mt940_file_upload_mc",
+			"index": 1,
+			"selected": "true",
+			"actionCode":"OpenAddExternalAccountsFileUPloadAcctCSFMC"
+		},
+		{
+			"tabName": "euUploadedFiles",
+			"listdefName": "/adminModule/listdef/customer/EU/EUStatementUploadApprovedList",
+			"permission": "access_mt940_file_upload_mc",
+			"index": 2,
+			"selected": "true",
+			"actionCode":"OpenAddExternalAccountsFileUPloadAcctCSFMC"
+		}
+	
+	]
+}

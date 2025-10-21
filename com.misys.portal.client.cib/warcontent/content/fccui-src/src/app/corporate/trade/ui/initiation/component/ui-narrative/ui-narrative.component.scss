@@ -1,0 +1,6 @@
+:host ::ng-deep .characterCountDivfield .ui-widget {
+    background: none;
+  }
+:host ::ng-deep .mat-form-field.ng-touched.ng-dirty.ng-invalid .mat-form-field-flex {
+  background-color: rgba(var(--color-warn), .08) !important;
+}

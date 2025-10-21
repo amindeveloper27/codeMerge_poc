@@ -1,0 +1,26 @@
+/** Import the base welcome theme **/
+@import "../base/welcome.css";
+
+/** Import the common CSS rules applied to all secured and unsecured pages **/
+@import "common.css";
+
+
+#layout {
+    margin: 0 auto;
+    padding: 0;
+    background: #fff none;
+    width:94%;    
+}
+
+
+.footer {
+    background: url("../../../../images/footer.jpg") #FFFFFF no-repeat;
+    border: none;
+    height: 446px;
+    background-position: center;
+    background-size: 100%;
+    float: none;
+    width: 100%;
+    position: initial;
+    margin: 0;
+}

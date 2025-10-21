@@ -1,0 +1,20 @@
+:host ::ng-deep .form-header {
+  margin-bottom: -0.4em;
+}
+
+:host ::ng-deep{
+  display: flex;
+  margin-left: 2em;
+}
+
+:host ::ng-deep #addIrregularVariation{
+  margin-left: 22em;
+}
+
+:host ::ng-deep #cancel{
+  margin-left: 22em;
+}
+
+:host ::ng-deep #cancelIcon{
+  margin-left: 2em;
+}

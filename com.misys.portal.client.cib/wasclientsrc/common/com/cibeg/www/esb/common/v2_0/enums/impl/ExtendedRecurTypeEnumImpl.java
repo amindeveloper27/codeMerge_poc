@@ -1,0 +1,26 @@
+/*
+ * XML Type:  ExtendedRecurTypeEnum
+ * Namespace: http://www.cibeg.com/esb/common/v2.0/enums
+ * Java type: com.cibeg.www.esb.common.v2_0.enums.ExtendedRecurTypeEnum
+ *
+ * Automatically generated - do not modify.
+ */
+package com.cibeg.www.esb.common.v2_0.enums.impl;
+/**
+ * An XML ExtendedRecurTypeEnum(@http://www.cibeg.com/esb/common/v2.0/enums).
+ *
+ * This is an atomic type that is a restriction of com.cibeg.www.esb.common.v2_0.enums.ExtendedRecurTypeEnum.
+ */
+public class ExtendedRecurTypeEnumImpl extends org.apache.xmlbeans.impl.values.JavaStringHolderEx implements com.cibeg.www.esb.common.v2_0.enums.ExtendedRecurTypeEnum
+{
+    
+    public ExtendedRecurTypeEnumImpl(org.apache.xmlbeans.SchemaType sType)
+    {
+        super(sType, false);
+    }
+    
+    protected ExtendedRecurTypeEnumImpl(org.apache.xmlbeans.SchemaType sType, boolean b)
+    {
+        super(sType, b);
+    }
+}

@@ -1,0 +1,270 @@
+{
+    "screen": "LoanScreen",
+    "isAccordionView": "true",
+    "outstandingGeneralDetails": {
+        "outstandingType": {
+            "name": "outstandingType",
+            "type": "view-mode",
+            "dynamicCriteria": {
+                "dependControl": "outstandingType",
+                "dependSection": "outstandingGeneralDetails",
+                "hideIfEmpty": true,
+                "presentSection": "outstandingGeneralDetails"
+            }
+        },
+        "bankReference": {
+            "name": "bankReference",
+            "type": "view-mode",
+            "dynamicCriteria": {
+                "dependControl": "bankReference",
+                "dependSection": "outstandingGeneralDetails",
+                "hideIfEmpty": true,
+                "presentSection": "outstandingGeneralDetails"
+            }
+        },
+        "deal": {
+            "name": "deal",
+            "type": "view-mode",
+            "dynamicCriteria": {
+                "dependControl": "deal",
+                "dependSection": "outstandingGeneralDetails",
+                "hideIfEmpty": true,
+                "presentSection": "outstandingGeneralDetails"
+            }
+        },
+        "facility": {
+            "name": "facility",
+            "type": "view-mode",
+            "dynamicCriteria": {
+                "dependControl": "facility",
+                "dependSection": "outstandingGeneralDetails",
+                "hideIfEmpty": true,
+                "presentSection": "outstandingGeneralDetails"
+            }
+        },
+        "borrower": {
+            "name": "borrower",
+            "type": "view-mode",
+            "dynamicCriteria": {
+                "dependControl": "borrower",
+                "dependSection": "outstandingGeneralDetails",
+                "hideIfEmpty": true,
+                "presentSection": "outstandingGeneralDetails"
+            }
+        },
+        "entity": {
+            "name": "entity",
+            "type": "view-mode",
+            "dynamicCriteria": {
+                 "dependControl": "entity",
+                 "dependSection": "outstandingGeneralDetails",
+                 "hideIfEmpty": true,
+                 "presentSection": "outstandingGeneralDetails"
+             }		
+        },
+        "currency": {
+            "name": "currency",
+            "type": "view-mode",
+            "clubbedHeaderText": "amountBalanceheader",
+            "layoutClass": "p-col-1 p-lg-1 p-md-1 p-sm-12 currencyView",
+            "currencySymbolVisibility": true,
+            "clubbedList": [
+                "currency",
+                "lnAmount"
+            ]
+        },
+        "lnAmount": {
+            "name": "lnAmount",
+            "type": "input-text",
+            "layoutClass": "p-col-4 p-md-4 p-lg-4 p-sm-12 leftwrapper widthForCur amountforamtchr",
+            "clubbed": true,
+            "feildType": "amount",
+            "maxlength": 19,
+            "styleClass": [
+                "amt"
+            ]
+        },
+        "id": "outstandingGeneralDetailsComponent",
+        "helpId": "GD"
+    },
+    "outstandingBankDetails": {
+		"applicableSections": [{
+			"productCode": "OST",
+			"outstandingType": "SBLC"
+		}],
+        "beneficiary": {
+            "name": "beneficiary",
+            "type": "view-mode",
+            "dynamicCriteria": {
+                "dependControl": "beneficiary",
+                "dependSection": "outstandingLoanDetails",
+                "hideIfEmpty": true,
+                "presentSection": "outstandingLoanDetails"
+            }
+        },
+        "confirmingBank": {
+            "name": "confirmingBank",
+            "type": "view-mode",
+            "dynamicCriteria": {
+                "dependControl": "confirmingBank",
+                "dependSection": "outstandingLoanDetails",
+                "hideIfEmpty": true,
+                "presentSection": "outstandingLoanDetails"
+            }
+        },
+        "advisingBank": {
+            "name": "advisingBank",
+            "type": "view-mode",
+            "dynamicCriteria": {
+                "dependControl": "advisingBank",
+                "dependSection": "outstandingLoanDetails",
+                "hideIfEmpty": true,
+                "presentSection": "outstandingLoanDetails"
+            }
+        },
+        "id": "outstandingBankDetails",
+        "helpId": "BD"
+    },
+    "outstandingLoanDetails": {
+        "pricingOption": {
+            "name": "pricingOption",
+            "type": "view-mode",
+            "dynamicCriteria": {
+                "dependControl": "pricingOption",
+                "dependSection": "outstandingLoanDetails",
+                "hideIfEmpty": true,
+                "presentSection": "outstandingLoanDetails"
+            }
+        },
+        "riskType": {
+            "name": "riskType",
+            "type": "view-mode",
+            "dynamicCriteria": {
+                "dependControl": "riskType",
+                "dependSection": "outstandingLoanDetails",
+                "hideIfEmpty": true,
+                "presentSection": "outstandingLoanDetails"
+            }
+        },
+        "outstandingCurrency": {
+            "name": "outstandingCurrency",
+            "type": "view-mode",
+            "clubbedHeaderText": "outstandingAmountHeader",
+            "layoutClass": "p-col-1 p-lg-1 p-md-1 p-sm-12 currencyView",
+            "currencySymbolVisibility": true,
+            "clubbedList": [
+                "outstandingCurrency",
+                "outstandingAmount"
+            ]
+        },
+        "outstandingAmount": {
+            "name": "outstandingAmount",
+            "type": "input-text",
+            "layoutClass": "p-col-4 p-md-4 p-lg-4 p-sm-12 leftwrapper widthForCur amountforamtchr",
+            "clubbed": true,
+            "feildType": "amount",
+            "maxlength": 19,
+            "styleClass": [
+                "amt"
+            ]
+        },
+		"fxRate": {
+            "name": "fxRate",
+            "type": "view-mode",
+            "dynamicCriteria": {
+                "dependControl": "fxRate",
+                "dependSection": "outstandingLoanDetails",
+                "hideIfEmpty": true,
+				"notRequiredValue": "1",
+                "presentSection": "outstandingLoanDetails"
+            }
+        },        
+        "discount": {
+            "name": "discount",
+            "type": "view-mode",
+            "dynamicCriteria": {
+                "dependControl": "discount",
+                "dependSection": "outstandingLoanDetails",
+                "hideIfEmpty": true,
+                "presentSection": "outstandingLoanDetails"
+            }
+        },
+        "netProceeds": {
+            "name": "netProceeds",
+            "type": "view-mode",
+            "dynamicCriteria": {
+                "dependControl": "netProceeds",
+                "dependSection": "outstandingLoanDetails",
+                "hideIfEmpty": true,
+                "presentSection": "outstandingLoanDetails"
+            }
+        },
+        "effectiveDate": {
+            "name": "effectiveDate",
+            "type": "view-mode",
+            "dynamicCriteria": {
+                "dependControl": "effectiveDate",
+                "dependSection": "outstandingLoanDetails",
+                "hideIfEmpty": true,
+                "presentSection": "outstandingLoanDetails"
+            }
+        },
+        "expiryDate": {
+            "name": "expiryDate",
+            "type": "view-mode",
+            "dynamicCriteria": {
+                "dependControl": "expiryDate",
+                "dependSection": "outstandingLoanDetails",
+                "hideIfEmpty": true,
+                "presentSection": "outstandingLoanDetails"
+            }
+        },
+        "maturityDate": {
+            "name": "maturityDate",
+            "type": "view-mode",
+            "dynamicCriteria": {
+                "dependControl": "maturityDate",
+                "dependSection": "outstandingLoanDetails",
+                "hideIfEmpty": true,
+                "presentSection": "outstandingLoanDetails"
+            }
+        },
+        "repricingFrequency": {
+            "name": "repricingFrequency",
+            "type": "view-mode",
+            "rendered": true,
+            "showLabel": true,
+            "translate": true,
+            "translateForViewOnly": true,
+            "translateValue": "repricingFrequency_",
+            "dynamicCriteria": {
+                "dependControl": "repricingFrequency",
+                "dependSection": "outstandingLoanDetails",
+                "hideIfEmpty": true,
+                "presentSection": "outstandingLoanDetails"
+            }
+        },
+        "repricingDate": {
+            "name": "repricingDate",
+            "type": "view-mode",
+            "dynamicCriteria": {
+                "dependControl": "repricingDate",
+                "dependSection": "outstandingLoanDetails",
+                "hideIfEmpty": true,
+                "presentSection": "outstandingLoanDetails"
+            }
+        },
+        "remarks": {
+            "name": "remarks",
+            "type": "view-mode",
+            "dynamicCriteria": {
+                "dependControl": "remarks",
+                "dependSection": "outstandingLoanDetails",
+                "hideIfEmpty": true,
+                "presentSection": "outstandingLoanDetails"
+            }
+        },
+        "id": "outstandingLoanDetailsComponent",
+        "helpId": "LD"
+    }
+}

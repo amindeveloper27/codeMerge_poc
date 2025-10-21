@@ -1,0 +1,207 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE chapter PUBLIC "-//OASIS//DTD DocBook XML V4.3//EN"
+"http://www.oasis-open.org/docbook/xml/4.3/docbookx.dtd">
+<chapter condition="TITLE=Trade Services: Collections;ACCESS=collections"
+         id="collections" lang="en">
+  <title>Collections</title>
+
+  <para role="TEXT">Documentary Collection is a method of payment used in
+  international trade, whereby the exporter entrusts the handling of trade
+  documents to remitting bank and provides instructions to the bank regarding
+  the release of these documents to the importer. The two most common
+  conditions for release are:<variablelist>
+      <varlistentry>
+        <term><type>Documents Against Payment</type> (D/P)</term>
+
+        <listitem>
+          <para role="TEXT">Documents will be released only if the importer
+          makes immediate payment according to the contracted agreement
+          between the exporter and the importer. Also known as a sight
+          Collection.</para>
+        </listitem>
+      </varlistentry>
+
+      <varlistentry>
+        <term><type>Documents Against Acceptance</type> (D/A)</term>
+
+        <listitem>
+          <para role="TEXT">Documents will be released only if the importer
+          accepts the accompanying draft, thereby incurring an obligation to
+          pay at a specified future date. Also known as a term
+          Collection.</para>
+        </listitem>
+      </varlistentry>
+    </variablelist></para>
+
+  <para role="">The main advantages of Documentary Collections are that, it is
+  less complicated and less expensive than Letters of Credit; the documents
+  are released to the importer only upon the payment or acceptance is
+  effected. However, this method presents a greater risk to the exporter than
+  Letters of Credit, since no formal guarantee of payment is attached to its
+  terms.</para>
+
+  <para role="">From its inception by the exporter to its ultimate recipient,
+  the importer, the following parties are involved in a Documentary
+  Collection:</para>
+
+  <variablelist role="">
+    <varlistentry>
+      <term><emphasis role="strong">Drawer</emphasis></term>
+
+      <listitem>
+        <para role="TEXT">The exporter (also known as the seller), who
+        authorizes a bank (the Remitting Bank) to handle documents on its
+        behalf.</para>
+      </listitem>
+    </varlistentry>
+
+    <varlistentry>
+      <term><emphasis role="strong">Remitting Bank</emphasis></term>
+
+      <listitem>
+        <para role="TEXT">The bank that the exporter authorizes to carry out
+        the Collection on its behalf.</para>
+      </listitem>
+    </varlistentry>
+
+    <varlistentry>
+      <term><emphasis role="strong">Collecting Bank</emphasis></term>
+
+      <listitem>
+        <para role="TEXT">Any bank, other than the Remitting Bank, involved in
+        obtaining payment or acceptance from the importer (drawee).</para>
+      </listitem>
+    </varlistentry>
+
+    <varlistentry>
+      <term><emphasis role="strong">Presenting Bank</emphasis></term>
+
+      <listitem>
+        <para role="TEXT">The Collecting Bank that presents the documents to
+        the importer (drawee), usually the importer's bank.</para>
+      </listitem>
+    </varlistentry>
+
+    <varlistentry>
+      <term><emphasis role="strong">Drawee</emphasis></term>
+
+      <listitem>
+        <para role="TEXT">The importer (also known as the buyer), who is
+        presented with documents (financial and/or commercial) for the purpose
+        of either payment or acceptance, in accordance with the Collection
+        instructions.</para>
+      </listitem>
+    </varlistentry>
+  </variablelist>
+
+  <section role="">
+    <title>Generic Life-cycle of Collections</title>
+
+    <para role="">Following image illustrates the life-cycle of a Documentary
+    Collection. It outlines only the basic transaction flow and does not
+    account for the multiple interactions between multiple parties involved in
+    the process.</para>
+
+    <para role=""><graphic border="1"
+    fileref="images/collections_lifecycle_en.png" width="165mm"/></para>
+
+    <para>The steps below detail the actions that can be taken at each stage
+    of a Documentary Collection life cycle, assuming the agreed tenor type
+    between the Drawer and Drawee is <guimenu>Document Against
+    Payment</guimenu>:<orderedlist>
+        <listitem>
+          <para role="TEXT">A sales contract is established with the buyer,
+          whereby it is agreed that payment will be made by Documentary
+          Collection.</para>
+
+          <para role="TEXT">The delivery of goods to the transport company
+          (<type>air</type>/<type>sea</type>/<type>land</type>) is arranged by
+          the exporter. Exporter obtains transport documents from the carrier
+          and prepares other documents as agreed with the importer.</para>
+        </listitem>
+
+        <listitem>
+          <para role="TEXT">The drawer (exporter) submits the sales contract
+          and transport documents to their bank, requesting the remitting bank
+          to process the collection. The collection instructions can be
+          communicated in one of the following two ways:</para>
+
+          <itemizedlist>
+            <listitem>
+              <para role="TEXT"><type>Regular Collection Instruction</type>:
+              the exporter gives a manually generated letter accompanied by
+              the documents providing instructions on how to process the
+              Collection to his Remitting Bank. This banks sends them on to
+              the Presenting Bank.</para>
+            </listitem>
+
+            <listitem>
+              <para role="TEXT"><type>Direct Collection Instruction</type>:
+              the exporter sends the documents directly to the Presenting
+              Bank, often located in the country of the importer. He includes
+              a cover letter bearing the Remitting Bank logo and indicating
+              that they send the documents on its behalf. This method is
+              usually used by exporters who settle large volumes of
+              transactions through Collections.</para>
+            </listitem>
+          </itemizedlist>
+        </listitem>
+
+        <listitem>
+          <para>Drawer initiates an Export Collection transaction in
+          <xi:include href="../entities_en.xml" xpointer="ent_appli"
+          xmlns:xi="http://www.w3.org/2001/XInclude"/> and submits it.</para>
+        </listitem>
+
+        <listitem>
+          <para>The EC transaction reaches the Remitting bank for approval.
+          Remitting bank validates whether all the documents are included as
+          per sales terms between Exporter and Importer.</para>
+        </listitem>
+
+        <listitem>
+          <para>Remitting bank forwards the documents to Collecting
+          bank.</para>
+        </listitem>
+
+        <listitem>
+          <para>The Collecting bank informs Drawee / Importer that collection
+          documents from Drawer / Exporter have reached. Collection Bank
+          initiates an Import Collection transaction from back / <xi:include
+          href="../entities_en.xml" xpointer="ent_appli"
+          xmlns:xi="http://www.w3.org/2001/XInclude"/> Middle Office.</para>
+
+          <note>
+            <para>Collecting bank only acts on behalf of Remitting bank and
+            follows the provided instructions. It does not validate the
+            contents of documents.</para>
+          </note>
+        </listitem>
+
+        <listitem>
+          <para>Importer signs in to <xi:include href="../entities_en.xml"
+          xpointer="ent_appli" xmlns:xi="http://www.w3.org/2001/XInclude"/>
+          sees the received collections transaction under the Outstanding tab
+          of <xi:include href="../entities_en.xml" xpointer="ent_appli"
+          xmlns:xi="http://www.w3.org/2001/XInclude"/>.</para>
+        </listitem>
+
+        <listitem>
+          <para>Drawee / Importer can take an action on the transaction like
+          raise a "Request for Settlement" or initiate a "Correspondence" with
+          bank.</para>
+        </listitem>
+
+        <listitem>
+          <para>Once the terms of Documentary Collection are met by the
+          Drawee, the Collecting bank hands over the documents to Importer and
+          forwards the payment to Remitting Bank.</para>
+        </listitem>
+
+        <listitem>
+          <para>Remitting Bank then forwards the proceeds to Drawer /
+          Exporter.</para>
+        </listitem>
+      </orderedlist></para>
+  </section>
+</chapter>

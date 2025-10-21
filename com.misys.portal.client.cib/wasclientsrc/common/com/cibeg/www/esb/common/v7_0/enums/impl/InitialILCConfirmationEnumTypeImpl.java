@@ -1,0 +1,27 @@
+/*
+ * XML Type:  initialILCConfirmationEnumType
+ * Namespace: http://www.cibeg.com/esb/common/v7.0/enums
+ * Java type: com.cibeg.www.esb.common.v7_0.enums.InitialILCConfirmationEnumType
+ *
+ * Automatically generated - do not modify.
+ */
+package com.cibeg.www.esb.common.v7_0.enums.impl;
+/**
+ * An XML initialILCConfirmationEnumType(@http://www.cibeg.com/esb/common/v7.0/enums).
+ *
+ * This is an atomic type that is a restriction of com.cibeg.www.esb.common.v7_0.enums.InitialILCConfirmationEnumType.
+ */
+public class InitialILCConfirmationEnumTypeImpl extends org.apache.xmlbeans.impl.values.JavaStringEnumerationHolderEx implements com.cibeg.www.esb.common.v7_0.enums.InitialILCConfirmationEnumType
+{
+    private static final long serialVersionUID = 1L;
+    
+    public InitialILCConfirmationEnumTypeImpl(org.apache.xmlbeans.SchemaType sType)
+    {
+        super(sType, false);
+    }
+    
+    protected InitialILCConfirmationEnumTypeImpl(org.apache.xmlbeans.SchemaType sType, boolean b)
+    {
+        super(sType, b);
+    }
+}

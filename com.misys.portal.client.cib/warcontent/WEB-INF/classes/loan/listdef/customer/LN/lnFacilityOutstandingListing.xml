@@ -1,0 +1,250 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<listdef ordered="y" page="20" default_order="id" help="LIST_HELP_INQUIRY"  hidePaginator = "n" default_order_type="d" source="loaniq_outstanding_list">    
+   
+    <column name="outstandingType" align="left" isColumnSortDisabled="y" width="15%" loca_key="OutstandingType" columnFilterType="input-multiselect">
+    	<script>
+			value = com.misys.portal.common.localization.Localization.getDecode(language,"C105",value);
+		</script>
+    </column>
+    <!--  <column name="ref_id" align="left"  isColumnSortDisabled="y" width="15%" loca_key="CHANNEL_REFERENCE" /> -->
+	<column name="alias" align="left" isColumnSortDisabled="y" width="17%" loca_key="alias" columnFilterType="input-multiselect"/>
+	<column name="pricingOption" align="left" isColumnSortDisabled="y" width="15%"	loca_key="PRICING_OPTION" columnFilterType="input-multiselect" >
+	<script>
+			value = com.misys.portal.common.localization.Localization.getDecode(language,"C030",value);
+		</script>
+    </column>
+	<column name="entity" align="left" width="12%" isColumnSortDisabled="y" loca_key="ENTITY" columnFilterType="input-multiselect" />
+	<column name="borrower" align="left" width="14%" loca_key="borrower" isColumnSortDisabled="y" columnFilterType="input-multiselect" />	
+	<column name="curr_code" align="left" isColumnSortDisabled="y" width="9%" loca_key="CURCODE" columnFilterType="input-multiselect"/>
+	<column name="amount" align="right" isColumnSortDisabled="y" width="15%" loca_key="liabAmount" columnFilterType="input-multiselect"/>		
+	<column name="effective_Date" align="left" isColumnSortDisabled="y" width="12%" loca_key="effective_date" columnFilterType="input-multiselect"/>	
+	<column name="rollover_Date" align="left" isColumnSortDisabled="y" width="10%" loca_key="rollOverDate" columnFilterType="input-multiselect"/>
+	<!-- <column name="expiryDate" align="left" isColumnSortDisabled="y" width="12%" loca_key="EXP_DATE" columnFilterType="input-multiselect"/> --> 
+	<column name="maturity_Date" align="left" isColumnSortDisabled="y" width="12%" loca_key="maturityDate" columnFilterType="input-multiselect"/>	
+	<column name="action" align="right" width="12%" loca_key="ACTION">
+		<url action="y">		
+			<parameter name="PRODUCT_CODE" column="product_code"/>
+	 		<parameter name="Id" column="id"/>
+			<parameter name="OST_VIEW_ACTION_NAME" value="OST_VIEW"/>
+		</url>
+	</column> 
+	<!-- Hidden Columns -->		
+	<column name="borrowerId" hidden="y"/>
+	<column name="dealName" hidden="y"/>
+	<column name="originalAmount" hidden="y"/>
+	<column name="id"  hidden="y"/>
+	<column name="facilityid" align="left" hidden="y"/>
+	<column name="product_code" hidden="y"/>
+	<column name="dealId" hidden="y"/>	
+	<column name="effectiveDate" hidden="y"/>	
+	<column name="rolloverDate" hidden="y"/>	
+	<column name="maturityDate" hidden="y"/>	
+	<!-- Parameters -->		
+	<parameter
+		name="outstanding_type"
+		size="12"
+		max_length="20"
+		loca_key="OutstandingType"
+		input="y"
+		default=""
+		multiple="y"
+		isCodeField="y" 
+		codeId="C105">
+	</parameter>
+	<parameter
+		name="alias"
+		size="35"
+		max_length="35"
+		loca_key="alias"
+		input="y"
+		multiple="y"
+		hidden="y"
+		default=""/>
+	<parameter
+		name="pricing_option"
+		size="35"
+		max_length="35"
+		loca_key="PRICING_OPTION"
+		input="y"
+		multiple="y"
+		isCodeField="y" 
+		codeId="C030"
+		default=""/>
+	<parameter
+		name="entity"
+		size="35"
+		max_length="35"
+		loca_key="ENTITY"
+		input="y"
+		default=""
+		multiple="y"
+		type="Entity"/>		
+	<parameter
+		name="cur_code"
+		input="y"
+		size="3"
+		max_length="3"
+		multiple="y"
+		loca_key="CURCODE"
+		type="Currency"/>  
+	<parameter
+	    name="ostAmount" 
+		type="AmountRange" 
+		loca_key="liabAmount"
+		range_from_label="AMOUNT_FROM" 
+		 ange_to_label="AMOUNT_TO" 
+		 default="blank" 
+		 search_column="2"/>	
+	<parameter
+		name="effectiveDate"
+		type="range"
+		loca_key="effective_date"
+		input="y"
+		default="blank"/>
+	<parameter
+		input="y" 
+		name="rolloverDate"
+		loca_key="rollOverDate"
+		type="range"
+		default="default"/>			
+	<!-- <parameter
+		name="expiryDate"
+		type="range"
+		loca_key="EXP_DATE"
+		input="y"
+		default="blank"/>	 -->
+	<parameter
+		name="maturityDate"
+		type="range"
+		loca_key="maturityDate"
+		input="y"
+		default="blank"/>				
+	<parameter
+		name="export_list"
+		file_name="outstandingList"
+		type="export">
+	</parameter>	
+		
+	<!-- candidates -->
+	 <candidate name="loanoutstanding">
+		<filter>
+		    <criteria>
+				<column name="outstandingType"/>
+				<operator type="in"/>
+				<value type="parameter">
+				    outstanding_type
+				</value>
+		    </criteria>	 
+		<!-- <criteria>
+				<column name="ref_id"/>
+				<operator type="in"/>
+				<value type="parameter">
+				    ref_id
+				</value>
+		</criteria> -->	
+		<criteria>
+				<column name="alias"/>
+				<operator type="like"/>
+				<value type="parameter">
+				    alias
+				</value>
+		</criteria>
+		<criteria>
+				<column name="pricingOption"/>
+				<operator type="in"/>
+				<value type="parameter">
+				    pricing_option
+				</value>
+		</criteria>
+		<criteria>
+				<column name="entity"/>
+				<operator type="in"/>
+				<value type="parameter">
+				    entity
+				 </value>
+		</criteria>
+		<criteria>
+				<column name="curr_code"/>
+				<operator type="in"/>
+				<value type="parameter">
+				    cur_code
+				 </value>
+		</criteria>		
+		
+		<criteria>
+			<column name="maturityDate"/>
+			<operator type="supOrEqual"/>
+			<value type="parameter">
+				maturityDate@from
+			</value>
+		</criteria>
+		<criteria>
+			<column name="maturityDate"/>
+			<operator type="infOrEqual"/>
+			<value type="parameter">
+				maturityDate@to
+			</value>
+		</criteria>
+		
+		<criteria>
+			<column name="effectiveDate"/>
+			<operator type="supOrEqual"/>
+			<value type="parameter">
+				effectiveDate@from
+			</value>
+		</criteria>
+		<criteria>
+			<column name="effectiveDate"/>
+			<operator type="infOrEqual"/>
+			<value type="parameter">
+				effectiveDate@to
+			</value>
+		</criteria>
+		
+		<criteria>
+			<column name="rolloverDate"/>
+			<operator type="supOrEqual"/>
+			<value type="parameter">
+				rolloverDate@from
+			</value>
+		</criteria>
+		<criteria>
+			<column name="rolloverDate"/>
+			<operator type="infOrEqual"/>
+			<value type="parameter">
+				rolloverDate@to
+			</value>
+		</criteria>
+		
+	<!-- 	<criteria>
+			<column name="expiryDate"/>
+			<operator type="supOrEqual"/>
+			<value type="parameter">
+				expDate@from
+			</value>
+		</criteria>
+		<criteria>
+			<column name="expiryDate"/>
+			<operator type="infOrEqual"/>
+			<value type="parameter">
+				expDate@to
+			</value>
+		</criteria> -->
+		
+		<criteria>
+			<column name="amount" />
+			<operator type="supOrEqual" />
+			<value type="parameter">
+				ostAmount@fromAmount
+			</value>
+		</criteria>
+		<criteria>
+			<column name="amount" />
+			<operator type="infOrEqual" />
+			<value type="parameter">
+				ostAmount@toAmount
+			</value>
+		</criteria>						
+	 </filter>
+   </candidate>		
+</listdef>

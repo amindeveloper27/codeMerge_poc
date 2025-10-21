@@ -1,0 +1,117 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<listdef ordered="y" default_order="inp_dttm" default_order_type="d" page="20" identifier="tnx_id"  data_key="tnx_id" >
+
+	<column name="product_code" align="center" loca_key="PRODUCT_CODE" showCode="y"/>
+	<column name="tnx_type_code" align="left" loca_key="EVENT" showCode="y"/>
+	<column name="beneficiary_name" width="9em" align="left" loca_key="BENEFICIARY_NAME"/>
+	<column name="entity" align="left" loca_key="ENTITY"/>
+	<column name="tnx_cur_code" align="left" loca_key="CURCODE" />
+	<column name="action_req_code" hidden="y" showCode="y"/>
+	<column name="tnx_amt" align="right" loca_key="AMOUNT"/>
+	<column name="company_name" align="left" width="20%" loca_key="COMPANY_NAME"/>
+	<column name="status" align="left" loca_key="STATUS" a11ySelectionContext="y" callback_function_name="STATUS_TIP" ></column>
+	<column name="full_type" align="center" width="12%" loca_key="TYPE" callback_function_name="FULL_TYPE"></column>
+	<column name="ref_id" align="left" loca_key="REFERENCEID"/>
+	
+	<column name="inp_dttm"   hidden="y" />
+	<column name="prod_stat_code"  hidden="y" showCode = "y"/>
+
+	
+	<column name="counterparty_name" align="left" loca_key="COUNTERPARTY"  hidden="y" >
+		var productCode = row.getColumnValue("product_code");
+		var fscmCode = row.getColumnValue("fscm_program_code");
+		if("CN".equals(""+productCode+""))
+		{
+		if("03".equals(""+fscmCode+"") || "04".equals(""+fscmCode+""))
+		{
+		value = row.getColumnValue("seller_name");
+		}
+		else
+		{
+		value = row.getColumnValue("buyer_name");
+		}
+		}
+		value;
+	</column>
+	<column name="sub_tnx_stat_code" hidden="y" showCode= "y"/>
+	<column name="tnx_id" hidden="y" />
+	<column name="sub_product_code" hidden="y">
+		<script>
+			var productCode = row.getColumnValue("product_code");
+			if("EC".equals(""+productCode+""))
+			{
+			value="";
+			}
+			else
+			{
+			value = row.getColumnValue("sub_product_code");
+			}
+			value;
+		</script>
+	</column>
+	<column name="sub_tnx_type_code" hidden="y" showCode= "y"/>
+	<column name="tnx_stat_code" hidden="y" showCode = "y"/>
+	<column name="tnx_cur_code" hidden="y" />
+	<column name="fscm_program_code" hidden="y" />
+	<column name="seller_name" hidden="y" />
+	<column name="buyer_name" hidden="y" />
+	<column name="bo_facility_id" hidden="y" />
+	<column name="borrower_reference" hidden="y" />
+	<column name="action" align="right" width="16%" loca_key="ACTION">
+		<url action="y">
+			<parameter name="PRODUCT_CODE" column="product_code"/>
+			<parameter name="SUB_PRODUCT_CODE" column="sub_product_code"/>
+			<parameter name="TRANSACTION_TYPE_CODE" column="tnx_type_code"/>
+			<parameter name="TRANSACTION_STAT_CODE" business_code="N004_INCOMPLETE"/>
+			<parameter name="bo_facility_id" column="bo_facility_id"/>
+			<parameter name="borrower_reference" column="borrower_reference"/>
+			<parameter name="sub_tnx_stat_code" column="sub_tnx_stat_code"/>
+			<parameter name="ACTION_FILTER" value="LN_VEAR"/>
+		</url>
+	</column>
+	
+	<!-- parameters -->
+	<parameter
+		name="parameter1"
+		type="AvailableProducts"
+		size=""
+		max_length=""
+		loca_key="PRODUCTCODE"
+		input="y"
+		default="*" />
+	
+	<!-- candidates -->
+	<candidate name="parameter1">
+	</candidate>
+	
+	<!-- filters -->
+	<filter>
+		<criteria>
+				<column name="tnx_stat_code" />
+				<operator type="in" />
+				<value type="vector">
+					<value type="code">
+						N004_INCOMPLETE
+					</value>
+					<value type="code">
+						N004_UNCONTROLLED
+					</value><value type="code">
+						N004_CONTROLLED
+					</value>
+					<value type="code">
+						N004_INCOMPLETE_BANK
+					</value>
+					<value type="code">
+						N004_UNCONTROLLED_BANK
+					</value>
+				</value>
+			</criteria>
+		</filter>
+		<filter or="y">
+			<criteria>
+				<column name="bulk_ref_id"/>
+				<operator type="isNull"/>
+			</criteria>
+		</filter>
+	
+</listdef>

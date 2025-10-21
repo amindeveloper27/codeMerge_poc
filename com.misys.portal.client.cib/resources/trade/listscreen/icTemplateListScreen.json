@@ -1,0 +1,34 @@
+{
+	"productcode" : "TEMPLATE_MAINTENANCE",
+	"buttons": [
+		{
+			"buttonName": "createTemplateButton",
+            "permission": "ic_save",
+            "buttonClass": "primaryButton",
+            "routerLink": "productScreen?productCode=IC&tnxTypeCode=01&option=TEMPLATE"
+		}
+	],
+	"tabs": [
+		{
+			"tabName": "recentlyUpdated",
+			"listdefName": "/trade/listdef/customer/IC/recentlyUpdatedICTemplatesList",
+			"permission": "ic_access",
+			"index": 0,
+			"selected": "true"
+		},
+		{
+			"tabName": "frequentlyUsed",
+			"listdefName": "/trade/listdef/customer/IC/frequentlyUsedICTemplatesList",
+			"permission": "ic_access",
+			"index": 1,
+			"selected": "false"
+		},
+		{
+			"tabName": "allList",
+			"listdefName": "/trade/listdef/customer/IC/icTemplateAllList",
+			"permission": "ic_access",
+			"index": 2,
+			"selected": "false"
+		}
+	]
+}

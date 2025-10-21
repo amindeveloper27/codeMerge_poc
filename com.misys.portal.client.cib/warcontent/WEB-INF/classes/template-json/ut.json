@@ -1,0 +1,41 @@
+{
+	"ut_tnx_details": [
+		{
+			"com.misys.portal.product.ut.common.UploadTemplate": [
+				{
+					"keys": [
+						"template_id",
+						"tnx_id"
+					],
+					"direct_fields": [
+						"company_id",
+						"bank_abbv_name",
+						"company_abbv_name",
+						"entity",
+						"template_name",
+						"template_description",
+						"upload_format",
+						"bk_Type",
+						"maker_id",
+						"checker_id",
+						"tnx_type_code",
+						"tnx_stat_code",
+						"maker_dttm",
+						"checker_dttm",
+						"return_comments",
+						"product_code",
+						"template_payroll_type",
+						"template_sub_product_code",
+						"template_product_code",
+						"delimitter",
+						"processing_mode",
+						"category",
+						"date_format"
+					],
+					"derived_fields": [],
+					"additional_fields": []
+				}
+			]
+		}
+	]
+}

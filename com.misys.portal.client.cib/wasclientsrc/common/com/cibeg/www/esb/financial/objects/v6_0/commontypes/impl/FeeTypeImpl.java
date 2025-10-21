@@ -1,0 +1,574 @@
+/*
+ * XML Type:  FeeType
+ * Namespace: http://www.cibeg.com/esb/financial/objects/v6.0/commontypes
+ * Java type: com.cibeg.www.esb.financial.objects.v6_0.commontypes.FeeType
+ *
+ * Automatically generated - do not modify.
+ */
+package com.cibeg.www.esb.financial.objects.v6_0.commontypes.impl;
+/**
+ * An XML FeeType(@http://www.cibeg.com/esb/financial/objects/v6.0/commontypes).
+ *
+ * This is a complex type.
+ */
+public class FeeTypeImpl extends org.apache.xmlbeans.impl.values.XmlComplexContentImpl implements com.cibeg.www.esb.financial.objects.v6_0.commontypes.FeeType
+{
+    private static final long serialVersionUID = 1L;
+    
+    public FeeTypeImpl(org.apache.xmlbeans.SchemaType sType)
+    {
+        super(sType);
+    }
+    
+    private static final javax.xml.namespace.QName FEETYPE$0 = 
+        new javax.xml.namespace.QName("", "FeeType");
+    private static final javax.xml.namespace.QName CURAMT$2 = 
+        new javax.xml.namespace.QName("", "CurAmt");
+    private static final javax.xml.namespace.QName RATE$4 = 
+        new javax.xml.namespace.QName("", "Rate");
+    private static final javax.xml.namespace.QName MINCURAMT$6 = 
+        new javax.xml.namespace.QName("", "MinCurAmt");
+    private static final javax.xml.namespace.QName MAXCURAMT$8 = 
+        new javax.xml.namespace.QName("", "MaxCurAmt");
+    private static final javax.xml.namespace.QName FEEPLAN$10 = 
+        new javax.xml.namespace.QName("", "FeePlan");
+    private static final javax.xml.namespace.QName WAIVEFEEIND$12 = 
+        new javax.xml.namespace.QName("", "WaiveFeeInd");
+    
+    
+    /**
+     * Gets the "FeeType" element
+     */
+    public java.lang.String getFeeType()
+    {
+        synchronized (monitor())
+        {
+            check_orphaned();
+            org.apache.xmlbeans.SimpleValue target = null;
+            target = (org.apache.xmlbeans.SimpleValue)get_store().find_element_user(FEETYPE$0, 0);
+            if (target == null)
+            {
+                return null;
+            }
+            return target.getStringValue();
+        }
+    }
+    
+    /**
+     * Gets (as xml) the "FeeType" element
+     */
+    public com.cibeg.www.esb.common.v6_0.enums.FeeTypeOpenEnumType xgetFeeType()
+    {
+        synchronized (monitor())
+        {
+            check_orphaned();
+            com.cibeg.www.esb.common.v6_0.enums.FeeTypeOpenEnumType target = null;
+            target = (com.cibeg.www.esb.common.v6_0.enums.FeeTypeOpenEnumType)get_store().find_element_user(FEETYPE$0, 0);
+            return target;
+        }
+    }
+    
+    /**
+     * Sets the "FeeType" element
+     */
+    public void setFeeType(java.lang.String feeType)
+    {
+        synchronized (monitor())
+        {
+            check_orphaned();
+            org.apache.xmlbeans.SimpleValue target = null;
+            target = (org.apache.xmlbeans.SimpleValue)get_store().find_element_user(FEETYPE$0, 0);
+            if (target == null)
+            {
+                target = (org.apache.xmlbeans.SimpleValue)get_store().add_element_user(FEETYPE$0);
+            }
+            target.setStringValue(feeType);
+        }
+    }
+    
+    /**
+     * Sets (as xml) the "FeeType" element
+     */
+    public void xsetFeeType(com.cibeg.www.esb.common.v6_0.enums.FeeTypeOpenEnumType feeType)
+    {
+        synchronized (monitor())
+        {
+            check_orphaned();
+            com.cibeg.www.esb.common.v6_0.enums.FeeTypeOpenEnumType target = null;
+            target = (com.cibeg.www.esb.common.v6_0.enums.FeeTypeOpenEnumType)get_store().find_element_user(FEETYPE$0, 0);
+            if (target == null)
+            {
+                target = (com.cibeg.www.esb.common.v6_0.enums.FeeTypeOpenEnumType)get_store().add_element_user(FEETYPE$0);
+            }
+            target.set(feeType);
+        }
+    }
+    
+    /**
+     * Gets the "CurAmt" element
+     */
+    public com.cibeg.www.esb.financial.objects.v6_0.commontypes.CurAmtType getCurAmt()
+    {
+        synchronized (monitor())
+        {
+            check_orphaned();
+            com.cibeg.www.esb.financial.objects.v6_0.commontypes.CurAmtType target = null;
+            target = (com.cibeg.www.esb.financial.objects.v6_0.commontypes.CurAmtType)get_store().find_element_user(CURAMT$2, 0);
+            if (target == null)
+            {
+                return null;
+            }
+            return target;
+        }
+    }
+    
+    /**
+     * True if has "CurAmt" element
+     */
+    public boolean isSetCurAmt()
+    {
+        synchronized (monitor())
+        {
+            check_orphaned();
+            return get_store().count_elements(CURAMT$2) != 0;
+        }
+    }
+    
+    /**
+     * Sets the "CurAmt" element
+     */
+    public void setCurAmt(com.cibeg.www.esb.financial.objects.v6_0.commontypes.CurAmtType curAmt)
+    {
+        generatedSetterHelperImpl(curAmt, CURAMT$2, 0, org.apache.xmlbeans.impl.values.XmlObjectBase.KIND_SETTERHELPER_SINGLETON);
+    }
+    
+    /**
+     * Appends and returns a new empty "CurAmt" element
+     */
+    public com.cibeg.www.esb.financial.objects.v6_0.commontypes.CurAmtType addNewCurAmt()
+    {
+        synchronized (monitor())
+        {
+            check_orphaned();
+            com.cibeg.www.esb.financial.objects.v6_0.commontypes.CurAmtType target = null;
+            target = (com.cibeg.www.esb.financial.objects.v6_0.commontypes.CurAmtType)get_store().add_element_user(CURAMT$2);
+            return target;
+        }
+    }
+    
+    /**
+     * Unsets the "CurAmt" element
+     */
+    public void unsetCurAmt()
+    {
+        synchronized (monitor())
+        {
+            check_orphaned();
+            get_store().remove_element(CURAMT$2, 0);
+        }
+    }
+    
+    /**
+     * Gets the "Rate" element
+     */
+    public java.math.BigDecimal getRate()
+    {
+        synchronized (monitor())
+        {
+            check_orphaned();
+            org.apache.xmlbeans.SimpleValue target = null;
+            target = (org.apache.xmlbeans.SimpleValue)get_store().find_element_user(RATE$4, 0);
+            if (target == null)
+            {
+                return null;
+            }
+            return target.getBigDecimalValue();
+        }
+    }
+    
+    /**
+     * Gets (as xml) the "Rate" element
+     */
+    public org.apache.xmlbeans.XmlDecimal xgetRate()
+    {
+        synchronized (monitor())
+        {
+            check_orphaned();
+            org.apache.xmlbeans.XmlDecimal target = null;
+            target = (org.apache.xmlbeans.XmlDecimal)get_store().find_element_user(RATE$4, 0);
+            return target;
+        }
+    }
+    
+    /**
+     * True if has "Rate" element
+     */
+    public boolean isSetRate()
+    {
+        synchronized (monitor())
+        {
+            check_orphaned();
+            return get_store().count_elements(RATE$4) != 0;
+        }
+    }
+    
+    /**
+     * Sets the "Rate" element
+     */
+    public void setRate(java.math.BigDecimal rate)
+    {
+        synchronized (monitor())
+        {
+            check_orphaned();
+            org.apache.xmlbeans.SimpleValue target = null;
+            target = (org.apache.xmlbeans.SimpleValue)get_store().find_element_user(RATE$4, 0);
+            if (target == null)
+            {
+                target = (org.apache.xmlbeans.SimpleValue)get_store().add_element_user(RATE$4);
+            }
+            target.setBigDecimalValue(rate);
+        }
+    }
+    
+    /**
+     * Sets (as xml) the "Rate" element
+     */
+    public void xsetRate(org.apache.xmlbeans.XmlDecimal rate)
+    {
+        synchronized (monitor())
+        {
+            check_orphaned();
+            org.apache.xmlbeans.XmlDecimal target = null;
+            target = (org.apache.xmlbeans.XmlDecimal)get_store().find_element_user(RATE$4, 0);
+            if (target == null)
+            {
+                target = (org.apache.xmlbeans.XmlDecimal)get_store().add_element_user(RATE$4);
+            }
+            target.set(rate);
+        }
+    }
+    
+    /**
+     * Unsets the "Rate" element
+     */
+    public void unsetRate()
+    {
+        synchronized (monitor())
+        {
+            check_orphaned();
+            get_store().remove_element(RATE$4, 0);
+        }
+    }
+    
+    /**
+     * Gets the "MinCurAmt" element
+     */
+    public com.cibeg.www.esb.financial.objects.v6_0.commontypes.CurAmtType getMinCurAmt()
+    {
+        synchronized (monitor())
+        {
+            check_orphaned();
+            com.cibeg.www.esb.financial.objects.v6_0.commontypes.CurAmtType target = null;
+            target = (com.cibeg.www.esb.financial.objects.v6_0.commontypes.CurAmtType)get_store().find_element_user(MINCURAMT$6, 0);
+            if (target == null)
+            {
+                return null;
+            }
+            return target;
+        }
+    }
+    
+    /**
+     * True if has "MinCurAmt" element
+     */
+    public boolean isSetMinCurAmt()
+    {
+        synchronized (monitor())
+        {
+            check_orphaned();
+            return get_store().count_elements(MINCURAMT$6) != 0;
+        }
+    }
+    
+    /**
+     * Sets the "MinCurAmt" element
+     */
+    public void setMinCurAmt(com.cibeg.www.esb.financial.objects.v6_0.commontypes.CurAmtType minCurAmt)
+    {
+        generatedSetterHelperImpl(minCurAmt, MINCURAMT$6, 0, org.apache.xmlbeans.impl.values.XmlObjectBase.KIND_SETTERHELPER_SINGLETON);
+    }
+    
+    /**
+     * Appends and returns a new empty "MinCurAmt" element
+     */
+    public com.cibeg.www.esb.financial.objects.v6_0.commontypes.CurAmtType addNewMinCurAmt()
+    {
+        synchronized (monitor())
+        {
+            check_orphaned();
+            com.cibeg.www.esb.financial.objects.v6_0.commontypes.CurAmtType target = null;
+            target = (com.cibeg.www.esb.financial.objects.v6_0.commontypes.CurAmtType)get_store().add_element_user(MINCURAMT$6);
+            return target;
+        }
+    }
+    
+    /**
+     * Unsets the "MinCurAmt" element
+     */
+    public void unsetMinCurAmt()
+    {
+        synchronized (monitor())
+        {
+            check_orphaned();
+            get_store().remove_element(MINCURAMT$6, 0);
+        }
+    }
+    
+    /**
+     * Gets the "MaxCurAmt" element
+     */
+    public com.cibeg.www.esb.financial.objects.v6_0.commontypes.CurAmtType getMaxCurAmt()
+    {
+        synchronized (monitor())
+        {
+            check_orphaned();
+            com.cibeg.www.esb.financial.objects.v6_0.commontypes.CurAmtType target = null;
+            target = (com.cibeg.www.esb.financial.objects.v6_0.commontypes.CurAmtType)get_store().find_element_user(MAXCURAMT$8, 0);
+            if (target == null)
+            {
+                return null;
+            }
+            return target;
+        }
+    }
+    
+    /**
+     * True if has "MaxCurAmt" element
+     */
+    public boolean isSetMaxCurAmt()
+    {
+        synchronized (monitor())
+        {
+            check_orphaned();
+            return get_store().count_elements(MAXCURAMT$8) != 0;
+        }
+    }
+    
+    /**
+     * Sets the "MaxCurAmt" element
+     */
+    public void setMaxCurAmt(com.cibeg.www.esb.financial.objects.v6_0.commontypes.CurAmtType maxCurAmt)
+    {
+        generatedSetterHelperImpl(maxCurAmt, MAXCURAMT$8, 0, org.apache.xmlbeans.impl.values.XmlObjectBase.KIND_SETTERHELPER_SINGLETON);
+    }
+    
+    /**
+     * Appends and returns a new empty "MaxCurAmt" element
+     */
+    public com.cibeg.www.esb.financial.objects.v6_0.commontypes.CurAmtType addNewMaxCurAmt()
+    {
+        synchronized (monitor())
+        {
+            check_orphaned();
+            com.cibeg.www.esb.financial.objects.v6_0.commontypes.CurAmtType target = null;
+            target = (com.cibeg.www.esb.financial.objects.v6_0.commontypes.CurAmtType)get_store().add_element_user(MAXCURAMT$8);
+            return target;
+        }
+    }
+    
+    /**
+     * Unsets the "MaxCurAmt" element
+     */
+    public void unsetMaxCurAmt()
+    {
+        synchronized (monitor())
+        {
+            check_orphaned();
+            get_store().remove_element(MAXCURAMT$8, 0);
+        }
+    }
+    
+    /**
+     * Gets the "FeePlan" element
+     */
+    public java.lang.String getFeePlan()
+    {
+        synchronized (monitor())
+        {
+            check_orphaned();
+            org.apache.xmlbeans.SimpleValue target = null;
+            target = (org.apache.xmlbeans.SimpleValue)get_store().find_element_user(FEEPLAN$10, 0);
+            if (target == null)
+            {
+                return null;
+            }
+            return target.getStringValue();
+        }
+    }
+    
+    /**
+     * Gets (as xml) the "FeePlan" element
+     */
+    public com.cibeg.www.esb.common.v6_0.simpletypes.C80Type xgetFeePlan()
+    {
+        synchronized (monitor())
+        {
+            check_orphaned();
+            com.cibeg.www.esb.common.v6_0.simpletypes.C80Type target = null;
+            target = (com.cibeg.www.esb.common.v6_0.simpletypes.C80Type)get_store().find_element_user(FEEPLAN$10, 0);
+            return target;
+        }
+    }
+    
+    /**
+     * True if has "FeePlan" element
+     */
+    public boolean isSetFeePlan()
+    {
+        synchronized (monitor())
+        {
+            check_orphaned();
+            return get_store().count_elements(FEEPLAN$10) != 0;
+        }
+    }
+    
+    /**
+     * Sets the "FeePlan" element
+     */
+    public void setFeePlan(java.lang.String feePlan)
+    {
+        synchronized (monitor())
+        {
+            check_orphaned();
+            org.apache.xmlbeans.SimpleValue target = null;
+            target = (org.apache.xmlbeans.SimpleValue)get_store().find_element_user(FEEPLAN$10, 0);
+            if (target == null)
+            {
+                target = (org.apache.xmlbeans.SimpleValue)get_store().add_element_user(FEEPLAN$10);
+            }
+            target.setStringValue(feePlan);
+        }
+    }
+    
+    /**
+     * Sets (as xml) the "FeePlan" element
+     */
+    public void xsetFeePlan(com.cibeg.www.esb.common.v6_0.simpletypes.C80Type feePlan)
+    {
+        synchronized (monitor())
+        {
+            check_orphaned();
+            com.cibeg.www.esb.common.v6_0.simpletypes.C80Type target = null;
+            target = (com.cibeg.www.esb.common.v6_0.simpletypes.C80Type)get_store().find_element_user(FEEPLAN$10, 0);
+            if (target == null)
+            {
+                target = (com.cibeg.www.esb.common.v6_0.simpletypes.C80Type)get_store().add_element_user(FEEPLAN$10);
+            }
+            target.set(feePlan);
+        }
+    }
+    
+    /**
+     * Unsets the "FeePlan" element
+     */
+    public void unsetFeePlan()
+    {
+        synchronized (monitor())
+        {
+            check_orphaned();
+            get_store().remove_element(FEEPLAN$10, 0);
+        }
+    }
+    
+    /**
+     * Gets the "WaiveFeeInd" element
+     */
+    public boolean getWaiveFeeInd()
+    {
+        synchronized (monitor())
+        {
+            check_orphaned();
+            org.apache.xmlbeans.SimpleValue target = null;
+            target = (org.apache.xmlbeans.SimpleValue)get_store().find_element_user(WAIVEFEEIND$12, 0);
+            if (target == null)
+            {
+                return false;
+            }
+            return target.getBooleanValue();
+        }
+    }
+    
+    /**
+     * Gets (as xml) the "WaiveFeeInd" element
+     */
+    public org.apache.xmlbeans.XmlBoolean xgetWaiveFeeInd()
+    {
+        synchronized (monitor())
+        {
+            check_orphaned();
+            org.apache.xmlbeans.XmlBoolean target = null;
+            target = (org.apache.xmlbeans.XmlBoolean)get_store().find_element_user(WAIVEFEEIND$12, 0);
+            return target;
+        }
+    }
+    
+    /**
+     * True if has "WaiveFeeInd" element
+     */
+    public boolean isSetWaiveFeeInd()
+    {
+        synchronized (monitor())
+        {
+            check_orphaned();
+            return get_store().count_elements(WAIVEFEEIND$12) != 0;
+        }
+    }
+    
+    /**
+     * Sets the "WaiveFeeInd" element
+     */
+    public void setWaiveFeeInd(boolean waiveFeeInd)
+    {
+        synchronized (monitor())
+        {
+            check_orphaned();
+            org.apache.xmlbeans.SimpleValue target = null;
+            target = (org.apache.xmlbeans.SimpleValue)get_store().find_element_user(WAIVEFEEIND$12, 0);
+            if (target == null)
+            {
+                target = (org.apache.xmlbeans.SimpleValue)get_store().add_element_user(WAIVEFEEIND$12);
+            }
+            target.setBooleanValue(waiveFeeInd);
+        }
+    }
+    
+    /**
+     * Sets (as xml) the "WaiveFeeInd" element
+     */
+    public void xsetWaiveFeeInd(org.apache.xmlbeans.XmlBoolean waiveFeeInd)
+    {
+        synchronized (monitor())
+        {
+            check_orphaned();
+            org.apache.xmlbeans.XmlBoolean target = null;
+            target = (org.apache.xmlbeans.XmlBoolean)get_store().find_element_user(WAIVEFEEIND$12, 0);
+            if (target == null)
+            {
+                target = (org.apache.xmlbeans.XmlBoolean)get_store().add_element_user(WAIVEFEEIND$12);
+            }
+            target.set(waiveFeeInd);
+        }
+    }
+    
+    /**
+     * Unsets the "WaiveFeeInd" element
+     */
+    public void unsetWaiveFeeInd()
+    {
+        synchronized (monitor())
+        {
+            check_orphaned();
+            get_store().remove_element(WAIVEFEEIND$12, 0);
+        }
+    }
+}

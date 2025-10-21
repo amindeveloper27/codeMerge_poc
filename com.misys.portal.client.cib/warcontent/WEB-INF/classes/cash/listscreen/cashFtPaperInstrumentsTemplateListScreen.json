@@ -1,0 +1,40 @@
+{
+	"productcode" : "templateListingForFTCash",
+	"buttons": [
+		{
+			"buttonName": "createPICOTemplateButton",
+            "permission": "ft_pico_save",
+            "buttonClass": "primaryButton",
+            "routerLink": "productScreen?productCode=FT&subProductCode=PICO&tnxTypeCode=01&option=TEMPLATE&category=CASH&type=PI"
+		},
+		{
+			"buttonName": "createPIDDTemplateButton",
+            "permission": "ft_pidd_save",
+            "buttonClass": "primaryButton",
+            "routerLink": "productScreen?productCode=FT&subProductCode=PIDD&tnxTypeCode=01&option=TEMPLATE&category=CASH&type=PI"
+		}
+	],
+	"tabs": [
+		{
+			"tabName": "recentlyUpdated",
+			"listdefName": "/cash/listdef/customer/FT/ftPaperInstrumentsTemplateRecentlyUpdatedList",
+			"permission": "ft_paperinstrument_access",
+			"index": 0,
+			"selected": "true"
+		},
+		{
+			"tabName": "frequentlyUsed",
+			"listdefName": "/cash/listdef/customer/FT/ftPaperInstrumentsTemplateFrequentlyUsedList",
+			"permission": "ft_paperinstrument_access",
+			"index": 1,
+			"selected": "false"
+		},
+		{
+			"tabName": "allList",
+			"listdefName": "/cash/listdef/customer/FT/ftPaperInstrumentsTemplateAllList",
+			"permission": "ft_paperinstrument_access",
+			"index": 2,
+			"selected": "false"
+		}
+	]
+}

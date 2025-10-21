@@ -1,0 +1,67 @@
+{
+	"productcode": "N047_MFREG",
+	"buttons": [
+		{
+			"buttonName": "initiateMFREGButton",
+			"permission": "se_mfreg_save",
+			"buttonClass": "primaryButton",
+			"routerLink": "productScreen?productCode=SE&subProductCode=MFREG&tnxTypeCode=01&mode=INITIATE"
+		}
+	],
+	"tabs": [
+		{
+			"tabName": "seInquiry",
+			"listdefName": "/commonservices/listdef/customer/SE/customerInquirySEMFREGList",
+			"permission": "se_access",
+			"index": 0,
+			"selected": "true"
+		},
+		{
+			"tabName": "draft",
+			"listdefName": "/commonservices/listdef/customer/SE/customerDraftSEMFREGList",
+			"permission": "se_access",
+			"index": 1,
+			"selected": "",
+			"buttonList": [
+				{
+					"name": "delete",
+					"type": "submit",
+					"styleClass": "primaryButton deleteButton",
+					"permission": "se_seeml_save",
+					"localizationKey": "discard"
+				}
+			]
+		},
+		{
+			"tabName": "sePendingApproval",
+			"listdefName": "/commonservices/listdef/customer/SE/customerPendingClientSEMFREGList",
+			"permission": "se_access",
+			"index": 2,
+			"selected": "",
+			"commentsRequired": "true",
+			"buttonList": [
+				{
+					"name": "return",
+					"type": "submit",
+					"styleClass": "secondaryButton rejectButton",
+					"permission": "se_seeml_approve",
+					"localizationKey": "return"
+				},
+				{
+					"name": "approve",
+					"type": "submit",
+					"styleClass": "primaryButton approveButton",
+					"permission": "se_seeml_approve",
+					"localizationKey": "approve"
+				}
+			]
+		},
+		{
+			"tabName": "sePendingBankApproval",
+			"listdefName": "/commonservices/listdef/customer/SE/customerPendingBankSEMFREGList",
+			"permission": "se_access",
+			"index": 3,
+			"selected": ""
+		}
+	]
+}

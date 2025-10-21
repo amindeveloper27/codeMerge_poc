@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<listdef ordered="y" page="20" default_order="due_date" default_order_type="d" data_key="document_id">
+
+	<column name="borrower_id" hidden="y" showCode="y"/>
+	<column name="bo_deal_id" align="center" hidden="y" />
+	<column name="bo_facility_id" hidden="y" />
+	<column name="document_id" align="left" width="20%" loca_key="DOCUMENT_ID" isColumnSortDisabled="y" columnFilterType="input-multiselect" />
+	<column name="document_type" align="left" width="14%" loca_key="DOCUMENT_TYPE" isColumnSortDisabled="y" columnFilterType="input-multiselect" />
+	<column name="document_date" align="left" width="12%" loca_key="DOCUMENT_DATE" isColumnSortDisabled="y" columnFilterType="input-multiselect" />
+	<column name="due_date" align="left" width="12%" loca_key="LN_DUE_DATE" isColumnSortDisabled="y" columnFilterType="input-multiselect" />
+	<column name="entity" align="left" width="12%" loca_key="ENTITY" isColumnSortDisabled="y" columnFilterType="input-multiselect" />
+	<column name="borrower_name" align="left" width="14%" loca_key="borrower" isColumnSortDisabled="y" columnFilterType="input-multiselect" />
+	<column name="bo_deal_name" align="left" width="15%" loca_key="boDealName" isColumnSortDisabled="y" columnFilterType="input-multiselect" />
+	<column name="bo_facility_name"   hidden="y" />
+	<column name="product_code" hidden="y" showCode="y">
+		<script>
+					value ="SE";
+					value;
+	</script>
+	</column>
+	<column name="sub_product_code" hidden="y" showCode="y">
+		<script>
+					value ="LNCDS";
+					value;
+	</script>
+	</column>
+	<column name="bo_deal_id" align="center" hidden="y" />
+	<column name="action" align="right" width="10%" loca_key="ACTION">
+		<url action="y">
+			<parameter name="PRODUCT_CODE" value="SE" column="product_code"/>
+			<parameter name="SUB_PRODUCT_CODE" value="LNCDS" column="sub_product_code"/>
+			<parameter name="TRANSACTION_TYPE_CODE" business_code="N002_NEW"/>
+			<parameter name="MODE" value="INITIATE"/>
+			<parameter name="DOC_EDIT_ACTION_NAME" value="DOC_EDIT"/>
+		</url>
+	</column>
+	
+	
+	<candidate name="compliance_document">
+	<!-- <filter>
+		 		<criteria>
+				<column name="due_date"/>
+				<operator type="supOrEqual"/>
+				<value type="String">
+					due_date@from
+				</value>
+			</criteria>
+			<criteria>
+				<column name="due_date"/>
+				<operator type="infOrEqual"/>
+				<value type="String">
+					due_date@to
+				</value>
+			</criteria>	
+		</filter>	 -->	
+	</candidate>
+	
+</listdef>

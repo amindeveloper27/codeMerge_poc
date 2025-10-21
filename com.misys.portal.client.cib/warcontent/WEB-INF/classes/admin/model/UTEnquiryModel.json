@@ -1,0 +1,313 @@
+{
+  "pagePermission": "access_customer_bulk_upload_template_mc",
+  "UT": [
+    {
+      "adminEnquiryHeaderComponent": {
+        "layoutClass": "p-grid",
+        "buttons": [
+          {
+            "buttonType": "UTLanding",
+            "buttonName": "UTLanding",
+            "layout": "12",
+            "styleClass": "primaryButton1",
+            "routerLink": "productListing",
+            "render": true,
+            "permission": "access_customer_bulk_upload_template_mc",
+            "queryParams": {
+              "productCode": "UT",
+              "option": "BULK_TEMPLATE",
+              "category": "CSF"
+            }
+          }
+        ],
+        "txnStatusButton": [
+          {
+            "MASTER": []
+          }
+        ]
+      }
+    },
+    {
+      "adminEnquiryDetailComponent": {
+        "layoutClass": "p-col-12",
+        "noOfColoums": 4,
+        "Displaykeys": [
+          {
+            "apiMapping": "utEntity",
+            "label": "Entity",
+            "feildType": "text",
+            "layoutClass": "p-col-2"
+          },
+          {
+            "apiMapping": "templateName",
+            "label": "templateName",
+            "feildType": "text",
+            "layoutClass": "p-col-2"
+          },
+          {
+            "apiMapping": "utUploadFormatOptions",
+            "label": "utUploadFormatOptions",
+            "feildType": "text",
+            "layoutClass": "p-col-2"
+          },
+          {
+            "apiMapping": "utProductGroup",
+            "label": "utProductGroup",
+            "feildType": "translateCodeField",
+            "layoutClass": "p-col-2"
+          },
+          {
+            "apiMapping": "utProductType",
+            "label": "utProductType",
+            "feildType": "translateCodeField",
+            "layoutClass": "p-col-2"
+          }
+        ]
+      }
+    },
+    {
+      "adminEnquiryTabComponent": {
+        "layoutClass": "p-col-12",
+        "displayTabs": [
+          {
+            "transactionDetails": {
+              "permission": "",
+              "id": "TransactionDetails",
+              "label": "templateDetails",
+              "child": {
+                "layoutClass": "p-col-12",
+                "componentKey": "adminReviewTransactionDetailsComponent",
+                "listdefPath": "",
+                "data": "render"
+              },
+              "adminEnquiryButtonComponent": [
+                {
+                  "commentButtons": {
+                    "commentSection": {
+                      "name": "comments",
+                      "type": "narrative-textarea",
+                      "swift": false,
+                      "fieldSize": 65,
+                      "maxRowCount": 270,
+                      "enteredCharCount": 0,
+                      "rowCount": 0,
+                      "rows": 1,
+                      "cols": 51,
+                      "allowedCharCount": 13500,
+                      "maxlength": 13500,
+                      "disableNextLineCharCount": "true",
+                      "layoutClass": "p-col-6 p-md-6 p-lg-6 p-sm-12 leftwrapper padding_zero",
+                      "styleClass": [
+                        "indented-text-area-field-65"
+                      ],
+                      "rendered": false,
+                      "showValidationMessage": false,
+                      "hintTextControl": false,
+                      "hintText": "commentsHintText"
+                    },
+                    "RejectButton": {
+                      "name": "return",
+                      "type": "button",
+                      "rendered": false,
+                      "layoutClass": "buttonStyling",
+                      "buttonPermission": "revert_customer_bulk_upload_template_mc",
+                      "styleClass": "secondaryButton marginRight rightDirect",
+                      "required": false
+                    },
+                    "approveButton": {
+                      "name": "approve",
+                      "type": "button",
+                      "rendered": false,
+                      "buttonPermission": "approve_customer_bulk_upload_template_mc",
+                      "layoutClass": "approveStyling buttonStyling",
+                      "styleClass": "primaryButton marginRight rightDirect",
+                      "required": false
+                    }
+                  }
+                }
+              ]
+            }
+          },
+          {
+            "events": {
+              "permission": "",
+              "id": "history",
+              "label": "events",
+              "isNested": "true",
+			  "displayTabs": [
+				{
+					"completedEvents": {
+						"permission": "",
+						"id": "completedEventsHistory",
+						"label": "completedEvents",
+						"child": {
+							"layoutClass": "p-col-12",
+							"componentKey": "reviewHistoryComponent",
+							"listdefPath": "/cash/listdef/customer/FT/FTCashApprovedOrRejectedByBank",
+							"data": "render"
+						}
+					}
+				},
+				{
+					"pendingEvents": {
+						"permission": "",
+						"id": "pendingEventsHistory",
+						"label": "pendingEvents",
+						"child": {
+							"layoutClass": "p-col-12",
+							"componentKey": "reviewHistoryComponent",
+							"listdefPath": "/cash/listdef/customer/FT/ftPendingEventsTabDetails",
+							"data": "render"
+						}
+					}
+				},
+				{
+					"draftEvents": {
+						"permission": "",
+						"id": "draftEventsHistory",
+						"label": "draftEvents",
+						"child": {
+							"layoutClass": "p-col-12",
+							"componentKey": "reviewHistoryComponent",
+							"listdefPath": "/cash/listdef/customer/FT/ftDraftEventsTabDetails",
+							"data": "render"
+						}
+					}
+				}
+			  ]
+            }
+          },
+          {
+            "messages": {
+              "permission": "",
+              "id": "Messages",
+              "label": "messages",
+              "child": {
+                "layoutClass": "p-col-12",
+                "componentKey": "",
+                "listdefPath": "",
+                "data": "render"
+              }
+            }
+          },
+          {
+            "additionalInformation": {
+              "permission": "",
+              "id": "additionalInformation",
+              "label": "additionalInformation",
+              "child": {
+                "layoutClass": "p-col-12",
+                "componentKey": "additionalInfoTabComponent",
+                "listdefPath": "",
+                "data": "render"
+              }
+            }
+          },
+          {
+            "master": {
+              "permission": "",
+              "id": "master",
+              "label": "master",
+              "child": {
+                "layoutClass": "p-col-12",
+                "componentKey": "",
+                "listdefPath": "",
+                "data": "render"
+              }
+            }
+          }
+        ],
+        "tnxStatus": [
+          {
+            "01": [
+              {
+                "01": [
+                  "transactionDetails"
+                ]
+              },
+              {
+                "02": [
+                  "transactionDetails"
+                ]
+              },
+              {
+                "03": [
+                  "transactionDetails"
+                ]
+              },
+              {
+                "04": [
+                  "transactionDetails"
+                ]
+              },
+              {
+                "09": [
+                  "transactionDetails"
+                ]
+              }
+            ]
+          },
+          {
+            "02": [
+              {
+                "01": [
+                  "transactionDetails"
+                ]
+              },
+              {
+                "02": [
+                  "transactionDetails"
+                ]
+              },
+              {
+                "03": [
+                  "transactionDetails"
+                ]
+              },
+              {
+                "04": [
+                  "transactionDetails"
+                ]
+              }
+            ]
+          },
+          {
+            "12": [
+              {
+                "01": [
+                  "transactionDetails"
+                ]
+              },
+              {
+                "02": [
+                  "transactionDetails"
+                ]
+              },
+              {
+                "03": [
+                  "transactionDetails"
+                ]
+              },
+              {
+                "04": [
+                  "transactionDetails"
+                ]
+              }
+            ]
+          },
+          {
+            "MASTER": [
+              {
+                "ACKNOWLEDGED": [
+                  "transactionDetails",
+                  "events",
+                  "additionalInformation"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,193 @@
+<ng-container>
+    <div class="p-lg-12" *ngIf="!hideShowCard" [@enterAnimation]="hideShowCard">
+      <p-card class="{{classCheck}}">
+          <p-header [ngClass]="(checkCustomise == true) ? 'showWidgetIcons':'hideWidgetIcons'">
+              <em tabindex="0" (keyup.enter)="deleteCards()"  class="pi pi-trash" role="button" aria-label="Delete" title="Delete" (click)="deleteCards()"></em>
+          </p-header>
+      <div class=" p-col-12 outStandingWidgetHeader">
+      <div class="p-col-6">
+      <h1 class="headerTitle">
+        {{ loansOutstanding | translate }}
+      </h1>
+      </div>
+      <div class="p-col-6 {{dirClassStyle}}">
+                 <p-dropdown [options]="currencyList" class="outStandingCurrency {{alignDropDown}}" tabindex= "{{tabIndex}}" [(ngModel)]="toCurrency" scrollHeight="100px"
+         (keyup.enter)="getData()" (click)="getData()"
+            filter="true" dropdownIcon="fa fa-angle-down" placeholder="{{ toCurrency }}" resetFilterOnHide="true"></p-dropdown>
+            <span class="separatorIcon">|</span> 
+            <span id="display-padding" tabindex="0" class="display-on-hover"  aria-label="Switch to Doughnut Chart" 
+              (click)="showChart = true; showPie = true; showBar = false; showLogarithmic = false"
+              (keyup.enter)="showChart = true; showPie = true; showBar = false; showLogarithmic = false">
+            <span>{{doughnutChart|translate}}</span>
+            <a class="fa fa-pie-chart" href="#" tabindex="-1" ></a>
+          </span>
+          <span id="display-padding" tabindex="0" class="display-on-hover" aria-label="Switch to Bar Graph" 
+          (click)="showChart = true; showPie = false; showBar = true; showLogarithmic = false"
+          (keyup.enter)="showChart = true; showPie = false; showBar = true; showLogarithmic = false">
+            <span>{{barChart|translate}}</span>
+            <a class="fa fa-bar-chart"href="#" tabindex="-1" ></a></span>
+          <span id="display-padding" tabindex="0" class="display-on-hover " aria-label="Switch to Logarithmic Chart" 
+          (click)="showChart = true; showPie = false; showLogarithmic = true; showBar = false"
+          (keyup.enter)="showChart = true; showPie = false; showLogarithmic = true; showBar = false">
+            <span>{{logarithmicChart|translate}}</span>
+            <a class="fa fa-line-chart" href="#" tabindex="-1" ></a></span>
+          <span id="display-padding" tabindex="0" class="display-on-hover" aria-label="Switch to Grid View" 
+          (click)="showChart = false" (keyup.enter)="showChart = false" >
+            <span>{{gridView|translate}}</span>
+       <a class="fa fa-table" href="#" tabindex="-1" ></a></span>
+       <span class="separatorIcon">|</span> 
+            <span id="display-padding" tabindex="0" class="display-on-hover" aria-label="Download">
+            <button id="loansOutstandingDownload" [disabled]="this.commonService.isDownloadInProgress || dontShowData" [ngClass]="(this.commonService.isDownloadInProgress || dontShowData)?'button-disable':''" 
+            role="button" mat-button class="downloadIcon" [dir]="dir" attr.aria-label="{{'download' | translate}}"
+            [matMenuTriggerFor]="menuDownload" tabindex="0">
+            <em title="Download" class="fa fa-download iconMargin"></em>
+          </button>
+        </span>
+          <mat-menu #menuDownload="matMenu">
+            <button mat-menu-item [matMenuTriggerFor]="menuPdf">{{'PDF' | translate}}</button>
+            <button mat-menu-item [matMenuTriggerFor]="menuExcel">{{'Excel' | translate}}</button>
+          </mat-menu>
+          <mat-menu #menuPdf="matMenu">
+            <button mat-menu-item (click)="onClickOverviewDownload()">{{'Overview' | translate}}</button>
+            <button mat-menu-item (click)="onClickDownload()">{{'Full Data' | translate}}</button>
+          </mat-menu>
+          <mat-menu #menuExcel="matMenu">
+            <button mat-menu-item (click)="onClickExcel('null')">{{'Overview' | translate}}</button>
+            <button mat-menu-item (click)="onClickExcel('full_data')">{{'Full Data' | translate}}</button>
+          </mat-menu>
+      </div>
+      </div>
+      <div *ngIf="loanAmountExists" [ngClass]="(checkCustomise == true) ? 'pointerEnable':'pointerDisable'">
+          <div class=" p-col-12" class="outStandingDetailsAction" >
+            <div class="p-col-6">
+            <mat-button-toggle-group  #tnxGroup="matButtonToggleGroup"
+            class="uxg-filtering-toggle-group p-col-8 wrapData bankOutStandingFilter" name="bankFilter" aria-label="Bank Filter" 
+            [value]="bankAbbvName" (click)=" onBankChange(tnxGroup.value)"
+            *ngIf="bankEntityCounts && bankEntityCounts.length > 1" [dir]="dir" [ngClass]="{'buttonMargin': dir==='rtl'}">
+                <mat-button-toggle value="All" (click)=" onBankChange('All')" [ngClass]="{'buttonMargin': dir==='rtl'}" attr.aria-label="{{'allList' | translate}}" class="rounded-button-bankOutStandingFilter">
+                {{'allList' | translate}} ({{totalBankCount}})
+              </mat-button-toggle>
+              <mat-button-toggle *ngFor="let bank of bankEntityCounts" [value]="bank.bankAbbvName" value="{{bank.bankAbbvName}}" class="rounded-button-bankOutStandingFilter" (click)="getData(bank.bankAbbvName)" attr.aria-label="{{bank.bankAbbvName | translate}}">
+              {{bank.bankAbbvName}} ({{bank.count}})
+              </mat-button-toggle>
+            </mat-button-toggle-group>
+            </div>
+            <div class="fcc-input p-col-6 {{alignDropDown}}" dir="{{ dir }}">
+                  <p-dropdown *ngIf="entityList.length > 0" dir="{{ dir }}" [options]="entityList" tabindex="{{tabIndex}}" [(ngModel)]="filterEntity" scrollHeight="100px"
+                [ngModelOptions]="{standalone: true}" class="outStandingDetailsDropDownIcon {{alignDropDown}}" (ngModelChange)="filterEntity = filterEntity || 'All'" filter="true" 
+                dropdownIcon="fa fa-angle-down" placeholder="{{ filterEntity || 'All' }}" resetFilterOnHide="true"
+                (keyup.enter)="onEntityChange()" (onChange)="onEntityChange();"
+                filter="true" dropdownIcon="fa fa-angle-down" placeholder="{{ filterEntity }}" resetFilterOnHide="true">
+                </p-dropdown>
+                <p-multiSelect dir="{{dir}}" *ngIf="productFilter && productFilter.length > 1"
+                  #ProductFilter class="outStandingProductFilter" 
+                  [(ngModel)]="selectedProduct"
+                [options]="productFilter"
+                defaultLabel="{{ 'product' | translate}}"
+                styleClass="fcc-multiselect outStandingProductFilter" [tooltipPosition]="'bottom'"
+                ariaFilterLabel = "{{ 'productFilter' | translate }}"
+                (onPanelShow) = "onPanelShowHandler()"
+                (onPanelHide)="productFilterSelectedChange()"
+                [displaySelectedLabel]="true"
+                [selectedItemsLabel]="('{0}' + ' ' + ('productsSelected' | translate))"
+                [maxSelectedLabels]="1"
+                [showToggleAll]="true"
+                ></p-multiSelect>   
+          </div>
+          </div>
+
+
+
+        <div id="display-padding">
+          <div *ngIf="dontShowData && showChart">
+            <div style="text-align: center">{{ noRecordsFound | translate }}</div>
+          </div>
+            <div *ngIf="loanAmountExists && showChart && !dontShowData">
+            <div *ngIf="showChart && showPie">
+              <div>{{ doughnutChart | translate }}</div>
+              <div  style="padding-right: 0px">
+                <p-chart type="doughnut" class="pie-chart-outstanding" [data]="chartDataPie" [options]="doghnutChartOptions" height="450"></p-chart>
+              </div>
+            </div>
+            <div *ngIf="showChart && showBar">
+              <div>{{ barChart | translate }}</div>
+                <div  style="padding-left: 0px" dir="ltr" *ngIf="chartDataBar.datasets?.[0]?.data?.length > 7">
+                <p-chart type="horizontalBar" class="bar-chart-outstanding" [data]="chartDataBar" [options]="barChartOptions" height="450" ></p-chart>
+                </div>
+                <div  style="padding-left: 0px" dir="ltr" *ngIf="chartDataBar.datasets?.[0]?.data?.length > 5 && chartDataBar.datasets?.[0]?.data?.length < 8">
+                <p-chart type="horizontalBar" class="bar-chart-outstanding" [data]="chartDataBar" [options]="barChartOptions" height="350" ></p-chart>
+                </div>
+                <div  style="padding-left: 0px" dir="ltr" *ngIf="chartDataBar.datasets?.[0]?.data?.length > 3 && chartDataBar.datasets?.[0]?.data?.length < 6">
+                <p-chart type="horizontalBar" class="bar-chart-outstanding" [data]="chartDataBar" [options]="barChartOptions" height="250" ></p-chart>
+                </div>
+                <div  style="padding-left: 0px" dir="ltr" *ngIf="chartDataBar.datasets?.[0]?.data?.length < 4">
+                <p-chart type="horizontalBar" class="bar-chart-outstanding" [data]="chartDataBar" [options]="barChartOptions" height="150" ></p-chart>
+                </div>
+
+            </div>
+            <div *ngIf="showChart && showLogarithmic">
+              <div>{{ logarithmicChart | translate }}</div>
+              <div  style="padding-left: 0px" dir = "ltr" *ngIf="chartDataLogarithmic.datasets?.[0]?.data?.length > 7">
+                <p-chart type="horizontalBar" class="logarithimic-chart-outstanding" [data]="chartDataLogarithmic" [options]="logarithmicChartOptions" height="500" ></p-chart>
+            </div>
+                <div  style="padding-left: 0px" dir="ltr" *ngIf="chartDataLogarithmic.datasets?.[0]?.data?.length > 5 && chartDataLogarithmic.datasets?.[0]?.data?.length < 8">
+                <p-chart type="horizontalBar" class="logarithimic-chart-outstanding" [data]="chartDataLogarithmic" [options]="logarithmicChartOptions" height="400" ></p-chart>
+                </div>
+                <div  style="padding-left: 0px" dir="ltr" *ngIf="chartDataLogarithmic.datasets?.[0]?.data?.length > 3 && chartDataLogarithmic.datasets?.[0]?.data?.length < 6">
+                <p-chart type="horizontalBar" class="logarithimic-chart-outstanding" [data]="chartDataLogarithmic" [options]="logarithmicChartOptions" height="300" ></p-chart>
+                </div>
+                <div  style="padding-left: 0px" dir="ltr" *ngIf="chartDataLogarithmic.datasets?.[0]?.data?.length < 4">
+                <p-chart type="horizontalBar" class="logarithimic-chart-outstanding" [data]="chartDataLogarithmic" [options]="logarithmicChartOptions" height="200" ></p-chart>
+                </div>
+            </div>
+          </div>
+          <div *ngIf="loanAmountExists && !showChart">
+            <div>{{ gridView | translate }}</div>
+            <div id="grid-outstanding-wrapper">
+              <p-table class="plainTable" [columns]="cols" id="grid-outstanding" [value]="loanAmount" [responsive]="true">
+                <ng-template pTemplate="header" let-columns>
+                    <tr>
+                        <th id="column" scope="col" style="word-break: break-all;" *ngFor="let colmn of columns">
+                            {{colmn.header}}
+                        </th>
+                    </tr>
+                </ng-template>
+                <ng-template pTemplate="body" let-rowData let-columns="columns">
+                  <tr>
+                      <td *ngFor="let col of columns">
+                          <span class="ui-column-title">{{col.header}}</span>
+                          <ng-container *ngIf="col.header === entityLabel; else normalCell">
+                            <span matTooltipClass="mat-tooltip-widget-grid" matTooltipPosition="after" matTooltip="{{rowData[col.field]}}">
+                              {{rowData[col.field]?.slice(0,entityGridDisplayLength)}}</span>
+                            <span *ngIf="rowData[col.field]?.length > entityGridDisplayLength">
+                              (+{{rowData[col.field]?.length - entityGridDisplayLength}})
+                            </span>
+                          </ng-container>
+                          <ng-template #normalCell>
+                            {{rowData[col.field]}}
+                          </ng-template>
+                      </td>
+                  </tr>
+                </ng-template>
+                <ng-template pTemplate="emptymessage" let-columns>
+                  <tr class = "emptyMessage">
+                    <td colspan="5" class="emptyMsgOutstandingDetails">
+                      <div class="emptyMsg">{{ noRecordsFound | translate }}</div>
+                  </td>
+                  </tr>
+                </ng-template>
+              </p-table>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div *ngIf="!loanAmountExists">
+        <div style="text-align: center">{{ notAvailable | translate}}</div>
+      </div>
+      <app-nudges [nudges] = "nudges">
+      </app-nudges>
+      </p-card>
+      </div>
+  </ng-container>
+

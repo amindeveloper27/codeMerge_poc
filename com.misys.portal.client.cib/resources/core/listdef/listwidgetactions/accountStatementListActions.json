@@ -1,0 +1,37 @@
+{
+	"common": [
+		{
+            "actionName": "ActStmtAction_DebitAdvice",
+            "permissions": [
+                "ab_account_details_access"
+            ],
+            "permissionSuffix": [],
+            "url": "",
+            "urlLoadType": "",
+            "urlType": "ActStmtAction",
+            "imagePath": "/content/FCCUI/assets/icons/Details.svg"
+        },
+        {
+            "actionName": "ActStmtAction_CreditAdvice",
+            "permissions": [
+                "ab_account_details_access"
+            ],
+            "permissionSuffix": [],
+            "url": "",
+            "urlLoadType": "",
+            "urlType": "ActStmtAction",
+            "imagePath": "/content/FCCUI/assets/icons/Details.svg"
+        },
+        {
+            "actionName": "ActStmtAction_SwiftConfirmation",
+            "permissions": [
+                "ab_account_details_access"
+            ],
+            "permissionSuffix": [],
+            "url": "",
+            "urlLoadType": "",
+            "urlType": "ActStmtAction",
+            "imagePath": "/content/FCCUI/assets/icons/Details.svg"
+        }
+	]
+}

@@ -1,0 +1,91 @@
+name: Continuous Integration
+on:
+  push:
+    branches:
+      - 'build_pipeline'
+  pull_request:
+    branches:
+      - 'build_pipeline'
+  workflow_dispatch:
+
+jobs:
+  FCC_CIB_BUILD:
+    runs-on: ubuntu-22.04
+    
+    container:
+      image: ghcr.io/fin-lending/fbcc/buildagent:v8.119
+      credentials:
+        username: ${{ github.actor }}
+        password: ${{ secrets.GITHUBTOKEN }}
+
+    env:
+      CLIENT_NAME: 'CIB'
+      DELIVERY_VERSION: 'FCC_6.3_0.0_CIB_1.0.0.0'
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v2
+        
+
+      - name: Install Node.js
+        uses: actions/setup-node@v2
+        with:
+          node-version: 14.20.0
+
+        
+      - name: Install Dependencies
+        run: |
+          cd com.misys.portal.client.cib/client-fccui
+          rm -rf node_modules package-lock.json
+          npm install --force
+
+          
+
+      # Add the following step to update/install required libraries
+ #     - name: Install Required Libraries
+ #       run: |
+ #         sudo apt-get update
+ #         sudo apt-get install -y build-essential libstdc++6 libc6
+ #         sudo apt-get install -y zip unzip # Ensure zip is installed for packaging
+
+      - name: Build (Ant)
+        run: |
+          chmod 777 com.misys.portal.client.cib/build/jsl/jsl
+          /opt/tools/ant/apache-ant-1.10.8/bin/ant -version
+          /opt/tools/ant/apache-ant-1.10.8/bin/ant \
+            -buildfile com.misys.portal.client.cib/build/build.xml \
+            -Djava.jre=/usr/java/jre \
+            -Djava.version.src=1.8 \
+            -Djava.version.target=1.8 \
+            -Ddelivery.version=FCC_6.0_0.0_CIB_1.0.0.0 \
+            -Ddelivery.build=1347415 -Dbuild.compiler=javac1.8 \
+            -lib com.misys.portal.client.cib/build/lib \
+              client-portal \
+              appdata-copy \
+              fccui-build-prod
+
+      - name: Package Build Artifact
+        id: package-artifact
+        run: |
+          cd com.misys.portal.client.cib/build/target;
+          if [ -f client.ear -o -f mp.ear -o -f ${{ env.CLIENT_NAME }}.ear ]; then
+            mkdir webapps; 
+            mv *.ear webapps;
+            rm -f *.war;
+            mv appdata.zip webapps;
+            webapps_dir=webapps;
+            docs_dir=Docs;
+          else
+            webapps_dir="";
+          fi;
+          ARTIFACT_NAME=${DELIVERY_VERSION}_${GITHUB_RUN_NUMBER};
+          /usr/bin/zip -r ${ARTIFACT_NAME}.zip \
+            ${webapps_dir} \
+            com.misys.portal/clients/demobank/target/Docs/client_manuals.zip/${docs_dir};
+          echo "artifact_name=$ARTIFACT_NAME" >> "$GITHUB_OUTPUT";
+
+      - name: Publish Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: ${{ steps.package-artifact.outputs.artifact_name }}
+          path: com.misys.portal.client.cib/build/target/${{ steps.package-artifact.outputs.artifact_name }}.zip

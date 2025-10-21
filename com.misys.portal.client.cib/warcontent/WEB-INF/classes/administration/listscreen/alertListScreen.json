@@ -1,0 +1,26 @@
+{
+	"productcode" : "listingForAlert",
+	"buttons": [
+		{
+			"buttonName": "templateButton",
+			"permission": "sy_bank_alert_access",
+			"buttonClass": "secondaryButton",
+			"routerLink": "productListing?productCode=AL&tnxTypeCode=01&option=TEMPLATE"
+		},
+		{
+			"buttonName": "createAlert",
+            "permission": "sy_bank_alert_access",
+            "buttonClass": "primaryButton",
+            "routerLink": "administration?productCode=AL&tnxTypeCode=01&mode=INITIATE&option=ALERT&category=BSF"
+		}
+	],
+	"tabs": [
+		{
+			"tabName": "allList",
+			"listdefName": "/administration/listdef/bank/alertAllList",
+			"permission": "sy_bank_alert_access",
+			"index": 0,
+			"selected": "true"
+		}
+	]
+}

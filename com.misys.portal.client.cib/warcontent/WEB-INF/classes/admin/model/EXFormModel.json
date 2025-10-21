@@ -1,0 +1,309 @@
+{
+	"screen": "CustomerSystemFeaturesScreen",
+	"isAccordionView": "true",
+	"CsfExternalAccountsGeneralDetails": {
+		"externalAccountsGeneralDetails": {
+			"name": "externalAccountsGeneralDetails",
+			"type": "text",
+			"layoutClass": "p-col-12 p-md-12 p-lg-12 p-sm-12 padding_zero",
+			"styleClass": [
+				"mainSubHeader"
+			],
+			"rendered": true,
+			"groupChildren": [
+				"exEntity",
+				"customerReference"
+			],
+			"hideIfNovalue": true
+		},
+		"exEntity": {
+            "name": "exEntity",
+            "grouphead": "externalAccountsGeneralDetails",
+			"type": "input-dropdown",
+			"showValue": "true",
+			"layoutClass": "p-col-6 p-md-6 p-lg-6 p-sm-12 leftwrapper dropdown-multiselect",
+			"styleClass": "margin-side",
+			"options": [],
+			"isEntityCheckRequired": true,
+			"previewScreen": true,
+			"multiple": true,
+			"required": false
+		},
+		"entityList": {
+			"name": "entityList",
+			"type": "input-text",
+			"rendered": false,
+			"hidden": true
+		},
+		"ownerType": {
+			"name": "ownerType",
+			"type": "input-text",
+			"rendered": false,
+			"hidden": true
+		},
+		"accountType": {
+			"name": "accountType",
+			"type": "input-text",
+			"rendered": false,
+			"hidden": true
+		},
+		"customerReference": {
+			"name": "customerReference",
+			"type": "input-dropdown-filter",
+			"grouphead": "externalAccountsGeneralDetails",
+			"options": {},
+			"rendered": true,
+			"required": true,
+			"displayInPdf" : true,
+			"styleClass": [
+                "applicant_bene_entity_class"
+              ],
+            "layoutClass": "p-md-6 p-lg-6 p-sm-12 leftwrapper filter_dropdown_msg",
+			"previewScreen": true,
+			"previewValueAttr": "label",
+			"changeEventFlag" : true
+		},
+		"externalAccountsHeader": {
+			"name": "externalAccountsHeader",
+			"type": "text",
+			"layoutClass": "p-col-12 p-md-12 p-lg-12 p-sm-12 padding_zero",
+			"styleClass": [
+				"mainSubHeader"
+			],
+			"rendered": true,
+			"groupChildren": [
+				"accountFormat",
+				"accountName",
+				"exActiveFlag",
+				"accountNumber",
+				"alternateAccountNumber",
+				"currency",
+				"description",
+				"routingCode"
+			],
+			"hideIfNovalue": true
+		},
+		"accountFormat": {
+    		"name": "accountFormat",
+    		"type": "input-dropdown",
+    		"source": "codeData",
+    		"codeID" : "N069",
+      		"options": [],
+    		"required": true,
+			"rendered": true,
+			"grouphead": "externalAccountsHeader",
+			"previewValueAttr": "label",
+			"layoutClass": "p-md-6 p-lg-6 p-sm-12 leftwrapper filter_dropdown_msg",
+      		"styleClass": [
+        		"margin-side"
+      		],
+      		"previewScreen": true,
+      		"showValue": "true"
+    	},
+    	"accountName": {
+			"name": "accountName",
+			"type": "input-text",
+			"layoutClass": "p-md-6 p-lg-6 p-sm-12 rightwrapper applicant_bene_add2_style",
+      		"styleClass": [
+        		"margin-all-side"
+      		],
+			"previewScreen": true,
+			"grouphead": "externalAccountsHeader",
+			"rendered": true,
+			"maxlength": 40,
+			"required": true
+		},
+		"exActiveFlag": {
+			"name": "exActiveFlag",
+			"type": "checkbox",
+			"defaultValue": "Y",
+			"layoutClass": "p-col-12 leftwrapper padding_zero",
+			"grouphead": "externalAccountsHeader",
+			"rendered": true,
+			"mapBooleanValue": true
+		},
+		"accountNumber": {
+			"name": "accountNumber",
+			"type": "input-text",
+			"layoutClass": "p-md-6 p-lg-6 p-sm-12 leftwrapper applicant_bene_add2_style",
+			"styleClass": [
+				"margin-all-side"
+			],
+			"previewScreen": true,
+			"grouphead": "externalAccountsHeader",
+			"rendered": true,
+			"maxlength": 35,
+			"required": true,
+			"validation": {
+	      		"type": "accountNumberAlike",
+	      		"dependentField": "alternateAccountNumber"
+	      	}
+		},
+		"alternateAccountNumber": {
+			"name": "alternateAccountNumber",
+			"type": "input-text",
+			"layoutClass": "p-md-6 p-lg-6 p-sm-12 leftwrapper applicant_bene_add2_style",
+			"styleClass": [
+				"margin-all-side"
+			],
+			"previewScreen": true,
+			"grouphead": "externalAccountsHeader",
+			"rendered": true,
+			"maxlength": 35,
+			"validation": {
+	      		"type": "accountNumberAlike",
+	      		"dependentField": "accountNumber"
+	      	}
+		},
+		"currency": {
+			"name": "currency",
+			"type": "input-dropdown-filter",
+			"options": {
+				
+			},
+			"layoutClass": "p-col-6 p-md-6 p-lg-6 p-sm-12 p-xs-12 leftwrapper padding_zero",
+			"styleClass": [
+				"applicant_bene_entity_class", "bene-field-style-class"
+			],
+			"rendered": true,
+			"required": true,
+			"grouphead": "externalAccountsHeader",
+			"previewScreen": false,
+			"changeEventFlag": true,
+			"previewValueAttr": "shortName"
+		},
+		"space1": {
+			"noofspacers": "1",
+			"prefix": "one",
+			"sectionType": "spacerModel",
+			"layoutClass": "p-col-6 p-md-6 p-lg-6 p-sm-12 padding_zero"
+		},
+		"description": {
+			"name": "description",
+			"type": "input-text",
+			"layoutClass": "p-md-6 p-lg-6 p-sm-12 leftwrapper applicant_bene_add2_style",
+      		"styleClass": [
+        		"margin-all-side"
+      		],
+			"rendered": true,
+			"grouphead": "externalAccountsHeader",
+			"maxlength": 40
+		},
+		"routingCode": {
+			"name": "routingCode",
+			"type": "input-text",
+			"rendered": true,
+			"grouphead": "externalAccountsHeader",
+			"maxlength": 20,
+			"layoutClass": "p-md-6 p-lg-6 p-sm-12 rightwrapper applicant_bene_add2_style",
+      		"styleClass": [
+        		"margin-all-side"
+      		]
+		},
+	"exswiftCode": {
+        "name": "exswiftCode",
+        "type": "input-text",
+        "layoutClass": "p-md-6 p-lg-6 p-sm-12 leftwrapper",
+        "styleClass": [
+            "margin-all-side"
+         ]
+    },
+    "lookUpIcon": {
+		"name": "lookUpIcon",
+		"type": "icon",
+		"iconName": "search",
+		"previewScreen": false,
+		"layoutClass": "ftIconLayout",
+		"styleClass": "iconStyleFtTransfer",
+		"parentStyleClass": "iconStyleFtTransfer"
+	},
+    "exName": {
+      "name": "exName",
+      "type": "input-text",
+      "layoutClass": "p-md-6 p-lg-6 p-sm-12 rightwrapper applicant_bene_add2_style",
+      "styleClass": [
+        "margin-all-side"
+      ],
+      "maxlength": 35,
+      "applicableValidation": [
+        {
+          "characterValidation": "Swift_X",
+          "messageKey": "invalidSwiftRegex"
+        }
+      ]
+    },
+    "exclubbedAddress": {
+    	"name": "exclubbedAddress",
+    	"type": "input-text",
+    	"layoutClass": "p-md-6 p-lg-6 p-sm-12 rightwrapper applicant_bene_add2_style",
+    	"rendered": false,
+      	"fixedClubbedDisplay": false,
+    	"clubbedHeaderText": "clubbed_address",
+	    "clubbedList": [
+	    	"exFirstAddress",
+	    	"exSecondAddress",
+	        "exThirdAddress",
+	        "excountry"
+	     ],
+       "clubbedDelimiter": ","	
+    },
+    "exFirstAddress": {
+      "name": "exFirstAddress",
+      "type": "input-text",
+      "layoutClass": "p-md-6 p-lg-6 p-sm-12 leftwrapper",
+      "styleClass": "margin-all-side",
+      "maxlength": 35,
+      "clubbed": true,
+      "applicableValidation": [
+        {
+          "characterValidation": "Swift_X",
+          "messageKey": "invalidSwiftRegex"
+        }
+      ]
+    },
+    "exSecondAddress": {
+      "name": "exSecondAddress",
+      "type": "input-text",
+      "layoutClass": "p-md-6 p-lg-6 p-sm-12 rightwrapper applicant_bene_add2_style",
+      "styleClass": [
+        "margin-all-side"
+      ],
+      "maxlength": 35,
+      "clubbed": true,
+      "applicableValidation": [
+        {
+          "characterValidation": "Swift_X",
+          "messageKey": "invalidSwiftRegex"
+        }
+      ]
+    },
+    "exThirdAddress": {
+      "name": "exThirdAddress",
+      "type": "input-text",
+      "layoutClass": "p-md-6 p-lg-6 p-sm-12 leftwrapper",
+      "styleClass": [
+        "margin-all-side"
+      ],
+      "maxlength": 35,
+      "clubbed": true,
+      "applicableValidation": [
+        {
+          "characterValidation": "Swift_X",
+          "messageKey": "invalidSwiftRegex"
+        }
+      ]
+    },
+    "excountry": {
+      "name": "excountry",
+      "type": "input-dropdown-filter",
+      "options": [],
+      "layoutClass": "p-md-6 p-lg-6 p-sm-12 leftwrapper filter_dropdown_msg",
+      "styleClass": [
+        "applicant_bene_entity_class"
+      ],
+      "clubbed": true
+    },
+		"id": "CsfExternalAccountsGeneralDetailsComponent",
+		"helpId": "GD"
+	}
+}

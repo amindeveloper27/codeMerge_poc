@@ -1,0 +1,287 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<listdef ordered="y" default_order="ref_id" default_order_type="d" page="50" js_binding="misys.binding.common.listdef_mc">
+
+	<!-- columns -->
+	<column name="action" width="1.5em">
+		<url action="y">
+			<parameter name="REFERENCE_ID" column="ref_id"/>
+			<parameter name="TRANSACTION_ID" column="tnx_id"/>
+			<parameter name="TRANSACTION_STAT_CODE" column="tnx_stat_code"/>
+			<parameter name="PRODUCT_CODE" column="product_code"/>
+			<parameter name="OPTION_CODE" binding_code="OPTION_FULL"/>
+			<parameter name="TRANSACTION_TYPE_CODE" column="tnx_type_code"/>
+			<parameter name="OPTION_KEY" column="product_code:sub_product_code"/>
+			<parameter name="SCREEN" value="FT_MF_SCREEN"/>
+		</url>
+	</column>
+
+	<column name="ObjectDataString@mf_mode" align="center" width="5%" loca_key="MF_MODE">
+<!-- 	<script>
+	var mode=row.getColumnValue("ObjectDataString@mf_mode");
+   		if (!value.equals(""))
+   		{
+   		
+  		if (value.equals("BUY"))
+			{
+				value = com.misys.portal.common.localization.Localization.getGTPString(language, "BUY_MF");		
+			}
+			else if (value.equals("SELL"))
+			{
+				value = com.misys.portal.common.localization.Localization.getGTPString(language, "SELL_MF");
+			}
+														
+			}
+			value;
+		</script>	 -->
+		</column>
+<column name="ref_id" align="center" width="10em" loca_key="REFERENCEID_MF"/>	
+	<column name="cust_ref_id" align="center" width="10%" loca_key="MF_CUSTOMER_NO"/>
+	 	<column name="ObjectDataString@order_number" align="center" width="10%" loca_key="MF_ORDER_NUMBER"/>	
+  	<column name="applicant_act_no" align="center" width="10%" loca_key="MF_ORDERING_AC"/>
+  	<column name="ObjectDataString@fund_mf" align="center" width="15%" loca_key="MF_FUND">
+   		<script>
+  		var fund=row.getColumnValue("ObjectDataString@fund_mf");
+   		if (!value.equals(""))
+   		{
+   		
+  		if (value.equals("2"))
+			{
+				value = com.misys.portal.common.localization.Localization.getGTPString(language, "XSL_FUND_MF_FND_OSL");		
+			}
+			else if (value.equals("3"))
+			{
+				value = com.misys.portal.common.localization.Localization.getGTPString(language, "XSL_FUND_MF_ISTET");
+			}
+			else if (value.equals("4"))
+			{
+				value = com.misys.portal.common.localization.Localization.getGTPString(language, "XSL_FUND_MF_LNG_AMN");
+			}
+			else if (value.equals("5"))
+			{
+				value = com.misys.portal.common.localization.Localization.getGTPString(language, "XSL_FUND_MF_LNG_HEMY");
+			}
+			else if (value.equals("6"))
+			{
+				value = com.misys.portal.common.localization.Localization.getGTPString(language, "XSL_FUND_MF_LNG_THAB");
+			}
+			else if (value.equals("7"))
+			{
+				value = com.misys.portal.common.localization.Localization.getGTPString(language, "XSL_FUND_MF_LNG_MISR");
+			}
+			else if (value.equals("8"))
+			{
+				value = com.misys.portal.common.localization.Localization.getGTPString(language, "XSL_FUND_MF_LNG_TAKA");
+			}												
+			}
+			value;
+		</script>
+ 		
+	</column>
+	
+	<column name="ObjectDataString@unit_price" align="center" width="10%" loca_key="MF_UNIT_PRICE"/>
+  	<column name="ObjectDataString@total_number" align="center" width="10%" loca_key="MF_NO_UNITS_HELD">
+  	
+  	</column>
+  	<column name="tnx_val_date" align="center" width="15%" loca_key="MF_EXECUTION_DATE"/>
+ <!--  	
+  	<column name="tnx_val_date" align="center" width="15%" loca_key="MF_EXECUTION_DATE"/>	 			
+	<column name="ref_id" align="center" width="10em" loca_key="REFERENCEID"/>
+	<column name="entity" align="left" loca_key="ENTITY" hidden="y"/>	
+	<column name="sub_product_code" align="center" width="10%" loca_key="PRODUCT_SUBTYPE"/>
+	<column name="tnx_cur_code" align="center" width="3em" loca_key="CURCODE"/>
+	<column name="tnx_amt" align="right" width="9em" loca_key="AMOUNT"/>
+	<column name="cust_ref_id" align="left" width="11%" loca_key="CUSTOMER_REFERENCEID"/>
+	<column name="iss_date" align="center" width="8%" loca_key="VALUE_DATE"/>
+	<column name="counterparty_name" align="left" width="15%" loca_key="COUNTERPARTY"/>
+	<column name="account_name" align="center" width="11%" loca_key="ACCOUNTNUMBER"/>
+	
+	<column name="ObjectDataString@pre_approved_status" align="center" width="3%" loca_key="PRE_APPROVED_STATUS">
+		<script>
+				if (value.equals("N"))
+				{
+					value = "N";
+				}
+				else if(value.equals("Y"))
+				{
+					value = "Y";
+				}
+				else
+				{
+				   value = "";  
+				}
+				value;
+		</script>
+	</column>
+
+	<column name="status" align="left" width="8%" loca_key="STATUS">
+		<script>
+			if (value.equals(""))
+			{
+				var tnxStatCode = row.getColumnValue("tnx_stat_code");
+				var subTnxStatCode = row.getColumnValue("sub_tnx_stat_code");
+				
+				if("05".equals(""+tnxStatCode+"") || "06".equals(""+tnxStatCode+""))
+				{
+					value = com.misys.portal.common.localization.Localization.getDecode(language,"N004","03") +" ("+ com.misys.portal.common.localization.Localization.getDecode(language,"N015","05")+")";
+				}
+				else if(("99").equals(""+subTnxStatCode+"")|| ("").equals(""+subTnxStatCode+""))
+				{
+					value = com.misys.portal.common.localization.Localization.getDecode(language,"N004",""+tnxStatCode+"");
+				}
+				else
+				{
+					value = com.misys.portal.common.localization.Localization.getDecode(language,"N004",""+tnxStatCode+"") +" ("+ com.misys.portal.common.localization.Localization.getDecode(language,"N015",""+subTnxStatCode+"")+")"; 
+				}
+			}
+			value;
+		</script>
+	</column>
+		 -->
+<!-- 		 
+	<column name="users" width="1em" loca_key="USERS">
+		<url usersAction="y">
+			<parameter name="REFERENCE_ID" column="ref_id"/>
+			<parameter name="TRANSACTION_ID" column="tnx_id"/>
+			<parameter name="PRODUCT_CODE" column="product_code"/>
+			<parameter name="TRANSACTION_TYPE_CODE" column="tnx_type_code"/>
+		</url>
+	</column>
+	 -->
+	<!--<column name="ObjectDataString@recurring_payment_enabled" align="center" width="5%" loca_key="XSL_RECURRING_PAYMENT">
+	<script>
+			if (value.equals("N"))
+			{
+				value = com.misys.portal.common.localization.Localization.getDecode(language, "N034","N");
+			}
+			else if(value.equals("Y"))
+			{
+				value = com.misys.portal.common.localization.Localization.getDecode(language, "N034","Y");
+			}
+			else
+			{
+			   value = "";  
+			}
+			value;
+	</script>
+	</column>	-->
+	
+	<column name="inp_dttm" hidden="y" />
+	<column name="tnx_id" hidden="y"/>
+	<column name="product_code" hidden="y"/>
+	<column name="Inputter@last_name" hidden="y"/>
+	<column name="Inputter@first_name" hidden="y"/>
+	<column name="tnx_stat_code" hidden="y"/>
+	<column name="sub_tnx_stat_code" hidden="y"/>		
+	<column name="tnx_type_code" hidden="y"/>
+	<column name="sub_tnx_type_code" hidden="y"/>
+
+	<!-- parameters -->
+	<parameter
+		name="entity"
+		size="20"
+		max_length="34"
+		loca_key="ENTITY"
+		input="y"
+		type="Entity"
+		default=""/>
+		
+		<parameter
+		name="ref_id"
+		size="20"
+		max_length="20"
+		loca_key="REFERENCEID"
+		default="*"
+		input="y"/>
+		<parameter
+		name="account_no"
+		size="20"
+		max_length="19"
+		loca_key="ACCOUNTNUMBER"
+		input="y"
+		type="AccountNo"
+		productType="FT:INT,FT:TPT,FT:DOM,FT:MT101,FT:MT103,FT:FI103,FT:FI202,FT:IBG,FT:IAFT,FT:MEPS,FT:BILLP,FT:BILLS,FT:DDA,FT:PICO,FT:PIDD"/>
+		<parameter
+		name="mf_mode"
+		size="15"
+		max_length="15"
+		loca_key="MF_MODE"
+		input="y"
+		type="AvaliableProductStatus"
+        multiple_values="BUY,SELL"/>
+	
+	<parameter
+		name="tnx_stat_code"
+		type="AvaliableTransactionStatus"
+		loca_key="STATUS"
+		input="y"
+		multiple_values="01,02,03"/>
+
+	<!-- candidates -->	
+	<candidate name="fund_transfer">
+			<filter>
+				<criteria>
+				<column name="ref_id"/>
+				<operator type="like"/>
+				<value type="parameter">
+					ref_id
+				</value>
+			</criteria>
+			<criteria>
+				<column name="entity"/>
+				<operator type="like"/>
+				<value type="parameter">
+					entity
+				</value>
+			</criteria>
+
+			<criteria>
+				<column name="account_name"/>
+				<operator type="equal"/>
+				<value type="parameter">
+					account_no
+				</value>
+			</criteria>
+			<criteria>
+				<column name="ObjectDataString@mf_mode"/>
+				<operator type="like"/>
+				<value type="parameter">
+					mf_mode
+				</value>
+			</criteria>
+
+			<criteria>
+		   		<column name="tnx_stat_code"/>
+		   		<operator type="like"/>
+		  		<value type="parameter">
+				   tnx_stat_code
+				</value>
+			</criteria>
+			<criteria>
+		   		<column name="sub_product_code"/>
+		   		<operator type="like"/>
+		  		<value type="parameter">
+				  sub_product_code
+				</value>
+			</criteria>
+			</filter>
+	</candidate>			
+	<filter>
+		<criteria>
+			<column name="sub_product_code"/>
+			<operator type="equal"/>
+			<value type="code">
+				N047_MF
+			</value>
+		</criteria>
+	</filter>
+	<filter>
+			<criteria>
+				<column name="tnx_stat_code"/>
+				<operator type="equal"/>
+				<value type="code">
+					N004_INCOMPLETE
+				</value>
+			</criteria>
+		</filter>
+	
+</listdef>

@@ -1,0 +1,16 @@
+
+{
+  "totalAvailableLimitCurrency": "EGP",
+  "accountList": [
+    {
+      "cardHolderName": "TestCardHolder",
+      "accountNo": "EA001234567890",
+      "creditLimit": "500",
+      "description": "EA001234567890 TestCardHolder",
+      "currency": "EGP",
+      "availableCreditLimit": "1000"
+    }
+  
+  ],
+  "totalAvailableLimit": "1500.0"
+}

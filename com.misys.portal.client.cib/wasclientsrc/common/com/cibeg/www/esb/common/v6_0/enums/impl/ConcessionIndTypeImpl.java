@@ -1,0 +1,27 @@
+/*
+ * XML Type:  ConcessionIndType
+ * Namespace: http://www.cibeg.com/esb/common/v6.0/enums
+ * Java type: com.cibeg.www.esb.common.v6_0.enums.ConcessionIndType
+ *
+ * Automatically generated - do not modify.
+ */
+package com.cibeg.www.esb.common.v6_0.enums.impl;
+/**
+ * An XML ConcessionIndType(@http://www.cibeg.com/esb/common/v6.0/enums).
+ *
+ * This is an atomic type that is a restriction of com.cibeg.www.esb.common.v6_0.enums.ConcessionIndType.
+ */
+public class ConcessionIndTypeImpl extends org.apache.xmlbeans.impl.values.JavaStringEnumerationHolderEx implements com.cibeg.www.esb.common.v6_0.enums.ConcessionIndType
+{
+    private static final long serialVersionUID = 1L;
+    
+    public ConcessionIndTypeImpl(org.apache.xmlbeans.SchemaType sType)
+    {
+        super(sType, false);
+    }
+    
+    protected ConcessionIndTypeImpl(org.apache.xmlbeans.SchemaType sType, boolean b)
+    {
+        super(sType, b);
+    }
+}

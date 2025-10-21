@@ -1,0 +1,12 @@
+{
+      "titleOfEvent": "title",
+      "eventDate": "evt_date",
+      "descriptionOfEvent": "description",
+      "recurringEventAPIField": "date_type",
+      "eventType": "type",
+	  "effectiveFromDate": "start_date",
+	  "endsOnDate": "end_date",
+	  "repeatOnDayOfMonth": "day_of_month",
+	  "repeatOnDayOfWeek": "day_of_week",
+	  "recurringType": "date_recursive_type"
+}              

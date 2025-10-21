@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="iso-8859-1"?>
+<!--
+	Copyright (c) 2000-2012 Misys (http://www.misys.com), all rights reserved. 
+-->
+<module>
+	<!-- Description-->
+	<module_name>module_mutualFund</module_name>
+	<menu>
+		
+	<entry>
+			<entry_name>MENU_FT_MF</entry_name>
+			<entry_actioncode/>
+					<subentry>
+			<subentry_name>MENU_FT_MF_FROM_SCRATCH</subentry_name>
+			<subentry_actioncode>InitMFFTFromScratch</subentry_actioncode>
+			</subentry>	
+			<subentry>
+				<subentry_name>MENU_FT_MF_SELL_SCRATCH</subentry_name>
+				<subentry_actioncode>InitMFFTSellScratch</subentry_actioncode>
+			</subentry>
+			<subentry>
+				<subentry_name>MENU_RETRIEVE_DRAT</subentry_name>
+				<subentry_actioncode>openDraftMFInitiationList</subentry_actioncode>
+			</subentry>
+			<subentry>
+				<subentry_name>MENU_MF_UNAUTH_LIST</subentry_name>
+				<subentry_actioncode>OpenUnAuthMFList</subentry_actioncode>
+			</subentry>	
+				<subentry>
+				<subentry_name>MENU_FT_MF_SELL_PENDING</subentry_name>
+				<subentry_actioncode>ListMFPendingTransactions</subentry_actioncode>
+			</subentry>
+			<subentry>
+				<subentry_name>MENU_MF_HISTORY_ENQUIRY</subentry_name>
+				<subentry_actioncode>OpenHistoryMFList</subentry_actioncode>
+			</subentry>		
+			
+			<subentry>
+				<subentry_name>MENU_DELETE_UNSENT</subentry_name>
+				<subentry_actioncode>deleteMFUnsigned</subentry_actioncode>
+			</subentry>			
+						
+	</entry>		
+	</menu>	
+</module>

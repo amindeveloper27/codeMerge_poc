@@ -1,0 +1,104 @@
+
+@import './../../../../../../../warcontent/content/fccui-src/src/app/common/components/login/login.component.scss';
+@import './../../../../../../../warcontent/content/fccui-src/src/app/common/components/login/login.component.scss';
+@import './../../../../../styles/client_variable.scss';
+
+.panel2 {
+	min-height:  120px;
+	background-color:$CIB-BLUE;
+	margin-bottom: 1px;
+	border-radius: 3px;
+
+}
+#layout {
+    margin: 0 auto;
+    padding: 0;
+    background: $WHITE none;
+    width: 94%;
+    height: 577px;
+}
+
+#vascoStepThreeForm {
+  margin-top: 31px;
+}
+
+:host ::ng-deep .primaryButton{
+  width: 58% !important;
+  border-radius: 6px !important;
+  }
+  .buttonsdiv{
+    text-align: right;
+  }
+  .h-text-1{
+    color: $CHARCOAL-F100;
+    height: 64px;
+    width: 249px;
+    font-size: 20px;
+    font-weight: bold;
+    line-height: 32px;
+    text-align: center;
+    font-family: Arial, Helvetica, sans-serif;
+}
+.p-grid-1{
+  display: flex;
+    flex-wrap: wrap;
+    margin-right: 0rem;
+    margin-left: 0rem;
+    margin-top: 0.5rem;
+    
+}
+
+.label-below {
+  height: 14px;
+  width: 197px;
+  color: $CHARCOAL-F50;
+  margin-left: 0px;
+  font-size: 12px;
+  line-height: 25px;
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+// .ui-float-label .ui-widget {
+//   border: 1px solid $BLACK !important;
+// }
+
+.pd-lang {
+  text-align: center;
+}
+.supportStyle {
+  color: $CIB-BLUE !important;
+}
+
+.info-text {
+  height: 14px;
+  width: 250px;
+  color: #636363;
+  margin-left: 0px;
+  font-size: 12px;
+  line-height: 5px;
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+.vascostepthreeform_header {
+  padding: 5px;
+    border: 2px solid #ddd;
+    margin-top: 15px;
+    margin-bottom: 15px;
+    border-radius: 6px;
+    box-shadow: 0px 0.5px #888888;
+}
+
+.implementation {
+  margin-top: 15px !important;
+    color: #6a6b6d !important;
+    font-weight: 500 !important;
+    font-size: 13px !important;
+}
+
+.margin-info-image {
+  margin: -7px 2px;
+}
+
+.margin-info-text {
+  margin: 18px 18px;
+}

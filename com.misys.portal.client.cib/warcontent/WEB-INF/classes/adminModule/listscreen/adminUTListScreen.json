@@ -1,0 +1,35 @@
+{
+	"productcode": "N001_UT",
+	"colFilterIconDisabled" : false,
+	"buttons": [
+		{
+			"buttonName": "initiateAdminUTButton",
+			"permission": "modify_customer_bulk_upload_template_mc",
+			"buttonClass": "primaryButton",
+			"routerLink": "adminScreen?productCode=UT&tnxTypeCode=01&mode=INITIATE&category=CSF&option=BULK_TEMPLATE_MAINTENANCE"
+		}
+	],
+	"tabs": [
+		{
+			"tabName": "utDraft",
+			"listdefName": "/adminModule/listdef/customer/UT/customerDraftUTList",
+			"permission": "modify_customer_bulk_upload_template_mc",
+			"index": 0,
+			"selected": "true"
+		},
+		{
+			"tabName": "utPendingApproval",
+			"listdefName": "/adminModule/listdef/customer/UT/customerPendingApprovalUTList",
+			"permission": "approve_customer_bulk_upload_template_mc",
+			"index": 1,
+			"selected": "true"
+		},
+		{
+			"tabName": "utApproved",
+			"listdefName": "/adminModule/listdef/customer/UT/customerApprovedUTList",
+			"permission": "access_customer_bulk_upload_template_mc",
+			"index": 2,
+			"selected": "true"
+		}
+	]
+}

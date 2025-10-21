@@ -1,0 +1,297 @@
+{
+              "createCalendarEventDetails": {
+               "space1": {
+                  "name": "space1",
+                  "type": "spacer",
+                  "layoutClass": "p-col-3 p-md-3 p-lg-3 p-sm-3 padding_zero",
+                  "rendered": true
+                },
+                "titleOfEvent": {
+                  "name": "titleOfEvent",
+                  "type": "input-text",
+                   "required": true,
+                  "layoutClass": "p-col-4 p-md-4 p-lg-4 p-sm-4 leftwrapper padding_left",
+                   "styleClass": [
+                    "margin-space-align"
+                  ],
+                  "maxlength": 35
+                },
+				"space2": {
+                  "name": "space2",
+                  "type": "spacer",
+                  "layoutClass": "p-col-5 p-md-5 p-lg-5 p-sm-5 padding_zero",
+                  "rendered": true
+                },
+				"space3": {
+                  "name": "space3",
+                  "type": "spacer",
+                  "layoutClass": "p-col-3 p-md-3 p-lg-3 p-sm-3 padding_zero",
+                  "rendered": true
+                },
+                 "recurringEventToggle": {
+                     "name": "recurringEventToggle",
+                     "type": "input-switch",
+                     "defaultValue": "F",
+                     "layoutClass": "p-col-9 p-md-9 p-lg-9 p-sm-9 padding_zero",
+                     "styleClass": [
+                            "appl-detail-header margin-space-align"
+                          ],  
+                     "rendered": true
+                 },
+                  "recurringEventAPIField": {
+                     "name": "recurringEventAPIField",
+                     "type": "text",
+                     "defaultValue": "F",
+                     "rendered": false
+                 },
+				 "spaceRecurring1": {
+                  "name": "spaceRecurring1",
+                  "type": "spacer",
+                  "layoutClass": "p-col-3 p-md-3 p-lg-3 p-sm-3 padding_zero",
+                  "rendered": false
+                },
+				   "effectiveFromDate": {
+                  "name": "effectiveFromDate",
+                  "type": "input-date",
+                  "layoutClass": "p-col-3 p-md-3 p-lg-3 p-sm-3 leftwrapper padding_left",
+                  "styleClass": [
+                    "startEndDateStyleclass margin-space-align"
+                  ],
+                  "rendered": false,  
+                  "maxlength": 10
+                },
+				  "endsOnDate": {
+                  "name": "endsOnDate",
+                  "type": "input-date",
+                  "layoutClass": "p-col-3 p-md-3 p-lg-3 p-sm-3 leftwrapper padding_left",
+                  "styleClass": [
+                    "startEndDateStyleclass margin-space-align"
+                  ],
+                  "rendered": false,  
+                  "maxlength": 10
+                },
+				 "spaceRecurring2": {
+                  "name": "spaceRecurring2",
+                  "type": "spacer",
+                  "layoutClass": "p-col-3 p-md-3 p-lg-3 p-sm-3 padding_zero",
+                  "rendered": false
+                },
+                "spaceRecurring3": {
+                  "name": "spaceRecurring3",
+                  "type": "spacer",
+                  "layoutClass": "p-col-3 p-md-3 p-lg-3 p-sm-3 padding_zero",
+                  "rendered": false
+                },
+				 "recurringTypeLabel": {
+                    "name": "recurringTypeLabel",
+                    "type": "text",
+                    "rendered": false,  
+                    "layoutClass": "p-col-9 p-md-9 p-lg-9 p-sm-9 padding_zero",
+                    "styleClass": [
+                       "subheader-title margin-space-align"
+                      ],
+                   "groupChildren": [
+      	                    "recursiveType"
+                       ]
+                },
+				 "spaceRecurring4": {
+                  "name": "spaceRecurring4",
+                  "type": "spacer",
+                  "layoutClass": "p-col-3 p-md-3 p-lg-3 p-sm-3 padding_zero",
+                  "rendered": false
+                },
+				 "recurringType": {
+                   "name": "recurringType",
+                    "source": "codeData",
+                    "options": [
+                      {
+                           "value": "01",
+                           "valueStyleClass": "p-col-6 p-lg-6 p-md-6 p-sm-6 rightwrapper padding_zero"
+                      },
+                     {
+                        "value": "02",
+                        "valueStyleClass": "p-col-6 p-lg-6 p-md-6 p-sm-6 leftwrapper padding_zero radio-margin-side"
+                     },
+					  {
+                        "value": "03",
+                        "valueStyleClass": "p-col-6 p-lg-6 p-md-6 p-sm-6 leftwrapper padding_zero"
+                     }
+                   
+                  ],
+                   "defautValue": "03",
+				   "rendered": false,  
+                   "type": "input-radio-check",
+                   "layoutClass": "p-col-6 padding_zero revolving_flag_style",
+                   "styleClass": "margin-all-side radio-label margin-space-align" 
+                 },
+				  "spaceRecurring5": {
+                  "name": "spaceRecurring5",
+                  "type": "spacer",
+                  "layoutClass": "p-col-3 p-md-3 p-lg-3 p-sm-3 padding_zero",
+                  "rendered": false
+                },
+                "spaceRepeatOnStart": {
+                  "name": "spaceRepeatOnStart",
+                  "type": "spacer",
+                  "layoutClass": "p-col-3 p-md-3 p-lg-3 p-sm-3 padding_zero",
+                  "rendered": false
+                },
+				  "repeatOnDayOfMonth": {
+                  "name": "repeatOnDayOfMonth",
+                  "type": "input-dropdown",
+                  "options": [],
+				  "rendered": false,
+                  "defaultValue": "",
+                  "layoutClass": "p-col-6 p-md-6 p-lg-6 p-sm-12 leftwrapper padding_zero",
+                     "styleClass": [
+                    "startEndDateStyleclass margin-space-align"
+                  ]
+                 },
+                  "repeatOnDayOfWeek": {
+                  "name": "repeatOnDayOfWeek",
+                  "type": "input-dropdown",
+                   "options": {
+                      "value": [
+                           "2",
+                           "3",
+                           "4",
+                           "5",
+                           "6",
+                           "7",
+                           "1"
+                         ]
+                   },
+				  "rendered": false,
+                  "defaultValue": "",
+                  "layoutClass": "p-col-3 p-md-3 p-lg-3 p-sm-3 leftwrapper padding_zero",
+				   "styleClass": [
+                    "startEndDateStyleclass margin-space-align"
+                  ]
+                 },
+                  "spaceRepeatOnend": {
+                  "name": "spaceRepeatOnend",
+                  "type": "spacer",
+                  "layoutClass": "p-col-3 p-md-3 p-lg-3 p-sm-3 padding_zero",
+                  "rendered": false
+                },
+                 "repeatOnDayOfMonthNote": {
+			     "name": "repeatOnDayOfMonthNote",
+			     "type": "text",
+			     "layoutClass": "p-col-12 p-md-12 p-lg-12 p-sm-12 padding_zero",
+			     "styleClass": [
+				   "RepeatOnNote space-side margin-space-align"
+			      ],
+			     "rendered": false
+		         },
+		         "spaceOneTime1": {
+                  "name": "spaceOneTime1",
+                  "type": "spacer",
+                  "layoutClass": "p-col-3 p-md-3 p-lg-3 p-sm-3 padding_zero",
+                  "rendered": false
+                },
+				  "eventDate": {
+                  "name": "eventDate",
+                  "type": "input-date",
+                  "layoutClass": "p-col-4 p-md-4 p-lg-4 p-sm-4 leftwrapper padding_left",
+                  "styleClass": [
+                    "margin-side margin-space-align"
+                  ],
+                  "required": true,
+                  "maxlength": 10
+                },
+				 "spaceOneTime2": {
+                  "name": "spaceOneTime2",
+                  "type": "spacer",
+                  "layoutClass": "p-col-5 p-md-5 p-lg-5 p-sm-5 padding_zero",
+                  "rendered": false
+                },
+				 "space4": {
+                  "name": "space4",
+                  "type": "spacer",
+                  "layoutClass": "p-col-3 p-md-3 p-lg-3 p-sm-3 padding_zero",
+                  "rendered": true
+                },
+                "spaceRecurDescription": {
+                  "name": "spaceRecurDescription",
+                  "type": "spacer",
+                  "layoutClass": "p-col-3 p-md-3 p-lg-3 p-sm-3 padding_zero",
+                  "rendered": false
+                },
+                "descriptionOfEvent": {
+                  "name": "descriptionOfEvent",
+                  "type": "narrative-textarea",
+                  "rendered": true,
+                  "rows": 5,
+                  "swift": false,
+                  "enteredCharCount": 0,
+                  "rowCount": 0,
+                  "cols": 50,
+                  "allowedCharCount": 250, 
+                  "phraseEnabled": true,
+                  "maxlength": 250,
+                  "layoutClass": "p-col-4 p-md-4 p-lg-4 p-sm-4 padding_left",
+                  "required": true,
+                  "styleClass": [
+                    "taskDescription margin-space-align"
+                  ]
+                },
+				 "space5": {
+                  "name": "space5",
+                  "type": "spacer",
+                  "layoutClass": "p-col-5 p-md-5 p-lg-5 p-sm-5 padding_zero",
+                  "rendered": true
+                },
+				 "space6": {
+                  "name": "space6",
+                  "type": "spacer",
+                  "layoutClass": "p-col-3 p-md-3 p-lg-3 p-sm-3 padding_zero",
+                  "rendered": true
+                },
+              "eventTypeLabel": {
+                    "name": "eventTypeLabel",
+                    "type": "text",
+                    "rendered": true,
+                    "layoutClass": "p-col-9 p-md-9 p-lg-9 p-sm-9 padding_zero",
+                    "styleClass": [
+                       "subheader-title margin-space-align"
+                      ],
+                   "groupChildren": [
+      	                    "eventType"
+                       ]
+                },
+				 "space7": {
+                  "name": "space7",
+                  "type": "spacer",
+                  "layoutClass": "p-col-3 p-md-3 p-lg-3 p-sm-3 padding_zero",
+                  "rendered": true
+                },
+				 "eventType": {
+                   "name": "eventType",
+                    "source": "codeData",
+                    "options": [
+                      {
+                           "value": "02",
+                           "valueStyleClass": "p-col-6 p-lg-6 p-md-6 p-sm-6 rightwrapper padding_zero"
+                      },
+                     {
+                        "value": "01",
+                        "valueStyleClass": "p-col-6 p-lg-6 p-md-6 p-sm-6 leftwrapper padding_zero"
+                     }
+                   
+                  ],
+                   "defautValue": "02",
+                    "required": true,
+                   "type": "input-radio-check",
+                   "layoutClass": "p-col-6 padding_zero revolving_flag_style",
+                   "styleClass": "margin-all-side radio-label margin-space-align" 
+                },
+                "space8": {
+                  "name": "space8",
+                  "type": "spacer",
+                  "layoutClass": "p-col-6 p-md-6 p-lg-6 p-sm-6 padding_zero",
+                  "rendered": true
+                },
+                "id": "createCalendarEventDetails",
+                "helpId": "CC"
+               }
+}              

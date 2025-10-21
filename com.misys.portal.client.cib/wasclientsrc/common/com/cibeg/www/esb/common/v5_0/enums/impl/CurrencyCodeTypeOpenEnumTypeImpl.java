@@ -1,0 +1,29 @@
+/*
+ * XML Type:  CurrencyCodeTypeOpenEnumType
+ * Namespace: http://www.cibeg.com/esb/common/v5.0/enums
+ * Java type: com.cibeg.www.esb.common.v5_0.enums.CurrencyCodeTypeOpenEnumType
+ *
+ * Automatically generated - do not modify.
+ */
+package com.cibeg.www.esb.common.v5_0.enums.impl;
+/**
+ * An XML CurrencyCodeTypeOpenEnumType(@http://www.cibeg.com/esb/common/v5.0/enums).
+ *
+ * This is a union type. Instances are of one of the following types:
+ *     com.cibeg.www.esb.common.v5_0.enums.InitialCurrencyCodeTypeEnumType
+ *     com.cibeg.www.esb.common.v5_0.enums.ExtendedCurrencyCodeTypeEnumType
+ */
+public class CurrencyCodeTypeOpenEnumTypeImpl extends org.apache.xmlbeans.impl.values.XmlUnionImpl implements com.cibeg.www.esb.common.v5_0.enums.CurrencyCodeTypeOpenEnumType, com.cibeg.www.esb.common.v5_0.enums.InitialCurrencyCodeTypeEnumType, com.cibeg.www.esb.common.v5_0.enums.ExtendedCurrencyCodeTypeEnumType
+{
+    private static final long serialVersionUID = 1L;
+    
+    public CurrencyCodeTypeOpenEnumTypeImpl(org.apache.xmlbeans.SchemaType sType)
+    {
+        super(sType, false);
+    }
+    
+    protected CurrencyCodeTypeOpenEnumTypeImpl(org.apache.xmlbeans.SchemaType sType, boolean b)
+    {
+        super(sType, b);
+    }
+}

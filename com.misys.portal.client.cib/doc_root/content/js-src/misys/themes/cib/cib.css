@@ -1,0 +1,65 @@
+/** Import the base theme **/
+@import "../base/base.css";
+
+/** Import the common CSS rules applied to all secured and unsecured pages **/
+@import "common.css";
+
+/* @import "angular_override.css";
+ */
+#sub_product_code_popup{
+	
+	  z-index:1;
+	  position: absolute;  
+		
+} 
+#upload_file_type_popup{
+      z-index:1;
+      position: absolute;
+   
+}
+.multioption-group-label .radio label {
+    text-align: left !important;
+    white-space: nowrap;
+    width: auto;
+}
+
+label, .label {
+    text-align: right !important; 
+    line-height: 1.5em !important; 
+    display: inline-block !important; 
+    margin-right: 0.5em !important; 
+    word-wrap: break-word !important; 
+}
+#CustomerOngoingTasksList .portlet-font {
+     line-height: 1.25em !important; 
+}
+/* .inlineBlockNoLabel .label, .inlineBlockNoLabel label {
+    width: 0 !important;
+    margin-right: 0 !important;
+} 
+
+ #mapping_fixed_row > label{
+ margin: 0 0 0 0.5em !important;
+    width: auto !important;
+}
+ #mapping_fixed_row > label{
+ margin: 0 0 0 0.5em !important;
+    width: auto !important;
+}
+#delimiter_label > label{
+ margin: 0 0 0 0.5em !important;
+    width: auto !important;
+}
+
+ #cpty_branch_code_row > label{
+ width: 0 !important;
+    margin-right: 0;
+ }*/
+ label, .label{
+  text-align: left !important;
+  line-height: 1.5em !important;
+  display: inline-block !important;
+  margin-right: 0.5em !important;
+  word-wrap: break-word !important;
+};
+ 

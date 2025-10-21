@@ -1,0 +1,293 @@
+{
+  "pagePermission": "access_customer_beneficiary_mc",
+  "BM": [
+    {
+      "adminEnquiryHeaderComponent": {
+        "layoutClass": "p-grid",
+        "buttons": [
+          {
+            "buttonType": "BMLanding",
+            "buttonName": "BMLanding",
+            "layout": "12",
+            "styleClass": "primaryButton1",
+            "routerLink": "productListing",
+            "render": true,
+            "permission": "access_customer_beneficiary_mc",
+            "queryParams": {
+              "productCode": "BM",
+              "option": "BENEFICIARY_MASTER_MAINTENANCE_MC",
+              "category": "CSF"
+            }
+          }
+        ],
+        "txnStatusButton": [
+          {
+            "MASTER": []
+          }
+        ]
+      }
+    },
+    {
+      "adminEnquiryDetailComponent": {
+        "layoutClass": "p-col-12",
+        "noOfColoums": 4,
+        "Displaykeys": [
+          {
+            "apiMapping": "Entity",
+            "label": "Entity",
+            "feildType": "text",
+            "layoutClass": "p-col-2",
+            "isEntityCheckRequired": true
+          },
+          {
+            "apiMapping": "beneCounterpartyName",
+            "label": "beneCounterpartyName",
+            "feildType": "text",
+            "layoutClass": "p-col-2"
+          },
+          {
+            "apiMapping": "beneAccountDetails",
+            "label": "beneAccountDetails",
+            "feildType": "text",
+            "layoutClass": "p-col-2"
+          },
+          {
+            "apiMapping": "beneAccountCurCode",
+            "label": "beneAccountCurCode",
+            "feildType": "text",
+            "layoutClass": "p-col-2"
+          },
+          {
+            "apiMapping": "benePaymentType",
+            "label": "benePaymentType",
+            "feildType": "translateCodeField",
+            "layoutClass": "p-col-2"
+          }
+        ]
+      }
+    },
+    {
+      "adminEnquiryTabComponent": {
+        "layoutClass": "p-col-12",
+        "displayTabs": [
+          {
+            "transactionDetails": {
+              "permission": "",
+              "id": "TransactionDetails",
+              "label": "beneDetails",
+              "child": {
+                "layoutClass": "p-col-12",
+                "componentKey": "adminReviewTransactionDetailsComponent",
+                "listdefPath": "",
+                "data": "render"
+              },
+              "adminEnquiryButtonComponent": [
+                {
+                  "commentButtons": {
+                    "commentSection": {
+                      "name": "comments",
+                      "type": "narrative-textarea",
+                      "swift": false,
+                      "fieldSize": 65,
+                      "maxRowCount": 270,
+                      "enteredCharCount": 0,
+                      "rowCount": 0,
+                      "rows": 5,
+                      "cols": 50,
+                      "allowedCharCount": 250,
+                      "maxlength": 250,
+                      "disableNextLineCharCount": "true",
+                      "layoutClass": "p-col-6 p-md-6 p-lg-6 p-sm-12 leftwrapper padding_zero",
+                      "styleClass": [
+                        "indented-text-area-field-65"
+                      ],
+                      "rendered": false,
+                      "showValidationMessage": false,
+                      "hintTextControl": false,
+                      "hintText": "commentsHintText"
+                    },
+                    "RejectButton": {
+                      "name": "reject",
+                      "type": "button",
+                      "rendered": false,
+                      "buttonPermission": "approve_customer_beneficiary_mc",
+                      "layoutClass": "buttonStyling",
+                      "styleClass": "secondaryButton marginRight rightDirect",
+                      "required": false
+                    },
+                    "ReturnButton": {
+                      "name": "return",
+                      "type": "button",
+                      "rendered": false,
+                      "buttonPermission": "revert_customer_beneficiary_mc",
+                      "layoutClass": "buttonStyling",
+                      "styleClass": "secondaryButton marginRight rightDirect",
+                      "required": false
+                    },
+                    "approveButton": {
+                      "name": "approve",
+                      "type": "button",
+                      "buttonPermission": "approve_customer_beneficiary_mc",
+                      "rendered": false,
+                      "layoutClass": "approveStyling buttonStyling",
+                      "styleClass": "primaryButton marginRight rightDirect",
+                      "required": false
+                    }
+                  }
+                }
+              ]
+            }
+          },
+          {
+            "events": {
+              "permission": "",
+              "id": "history",
+              "label": "events",
+              "isNested": "true",
+			  "displayTabs": []
+            }
+          },
+          {
+            "messages": {
+              "permission": "",
+              "id": "Messages",
+              "label": "messages",
+              "child": {
+                "layoutClass": "p-col-12",
+                "componentKey": "",
+                "listdefPath": "",
+                "data": "render"
+              }
+            }
+          },
+          {
+            "additionalInformation": {
+              "permission": "",
+              "id": "additionalInformation",
+              "label": "additionalInformation",
+              "child": {
+                "layoutClass": "p-col-12",
+                "componentKey": "additionalInfoTabComponent",
+                "listdefPath": "",
+                "data": "render"
+              }
+            }
+          },
+          {
+            "master": {
+              "permission": "",
+              "id": "master",
+              "label": "master",
+              "child": {
+                "layoutClass": "p-col-12",
+                "componentKey": "",
+                "listdefPath": "",
+                "data": "render"
+              }
+            }
+          }
+        ],
+        "tnxStatus": [
+          {
+            "01": [
+              {
+                "01": [
+                  "transactionDetails"
+                ]
+              },
+              {
+                "02": [
+                  "transactionDetails"
+                ]
+              },
+              {
+                "03": [
+                  "transactionDetails"
+                ]
+              },
+              {
+                "04": [
+                  "transactionDetails"
+                ]
+              },
+              {
+                "54": [
+                  "transactionDetails"
+                ]
+              }
+            ]
+          },
+          {
+            "02": [
+              {
+                "01": [
+                  "transactionDetails"
+                ]
+              },
+              {
+                "02": [
+                  "transactionDetails"
+                ]
+              },
+              {
+                "03": [
+                  "transactionDetails"
+                ]
+              },
+              {
+                "04": [
+                  "transactionDetails"
+                ]
+              },
+              {
+                "54": [
+                  "transactionDetails"
+                ]
+              }
+            ]
+          },
+          {
+            "12":[
+              {
+                "01": [
+                  "transactionDetails"
+                ]
+              },
+              {
+                "02": [
+                  "transactionDetails"
+                ]
+              },
+              {
+                "03": [
+                  "transactionDetails"
+                ]
+              },
+              {
+                "04": [
+                  "transactionDetails"
+                ]
+              },
+              {
+                "54": [
+                  "transactionDetails"
+                ]
+              }
+            ]
+          },
+          {
+            "MASTER": [
+              {
+                "ACKNOWLEDGED": [
+                  "transactionDetails",
+                  "events",
+                  "additionalInformation"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}

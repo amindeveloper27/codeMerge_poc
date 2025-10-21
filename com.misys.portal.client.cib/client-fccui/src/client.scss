@@ -1,0 +1,403 @@
+// CIB Theme Color
+$CIB-BLUE:#1e4495;
+$CIB-HEADER-BORDER:#493693;
+$CIB-ORANGE: #f5821f;
+$CIB-LIGHT-ORANGE: #f3bf92;
+$CIB-LIGHT-BLUE:#6c7da1;
+$CIB-LIGHT-BLUE-CALENDAR:#CBE3FF;
+$CIB-LIGHT-BLUE-CALENDAR-MONTH-BG:#7692B7;
+$CIB-WHITE: #fff;
+$CIB-WHITE-f5: #f5f5f5;
+$CIB-BLACK: #1f1f1f;
+
+@import './styles/themes/cib/main.scss';
+// 
+
+
+$primaryColor: $CIB-BLUE;
+$menuBackground: $CIB-BLUE;
+$errorMessageColor: red;
+
+
+.header-text-view {
+  color: #646363 !important;
+  text-align: end;
+  margin-bottom: 10px;
+
+}
+.contentfont{
+    font-weight: 600 !important;
+    color: #414141 !important;
+}
+.rating .ui-rating a .ui-rating-icon {
+    font-size: 2.5em;
+    font-weight: lighter;
+    color: $CIB-BLUE !important;
+}
+.view-all-links span,.nudges  {
+    color: $CIB-BLUE !important;
+}
+.ui-datepicker .ui-datepicker-header .ui-datepicker-title select.ui-datepicker-year>option:hover,  .ui-datepicker .ui-datepicker-header .ui-datepicker-title select.ui-datepicker-year>option:checked {
+    box-shadow: 0 0 10px 100px $CIB-BLUE inset !important;
+}
+.highlight-event-dates{
+    background: $CIB-LIGHT-BLUE-CALENDAR !important;
+
+}
+div[role="listbox"] .mat-option.mat-active:hover:not(.mat-option-disabled), .mat-option.mat-active:focus:not(.mat-option-disabled) {
+    border-left: 0.4em solid $CIB-BLUE !important;
+    border-right: none !important;
+}
+
+.cib fcc-common-transaction-in-progress .BG_background {
+    background: $CIB-LIGHT-BLUE-CALENDAR !important;
+}
+.cib fcc-common-transaction-in-progress .BG{
+    color: $CIB-BLUE !important;
+}
+
+.infoicon .material-icons {
+    color: $CIB-BLUE !important;
+}
+
+.hintForBackToBack {
+    color: $CIB-BLUE !important;
+}
+
+.with-background{
+    background: url('/content/FCCUI/assets/images/gradient-card-pattern@1x.png'), linear-gradient($CIB-LIGHT-BLUE, $CIB-BLUE) !important;
+}
+
+.balance-view,.balance-view-dec, .ccyDisplay, .to-full, .ui-datepicker table td>a.ui-state-active,.without-background .product-amount, .without-background .product-currecy{
+
+    color: $CIB-BLUE !important;
+} 
+.authMsg1 {
+    font-size: 1.3em;
+    color: $CIB-BLUE !important;
+    font-weight: 500;
+    line-height: 2em;
+}
+.miniStatementImage img {
+    border: .25em solid $CIB-BLUE !important;
+    border-radius: .4375em;
+    max-width: 100%;
+     -webkit-mask-image: url('/content/FCCUI/assets/images/images.png');
+  mask-image: url('/content/FCCUI/assets/images/images.png');
+  -webkit-mask-size: cover;
+  mask-size: cover;
+  background-color: $CIB-BLUE !important;
+  mix-blend-mode: multiply;
+  mask-image: none !important ;
+}
+.footer-body {
+    color: $CIB-BLUE !important;
+}
+.cib fcc-common-loans-outstanding a:hover{
+    color: $CIB-BLUE !important;
+}
+.cib fcc-common-available-amount-import a:hover{
+    color: $CIB-BLUE !important;
+}
+.attachment-details-button{
+color: $CIB-BLUE !important;
+border: .0625em solid $CIB-BLUE !important;
+    border-color: $CIB-BLUE !important;
+}
+
+.mat-tab-group .mat-tab-label.mat-tab-label-active .mat-tab-label-content {
+    color: $CIB-BLUE !important;
+}
+span.metrolineIcon {
+    background-color: $CIB-BLUE !important;
+}
+.mat-card-avatar{
+    color: $CIB-BLUE !important;
+}
+.cib fcc-common-transactions-listdef .primaryButton {
+    background: $CIB-BLUE !important;
+    box-shadow: none !important;
+}
+.cib app-preference-confirmation .ui-button.ui-button-rounded {
+    background-color: $CIB-BLUE !important;
+    border-color: $CIB-BLUE !important;
+}
+.cib fcc-common-transactions-listdef .clearFilter {
+    color: $CIB-BLUE !important;
+}
+.cib fcc-common-transactions-listdef .filterType {
+    color: $CIB-BLUE !important;
+}
+.formAccordionPanel .mat-accordion .mat-expansion-panel-header {
+    background: $CIB-BLUE 0% 0% no-repeat padding-box !important;
+    margin-bottom: 25px;
+    padding: 0 11px;
+}
+.ui-float-label .ui-dropdown.ui-widget {
+    display: block;
+    // border-bottom: 1px solid $CIB-BLUE !important;
+}
+.fcc-ui-toast .ui-toast .ui-toast-message.ui-toast-message-success, .ui-toast-message-content {
+  background-color: $WHITE !important;
+  border-left: 0.6875em solid $CIB-BLUE !important;
+  color: $CIB-BLUE !important;
+}
+.cib fcc-rounded-button .browseButton {
+    color: $CIB-BLUE !important;
+    border: .0625em solid $CIB-BLUE !important;
+    border-color: $CIB-BLUE !important;
+    background-color: transparent !important;
+  
+}
+.ui-button.ui-button-rounded {
+    height: 30px;
+    border-radius: 18px;
+    background-color:$CIB-BLUE !important;
+    box-shadow: none;
+    float: right;
+    width: 50%;
+}
+#userProfile span {
+    background: -webkit-linear-gradient(#694ed6, #1e4495 70%, #e95247 90%, #e42d1a) !important;
+    -webkit-background-clip: text !important;
+    -webkit-text-fill-color: transparent;
+    font-weight: 600;
+}
+.overlayCardClass em {
+    color: $CIB-BLUE !important;
+}
+.event-date-label {
+    padding: 0 .5em;
+    color: $CIB-BLUE !important;
+    font-size: 1em;
+}
+.overlayCardClass .ui-card-body:hover {
+    border-left: 11px solid $CIB-BLUE !important;
+    color: $CIB-BLUE !important;
+}
+.overlayCardClass .ui-card-body {
+    border-left: 11px solid $CIB-LIGHT-BLUE !important;
+}
+.tertiaryButton {
+    color: $CIB-BLUE !important;
+  }
+.sphere{
+    background-color: $CIB-BLUE !important;
+}
+.customiseON {
+    border: 0.09375em dashed $CIB-BLUE !important;
+}
+#footerMain{
+    margin-top: 3rem !important;
+}
+
+fcc-common-login .invalid-error-text {
+        color: $errorMessageColor;
+
+      }
+
+
+
+.cib app-client-login .ui-dropdown span.ui-dropdown-label {
+    border-radius: 0em !important;
+    border-bottom: 0em !important;
+    background: transparent !important;
+    font-size: 11px;
+    margin-top: 2px;
+}
+
+.divRow:hover .divCell {
+    border-bottom: .05em solid $CIB-BLUE !important;
+    border-top: .05em solid $CIB-BLUE !important;
+}
+
+.displayOnFocus {
+    color: $CIB-BLUE !important;
+}
+// // BUTTON CUSTOMIZATION //
+.createTaskButton{
+    color: $CIB-BLUE !important;
+    
+}
+
+.browseButton {
+    color: $CIB-BLUE !important;
+    border-radius: 18px !important;
+    border: .0625em solid $CIB-BLUE !important;
+    border-color: $CIB-BLUE !important;
+}
+// .secondaryButton, .cib .tertiaryButton {
+//     border: .0625em solid $CIB-BLUE !important;
+// }
+
+// button#templateButton{
+//     border: .0625em solid $CIB-BLUE !important;
+//     .ui-button-text .ui-clickable{
+//         color: $CIB-BLACK  !important;
+//     }
+
+// }
+// button.secondaryButton.ui-button.ui-button-text-only .ui-button-text {
+//     color: $CIB-BLACK  !important;
+// }
+// button.primaryButton {
+//     background-color: $CIB-BLUE !important;
+// }
+// // BUTTON CUSTOMIZATION //
+app-review-submit-detail .successTick em {
+    color: $CIB-BLUE !important;
+}
+
+
+
+// // HEADER CUSTOMIZATION
+// .log-out{
+//     color: $primaryColor !important;
+// }
+// .log-out:hover{
+//     color: $CIB-ORANGE !important;
+// }
+
+
+// .ng-header a:hover, a.downloadCentre:hover, a#search:hover {
+//     color: $CIB-ORANGE !important;
+// }
+
+// fcc-common-header .ng-menu .ui-menubar {
+//     background-color: $menuBackground !important;
+// }
+// .ui-menubar .ui-menubar-root-list>.ui-menuitem.ui-menuitem-active>.ui-menuitem-link {
+//     background-color: $menuBackground !important;
+//     .ui-menuitem-text{
+//         color: $CIB-WHITE;
+//     }
+// }
+// fcc-client-common-header .ng-menu .ui-menubar {
+//     border: 1px solid $CIB-HEADER-BORDER;
+// }
+// .ui-menubar .ui-menubar-root-list>.ui-menuitem>.ui-menuitem-link:hover{
+//     background-color: $CIB-WHITE !important;
+//     .ui-menuitem-text{
+//         color: $CIB-ORANGE !important;
+//     }
+// }
+
+// .ng-menu.dirLtrStyle .ui-menubar .ui-submenu-list .ui-menuitem.ui-menuitem-active>.ui-menuitem-link {
+//     border-left: 5px solid $primaryColor !important;
+//     background-color: $CIB-WHITE-f5 !important;
+// }
+// // HEADER CUSTOMIZATION
+
+// // WIDGET HEADER CUSTOMIZATION //
+.headerTitle{
+    color: $CIB-BLUE;
+    font-size: 1.333em;
+}
+.createTaskButton{
+    color: $CIB-BLUE !important;
+    
+}
+.cib fcc-product-component .mat-option.mat-active:hover, .mat-option.mat-active:focus {
+    border-left: 0.4em solid $CIB-BLUE !important;
+    border-right: none !important;
+}
+
+.m
+.cib fcc-product-component  .tabButton.ui-selectbutton .ui-button{
+    color: $CIB-BLUE !important;
+    border: 1px solid $CIB-BLUE !important;
+
+}
+
+// .filterHeading{
+//     color: $CIB-BLUE !important;
+// }
+.ui-carousel .ui-carousel-dots-container .ui-carousel-dot-item.ui-state-highlight .ui-carousel-dot-icon{
+    background-color: $primaryColor !important;
+}
+
+
+h4.form-header.mainSubHeader.form-header-account-details {
+    margin-top: 7.7mm;
+}
+
+
+// .news-title{
+//     color: $CIB-BLUE !important;
+// }
+// .view-all-links a {
+//     color: $CIB-BLUE !important;
+// }
+// ::ng-deep li.ui-state-active[role='tab']{
+//     background-color: $CIB-BLUE !important;
+//     background: $CIB-BLUE !important;
+// }
+
+// ul{
+//     li.ui-tabmenu .ui-tabmenu-nav .ui-tabmenuitem.ui-state-active .ui-menuitem-link .ui-menuitem-text {
+//         color: $CIB-BLUE !important;
+//     }
+// }
+// .ui-paginator .ui-paginator-pages .ui-paginator-page.ui-state-active {
+//     background-color: $CIB-BLUE !important;
+// }
+// // WIDGET HEADER CUSTOMIZATION //
+
+
+
+// // CALENDAR CUSTOMIZATION //
+// #MenuBuilder .dijitCalendarContainer th {
+//     background: $CIB-LIGHT-BLUE-CALENDAR-MONTH-BG !important;
+// }
+// .ui-datepicker-calendar table thead tr{
+//     background-color: $CIB-LIGHT-BLUE-CALENDAR !important;
+// }
+
+// .ui-datepicker table td.ui-datepicker-today>a.ui-state-active {
+//     color: $CIB-BLUE !important;
+// }
+// .event-date-label {
+//     color: $CIB-BLUE !important;
+// }
+// // CALENDAR CUSTOMIZATION //
+
+
+// // TABS CUSTOMIZATION //
+
+
+// .ui-tabmenu .ui-tabmenu-nav .ui-tabmenuitem.ui-state-default .ui-menuitem-text {
+//     color: $CIB-BLUE !important;
+// }
+// .ui-tabmenu .ui-tabmenu-nav .ui-tabmenuitem.ui-state-default .ui-menuitem-text:hover {
+//     color: $CIB-ORANGE !important;
+// }
+// fcc-common-productlisting li.ui-tabmenu[role='tab'] .ui-tabmenu-nav .ui-tabmenuitem.ui-state-active {
+//     background-color: $CIB-BLUE !important;
+// }
+
+// .ui-tabmenu .ui-tabmenu-nav .ui-tabmenuitem.ui-state-active .ui-menuitem-link .ui-menuitem-text, body .ui-tabmenu .ui-tabmenu-nav .ui-tabmenuitem.ui-state-active .ui-menuitem-link .ui-menuitem-icon {
+//     color: $CIB-WHITE !important;
+// }
+
+// fcc-common-productlisting li.ui-tabmenu .ui-tabmenu-nav li {
+//     border: .0625em solid $CIB-BLUE !important;
+// }
+// // TABS CUSTOMIZATION //
+
+// // PAGE CUSTOMIZATION //
+// .pageTitle{
+//     color: $CIB-BLUE !important;
+// }
+// .mat-option.mat-active {
+//     color: $CIB-BLUE !important;
+//     border-left: .4em solid $CIB-BLUE !important;
+// }
+// .mat-option.mat-active:hover {
+//     color: $CIB-BLUE !important;
+//     border-left: .4em solid $CIB-BLUE !important;
+// }
+// // PAGE CUSTOMIZATION //
+
+.note{
+    color: var($errorMessageColor) !important;
+}

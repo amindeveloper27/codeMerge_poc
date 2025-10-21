@@ -1,0 +1,1898 @@
+<?xml version="1.0" encoding="iso-8859-1"?>
+<!-- Misys Trade Portal Interfaces Schema Copyright (c) 2000-2014 Misys (http://www.misys.com) 
+	All Rights Reserved. -->
+<interfaces xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+	xsi:noNamespaceSchemaLocation="http://www.misys.com/portal/interfaces/xsd/interfaces.xsd">
+<!-- Do not change the standard interface files. Instead, put you own interfaces in this file to override the standard values. -->
+
+	
+	<!-- Action Code to Submit MF Transactions -->
+	<bundle name="SubmitMFInitiationDraft">
+		<interface failsafe="true" asynchronous="true">submitMFTransactions</interface>
+	</bundle>
+	
+	<bundle name="FinancingRequestMultipleSubmission">
+		<interface failsafe="true" asynchronous="true">fscmconnection</interface>
+		<interface failsafe="true" asynchronous="true">xmljmsoutTI</interface>
+		<interface failsafe="true" asynchronous="true">sendmailbank</interface>
+		<interface failsafe="true" asynchronous="true">sendmailclient</interface>
+		<interface failsafe="true" asynchronous="true">sendmailnextauthoriser</interface>
+	</bundle>
+	<bundle name="SubmitINFreeFormat">
+		<interface failsafe="true" asynchronous="true">xmlout</interface>
+		<interface failsafe="true" asynchronous="true">xmljmsoutTI</interface>
+		<interface failsafe="true" asynchronous="true">fscmconnection</interface>
+		<interface failsafe="true" asynchronous="true">sendmailbank</interface>
+		<interface failsafe="true" asynchronous="true">sendmailclient</interface>
+		<interface failsafe="true" asynchronous="true">sendmailnextauthoriser</interface>
+		<interface>collaborationsave</interface>
+	</bundle>
+	
+	<bundle name="SubmitIPFreeFormat">
+		<interface failsafe="true" asynchronous="true">xmlout</interface>
+		<interface failsafe="true" asynchronous="true">fscmconnection</interface>
+		<interface failsafe="true" asynchronous="true">xmljmsoutTI</interface>
+		<interface failsafe="true" asynchronous="true">sendmailbank</interface>
+		<interface failsafe="true" asynchronous="true">sendmailclient</interface>
+		<interface failsafe="true" asynchronous="true">sendmailnextauthoriser</interface>
+		<interface>collaborationsave</interface>
+	</bundle>
+	
+	<bundle name="RunSubmission">
+		<interface asynchronous="true">xmlout</interface>
+		<interface asynchronous="true">xmljmsoutTI</interface>
+		<interface asynchronous="true">swiftout</interface>
+		<interface asynchronous="true">creditNoteConnection</interface>
+		<interface failsafe="true" asynchronous="false">fscmconnection</interface>
+		<interface failsafe="true" asynchronous="false">bankfscmconnection</interface><!-- When B user submits from MO. -->
+		<interface failsafe="true" asynchronous="true">sendmailbankparam</interface>
+		<interface failsafe="true" asynchronous="true">sendmailclientparam</interface>
+		<interface failsafe="true" asynchronous="true">sendmailnextauthoriserparam</interface>
+		<interface failsafe="true" asynchronous="true">beneficiarynotificationparam</interface>
+		<interface failsafe="true" asynchronous="true">submitMFTransactions</interface>
+	</bundle>
+	
+	<bundle name="RunReSubmission">
+		<interface asynchronous="true">xmlout</interface>
+		<interface asynchronous="true">creditNoteConnection</interface>
+		<interface failsafe="true" asynchronous="true">sendmailbank</interface>
+		<interface failsafe="true" asynchronous="true">sendmailclient</interface>
+		<interface failsafe="true" asynchronous="true">sendmailnextauthoriser</interface>
+	</bundle>
+	
+	<!-- Client Side -->
+	<bundle name="SubmitBPInitiation">
+		<interface failsafe="true" asynchronous="true">pdfextractor</interface>
+		<!--interface failsafe="true" asynchronous="true">smsextractor</interface-->	
+		<interface asynchronous="true">xmlout</interface>
+		<interface failsafe="true" asynchronous="true">sendmailbankparam</interface>
+		<interface failsafe="true" asynchronous="true">sendmailnextauthoriserparam</interface>
+	</bundle>
+	
+	<bundle name="SubmitBPServiceInitiation">
+		<interface failsafe="true" asynchronous="true">pdfextractor</interface>
+		<!--interface failsafe="true" asynchronous="true">smsextractor</interface-->	
+		<interface asynchronous="true">xmlout</interface>
+		<interface failsafe="true" asynchronous="true">sendmailbankparam</interface>
+		<interface failsafe="true" asynchronous="true">sendmailnextauthoriserparam</interface>
+	</bundle>
+	<bundle name="SubmitDDAInitiation">
+		<interface failsafe="true" asynchronous="true">pdfextractor</interface>
+		<!--interface failsafe="true" asynchronous="true">smsextractor</interface-->	
+		<interface asynchronous="true">xmlout</interface>
+		<interface failsafe="true" asynchronous="true">sendmailbankparam</interface>
+		<interface failsafe="true" asynchronous="true">sendmailnextauthoriserparam</interface>
+	</bundle>
+	
+	<bundle name="SubmitDDAUpdate">
+		<interface failsafe="true" asynchronous="true">pdfextractor</interface>
+		<!--interface failsafe="true" asynchronous="true">smsextractor</interface-->	
+		<interface asynchronous="true">xmlout</interface>
+		<interface failsafe="true" asynchronous="true">sendmailbankparam</interface>
+		<interface failsafe="true" asynchronous="true">sendmailnextauthoriserparam</interface>
+	</bundle>
+	
+	<bundle name="SubmitRemittanceInitiation">
+		<interface failsafe="true" asynchronous="true">pdfextractor</interface>
+		<!--interface failsafe="true" asynchronous="true">smsextractor</interface-->	
+		<interface asynchronous="true">xmlout</interface>
+		<interface failsafe="true" asynchronous="true">sendmailbankparam</interface>
+		<interface failsafe="true" asynchronous="true">sendmailnextauthoriserparam</interface>
+	</bundle>	
+	
+	<bundle name="SubmitFTPIInitiation">
+		<interface failsafe="true" asynchronous="true">pdfextractor</interface>
+		<interface failsafe="true" asynchronous="true">smsextractor</interface>
+		<interface asynchronous="true">xmlout</interface>
+		<interface failsafe="true" asynchronous="true">sendmailbankparam</interface>
+		<interface failsafe="true" asynchronous="true">sendmailnextauthoriserparam</interface>
+	</bundle>
+	
+	<bundle name="SubmitSECSInitiation">
+		<interface failsafe="true" asynchronous="true">pdfextractor</interface>
+		<!--interface failsafe="true" asynchronous="true">smsextractor</interface-->	
+		<interface asynchronous="true">xmlout</interface>		  
+		<interface asynchronous="true">mhubxmlout</interface>
+		<interface failsafe="true" asynchronous="true">sendmailbankparam</interface>
+		<interface failsafe="true" asynchronous="true">sendmailnextauthoriserparam</interface>
+	</bundle>
+	
+	<bundle name="SubmitSECSUnsigned">
+		<interface failsafe="true" asynchronous="true">pdfextractor</interface>
+		<!--interface failsafe="true" asynchronous="true">smsextractor</interface-->	
+		<interface asynchronous="true">xmlout</interface>
+		<interface failsafe="true" asynchronous="true">sendmailbankparam</interface>
+		<interface failsafe="true" asynchronous="true">sendmailnextauthoriserparam</interface>
+	</bundle>
+	
+	<!-- SE-->
+	<bundle name="SubmitCoreReportingSE">
+		<interface failsafe="true" asynchronous="true">pdfextractor</interface>
+		<!--interface failsafe="true" asynchronous="true">smsextractor</interface-->	
+	 	<interface asynchronous="true">xmlout</interface>
+	 	<interface asynchronous="true">xmljmsoutTI</interface>
+	 	<interface failsafe="true" asynchronous="true">sendmailclient</interface>               
+ 	</bundle>
+	
+	<bundle name="SubmitCNInitiation">
+		<interface failsafe="true" asynchronous="true">pdfextractor</interface>
+		<!--interface failsafe="true" asynchronous="true">smsextractor</interface-->	
+		<interface>creditNoteConnection</interface>
+		<interface>asynchronous="true">xmlout</interface>
+		<interface asynchronous="true">lsproductwriter</interface> <!-- Enable only when Local Services is running-->
+		<!-- <interface>xmljmsoutTI</interface> -->
+		<interface failsafe="true" asynchronous="true">sendmailbankparam</interface>
+		<interface failsafe="true" asynchronous="true">sendmailnextauthoriserparam</interface>
+		<interface>swiftout</interface>
+	</bundle>
+	
+	<bundle name="SubmitCRInitiation">
+		<interface failsafe="true" asynchronous="true">pdfextractor</interface>
+		<!--interface failsafe="true" asynchronous="true">smsextractor</interface-->	
+		<interface>creditNoteConnection</interface>
+		<interface asynchronous="true">xmlout</interface>
+		<interface asynchronous="true">lsproductwriter</interface> <!-- Enable only when Local Services is running-->
+		<interface failsafe="true" asynchronous="true">sendmailnextauthoriserparam</interface>
+	</bundle>
+	
+	<bundle name="RejectCN">
+		<interface>creditNoteConnection</interface>
+		<interface failsafe="true" asynchronous="true">sendmailnextauthoriserparam</interface>
+	</bundle>
+	
+	<bundle name="SubmitCNUploadInitiation">
+		<interface failsafe="true" asynchronous="true">pdfextractor</interface>
+		<!--interface failsafe="true" asynchronous="true">smsextractor</interface-->	
+		<interface>creditNoteConnection</interface>
+		<!--interface asynchronous="true">xmlout</interface-->
+		<interface asynchronous="true">lsproductwriter</interface><!--  Enable only when Local Services is running -->
+		<interface>xmljmsoutTI</interface>
+		<interface failsafe="true" asynchronous="true">sendmailbankparam</interface>
+		<interface failsafe="true" asynchronous="true">sendmailnextauthoriserparam</interface>
+	</bundle>
+	
+	<bundle name="SubmitCRUploadInitiation">
+		<interface failsafe="true" asynchronous="true">pdfextractor</interface>
+		<!--interface failsafe="true" asynchronous="true">smsextractor</interface-->	
+		<interface>creditNoteConnection</interface>
+		<interface failsafe="true" asynchronous="true">sendmailnextauthoriserparam</interface>
+	</bundle>
+	
+	<bundle name="SubmitMultipleCNInitiation">
+		<interface failsafe="true" asynchronous="true">pdfextractor</interface>
+		<!--interface failsafe="true" asynchronous="true">smsextractor</interface-->	
+		<interface>creditNoteConnection</interface>
+		<!--interface asynchronous="true">xmlout</interface-->
+		<!-- <interface>xmljmsoutTI</interface> -->
+		<interface failsafe="true" asynchronous="true">sendmailbankparam</interface>
+		<interface failsafe="true" asynchronous="true">sendmailnextauthoriserparam</interface>
+		<interface>swiftout</interface>
+	</bundle>
+	
+	<bundle name="ResubmitRejectedCN">
+		<interface failsafe="true" asynchronous="true">pdfextractor</interface>
+		<!--interface failsafe="true" asynchronous="true">smsextractor</interface-->	
+		<interface>creditNoteConnection</interface>
+		<!--interface asynchronous="true">xmlout</interface-->
+		<interface>xmljmsoutTI</interface>
+		<interface failsafe="true" asynchronous="true">sendmailnextauthoriserparam</interface>
+	</bundle>
+	
+		<!-- Loan Drawdown -->
+	<bundle name="SubmitLNInitiation">
+		<interface failsafe="true" asynchronous="true">pdfextractor</interface>
+		<!--interface failsafe="true" asynchronous="true">smsextractor</interface-->	
+		<!-- <interface failsafe="true" asynchronous="true">sendmailbankparam</interface> -->
+		<interface>collaborationsave</interface>
+		<interface failsafe="true" asynchronous="true">sendmailnextauthoriserparam</interface>
+	</bundle>
+	
+	<!-- Loan Increase -->
+	<bundle name="SubmitLNAmendment">
+		<interface failsafe="true" asynchronous="true">pdfextractor</interface>
+		<!--interface failsafe="true" asynchronous="true">smsextractor</interface-->	
+		<!-- <interface failsafe="true" asynchronous="true">sendmailbankparam</interface> -->
+		<interface>collaborationsave</interface>
+		<interface failsafe="true" asynchronous="true">sendmailnextauthoriserparam</interface>
+	</bundle>
+	
+	<!-- Loan Payment -->
+	<bundle name="SubmitLNFreeFormat">
+		<interface failsafe="true" asynchronous="true">pdfextractor</interface>
+		<!--interface failsafe="true" asynchronous="true">smsextractor</interface-->	
+		<!-- <interface failsafe="true" asynchronous="true">sendmailbankparam</interface> -->
+		<interface>collaborationsave</interface>
+		<interface failsafe="true" asynchronous="true">sendmailnextauthoriserparam</interface>
+	</bundle>
+	
+	<bundle name="SubmitFTInitiation">
+		<interface failsafe="true" asynchronous="true">futurepayment</interface>		
+		<interface failsafe="true" asynchronous="true">submitCRDTransactions</interface>
+		<interface failsafe="true" asynchronous="true">smsextractor</interface>
+		<interface failsafe="true" asynchronous="true">pdfextractor</interface>			
+		<interface asynchronous="true">xmlout</interface>
+		<interface failsafe="true" asynchronous="true">sendmailbankparam</interface>
+		<interface failsafe="true" asynchronous="true">sendmailnextauthoriserparam</interface>
+	</bundle>
+	<bundle name="SubmitFTInitiationDraft">
+		<interface failsafe="true" asynchronous="true">submitCRDTransactions</interface>
+		<interface failsafe="true" asynchronous="true">smsextractor</interface>
+		<interface failsafe="true" asynchronous="true">pdfextractor</interface>
+		<interface asynchronous="true">xmlout</interface>
+		<interface failsafe="true" asynchronous="true">sendmailbankparam</interface>
+		<interface failsafe="true" asynchronous="true">sendmailnextauthoriserparam</interface>
+		<interface failsafe="true" asynchronous="true">beneficiarynotificationparam</interface>
+		<interface>collaborationsave</interface>
+	</bundle>
+	<bundle name="SubmitFTInitiationAutoForward">
+		<interface failsafe="true" asynchronous="true">pdfextractor</interface>
+		<interface failsafe="true" asynchronous="true">smsextractor</interface>
+		<interface asynchronous="true">xmlout</interface>
+		<interface failsafe="true" asynchronous="true">sendmailbankparam</interface>
+		<interface failsafe="true" asynchronous="true">sendmailnextauthoriserparam</interface>
+	</bundle>	
+	
+	<bundle name="SubmitMultipleFTInitiation">
+		<interface failsafe="true" asynchronous="true">pdfextractor</interface>
+		<interface failsafe="true" asynchronous="true">smsextractor</interface>
+		<interface asynchronous="true">xmlout</interface>
+		<interface failsafe="true" asynchronous="true">sendmailbankparam</interface>
+		<interface failsafe="true" asynchronous="true">sendmailnextauthoriserparam</interface>
+	</bundle>
+	
+	<bundle name="SubmitFTPIAutoForwardIntiation">
+		<interface failsafe="true" asynchronous="true">pdfextractor</interface>
+		<interface failsafe="true" asynchronous="true">smsextractor</interface>
+		<interface asynchronous="true">xmlout</interface>
+		<interface failsafe="true" asynchronous="true">sendmailbankparam</interface>
+		<interface failsafe="true" asynchronous="true">sendmailnextauthoriserparam</interface>
+	</bundle>
+	<bundle name="SubmitPostDated">
+		<interface failsafe="true" asynchronous="true">pdfextractor</interface>
+		<!--interface failsafe="true" asynchronous="true">smsextractor</interface-->	
+		<interface asynchronous="true">xmlout</interface>
+		<interface failsafe="true" asynchronous="true">sendmailbankparam</interface>
+		<interface failsafe="true" asynchronous="true">sendmailnextauthoriserparam</interface>
+	</bundle>
+	<bundle name="SubmitRecurring">
+		<interface failsafe="true" asynchronous="true">pdfextractor</interface>
+		<!--interface failsafe="true" asynchronous="true">smsextractor</interface-->	
+		<interface asynchronous="true">xmlout</interface>
+		<interface failsafe="true" asynchronous="true">sendmailbankparam</interface>
+		<interface failsafe="true" asynchronous="true">sendmailnextauthoriserparam</interface>
+	</bundle>
+	<bundle name="SubmitMultipleMC">
+		<interface failsafe="true" asynchronous="true">pdfextractor</interface>
+		<!--interface failsafe="true" asynchronous="true">smsextractor</interface-->	
+		<interface>xmlout</interface>
+		<interface>xmljmsoutTI</interface>
+		<interface asynchronous="true">lsproductwriter</interface>  <!-- Enable only when Local Services is running-->
+		<interface failsafe="true" asynchronous="true">sendmailbankparam</interface>
+		<interface failsafe="true" asynchronous="true">sendmailnextauthoriserparam</interface>
+	</bundle>
+	<bundle name="SubmitBatchMC">
+		<interface failsafe="true" asynchronous="true">pdfextractor</interface>
+		<!--interface failsafe="true" asynchronous="true">smsextractor</interface-->	
+		<interface asynchronous="true">xmlout</interface>
+		<interface>xmljmsoutTI</interface>
+		<interface failsafe="true" asynchronous="true">sendmailbankparam</interface>
+		<interface failsafe="true" asynchronous="true">sendmailnextauthoriserparam</interface>
+	</bundle>
+	<bundle name="SubmitProxyAuthorise">
+		<interface failsafe="true" asynchronous="true">pdfextractor</interface>
+		<!--interface failsafe="true" asynchronous="true">smsextractor</interface-->	
+		<interface asynchronous="true">xmlout</interface>
+		<interface failsafe="true" asynchronous="true">sendmailbankparam</interface>
+		<interface failsafe="true" asynchronous="true">sendmailnextauthoriserparam</interface>
+	</bundle>
+
+	<bundle name="SubmitBKInitiation">	   
+		<interface failsafe="true" asynchronous="true">pdfextractor</interface>
+		<!--interface failsafe="true" asynchronous="true">smsextractor</interface-->	
+		 <interface asynchronous="true">bulkxmlout</interface>
+		  <interface asynchronous="true">lsproductwriter</interface> 
+		<interface failsafe="true" asynchronous="true">sendmailbankparam</interface>
+		<interface failsafe="true" asynchronous="true">sendmailnextauthoriserparam</interface>
+	</bundle>	
+	<bundle name="SubmitMultipleBKInitiation">
+		<interface failsafe="true" asynchronous="true">pdfextractor</interface>
+		<!--interface failsafe="true" asynchronous="true">smsextractor</interface-->	
+		<interface asynchronous="true">xmlout</interface>
+		<interface failsafe="true" asynchronous="true">sendmailbankparam</interface>
+		<interface failsafe="true" asynchronous="true">sendmailnextauthoriserparam</interface>
+	</bundle>
+	
+	<!-- Bank Side -->
+	<bundle name="SubmitCoreReporting">
+		<!--  <interface>xmlout</interface> -->
+		<interface asynchronous="true">lsproductwriter</interface> <!-- Enable only when Local Services is running-->
+		<!--<interface>xmljmsoutTI</interface>-->
+		<interface failsafe="true" asynchronous="true">sendmailclientparam</interface>
+		<interface asynchronous="true">bankfscmconnection</interface>
+		<!-- <interface>counterpartynotification</interface> -->
+	</bundle>
+	
+	<bundle name="ReleaseRejectCoreReporting">		
+		<interface failsafe="true" asynchronous="true">sendmailclientparam</interface>
+		<!-- <interface>counterpartynotification</interface> -->
+	</bundle>
+	<bundle name="SubmitMultipleCoreReporting">
+		<interface>xmljmsoutTI</interface>
+		<interface failsafe="true" asynchronous="true">sendmailclientparam</interface>
+		<!-- <interface>counterpartynotification</interface> -->
+	</bundle>
+	
+		<bundle name="SubmitTDInitiation">
+		<interface failsafe="true" asynchronous="true">pdfextractor</interface>
+		<!--interface failsafe="true" asynchronous="true">smsextractor</interface-->	
+		<interface asynchronous="true">xmlout</interface>
+		<interface failsafe="true" asynchronous="true">sendmailbankparam</interface>
+		<interface failsafe="true" asynchronous="true">sendmailnextauthoriserparam</interface>
+	</bundle>	
+	<bundle name="SubmitTDUpdate">
+		<interface failsafe="true" asynchronous="true">pdfextractor</interface>
+		<!--interface failsafe="true" asynchronous="true">smsextractor</interface-->	
+		<interface asynchronous="true">xmlout</interface>
+		<interface failsafe="true" asynchronous="true">sendmailbankparam</interface>
+		<interface failsafe="true" asynchronous="true">sendmailnextauthoriserparam</interface>
+	</bundle>	
+	<bundle name="SubmitTDWithdrawal">
+		<interface failsafe="true" asynchronous="true">pdfextractor</interface>
+		<!--interface failsafe="true" asynchronous="true">smsextractor</interface-->	
+		<interface asynchronous="true">xmlout</interface>
+		<interface failsafe="true" asynchronous="true">sendmailbankparam</interface>
+		<interface failsafe="true" asynchronous="true">sendmailnextauthoriserparam</interface>
+	</bundle>
+	<bundle name="SubmitMultipleTDInitiation">
+		<interface failsafe="true" asynchronous="true">pdfextractor</interface>
+		<!--interface failsafe="true" asynchronous="true">smsextractor</interface-->	
+		<interface asynchronous="true">xmlout</interface>
+		<interface failsafe="true" asynchronous="true">sendmailbankparam</interface>
+		<interface failsafe="true" asynchronous="true">sendmailnextauthoriserparam</interface>
+	</bundle>
+	<bundle name="SubmitMultipleTDUpdate">
+		<interface failsafe="true" asynchronous="true">pdfextractor</interface>
+		<!--interface failsafe="true" asynchronous="true">smsextractor</interface-->	
+		<interface asynchronous="true">xmlout</interface>
+		<interface failsafe="true" asynchronous="true">sendmailbankparam</interface>
+		<interface failsafe="true" asynchronous="true">sendmailnextauthoriserparam</interface>
+	</bundle>	
+	<bundle name="SubmitMultipleTDWithdrawal">
+		<interface failsafe="true" asynchronous="true">pdfextractor</interface>
+		<!--interface failsafe="true" asynchronous="true">smsextractor</interface-->	
+		<interface asynchronous="true">xmlout</interface>
+		<interface failsafe="true" asynchronous="true">sendmailbankparam</interface>
+		<interface failsafe="true" asynchronous="true">sendmailnextauthoriserparam</interface>
+	</bundle>
+	
+	<bundle name="SubmitHelpdeskInitiation">
+		<interface failsafe="true" asynchronous="true">contacthelpdesk</interface>
+	</bundle>
+	
+	<bundle name="SendEmailNotification">
+		<interface asynchronous="true">xmlout</interface>
+		<interface failsafe="true" asynchronous="true">sendemailnotificationparam</interface>
+	</bundle>
+	
+	<bundle name="SendSMSNotification">
+		<interface asynchronous="true">xmlout</interface>
+		<interface failsafe="true" asynchronous="true">sendesmsnotification</interface>
+	</bundle>
+	
+	<bundle name="SendSMSNotificationBatch">
+		<interface asynchronous="true">xmlout</interface>
+		<interface failsafe="true" asynchronous="true">sendesmsnotificationbatch</interface>
+	</bundle>
+	
+	<bundle name="SendEmailNotificationBankAntivirus">
+		<interface failsafe="true" asynchronous="true">sendmailbankantivirus</interface>
+	</bundle>
+	
+	<bundle name="SubmitBKUploadInitiation">
+		<interface failsafe="true" asynchronous="true">pdfextractor</interface>
+		<!--interface failsafe="true" asynchronous="true">smsextractor</interface-->	
+		<interface asynchronous="true">xmlbulkfileuploadout</interface>
+	</bundle>
+	
+	<bundle name="OpenSaveProfileBSF">
+       <interface asynchronous="true">staticdataxmlout</interface>
+	</bundle> 
+	<bundle name="OpenSaveProfileCSF">
+	       <interface asynchronous="true">staticdataxmlout</interface>
+	</bundle>
+	
+	<bundle name="SubmitEAInitiation">
+		<interface failsafe="true" asynchronous="true">pdfextractor</interface>
+		<!--interface failsafe="true" asynchronous="true">smsextractor</interface-->	
+		<!--interface asynchronous="true">xmlout</interface-->
+		<interface asynchronous="true">xmljmsoutTI</interface>
+		<interface failsafe="true" asynchronous="true">sendmailbankparam</interface>
+		<interface failsafe="true" asynchronous="true">sendmailnextauthoriserparam</interface>
+	</bundle>
+	
+	<bundle name="OpenSaveNewCustomerAccountBSFMC">
+		<interface asynchronous="true">staticdataxmlout</interface>
+		<interface asynchronous="true">mhubenablexmlout</interface>
+		<interface asynchronous="true">mhubloginpwdprintout</interface>
+		<interface failsafe="true" asynchronous="true">sendmailuserparam</interface>
+		<interface failsafe="true" asynchronous="true">sendmailpassword</interface>
+		<interface failsafe="true" asynchronous="true">syncuphistoricalloans</interface>
+	</bundle> 
+	<bundle name="OpenSaveCustomerAccountBSFMC">
+		<interface asynchronous="true">staticdataxmlout</interface>
+		<interface asynchronous="true">mhubenablexmlout</interface>
+		<interface failsafe="true" asynchronous="true">sendmailCounterpartyActivated</interface>
+		<interface failsafe="true" asynchronous="true">syncuphistoricalloans</interface>
+	</bundle> 
+	<bundle name="OpenDeleteCustomerAccountBSFMC">
+		<interface asynchronous="true">staticdataxmlout</interface>
+		<interface asynchronous="true">mhubenablexmlout</interface>
+	</bundle> 
+	<bundle name="OpenApproveCustomerAccountBSFMC">
+		<interface asynchronous="true">staticdataxmlout</interface>
+		<interface asynchronous="true">mhubenablexmlout</interface>
+		<interface asynchronous="true">mhubloginpwdprintout</interface>
+		<interface failsafe="true" asynchronous="true">sendmailuserparam</interface>
+		<interface failsafe="true" asynchronous="true">sendmailpassword</interface>
+		<interface failsafe="true" asynchronous="true">syncuphistoricalloans</interface>
+	</bundle> 
+	 <bundle name="OpenSaveNewCustomerUserProfileBSFMC">
+	 	<interface asynchronous="true">staticdataxmlout</interface>
+		<interface asynchronous="true">mhubloginpwdprintout</interface>
+		<interface failsafe="true" asynchronous="true">sendmailuserparam</interface>
+		<interface failsafe="true" asynchronous="true">sendmailpassword</interface>
+	</bundle> 
+	<bundle name="OpenSaveExistingCustomerUserProfileBSFMC">	
+		<interface asynchronous="true">staticdataxmlout</interface>	
+		<interface asynchronous="true">sendmailCounterpartyUserActivated</interface>
+	</bundle>
+	<bundle name="OpenDeleteCustomerUserProfileBSFMC"> 
+		<interface asynchronous="true">staticdataxmlout</interface> 
+	</bundle> 
+	<bundle name="OpenApproveCustomerUserProfileBSFMC">
+		<interface asynchronous="true">staticdataxmlout</interface>
+		<interface asynchronous="true">mhubloginpwdprintout</interface>
+		<interface failsafe="true" asynchronous="true">sendmailuserparam</interface>
+		<interface failsafe="true" asynchronous="true">sendmailpassword</interface>
+	</bundle> 
+	
+	<!-- Export PDF File -->
+	<interface name="pdfextractor"
+		description="the PDF File generated in Folder">
+		<component name="environmentreader">
+			<component name="filter">
+				<properties>
+					<property name="script">03 == event.tnx_stat_code</property>
+				</properties>
+				<component name="productoutputprocessor">
+					<component name="clientpdfprocessor">
+						<component name="fileextractor">
+							<properties>
+								<property name="directory.override">true</property>
+								<property name="directory.isDynamic">false</property>
+								<!--property name="directory.name">${xml_output_directory}</property-->
+							</properties>
+						</component>
+					</component>
+				</component>
+			</component>
+		</component>
+	</interface>
+	
+	<!-- Submit MF Transactions -->
+	<interface name="submitMFTransactions"
+		description="Submit the MF Transasctions through Interface">
+		<component name="environmentreader">
+			<component name="filter">
+				<properties>
+					<property name="script">event.product_code == 'FT' &amp;&amp; event.sub_product_code == 'MF' &amp;&amp; 03 == event.tnx_stat_code</property>
+				</properties>
+				<component name="productoutputprocessor">
+					<component name="clientSubmitMF">
+					<component name="databaseserializer" />					
+				</component>								
+				</component>
+			</component>
+		</component>
+	</interface>
+	
+	<!-- Submit CRD Transactions -->
+	<interface name="submitCRDTransactions"
+		description="Submit the CRD Transasctions through Interface">
+		<component name="environmentreader">
+			<component name="filter">
+				<properties>
+					<property name="script">event.product_code == 'FT' &amp;&amp; event.sub_product_code == 'CRD' &amp;&amp; 03 == event.tnx_stat_code</property>
+				</properties>
+				<component name="productoutputprocessor">
+					<component name="clientSubmitCRD">
+					<component name="databaseserializer" />					
+				</component>								
+				</component>
+			</component>
+		</component>
+	</interface>
+
+	<interface name="smsextractor"
+		description="the SMS File generated in Folder">
+		<component name="environmentreader">
+			<component name="filter">				
+				<component name="productoutputprocessor">
+					<component name="sendsmsnotification">						
+							<properties>
+								<property name="directory.override">true</property>
+								<property name="directory.isDynamic">false</property>
+								<!--property name="directory.name">${xml_output_directory}</property-->
+							</properties>						
+					</component>
+				</component>
+			</component>
+		</component>
+	</interface>
+	
+	<interface name="futurepayment"
+		description="Maintain FT Future Payments">
+		<component name="environmentreader">
+			<component name="filter">
+				<properties>
+					<property name="script">03 == event.tnx_stat_code &amp;&amp; (event.product_code == 'FT' || event.product_code == 'TD' ||event.product_code == 'BK')</property>
+				</properties>				
+				<component name="productoutputprocessor">
+					<component name="futurepaymentcomponent"/>						
+				</component>
+			</component>
+		</component>
+	</interface>
+	
+	<!-- Customized by Future Payment, Used by daemon -->
+	<interface name="futurepaymentxmlout" description="Output Transaction as XML to a file">
+		<component name="environmentreader">
+			<!-- Collaboration
+			<component name="xmltaskscounterpartyfilter">
+				<component name="counterpartyproductinitiator">
+					<component name="databaseserializer"/>
+				</component>
+			</component>
+			-->
+			<component name="filter">
+				<properties>
+					<property name="script">
+					(${xmlout.enable} ==true) &amp;&amp; 
+					('CR' != event.product_code) &amp;&amp; 
+					(
+						('EL' == event.product_code &amp;&amp; '87' != event.sub_tnx_type_code &amp;&amp; '40' != event.prod_stat_code) || 
+						(02 == event.tnx_stat_code || 06 == event.sub_tnx_type_code)
+					)
+					</property>
+				</properties>
+				<component name="xmlorgappender">
+                    <component name="outgoingboreferenceprocessor">
+                   		<component name="filter">
+							<properties>
+								<property name="script">0 != event.inp_user_id </property>
+							</properties>
+						<component name="botnxidappender">
+	                     	<component name="xmluserdetails">
+								<component name="xmloutprocessor">
+									<component name="jmssender">								
+										<!-- uncomment only when send the response to outgoing queue -->
+										<properties> 
+										<property name="initialContextFactory">com.ibm.websphere.naming.WsnInitialContextFactory</property> 
+										<!--property name="providerURL">iiop://localhost:2809</property>--> 
+										<property name="factory">ESBQCF</property> 
+										<property name="queue">RQ_FBCC_XML_ESB01S_OUT</property>
+										<property name="multibankEnabled">false</property> 
+										</properties>				
+										<component name="filewriter"/>
+									</component>					
+								</component>
+							</component>
+						</component>
+						</component>
+						<component name="filter">
+							<properties>
+								<property name="script">0 == event.inp_user_id </property>
+							</properties>
+								<component name="xmloutprocessor">
+									<component name="jmssender">								
+										<!-- uncomment only when send the response to outgoing queue -->
+										<properties> 
+										<property name="initialContextFactory">com.ibm.websphere.naming.WsnInitialContextFactory</property> 
+										<!--property name="providerURL">iiop://localhost:2809</property>--> 
+										<property name="factory">ESBQCF</property> 
+										<property name="queue">RQ_FBCC_XML_ESB01S_OUT</property>
+										<property name="multibankEnabled">false</property> 
+										</properties>				
+										<component name="filewriter"/>
+									</component>	
+								</component>										
+						</component>
+					</component>
+				</component>
+			</component>
+			<component name="filter">
+				<properties>
+					<property name="script">(${xmlout.enable} ==true) &amp;&amp; 'TM' == event.product_code</property>
+				</properties>
+				<component name="xmloutprocessor">
+					<component name="jmssender">								
+						<!-- uncomment only when send the response to outgoing queue -->
+						<properties> 
+						<property name="initialContextFactory">com.ibm.websphere.naming.WsnInitialContextFactory</property> 
+						<!--property name="providerURL">iiop://localhost:2809</property>--> 
+						<property name="factory">ESBQCF</property> 
+						<property name="queue">RQ_FBCC_XML_ESB01S_OUT</property>
+						<property name="multibankEnabled">false</property> 
+						</properties>				
+						<component name="filewriter"/>
+					</component>	
+				</component>		
+			</component>
+		</component>	
+	</interface>
+	
+	<interface name="xmloutV3" description="Output Transaction as V3-compatible XML to a file">
+		<component name="environmentreader">
+			<component name="filter">
+				<properties>
+					<property name="script">('CR' != event.product_code) &amp;&amp; ('03' == event.tnx_stat_code || '04' == event.tnx_stat_code || '06' == event.tnx_stat_code)</property>
+				</properties>
+				<component name="xmlorgappender">
+					<component name="outgoingboreferenceprocessor">
+					<component name="botnxidappender"> 
+						<component name="xmloutprocessor">
+							<properties>
+								<property name="directory" description="output base directory"/>
+								<property name="embed.attachments" description="true to embed attachments into xml in Base64">false</property>
+								<property name="export.attachments" description="true to export attachments into directory">false</property>
+							</properties>
+							<component name="xsltransformer">
+								<properties>
+									<property name="stylesheet.resource">/retro/xsl/outgoingV3.xsl</property>
+								</properties>
+								<component name="filewriter">
+									<properties>
+										<property name="directory.override">true</property>
+										<property name="directory.isDynamic">false</property>
+	                                    <property name="directory.name">${xml_output_directory_V3}</property>
+									</properties>
+								</component>
+							</component>
+						</component>
+					</component> 
+				</component>
+			</component>
+		</component>
+	</component>
+	</interface>
+		
+	<interface name="xmljmsoutTI" description="Output Transaction as XML to a JMS Queue">
+	<component name="environmentreader">
+		<component name="filter">
+			<properties>
+				<!-- Only products in TI are handled -->
+				<property name="script">(${xmljmsoutTI.enable} ==true) &amp;&amp; ('LI' == event.product_code || ('LC' == event.product_code &amp;&amp; '17' != event.sub_tnx_stat_code) ||
+                                    'SI' == event.product_code || 'SR' == event.product_code || 
+                                    'SG' == event.product_code || 'BG' == event.product_code || 
+									'CN' == event.product_code || 'BK' == event.product_code ||
+                                    'TF' == event.product_code || 'IR' == event.product_code || 
+									'BR' == event.product_code || 'FT' == event.product_code ||
+                                    'IC' == event.product_code || 'EC' == event.product_code || 
+                                    'IO' == event.product_code || 'LS' == event.product_code || 
+									'EA' == event.product_code || 'IN' == event.product_code || 
+									'IP' == event.product_code || 'EL' == event.product_code )
+				</property>                    
+			</properties>
+			<component name="filter">
+				<properties>
+					<property name="script">'03' == event.tnx_stat_code || '04' == event.tnx_stat_code || (06 == event.tnx_stat_code &amp;&amp; ('IO' == event.product_code || 'EA' == event.product_code))</property>
+				</properties>
+				<!-- If the customer want some extra data to go as part of free format please uncomment the below component -->
+				<!--  <component name="freeformattextappender"> -->
+				<component name="xmlorgappender">
+					<component name="outgoingboreferenceprocessor">
+						<component name="filter">
+							<properties>
+								<property name="script">(0 != event.inp_user_id || (('IO' != event.product_code || 'EA' != event.product_code ) &amp;&amp; 43 != event.prod_stat_code)) &amp;&amp; !('IN' == event.product_code &amp;&amp; 01 == event.tnx_type_code  &amp;&amp; 'Y' == event.fscmProgram.buyer_acceptance_required )</property>
+							</properties>
+							<component name="botnxidappender">
+								<component name="xmluserdetails">
+									<component name="xmloutprocessor">
+										<properties>
+											<property name="directory" description="output base directory"/>
+											<property name="embed.attachments" description="true to embed attachments into xml in Base64">true</property>
+											<property name="export.attachments" description="true to export attachments into directory">true</property>
+										</properties>
+										<component name="jmssender">
+											<!-- TI MQ Server properties -->
+											<properties>
+													<property name="initialContextFactory">com.sun.jndi.fscontext.RefFSContextFactory</property>
+													<!--<property name="providerURL">iiop://blrvswasprtl07:2817</property>-->
+													<property name="factory">ESBQCF</property>
+													<property name="queue">TP.OUT</property>
+													<property name="invoker">01</property>
+													<property name="retry">true</property>
+											</properties>
+											<component name="filewriter">
+												<properties>
+													<property name="directory.override">true</property>
+													<property name="directory.isDynamic">false</property>
+														<property name="directory.name">${xml_output_directory_V3}</property>
+												</properties>
+											</component>
+										</component>
+									</component>
+								</component>
+							</component>
+						</component>
+					</component>
+				</component>
+			</component>
+		</component>
+		<component name="filter">
+			<properties>
+				<property name="script">(0 == event.inp_user_id &amp;&amp; ('IO' == event.product_code || 'EA' == event.product_code )  &amp;&amp; 43 == event.prod_stat_code)</property>
+			</properties>
+			<component name="xmloutprocessor">
+				<properties>
+					<property name="directory" description="output base directory"/>
+					<property name="embed.attachments" description="true to embed attachments into xml in Base64">false</property>
+					<property name="export.attachments" description="true to export attachments into directory">false</property>
+				</properties>
+				<component name="jmssender">
+					<!-- TI MQ Server properties -->
+					<properties>
+											<property name="initialContextFactory">com.sun.jndi.fscontext.RefFSContextFactory</property>
+											<!--<property name="providerURL">iiop://blrvswasprtl07:2817</property>-->
+											<property name="factory">ESBQCF</property>
+											<!--property name="queue">RQ_FBCC_XML_ESB01S_OUT</property -->
+											<property name="queue">TP.OUT</property>
+											<property name="invoker">01</property>
+											<property name="retry">true</property>
+					</properties>
+					<component name="filewriter">
+						<properties>
+							<property name="directory.override">true</property>
+							<property name="directory.isDynamic">false</property>
+							<property name="directory.name">${xml_output_directory}</property>
+						</properties>
+					</component>
+				</component>
+			</component>
+		</component>
+	</component>		
+	</interface>
+
+	<interface name="xmlretry" description="Output Transaction as V3-compatible XML to a JMS Queue" onerror="logger" >
+		<component name="interfacemessagereader">
+			<component name="jmssender">
+				<!-- TI MQ Server properties -->
+				<properties>
+					<property name="initialContextFactory">com.sun.jndi.fscontext.RefFSContextFactory</property>
+					<!--<property name="providerURL">iiop://blrvswasprtl07:2817</property>-->
+					<property name="factory">ESBQCF</property>
+					<property name="queue">RQ_FBCC_XML_ESB01S_OUT</property>
+					<property name="invoker">02</property>
+					<property name="retry">true</property>
+				</properties>
+				
+				<component name="filewriter">
+					<properties>
+						<property name="directory.override">true</property>
+						<property name="directory.isDynamic">false</property>
+                        <property name="directory.name">${xml_output_directory_V3}</property>
+					</properties>
+				</component>
+			</component>
+			<component name="interfacecleaner"/>
+		</component>
+	</interface>
+	
+	<interface name="xmlout" description="Output Transaction as XML to a file">
+		<component name="environmentreader">
+			<component name="filter">
+				<properties>
+					<property name="script">
+					(${xmlout.enable} ==true) &amp;&amp; 
+					('LN' != event.product_code) &amp;&amp;
+					(
+						('EL' == event.product_code &amp;&amp; '87' != event.sub_tnx_type_code &amp;&amp; '40' != event.prod_stat_code) || 
+						(03 == event.tnx_stat_code || 04 == event.tnx_stat_code || (06 == event.tnx_stat_code &amp;&amp; 'IO' == event.product_code)) ||
+						'IN' == event.product_code || 'IP' == event.product_code || 'CR' == event.product_code || 'CN' == event.product_code
+					)
+					</property>
+				</properties>
+				<component name="xmlorgappender">
+					<!-- This filter is added to update IN/IP from outgoing IP/IN -->
+	                     	<component name="filter">
+								<properties>
+									<property name="script">(('IP' == event.product_code || 'IN' == event.product_code) &amp;&amp; (04 == event.tnx_stat_code || (03 == event.tnx_stat_code &amp;&amp; (46 == event.prod_stat_code ||'54' == event.prod_stat_code || 'E2' == event.prod_stat_code || 'D7' == event.prod_stat_code ))))|| (('BK' == event.product_code)  &amp;&amp; (03 == event.tnx_stat_code))</property>
+								</properties>
+								<component name = "fscmconnector">
+									<component name="databaseserializer" />
+									<!-- Added to notify other party -->
+									<component name="genericmailformatter">
+										<properties>
+											<property name="destination">02</property>
+											<property name="alerttype">01</property>
+										</properties>
+										<component name="genericSendMail"/>
+									</component>
+								</component>
+							</component>
+							<component name="filter">
+								<properties>
+									<property name="script">(${ffdc.alert.enable}==true)</property>
+								</properties>
+								<component name="ffdcalertformatter">
+									<properties>
+										<property name="alerttype">01</property>
+									</properties>
+								</component>
+							</component>
+										<!-- This filter is added to update CN/CR from outgoing CR/CN -->
+							<component name="filter">
+								<properties>
+									<property name="script">('CN' == event.product_code || 'CR' == event.product_code)</property>
+								</properties>
+								<component name="creditnoteconnector">
+									<component name="filter">
+										<properties>
+											<property name="script"> 'CN' == event.product_code </property>
+										</properties>
+											<transaction>
+												<component name="databaseserializer"/>
+											</transaction>
+									</component>
+									<component name="filter">
+										<properties>
+											<property name="script"> 'CR' == event.product_code </property>
+										</properties>
+											<component name="useridsanddttmmanager">
+												<transaction>
+													<component name="databaseserializer"/>
+												</transaction>
+											</component>
+									</component>
+									<!-- Added to notify other party -->
+									<component name="genericmailformatter">
+										<properties>
+											<property name="destination">02</property>
+											<property name="alerttype">01</property>
+										</properties>
+										<component name="genericSendMail"/>
+									</component>
+								</component>
+							</component>
+	                    	<component name="outgoingboreferenceprocessor">
+		                   		<component name="filter">
+									<properties>
+										<property name="script">0 != event.inp_user_id </property>
+									</properties>
+									<component name="botnxidappender">
+				                     	<component name="xmluserdetails">
+											<component name="filter">
+												<properties>
+													<property name="script">(('IP' == event.product_code || 'IN' == event.product_code || 'BK' == event.product_code || 'CR' == event.product_code || 'CN' == event.product_code) &amp;&amp; (05 == event.sub_tnx_stat_code &amp;&amp; !('IN' == event.product_code &amp;&amp; event.tnx_type_code == 01 &amp;&amp; 'Y' == event.fscmProgram.buyer_acceptance_required ))) || 
+													(('TD' == event.product_code || 'FT' == event.product_code || 'LC' == event.product_code  || 'SG' == event.product_code || 'BG' == event.product_code ||
+											 		'EC' == event.product_code || 'TF' == event.product_code || 'SI' == event.product_code ||
+												 	'LI' == event.product_code || 'PO' == event.product_code || 'SE' == event.product_code) || (03 == event.tnx_stat_code &amp;&amp; ('EL' == event.product_code || 'SR' == event.product_code)))</property>
+												</properties>
+												<component name="xmloutprocessor">
+													<component name="filewriter"/>
+												</component>
+											</component>
+											<!-- <component name="filter">
+												<properties>
+													<property name="script"> </property>
+												</properties>
+												<component name="xmloutprocessor">
+													<component name="filewriter"/>
+												</component>
+											</component> -->
+										</component>
+									</component>
+								</component>
+								<component name="filter">
+									<properties>
+										<property name="script">0 == event.inp_user_id </property>
+									</properties>
+										<component name="xmloutprocessor">
+											<component name="filewriter"/>
+										</component>
+								</component>
+							</component>
+				</component>
+			</component>
+			<!-- Future Payment Sub Tnx Code Set -->
+			
+			<component name="filter">
+				<properties>
+					<property name="script">
+					(event.product_code != 'IN' &amp;&amp; event.product_code != 'IP' &amp;&amp; event.product_code != 'CN')&amp;&amp;
+					((03 == event.tnx_stat_code &amp;&amp; event.product_code == 'TD') || (03 == event.tnx_stat_code &amp;&amp; event.product_code == 'FT' &amp;&amp; 'MF' != event.sub_product_code &amp;&amp; 'CRD' != event.sub_product_code &amp;&amp; 'PIDD' != event.sub_product_code))</property>
+				</properties>
+				<component name="productoutputprocessor">
+					<component name="futurepaymentcomponent"/>
+				</component>
+			</component>
+			<!-- Future Payment Sub Tnx Code Set-->
+
+			<component name="filter">
+				<properties>
+					<property name="script">
+					(${xmlout.enable} ==true) &amp;&amp; 
+					('CRD' != event.sub_product_code) &amp;&amp;
+					('PIDD' != event.sub_product_code) &amp;&amp;
+					('CR' != event.product_code) &amp;&amp; 
+					(
+						('EL' == event.product_code &amp;&amp; '87' != event.sub_tnx_type_code &amp;&amp; '40' != event.prod_stat_code) || 
+						(03 == event.tnx_stat_code || 04 == event.tnx_stat_code || (06 == event.tnx_stat_code &amp;&amp; 'IO' == event.product_code))
+					)
+					</property>
+				</properties>
+				<component name="xmlorgappender">
+					<component name="outgoingboreferenceprocessor">
+						<component name="filter">
+							<properties>
+								<property name="script">0 != event.inp_user_id </property>
+							</properties>
+							<component name="botnxidappender">
+								<component name="xmluserdetails">
+									<component name="xmloutprocessor">
+									<component name="jmssender">								
+										<!-- uncomment only when send the response to outgoing queue -->
+										<properties> 
+										<property name="initialContextFactory">com.ibm.websphere.naming.WsnInitialContextFactory</property> 
+										<!--property name="providerURL">iiop://localhost:2809</property>--> 
+										<property name="factory">ESBQCF</property> 
+										<property name="queue">RQ_FBCC_XML_ESB01S_OUT</property>
+										<property name="multibankEnabled">false</property> 
+										</properties>				
+										<component name="filewriter"/>
+									</component>
+
+									</component>
+								</component>
+							</component>
+						</component>
+						<component name="filter">
+							<properties>
+								<property name="script">0 == event.inp_user_id </property>
+							</properties>
+							<component name="xmloutprocessor">
+									<component name="jmssender">								
+										<!-- uncomment only when send the response to outgoing queue -->
+										<properties> 
+										<property name="initialContextFactory">com.ibm.websphere.naming.WsnInitialContextFactory</property> 
+										<!--property name="providerURL">iiop://localhost:2809</property>--> 
+										<property name="factory">ESBQCF</property> 
+										<property name="queue">RQ_FBCC_XML_ESB01S_OUT</property>
+										<property name="multibankEnabled">false</property> 
+										</properties>				
+										<component name="filewriter"/>
+									</component>
+
+							</component>
+						</component>
+					</component>
+				</component>
+			</component>
+			<component name="filter">
+				<properties>
+					<property name="script">(${xmlout.enable} ==true) &amp;&amp; 'TM' == event.product_code</property>
+				</properties>
+				<component name="xmloutprocessor">
+									<component name="jmssender">								
+										<!-- uncomment only when send the response to outgoing queue -->
+										<properties> 
+										<property name="initialContextFactory">com.ibm.websphere.naming.WsnInitialContextFactory</property> 
+										<!--property name="providerURL">iiop://localhost:2809</property>--> 
+										<property name="factory">ESBQCF</property> 
+										<property name="queue">RQ_FBCC_XML_ESB01S_OUT</property>
+										<property name="multibankEnabled">false</property> 
+										</properties>				
+										<component name="filewriter"/>
+									</component>
+				</component>
+			</component>
+		</component>	
+	</interface>
+	
+	<interface name="xmlin" onerror="nacksender" description="Load a Product Transaction from the environment">
+		<component name="environmentreader">
+			<transaction>
+			<component name="transformNarrative">
+				<component name="filepathprocessor">
+					<component name="incominginitiator">
+
+						<component name="documentparser">
+							<component name="useridsanddttmmanager">
+							<component name="incomingboreferenceprocessor">
+										<!-- Uncomment tiattachmentmergeprocessor component when connected to TI 1.4 -->
+										<!-- <component name="tiattachmentmergeprocessor"> -->
+								<component name="attachmentsmanager">
+									<properties>
+										<property name="mode">${attachments}</property>
+									</properties>
+									<component name="actionrequiredhandler">
+										<component name="treasuryactionrequiredhandler">
+											<component name="genericdocumentgenerator">
+													<component name="filter">
+														<properties>
+															<property name="script">event.product_code == 'BK' &amp;&amp; event.sub_product_code == 'LNRPN'</property>
+														</properties>
+														<component name="unReferencedLNUpdator">												
+														</component>										
+													</component>
+												<component name="incomingvalidator">
+													<component name="databaseserializer">
+														<!-- Generate acknowledgement for treasury incoming messages -->  
+														<component name="filter">
+															<properties>
+																<property name="script">(event.product_code == 'FX') &amp;&amp; (${treasury.ack.enable}==true)</property>
+															</properties>
+															<component name="generateack" /> 
+														</component>
+														<!-- ends here -->
+																<!-- Generate acknowledgement for  incoming fx rate messages -->  
+																<component name="filter">
+																	<properties>
+																		<property name="script">(interface_processing_object_content.includes("exchange_rate_record")) &amp;&amp; (${exchangeRate.ack.enable}==true)</property>
+																	</properties>
+																	<component name="generateack" /> 
+																</component>
+																<!-- end of Generate acknowledgement for  incoming fx rate messages  -->
+														<!-- START :: Generate FSCM Program creation acknowledgement to TI -->
+												<component name="filter">
+													<properties>
+														<property name="script">(interface_processing_object_content.includes("fscm_program_details"))</property>
+													</properties>
+													<component name="staticdataxmloutprocessor">				
+														<component name="filewriter">
+															<properties>
+																<property name="directory.override">true</property>
+																<property name="directory.isDynamic">false</property>
+										                         <property name="directory.name">${xml_jms_output_directory}</property>
+															</properties>
+														</component>					
+													</component>
+												</component>
+												<!-- END :: Generate FSCM Program creation acknowledgement to TI -->
+														<component name="fscmprogramconnector">
+															</component>
+														<component name="filter">
+															<properties><property name="script"> (${sync_bo_erp} == true) &amp;&amp; (event.product_code == 'CN') </property></properties>
+															<component name="environmentreader">
+																	<component name="productoutputprocessor">
+																		<properties>
+																			<property name="type" description="Output type code (01=GTP, 02=LOADER BO, 03=SWIFT, 04=LOCAL SERVICES, ...)">04</property>
+																			<property name="subtype" description="Output sub-type code">01</property>
+																		</properties>
+																		<component name="xmloutprocessor">
+																			<properties>
+																				<property name="directory" description="output base directory">${xml_output_directory}</property>
+																				<property name="embed.attachments" description="true to embed attachments into xml in Base64">true</property>
+																				<property name="export.attachments" description="true to export attachments into directory">false</property>
+																			</properties>
+																			<component name="outputwriter">
+																				<properties>
+																					<property name="type" description="Output type code (01=GTP, 02=LOADER BO, 03=SWIFT, 04=LOCAL SERVICES, ...)">04</property>
+																				</properties>
+																			</component>
+																		</component>
+																	</component>
+															</component>
+														</component>
+														<!-- <component name="filter">
+															<properties><property name="script"> (event.bo_status == '02') </property></properties>
+															<component name="fscmprogramconnector">
+															</component>
+														</component> -->
+													</component>
+													<component name="bankcurrencyprocessor"/>
+													<component name="filter">
+														<properties>
+															<property name="script">(${export.common_party_data.enable}==true)</property>
+														</properties>
+														<component name="commonPartyAcknowledgementProcessor">
+															<component name="multibranchjmssender">
+			                                      				<properties> 
+			                                          			    <property name="initialContextFactory">com.sun.jndi.fscontext.RefFSContextFactory</property> 
+						                                            <property name="providerURL">${provider_url_common_party}</property> 
+						                                            <property name="factory">MPQueueCF</property> 
+						                                            <property name="queue">${common_party_queue_name}</property>
+						                                            <property name="user">micloud</property>
+						                                            <property name="password">misys123</property>
+			                             		  				</properties>
+			                                					<component name="filewriter"/> 
+			                             		 			</component>
+														</component>
+													</component>
+													<component name="filter">
+														<properties>
+															<property name="script">(${export.tnxdata2fbi.enable}==true)</property>
+														</properties>
+														<component name="tnxdata2fbiprocessor">
+															<component name="multibranchjmssender">
+										                            <properties> 
+										                                    <property name="initialContextFactory">org.apache.activemq.jndi.ActiveMQInitialContextFactory</property> 
+										                                    <property name="providerURL">${provider_url}</property> 
+										                                    <property name="factory">QueueConnectionFactory</property> 
+										                                    <property name="queue">dynamicQueues/${fbi_tnx_queue_name}</property> 
+										                   		  	</properties>
+										                            <component name="filewriter"/>
+										                     </component>
+														</component>
+													</component>											
+												</component>										
+											</component>
+		
+											<component name="filter">
+													<properties><property name="script">event.tnx_stat_code == 04 || interface_processing_object_content.includes("bulk_upload_holder") </property></properties>
+												<component name="onlinealert" failsafe="true" />
+												<component name="mailformatter" failsafe="true">
+													<properties>
+														<property name="destination">00</property>
+														<property name="titlekey">CUSTOMER_SUBMISSION_ALERT_EMAIL_TITLE</property>
+														<property name="bodykey">CUSTOMER_SUBMISSION_ALERT_EMAIL_BODY</property>
+													</properties>
+													<component name="genericSendMail"/>
+												</component>
+											</component>
+											<component name="filter">
+												<properties>
+													<property name="script">event.tnx_stat_code == 03 || (event.tnx_stat_code == 04 &amp;&amp; event.prod_stat_code == 18)</property>
+												</properties>
+												<component name="mailformatter" failsafe="true">
+													<properties>
+														<property name="destination">01</property>
+														<property name="titlekey">BANK_SUBMISSION_ALERT_EMAIL_TITLE</property>
+														<property name="bodykey">BANK_SUBMISSION_ALERT_EMAIL_BODY</property>
+													</properties>
+													<component name="sendmail"/>
+												</component>
+											</component>
+											<!-- Added for the TMA START-->
+											<component name="filter">
+												<properties><property name="script">(event.tnx_stat_code == 04 &amp;&amp; event.product_code == 'IO' &amp;&amp; event.prod_stat_code == 98)</property></properties>
+													<component name="iototsmtgenerator">
+														<component name="databaseserializer"/>
+														<component name="xmloutprocessor">
+															<component name="filewriter"/>
+														</component>
+													</component>
+											</component>
+											<component name="filter">
+												<properties><property name="script">event.tnx_stat_code == 04 &amp;&amp; event.product_code == 'EA' &amp;&amp; (event.prod_stat_code == '55' || event.prod_stat_code == '77' || (event.prod_stat_code == 'A6' &amp;&amp; event.tnx_type_code == 61))</property></properties>
+													<component name="eatotsmtgenerator">
+														<component name="databaseserializer"/>
+														<component name="xmloutprocessor">
+															<component name="filewriter"/>
+														</component>
+													</component>
+											</component>
+											<!-- Added for the TMA END-->
+											<!-- Added to update CR from incoming CN Start -->
+											<component name="filter">
+												<properties>
+													<property name="script">event.product_code == 'CN' &amp;&amp; ('E4' == event.prod_stat_code || '01' == event.prod_stat_code || 'A0' == event.prod_stat_code)</property>
+												</properties>
+												<component name="creditnoteconnector">
+													<component name="databaseserializer"/>
+													<!-- Added to notify other party -->
+													<component name="genericmailformatter">
+														<properties>
+															<property name="destination">02</property>
+															<property name="alerttype">01</property>
+														</properties>
+														<component name="genericSendMail"/>
+													</component>
+												</component>
+												<component name="creditnoteinvoicehandler">
+													<component name="databaseserializer"/>
+												</component>
+											</component>
+											<!-- Added to notify previous authorisers if the repriced loan status has changed Start -->
+											<component name="filter">
+												<properties>
+													<property name="script">event.product_code == 'LN' &amp;&amp; event.tnx_type_code != 01</property>
+												</properties>
+												<component name="repricedloanextractor">
+													<component name="genericmailformatter">
+														<properties>
+															<property name="alerttype">11</property>
+														</properties>
+														<component name="genericSendMail"/>
+													</component>
+												</component>
+											</component>
+											<!-- Added to notify previous authorisers if the repriced loan status has changed End -->
+											<!-- Added to update IN from incoming IP [Start] -->
+											<component name="filter">
+										<properties>
+											<property name="script">(('IP' == event.product_code || 'IN' == event.product_code) &amp;&amp;  (08 == event.prod_stat_code || 46 == event.prod_stat_code || 47 == event.prod_stat_code || 04 == event.prod_stat_code || 01 == event.prod_stat_code || 56 == event.prod_stat_code || 'E0' == event.prod_stat_code || 'D8' == event.prod_stat_code || 'D9' == event.prod_stat_code || 'E1' == event.prod_stat_code || '07' == event.prod_stat_code)) || ('BK' == event.product_code &amp;&amp; ((03 == event.tnx_stat_code &amp;&amp; 54 == event.prod_stat_code)|| (04 == event.tnx_stat_code &amp;&amp; (04 == event.prod_stat_code || 'D5' == event.prod_stat_code || 'D6' == event.prod_stat_code || 'E3' == event.prod_stat_code))))</property>
+										</properties>
+										<component name="fscmconnector">
+											<component name="useridsanddttmmanager">
+												<component name="databaseserializer" />
+											</component>
+											<!-- Added to notify other party -->
+											<component name="genericmailformatter">
+												<properties>
+													<property name="destination">02</property>
+													<property name="alerttype">01</property>
+												</properties>
+												<component name="genericSendMail"/>
+											</component>
+										</component>										
+									</component>
+										</component>
+									</component>
+									
+									
+								</component>
+								<component name="filter">
+									<properties><property name="script">(${balanceAlert.enable} ==true)</property></properties>							
+										<component name="onlinealert" failsafe="true" />
+										<component name="mailformatter" failsafe="true">
+											<properties>
+												<property name="destination">00</property>
+												<property name="titlekey">N906_BAOT</property>
+												<property name="bodykey">N907_BAOB</property>
+											</properties>
+											<component name="sendmail"/>
+										</component>	
+									</component>								
+									<!-- Added to update IN from incoming IP [End] -->
+									
+									<!-- Added to update the Bulk Status -->
+									<component name="filter">
+											<properties><property name="script">(event.product_code == 'FT')</property></properties>
+											<component name="clientbkstatusprocessor">									
+										</component>						
+									</component>
+
+									
+								</component>
+							</component>
+						</component>
+					</component>
+				</component>
+			</component>
+			</transaction>
+			<!-- ACK/NACK sender  -->
+			<!-- send acknowledgement for treasury incoming messages -->
+			<component name="filter">
+				<properties>
+					<property name="script">interface_processing_object_content.includes("fx_tnx_record") &amp;&amp; (${treasury.ack.enable}==true)</property>
+				</properties>
+				<component name="xsltransformer">
+					<properties>
+						<property name="stylesheet.name">${xmlinackSenderStylesheet}</property>
+						<property name="stylesheet.parameters.name" description="">ack_status</property>
+						<property name="stylesheet.parameter.ack_status.isDynamic">true</property>
+					</properties>		
+					<component name="jmssender">
+						<properties>							
+							<property name="jmsexecute">ackSender</property>
+							<!-- Tomcat Specific begins: The following properties should be mentioned if deployed through tomcat					
+							<property name="user">MPQueueCF</property>						
+							<property name="password">MPAckSenderQueue</property>						
+							<property name="secondary.user">MPQueueCF</property>						
+							<property name="secondary.password">MPAckSenderQueue</property>
+							-->						
+							<property name="initialContextFactory">org.apache.activemq.jndi.ActiveMQInitialContextFactory</property>	
+							<property name="factory">QueueConnectionFactory</property> 					
+							<property name="providerURL">${provider_url_treasury}</property> 
+							<property name="queue">${queue_name_treasury}</property>				
+							<property name="user">${user_treasury}</property>
+							<property name="password">${password_treasury}</property>		
+							<property name="secondary.factory">QueueConnectionFactory</property>						
+							<property name="secondary.queue">${queue_name_treasury}</property>												
+						</properties>
+					</component>
+				</component> 
+			</component>
+		</component>		
+	</interface>
+	
+	<interface name="xmlbulkfileuploadout"
+		onerror="logger" description="Transform the Upload File content and persist the SE file with Bulk Transactions">
+		<component name="environmentreader">			
+				<component name="productinterfaceprocessor">
+					<component name="freeformattextappender">
+							<component name="xmlorgappender">
+								<component name="filter">
+									<properties>
+										<property name="script">event.product_code == 'SE' &amp;&amp; event.sub_product_code == 'BKUPL' &amp;&amp; event.product.objectData.contains("product_group") &amp;&amp; (event.product.objectData.getField("product_group").getValue() == 'PAYMT' || event.product.objectData.getField("product_group").getValue() == 'PAYRL'|| event.product.objectData.getField("product_group").getValue() == 'COLLE'|| event.product.objectData.getField("product_group").getValue() == 'COLCO'|| event.product.objectData.getField("product_group").getValue() == 'COLDD')</property>
+									</properties>
+									<component name ="bulkuploadpreprocessor">
+	                                	<!-- set the sefile in the environment pass the wps file to the child. before this we need 
+	                                	filter for payroll -->
+										<component name ="bulkfileprocessor">
+		                                  <component name="bulkuploadpostprocessor">
+		                                    <!-- read the se file and append to holder -->
+		                                         <component name="bulkvalidations">
+		                                            <component name="transactionlifecyclecontroller">
+		                                                <component name="bulktransactionexecutor">
+		                                                      <component name="useridsanddttmmanager">
+		                                                            <component name="attachmentsmanager">
+		                                                                  <properties>
+		                                                                        <property name="mode">disk</property>
+		                                                                        <property name="disk.directory.base">${BulkFileAttachmentFromBO}</property>
+		                                                                  </properties>
+		                                                            </component>
+		                                                      </component>
+		                                                      <component name="filter">
+		                                                            <properties>
+		                                                                  <property name="script">save_transaction==true</property>
+		                                                            </properties>
+			                                                            <component name ="bulkuploadxmlfields"/>
+			                                                            <component name="databaseserializer" />
+		                                                      </component>
+		                                                </component>
+		                                          </component>
+		                                      </component>
+		                                    </component>
+	                                      </component> 
+	                                </component>
+	                                <!-- chain of ls product writer -->
+		                             <component name="filter">
+										<properties>
+											<property name="script">(${erp.enable} ==true) &amp;&amp; (03 == event.tnx_stat_code || 04 == event.tnx_stat_code || 01 == event.tnx_stat_code)</property>
+										</properties>				
+										<component name="productoutputprocessor">
+											<properties>
+												<property name="type" description="Output type code (01=GTP, 02=LOADER BO, 03=SWIFT, 04=LOCAL SERVICES, ...)">04</property>
+												<property name="subtype" description="Output sub-type code">01</property>
+											</properties>
+												<component name="xmloutprocessor">
+													<properties>
+														<property name="directory" description="output base directory">${xml_output_directory}</property>
+														<property name="embed.attachments" description="true to embed attachments into xml in Base64">true</property>
+														<property name="export.attachments" description="true to export attachments into directory">false</property>
+													</properties>
+													<transaction>
+														<component name="outputwriter">
+															<properties>
+																<property name="type" description="Output type code (01=GTP, 02=LOADER BO, 03=SWIFT, 04=LOCAL SERVICES, ...)">04</property>
+															</properties>
+														</component>
+													</transaction>
+											</component>
+										</component>
+							     </component>
+                                </component>
+                                <component name="xmloutprocessor">
+								<properties>
+									<property name="directory" description="output base directory">${BulkFileUploadLocation}</property>
+									<property name="embed.attachments" description="true to embed attachments into xml in Base64">false</property>
+									<property name="export.attachments" description="true to export attachments into directory">true</property>
+								</properties>								
+									 <component name="filewriter">
+											<properties>
+												<property name="directory.name" description="Specify Connect Direct Location">${BulkFileUploadLocation}</property>
+												<property name="directory.override" description="Overide interface default location">true</property>
+												<property name="directory.isDynamic" description="">false</property>
+											</properties>
+									</component>
+							    </component>
+						</component>
+					</component>
+				</component>	
+				</component>		
+	</interface>
+	
+	<interface name="bulkxmlout"
+		onerror="logger" description="Output the bulk transaction xml">
+		<component name="environmentreader">
+
+		<!-- Future Payment Sub Tnx Code Set -->
+			<component name="filter">
+				<properties>
+					<property name="script">(03 == event.tnx_stat_code &amp;&amp; event.product_code =='BK') 
+				</property>
+				</properties>
+				<component name="productoutputprocessor">
+					<component name="futurepaymentcomponent"/>
+				</component>
+			</component>
+			<!-- Future Payment Sub Tnx Code Set-->		
+
+			
+				<component name="productinterfaceprocessor">
+					<component name="filter">
+						<properties>
+							<property name="script">03 == event.tnx_stat_code || 04 ==
+								event.tnx_stat_code</property>
+						</properties>
+						<component name="freeformattextappender">
+							<component name="xmlorgappender">
+								<component name="outgoingboreferenceprocessor">
+									<component name="xmloutprocessor">
+										<component name="filewriter">
+										 <properties>
+												<property name="directory.name" description="Specify Connect Direct Location">${BulkXmlOutLocation}</property>
+												<property name="directory.override" description="Overide interface default location">true</property>
+												<property name="directory.isDynamic" description="">false</property>
+										 </properties>
+										</component>
+										<component name="jmssender">								
+											<!-- uncomment only when send the response to outgoing queue -->
+											<properties> 
+											<property name="initialContextFactory">com.ibm.websphere.naming.WsnInitialContextFactory</property> 
+											<!--property name="providerURL">iiop://localhost:2809</property>--> 
+											<property name="factory">ESBQCF</property> 
+											<property name="queue">RQ_FBCC_XML_ESB01S_OUT</property> 
+											<property name="multibankEnabled">false</property> 
+											</properties>				
+											<component name="filewriter"/>
+									 </component>
+											<!--<component name="jmssender">
+												<properties>
+												Tomcat Specific Begins: The following properties should be mentioned if deployed through tomcat
+												<property name="initialContextFactory" description="Initial Context Factory">com.sun.jndi.fscontext.RefFSContextFactory</property>
+													<property name="providerURL" description="Provider URL">file:/C:/dev/appdata</property>
+													<property name="user" description="User">Administrator</property>
+													<property name="password" description="Password">Singapore1</property>			
+													<property name="secondary.user" description="User">Administrator</property>
+													<property name="secondary.password" description="Password">Singapore1</property>
+													Tomcat Specific Ends 
+													 <property name="factory" description="Factory">${AsyncQueueConnectionFactory}</property>
+													<property name="queue" description="Queue">${BulkSenderQueue}</property>			
+													<property name="encoding" description="Encoding"></property>
+													<property name="failsafe" description="true to raise input event if an error occurs with filename in environment">true</property>
+													<property name="failsafe.filename" description="true to add timestamp to filename">true</property>
+													<property name="directory" description="output base directory">${xml_output_directory}</property>
+													<property name="secondary.factory" description="Factory">${AsyncQueueConnectionFactorySecondary}</property>
+													<property name="secondary.queue" description="Queue">${BulkSenderSecondaryQueue}</property>
+													<property name="maxretryfailure" description="maxretryfailure">${jms.message.max.retry.count}</property>
+												</properties>
+												<component name="logger">
+													<properties>
+														<property name="logger">${interfacemessagelogger}</property>
+													</properties>
+								 				</component>
+											</component>
+									--></component>
+									</component>
+									<component name="bulkindividualtnxdispatcher">
+										<component name="filter">
+											<properties>
+												<property name="script">event.product_code == 'FT' &amp;&amp; event.product.objectData.contains("notify_beneficiary") &amp;&amp; event.product.objectData.getField("notify_beneficiary").getValue() == 'Y'</property>
+											</properties>
+											<component name="beneficiarynotificationstylesheetpicker">
+												<component name="xmloutprocessor">
+													<component name="xsltransformer">
+														<properties>
+															<property name="stylesheet.isDynamic">true</property>
+															<property name="stylesheet.resource">xslname</property>
+														</properties>
+														<component name="sendmail" />
+													</component>
+												</component>
+											</component>
+										</component>
+									</component>
+							</component>
+						</component>
+					</component>
+				</component>			
+		</component>
+	</interface>
+	
+	<interface name="bulkxmlin" onerror="logger" description="Load bulk transactions from the interfaces environment">
+	<component name="environmentreader">
+		<transaction>
+			<component name="filepathprocessor">
+				<component name="incominginitiator">
+					<properties>
+						<!--property name="validation">true</property>-->
+						<property name="stylesheet">/core/xsl/incoming/incoming.xsl</property>
+						<property name="xml.handler">com.misys.portal.interfaces.incoming.BasicElementHandler
+						</property>
+						<property name="xml.handler.elements" description="list of fields to look for value">tnx_id
+						</property>
+						<property name="language">en</property>
+					</properties>
+					<component name="documentparser">
+						<component name="bulkvalidations">
+						  <component name="transactionlifecyclecontroller">
+							<component name="bulktransactionexecutor">
+								<component name="useridsanddttmmanager">
+									<component name="attachmentsmanager">
+										<properties>
+											<property name="mode">disk</property>
+											<property name="disk.directory.base">${BulkFileAttachmentFromBO}</property>
+										</properties>
+									</component>
+								</component>
+								<component name="filter">
+									<properties>
+										<property name="script">save_transaction==true</property>
+									</properties>
+										<component name="databaseserializer" />
+								</component>
+							</component>
+						</component>
+					  </component>	
+					</component>
+				</component>
+			</component>
+		</transaction>
+	</component>		
+	</interface>
+	
+	<interface name="staticdataxmlout" description="Output static data file  as XML">
+		<component name="environmentreader">			
+				<component name="staticdataxmloutprocessor">				
+					<component name="jmssender">								
+							<!-- uncomment only when send the response to outgoing queue -->
+							<properties> 
+							<property name="initialContextFactory">com.ibm.websphere.naming.WsnInitialContextFactory</property> 
+							<!--property name="providerURL">iiop://localhost:2809</property>--> 
+							<property name="factory">ESBQCF</property> 
+							<property name="queue">RQ_FBCC_XML_ESB01S_OUT</property> 
+							<property name="multibankEnabled">false</property> 
+					        </properties>				
+							<component name="filewriter"/>
+					 </component>
+				</component>				
+		</component>	
+	</interface>
+	
+	<interface name="xmlinAndBenNotification" onerror="logger" description="Load a Product Transaction from the environment">
+		<component name="environmentreader">
+			<component name="transformNarrative">
+				<component name="filepathprocessor">
+					<component name="incominginitiator">
+						<component name="documentparser">
+							<component name="useridsanddttmmanager">
+								<component name="attachmentsmanager">
+									<properties>
+										<property name="mode">${attachments}</property>
+									</properties>
+									<component name="genericdocumentgenerator">
+										<component name="incomingvalidator">
+										<transaction>
+											<component name="databaseserializer">
+												<component name="filter">
+													<properties>
+														<property name="script"> (${sync_bo_erp} == true) &amp;&amp; (event.product_code == 'CN') </property>
+													</properties>
+													<component name="environmentreader">
+														<component name="productoutputprocessor">
+															<properties>
+																<property name="type" description="Output type code (01=GTP, 02=LOADER BO, 03=SWIFT, 04=LOCAL SERVICES, ...)">04</property>
+																<property name="subtype" description="Output sub-type code">01</property>
+															</properties>
+															<component name="xmloutprocessor">
+																<properties>
+																	<property name="directory" description="output base directory">${xml_output_directory}</property>
+																	<property name="embed.attachments" description="true to embed attachments into xml in Base64">true</property>
+																	<property name="export.attachments" description="true to export attachments into directory">false</property>
+																</properties>
+																<component name="outputwriter">
+																	<properties>
+																		<property name="type" description="Output type code (01=GTP, 02=LOADER BO, 03=SWIFT, 04=LOCAL SERVICES, ...)">04</property>
+																	</properties>
+																</component>
+															</component>
+														</component>
+													</component>
+												</component>
+											</component>
+											</transaction>
+										</component>
+									</component>
+									<component name="filter">
+										<properties>
+											<property name="script">event.tnx_stat_code == 03 || (event.tnx_stat_code == 04 &amp;&amp; event.prod_stat_code == 18)</property>
+										</properties>
+										<component name="genericmailformatter" failsafe="true">
+											<properties>
+												<property name="destination">01</property>
+												<property name="alerttype">01</property>
+											</properties>
+											<component name="genericSendMail"/>
+										</component>
+									</component>
+									<component name="filter">
+										<properties>
+											<property name="script">event.tnx_stat_code == 04</property>
+										</properties>
+										<!-- component name="onlinealert" failsafe="true" /> -->
+										<component name="mailformatter" failsafe="true">
+											<properties>
+												<property name="destination">00</property>
+											</properties>
+											<component name="sendmail"/>
+										</component>
+									</component>
+									<component name="filter">
+											<properties>
+												<property name="script">event.product_code == 'FT' &amp;&amp; (04 == event.tnx_stat_code &amp;&amp; 03 == event.prod_stat_code)</property>
+											</properties>
+											<component name="genericmailformatter">
+													<properties>
+														<property name="destination">00</property>
+														<property name="alerttype">10</property>
+													</properties>
+													<component name="genericSendMail"/>
+												</component>
+										</component>
+									<!-- Added for the TMA START-->
+									<component name="filter">
+										<properties>
+											<property name="script">(event.tnx_stat_code == 04 &amp;&amp; event.product_code == 'IO' &amp;&amp; event.prod_stat_code == 98)</property>
+										</properties>
+										<component name="iototsmtgenerator">
+											<component name="databaseserializer"/>
+											<component name="xmloutprocessor">
+												<component name="filewriter"/>
+											</component>
+										</component>
+									</component>
+									<component name="filter">
+										<properties>
+											<property name="script">event.tnx_stat_code == 04 &amp;&amp; event.product_code == 'EA' &amp;&amp; (event.prod_stat_code == '55' || event.prod_stat_code == '77' || (event.prod_stat_code == 'A6' &amp;&amp; event.tnx_type_code == 61))</property>
+										</properties>
+										<component name="eatotsmtgenerator">
+											<component name="databaseserializer"/>
+											<component name="xmloutprocessor">
+												<component name="filewriter"/>
+											</component>
+										</component>
+									</component>
+									<!-- Added for the TMA END-->
+									<!-- Added to update CR from incoming CN Start -->
+									<component name="filter">
+										<properties>
+											<property name="script">event.tnx_type_code != 01 &amp;&amp; event.product_code == 'CN'</property>
+										</properties>
+										<component name="creditnoteconnector">
+											<transaction>
+												<component name="databaseserializer"/>
+											</transaction>
+												
+										</component>
+									</component>
+									<!-- Added to update CR from incoming CN End -->
+									<!-- Added to notify previous authorisers if the repriced loan status has changed Start -->
+									<component name="filter">
+										<properties>
+											<property name="script">event.product_code == 'LN' &amp;&amp; event.tnx_type_code != 01</property>
+										</properties>
+										<component name="repricedloanextractor">
+											<component name="genericmailformatter">
+												<properties>
+													<property name="alerttype">11</property>
+												</properties>
+												<component name="genericSendMail"/>
+											</component>
+										</component>
+									</component>
+									<!-- Added to notify previous authorisers if the repriced loan status has changed End -->
+									<!-- Added to update IN from incoming IP [Start] -->
+									<component name="filter">
+										<properties>
+											<property name="script">('IP' == event.product_code) &amp;&amp; (06 == event.fscm_programme_code) &amp;&amp; (46 == event.prod_stat_code || 47 == event.prod_stat_code)</property>
+										</properties>
+										<component name="fscmconnector">
+											<component name="useridsanddttmmanager">
+												<transaction>
+													<component name="databaseserializer" />
+												</transaction>
+											</component>
+										</component>										
+									</component>
+									<component name="filter">
+										<properties>
+											<property name="script">(${balanceAlert.enable} ==true)</property>
+										</properties>							
+										<component name="onlinealert" failsafe="true" />
+										<component name="mailformatter" failsafe="true">
+											<properties>
+												<property name="destination">00</property>
+												<property name="titlekey">N906_BAOT</property>
+												<property name="bodykey">N907_BAOB</property>
+											</properties>
+											<component name="sendmail"/>
+										</component>	
+									</component>								
+									<!-- Added to update IN from incoming IP [End] -->
+									
+									<!-- Added to update the Bulk Status -->
+									<component name="filter">
+											<properties><property name="script">(event.product_code == 'FT')</property></properties>
+											<component name="clientbkstatusprocessor">									
+										</component>						
+									</component>
+								</component>
+							</component>
+						</component>
+					</component>
+				</component>
+				</component>
+		</component>		
+	</interface>
+	
+	
+	<interface name="updateCoreBankingFTResponse"
+		onerror="nacksender"
+		description="Load a FT respoonse from T24 based on the format">
+		<component name="environmentreader">
+			<component name="filepathprocessor">
+
+				<component name="corebankingftresponseparser">
+					<component name="corebankingftresponseprocessor">
+						<transaction>
+							<component name="databaseserializer"></component>
+						</transaction>
+						<component name="filter">
+							<properties>
+								<property name="script">event.product_code == 'FT' &amp;&amp;
+									event.tnx_stat_code == '04' &amp;&amp; event.prod_stat_code
+									==
+									'03' &amp;&amp;
+									event.product.objectData.contains("notify_beneficiary")
+									&amp;&amp;
+									event.product.objectData.getField("notify_beneficiary").getValue()
+									== 'Y'
+								</property>
+							</properties>
+							<component
+								name="beneficiarynotificationstylesheetpicker">
+								<component name="xmloutprocessor">
+									<properties>
+										<property name="export.attachments"
+											description="Have to have this as false, otherwise the xsltransformer would not work">false</property>
+									</properties>
+									<component name="xsltransformer">
+										<properties>
+											<property name="stylesheet.isDynamic">true</property>
+											<property name="stylesheet.resource">xslname</property>
+										</properties>
+										<component name="sendmail" />
+									</component>
+								</component>
+							</component>
+						</component>
+						<component name="filter">
+							<properties>
+								<property name="script">(event.product_code == 'FT' &amp;&amp;
+									event.tnx_stat_code == 04 )
+								</property>
+							</properties>
+							<component name="mailformatter" failsafe="true">
+								<properties>
+									<property name="destination">00</property>
+									<property name="titlekey">CUSTOMER_SUBMISSION_ALERT_EMAIL_TITLE
+									</property>
+									<property name="bodykey">CUSTOMER_SUBMISSION_ALERT_EMAIL_BODY
+									</property>
+								</properties>
+								<component name="sendmail" />
+							</component>
+						</component>
+					</component>
+
+				</component>
+
+
+
+
+			</component>
+		</component>
+
+
+
+
+	</interface>
+
+	<interface name="autorejectdelayedfts" onerror="nacksender"
+		description="Auto Rejection delayed FTs">
+		<component name="environmentreader">
+			<component name="filepathprocessor">
+				<transaction>
+					<component name="databaseserializer"></component>
+				</transaction>
+
+				<component name="filter">
+					<properties>
+						<property name="script">(event.product_code == 'FT' &amp;&amp;
+							event.tnx_stat_code == 04 )
+						</property>
+					</properties>
+					<component name="mailformatter" failsafe="true">
+						<properties>
+							<property name="destination">00</property>
+							<property name="titlekey">CUSTOMER_SUBMISSION_ALERT_EMAIL_TITLE
+							</property>
+							<property name="bodykey">CUSTOMER_SUBMISSION_ALERT_EMAIL_BODY
+							</property>
+						</properties>
+						<component name="sendmail" />
+					</component>
+				</component>
+
+			</component>
+		</component>
+
+
+
+
+	</interface>
+	
+	<interface name="CreditCardAccountDetails"
+    description="Account APIS's">
+        <component name="environmentreader">
+            <component name="CreditCardAccountProcessor">
+                <component name="CreditCardAccountAPIHandler">
+                    <component name="environmentwriter">
+                        <properties>
+                            <property name="property.name">SYNC_JSON_RESPONSE</property>
+                        </properties>
+                    </component>
+                </component>
+            </component>
+        </component>
+    </interface>
+	
+	
+	<interface name="ExternalAccountDetails"
+    description="Account APIS's">
+        <component name="environmentreader">
+            <component name="ExternalAccountProcessor">
+                <component name="ExternalAccountAPIHandler">
+                    <component name="environmentwriter">
+                        <properties>
+                            <property name="property.name">SYNC_JSON_RESPONSE</property>
+                        </properties>
+                    </component>
+                </component>
+            </component>
+        </component>
+    </interface>
+    
+    	<interface name="RetailLedgerAccountDetails"
+    description="Account APIS's">
+        <component name="environmentreader">
+            <component name="RetailLedgerAccountProcessor">
+                <component name="RetailLedgerAccountAPIHandler">
+                    <component name="environmentwriter">
+                        <properties>
+                            <property name="property.name">SYNC_JSON_RESPONSE</property>
+                        </properties>
+                    </component>
+                </component>
+            </component>
+        </component>
+    </interface>
+	
+	
+	
+	
+	
+</interfaces>

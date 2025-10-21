@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<listdef source="com.misys.portal.cib.report.processor.cc.CRDSummaryInputSource">
+
+<column name="card_number" align="center" width="15%" loca_key="FT_creditNumber"/>
+<column name="acct_name" align="left" width="15%" loca_key="CARD_HOLDER_NAME"/>
+<column name="description" width="15%" loca_key="XSL_ACCT_DESCRIPTION" /> 
+<column name="credit_limit" align="center" width="8%" loca_key="FT_availableLimit"/>
+<column name="avail_limit" align="center" width="10%" loca_key="FT_creditCardLimit"/>
+<column name="cur_code" align="center" width="15%" loca_key="FT_CC_Currency"/>
+<column name="account_ids" hidden ="y"/>
+<column name="account_type2" hidden ="y"/>
+<column name="creditcardflag" hidden ="y"/>
+<column name="account_no" hidden ="y"/>
+<column name="account_id" hidden ="y"/>
+<column name="Entity"  align="center" width="15%" loca_key="ENTITY_LABEL" hidden ="y"/>
+		<parameter
+		name="account_type2"
+		hidden="true"/>
+	<candidate name="account">
+		<filter>
+			<criteria>
+				<column name="account_type"/>
+				<operator type="like"/>
+				<value type="parameter">
+					account_type2
+				</value>
+			</criteria>	
+		</filter>
+	</candidate>
+
+	<group align="left">
+		<column name="Entity"/>
+		<aggregate type='sum' align="right" name='credit_limit'>
+			<column name='credit_limit'/>
+			<description>Total Amount</description>
+		</aggregate>
+	</group>
+		
+   </listdef>

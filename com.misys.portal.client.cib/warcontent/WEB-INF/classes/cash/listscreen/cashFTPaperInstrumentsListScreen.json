@@ -1,0 +1,134 @@
+{
+	"productcode": "N001_FT_PI",
+	"buttons": [
+	    {
+			"buttonName": "templateButton",
+			"permission": "ft_paperinstrument_save",
+			"buttonClass": "secondaryButton",
+			"routerLink": "productListing?productCode=FT&option=TEMPLATE&category=CASH&type=PI"
+		},
+		{
+			"buttonName": "initiateCashFTPICOButton",
+			"permission": "ft_pico_save",
+			"buttonClass": "primaryButton",
+			"routerLink": "productScreen?productCode=FT&subProductCode=PICO&tnxTypeCode=01&mode=INITIATE&category=CASH",
+			"buttonDescription":"initiateFundTransferDescription",
+			"productCode": "FT",
+			"dataSource": "paramData"
+		},
+		{
+			"buttonName": "initiateCashFTPIDDButton",
+			"permission": "ft_pidd_save",
+			"buttonClass": "primaryButton",
+			"routerLink": "productScreen?productCode=FT&subProductCode=PIDD&tnxTypeCode=01&mode=INITIATE&category=CASH",
+			"buttonDescription":"initiateFundTransferDescription",
+			"productCode": "FT",
+			"dataSource": "paramData"
+		}
+	],
+	"tabs": [
+		{
+			"tabName": "ftDraft",
+			"listdefName": "/cash/listdef/customer/FT/customerDraftCashFTPIList",
+			"permission": "ft_paperinstrument_save",
+			"index": 0,
+			"selected": "true",
+			"severalSubmit": "ft_unsigned_maintain",
+			"actionCode":"OpenGeneralPI",
+			"commentsRequired": "false",
+			"buttonList": [
+				{
+			        "name": "delete",
+			        "type": "submit",
+			        "styleClass": "primaryButton deleteButton",
+			        "permission":"ft_unsigned_maintain",
+			        "localizationKey": "delete"
+		      	}
+			]
+		},
+		{
+			"tabName": "ftPendingApproval",
+			"listdefName": "/cash/listdef/customer/FT/customerPendingApprovalCashFTPIList",
+			"permission": "ft_paperinstrument_access",
+			"index": 1,
+			"selected": "true",
+			"severalSubmit": "cash_ft_approve",
+			"actionCode":"OpenGeneralPI",
+			"commentsRequired": "true",
+			"buttonList": [
+				{
+			        "name": "delete",
+			        "type": "submit",
+			        "styleClass": "secondaryButton deleteButtonMargin",
+			        "permission":"ft_unsigned_maintain",
+			        "localizationKey": "delete"
+		      	},
+				{
+			        "name": "return",
+			        "type": "submit",
+			        "styleClass": "secondaryButton rejectButton",
+			        "permission":"ft_paperinstrument_approve",
+			        "localizationKey": "return"
+		      	},
+		      	{
+			        "name": "approve",
+			        "type": "submit",
+			        "styleClass": "primaryButton approveButton",
+			        "permission":"ft_paperinstrument_approve",
+			        "localizationKey": "approve"
+		      	}
+			]
+		},
+		{
+			"tabName": "ftPendingAtBank",
+			"listdefName": "/cash/listdef/customer/FT/customerPendingBankCashFTPIList",
+			"permission": "ft_paperinstrument_access",
+			"index": 2,
+			"selected": ""
+		},
+		{
+			"tabName": "ftApproved",
+			"listdefName": "/cash/listdef/customer/FT/customerApprovedCashFTPIList",
+			"permission": "ft_paperinstrument_access",
+			"index": 3,
+			"selected": ""
+		},
+		{
+			"tabName": "ftRejectedCancelled",
+			"listdefName": "/cash/listdef/customer/FT/customerRejectedCashFTPIList",
+			"permission": "ft_paperinstrument_access",
+			"index": 4,
+			"selected": "",
+			"severalSubmit": "ft_rejected_maintain",
+			"commentsRequired": "false",
+			"buttonList": [
+				{
+			        "name": "delete",
+			        "type": "submit",
+			        "styleClass": "primaryButton deleteButton",
+			        "permission":"ft_rejected_maintain",
+			        "localizationKey": "delete"
+		      	}
+			]
+		},
+		{
+			"tabName": "ftFutureDated",
+			"listdefName": "/cash/listdef/customer/FT/customerFutureDatedCashFTPIList",
+			"permission": "ft_postdated_transaction_access",
+			"index": 5,
+			"selected": "",
+			"severalSubmit": "ft_postdated_transaction_cancel",
+			"commentsRequired": "false",
+			"buttonList": [
+				{
+			        "name": "cancelTransaction",
+			        "type": "submit",
+			        "styleClass": "primaryButton approveButton",
+			        "permission":"ft_postdated_transaction_cancel",
+			        "localizationKey": "multiCancelTransactions"
+		      	}
+			]
+		
+		}
+	]
+}

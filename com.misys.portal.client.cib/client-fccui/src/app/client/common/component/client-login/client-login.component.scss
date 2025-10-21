@@ -1,0 +1,102 @@
+
+// @import './../../../../../../../warcontent/content/fccui-src/src/app/common/components/login/login.component.scss';
+// @import './../../../../../styles/variables.scss';
+// @import '../../../../../styles/variables.scss';
+@import '../../../../../styles/client_variable.scss';
+
+.invalid-error-text{
+  color: red;
+}
+#language {
+    background-color: #f4f4f4 !important;
+    height: 20px;
+    padding: 0.2rem 0.3rem;
+    border-radius: 2rem;
+}
+.entirePage{
+  flex-direction: column;
+}
+.ui-dropdown-label-container  {
+    border-radius: 0em !important;
+    border-bottom: 0 !important;
+    background: transparent !important;
+    font-size: 11px;
+    margin-top: 2px;
+}
+.dashboradWrapper{
+  padding: 0 5.5rem !important;
+}
+.logo-img img {
+    max-height: 84px;
+    max-width: 170px;
+}
+.implementation{
+  margin-top: 1rem;
+}
+.main-form-container{
+  padding: 0 8%;
+}
+.panel2 {
+	min-height:  120px;
+	background-color:$CIB-BLUE;
+	margin-bottom: 1px;
+	border-radius: 3px;
+  margin: 0 6rem;
+
+}
+#layout {
+    margin: 0 auto;
+    padding: 0;
+    background: $WHITE !important;
+    width: 94%;
+}
+
+#clientLoginForm {
+ margin: 100px auto;
+}
+
+:host ::ng-deep .primaryButton{
+    width: 77% !important;
+  }
+  .buttonsdiv{
+    text-align: right;
+  }
+  .h-text-1{
+    color: $CHARCOAL-F100;
+    height: 64px;
+    width: 249px;
+    font-size: 20px;
+    font-weight: bold;
+    line-height: 32px;
+    text-align: center;
+    font-family: Arial, Helvetica, sans-serif;
+}
+.p-grid-1{
+  display: flex;
+    flex-wrap: wrap;
+    margin-right: 0rem;
+    margin-left: 0rem;
+    margin-top: 0.5rem;
+    
+}
+
+.label-below {
+  height: 14px;
+  width: 197px;
+  color: $CHARCOAL-F50;
+  margin-left: 0px;
+  font-size: 12px;
+  line-height: 25px;
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+// .ui-float-label .ui-widget {
+//   border: 1px solid $BLACK !important;
+// }
+
+.pd-lang {
+  text-align: center;
+}
+.supportStyle {
+  color: $CIB-BLUE !important;
+}

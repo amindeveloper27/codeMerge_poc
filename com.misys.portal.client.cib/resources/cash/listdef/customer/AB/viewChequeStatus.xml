@@ -1,0 +1,205 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<listdef ordered="y" default_order="cheque_no" default_order_type="d" page="5"  source="GenericInputSource" hideSearch="true" 
+permission="ab_access" parentNodePath="CheckStatus/cheque" serviceClass="com.misys.portal.common.chequeinquiry.DemoChequeStatusInquiryService"
+invokingMethod="getChqstatusListdef">
+
+	<column name="entity" align="left" width="12%" loca_key="ENTITY"/>
+	<column name="account_no" align="left" width="12%" loca_key="ACCOUNT_NO" columnFilterType="input-multiselect"/>
+	<column name="cheque_range" align="left" width="12%" loca_key="CHQ_RANGE_DATE_FROM" columnFilterType="input-multiselect"/>
+	<column name="cheque_range2" align="left" width="12%" loca_key="CHQ_RANGE_DATE_TO" columnFilterType="input-multiselect"/>
+	<column name="cheque_date" align="left" width="12%" loca_key="CHQ_DATE" columnFilterType="input-multiselect"/>
+	<column name="cheque_no" align="left" width="12%" loca_key="CHEQUE_NO"/>
+	<column name="cheque_status" align="left" width="12%" loca_key="CHEQUE_STATUS" columnFilterType="input-multiselect"/>
+	<column name="cheque_type" align="left" width="12%" loca_key="CHQ_TYPE"/>
+	<column name="customer_number" align="left" width="12%" loca_key="CUSTOMER_NUMBER"/>
+	<column name="reference_number" align="left" width="12%" loca_key="REF_NUMBER"/>
+	<column name="return_cheque" align="left" width="12%" loca_key="RETURN_CHQ" />
+	<column name="value_date" align="left" width="12%" loca_key="VALUE_DATE" columnFilterType="input-multiselect"/>
+	<column name="maturity_date_from" align="left" width="12%" loca_key="MATURITY_DATE_FROM" columnFilterType="input-multiselect"/>
+	<column name="maturity_date_to" align="left" width="12%" loca_key="MATURITY_DATE_TO" columnFilterType="input-multiselect"/>
+	
+	
+	<parameter name="entity" input="y" loca_key="ENTITY" type="EntityFilter" options= "{}" hidden="false"
+		layoutClass="p-col-6 p-md-6 p-lg-6 p-sm-12 leftwrapper padding_zero"
+    	styleClass="margin-side" rendered="true" required="true"/>
+	<parameter name="cheque_status" size="2" max_length="2" input="y" loca_key="CHEQUE_STATUS" type="" rendered="true" />
+	<parameter name="account_no" input="y" loca_key="ACCOUNT_NO" type="AccountNoFilter" options= "{}" hidden="false"
+		layoutClass="p-col-6 p-md-6 p-lg-6 p-sm-12 leftwrapper padding_zero"
+    	styleClass="margin-side" rendered="true" required="true"/>
+   <parameter name="chq_input_data_range_header" input="y" loca_key="chq_input_data_range_header" type="HeaderFilter"  hidden="false"
+		layoutClass="p-col-12 p-md-12 p-lg-12 p-sm-12 leftwrapper padding_zero"
+    	styleClass="margin-side" rendered="true"/>
+   <parameter name="cheque_range" input="y" loca_key="CHQ_RANGE_DATE" type="range"   hidden="false"
+		layoutClass="p-col-6 p-md-6 p-lg-6 p-sm-12 leftwrapper padding_zero"
+    	styleClass="margin-side" rendered="true" required="false"/>
+    <parameter name="cheque_range2" input="y" loca_key="CHQ_RANGE_DATE" type="range"   hidden="false"
+		layoutClass="p-col-6 p-md-6 p-lg-6 p-sm-12 leftwrapper padding_zero"
+    	styleClass="margin-side" rendered="true" required="false"/>
+    <parameter name="cheque_date" input="y" loca_key="CHQ_DATE" type="range"   hidden="false"
+		layoutClass="p-col-6 p-md-6 p-lg-6 p-sm-12 leftwrapper padding_zero"
+    	styleClass="margin-side" rendered="true" required="false"/>
+    <parameter name="chequeno_header" input="y" loca_key="chequeno_header" type="HeaderFilter"  hidden="false"
+		layoutClass="p-col-12 p-md-12 p-lg-12 p-sm-12 leftwrapper padding_zero"
+    	styleClass="margin-side" rendered="true"/>
+    <parameter name="chequeno" size="200" max_length="200" input="y" type="ChequeNoFilter"
+		loca_key="CHEQUE_NO" layoutClass="p-col-12 p-md-12 p-lg-12 p-sm-12 padding_zero"  defaultRadioValue="01" options= "{}" styleClass="issuance_radio p-grid" hidden="false" rendered="true"/>	
+	<parameter name="cheque_no" input="y" loca_key="cheque_number" hidden="false" rendered="true"
+		layoutClass="p-col-12 p-md-12 p-lg-12 p-sm-12 padding_zero" type="ChequeFrom"
+		styleClass="margin-side" maxlength="20"/>
+	<parameter name="spacer" input="y" loca_key="spacer" hidden="false" rendered="false"
+		layoutClass="p-col-6 p-md-6 p-lg-6 p-sm-12 padding_zero" type="spacer"
+		styleClass="margin-side"/>	
+	<parameter name="chequeno_from" input="y" loca_key="chequeno_from" hidden="false" rendered="false" type="ChequeFrom"
+		layoutClass="p-col-6 p-md-6 p-lg-6 p-sm-12 padding_zero"
+		styleClass="margin-side" maxlength="20"/>
+	<parameter name="chequeno_to" input="y" loca_key="chequeno_to" hidden="false" rendered="false" type="ChequeFrom"
+		layoutClass="p-col-6 p-md-6 p-lg-6 p-sm-12 padding_zero"
+		styleClass="margin-side" maxlength="20"/>
+	<parameter name="cheque_numbers" input="y" loca_key="cheque_numbers" hidden="false" rendered="false" type="ChequeFrom"
+		layoutClass="p-col-12 p-md-12 p-lg-12 p-sm-12 padding_zero"
+		styleClass="margin-side"/>
+	<parameter name="cheque_type" input="y" loca_key="cheque_type" type="EntityFilter" options= "{}" hidden="false"
+		layoutClass="p-col-6 p-md-6 p-lg-6 p-sm-12 leftwrapper padding_zero"
+    	styleClass="margin-side" rendered="true"/>
+    <parameter name="value_date" input="y" loca_key="CHQ_RANGE_DATE" type="range"   hidden="false"
+		layoutClass="p-col-6 p-md-6 p-lg-6 p-sm-12 leftwrapper padding_zero"
+    	styleClass="margin-side" rendered="false" required="false"/>
+    <parameter name="customer_number" input="y" loca_key="CUSTOMER_NUMBER"  hidden="false"
+		layoutClass="p-col-6 p-md-6 p-lg-6 p-sm-12 leftwrapper padding_zero"
+    	styleClass="margin-side" rendered="true"/>
+       <parameter name="return_cheque_header" input="y" loca_key="return_cheque_header" type="HeaderFilter"  hidden="false"
+		layoutClass="p-col-12 p-md-12 p-lg-12 p-sm-12 leftwrapper padding_zero"
+    	styleClass="margin-side" rendered="false"/>
+	<parameter name="return_cheque" size="200" max_length="200" input="y" type="ChequeNoFilter"
+		loca_key="return_cheque" layoutClass="p-col-12 p-md-12 p-lg-12 p-sm-12 padding_zero"  defaultRadioValue="y" options= "{}" styleClass="issuance_radio p-grid" hidden="false" rendered="false"/>
+    <parameter name="reference_number" input="y" loca_key="REF_NUMBER"  hidden="false"
+		layoutClass="p-col-6 p-md-6 p-lg-6 p-sm-12 leftwrapper padding_zero"
+    	styleClass="margin-side" rendered="true"/>	
+     <parameter name="maturity_date_from" input="y" loca_key="MATURITY_DATE_FROM" type="range"   hidden="false"
+		layoutClass="p-col-6 p-md-6 p-lg-6 p-sm-12 leftwrapper padding_zero"
+    	styleClass="margin-side" rendered="false" required="false"/>
+     <parameter name="maturity_date_to" input="y" loca_key="MATURITY_DATE_TO" type="range"   hidden="false"
+		layoutClass="p-col-6 p-md-6 p-lg-6 p-sm-12 leftwrapper padding_zero"
+    	styleClass="margin-side" rendered="false" required="false"/>
+    	
+	 
+	
+	
+	<!-- Candidates -->	
+	<candidate name="GenericInquiry">
+	<filter>
+			<criteria>
+				<column name="cheque_no"/>
+				<operator type="supOrEqual"/>
+				<value type="parameter">
+					cheque_no@from
+				</value>
+			</criteria>
+			<criteria>
+				<column name="cheque_no"/>
+				<operator type="infOrEqual"/>
+				<value type="parameter">
+					cheque_no@to
+				</value>
+			</criteria>
+			<criteria>
+				<column name="cheque_no"/>
+				<operator type="equal"/>
+				<value type="parameter">
+					cheque_no
+				</value>
+			</criteria>
+			<criteria>
+				<column name="cheque_no"/>
+				<operator type="in"/>
+				<value type="parameter">
+					cheque_no@multiple
+				</value>
+			</criteria>
+			<criteria>
+				<column name="entity" />
+				<operator type="equal" />
+				<value type="parameter">
+					entity
+				</value>
+			</criteria>
+			<criteria>
+				<column name="cheque_type" />
+				<operator type="equal" />
+				<value type="parameter">
+					cheque_type
+				</value>
+			</criteria>
+			<criteria>
+				<column name="customer_number" />
+				<operator type="equal" />
+				<value type="parameter">
+					customer_number
+				</value>
+			</criteria>
+				<criteria>
+				<column name="reference_number" />
+				<operator type="equal" />
+				<value type="parameter">
+					reference_number
+				</value>
+			</criteria>
+			<criteria>
+				<column name="return_cheque" />
+				<operator type="equal" />
+				<value type="parameter">
+					return_cheque
+				</value>
+			</criteria>
+			<criteria>
+				<column name="account_no" />
+				<operator type="equal" />
+				<value type="parameter">
+					account_no
+				</value>
+			</criteria>
+			<criteria>
+				<column name="cheque_range" />
+				<operator type="equal" />
+				<value type="parameter">
+					cheque_range
+				</value>
+			</criteria>
+			<criteria>
+				<column name="cheque_range2" />
+				<operator type="equal" />
+				<value type="parameter">
+					cheque_range2
+				</value>
+			</criteria>
+				<criteria>
+				<column name="cheque_date" />
+				<operator type="equal" />
+				<value type="parameter">
+					cheque_date
+				</value>
+			</criteria>
+			<criteria>
+				<column name="value_date" />
+				<operator type="equal" />
+				<value type="parameter">
+					value_date
+				</value>
+			</criteria>
+			<criteria>
+				<column name="maturity_date_from" />
+				<operator type="equal" />
+				<value type="parameter">
+					maturity_date_from
+				</value>
+			</criteria>
+			<criteria>
+				<column name="maturity_date_to" />
+				<operator type="equal" />
+				<value type="parameter">
+					maturity_date_to
+				</value>
+			</criteria>
+	</filter>		
+	</candidate>
+</listdef>

@@ -1,0 +1,115 @@
+import { DatePipe } from '@angular/common';
+import { Injectable } from '@angular/core';
+import { Validators } from '@angular/forms';
+import { TranslateService } from '@ngx-translate/core';
+import { EventEmitterService, CommonService, CurrencyConverterPipe, CashCommonDataService, FccGlobalConstant, FCCFormGroup, amountToBeNumericAndGreaterThanZero, emptyCurrency } from 'fccui';
+import { FtCashProductService } from 'fccui/src/app/corporate/cash/ft/cash-fund-transfer/services/ft-cash-product.service';
+
+@Injectable({
+  providedIn: 'root'
+})
+export class ClientFtCashProductService {
+
+   constructor(
+    protected eventEmitterService: EventEmitterService,
+    protected translateService: TranslateService,
+    protected commonService: CommonService,
+    protected datepipe: DatePipe,
+    protected currencyConverterPipe: CurrencyConverterPipe,
+    protected cashCommonDataService: CashCommonDataService){ }
+
+  val: any;
+  flagDecimalPlaces: number;
+  enteredCurMethod = false;
+  iso: any;
+  isoamt: any;
+  allowedDecimals = -1;
+  amountValidationConfig : any;
+
+
+  onClickCurrency(form: FCCFormGroup, amtField: string, event: any) {
+    form.get(amtField).clearValidators();
+    if (event.value !== undefined) {
+      this.enteredCurMethod = true;
+      this.iso = event.value.currency ? event.value.currency : event.value.currencyCode;
+      this.isoamt = this.iso;
+      const amt = form.get(amtField);
+      this.val = amt.value;
+
+      form.addFCCValidators(amtField,
+        Validators.compose([Validators.required, Validators.pattern(this.commonService.getRegexBasedOnlanguage())]), 0);
+     // this.setMandatoryField(form, amtField, true);
+      this.flagDecimalPlaces = 0;
+      if (this.val !== '' && this.val !== null) {
+        let valueupdated = this.commonService.replaceCurrency(this.val);
+        valueupdated = this.currencyConverterPipe.transform(valueupdated.toString(), this.iso);
+        form.get(amtField).setValue(valueupdated);
+      }
+     form.get(amtField).updateValueAndValidity();
+    }
+  }
+
+
+
+
+  onBlurAmt(form: FCCFormGroup, element: string) {
+    const iso = this.commonService.getISO(element, form);
+    form.get(element).clearValidators();
+    const amt = form.get(element);
+    this.val = amt.value;
+    if (this.commonService.isnonEMptyString(this.val)) {
+      if (this.flagDecimalPlaces === -1 && this.enteredCurMethod) {
+        form.get(element).setValidators(emptyCurrency);
+      }
+      if (this.commonService.isnonEMptyString(iso)) {
+        this.allowedDecimals = FccGlobalConstant.LENGTH_0;
+        this.val = this.commonService.removeAmountFormatting(this.val);
+        let valueupdated = this.commonService.currencyReplace(this.val);
+        valueupdated = this.currencyConverterPipe.transformation(valueupdated.toString(), iso);
+        form.get(element).setValue(valueupdated);
+        this.amountValidation(form,element);
+      }
+      form.get(element).updateValueAndValidity();
+    }
+    else {
+      form.get(element).setValidators(Validators.required);
+    }
+  }
+
+  amountValidation(form: FCCFormGroup,amtField) {
+    let transferAmt = form.get(amtField).value;
+    if(transferAmt.match(/[,٫٬]/g))
+    {
+      transferAmt = transferAmt.replace(/,/g, '.');
+      transferAmt = transferAmt.replace(/٫/g, '.');
+      transferAmt = transferAmt.replace(/٬/g, '.');
+    }
+    const transferAmtFloatValue = parseFloat(transferAmt.toString());
+    form.get(amtField).clearValidators();
+    if (transferAmtFloatValue === 0 || transferAmt === '') {
+      form.get(amtField).setValidators([amountToBeNumericAndGreaterThanZero]);
+      form.get(amtField).markAsDirty();
+      form.get(amtField).markAsTouched();
+    }
+    form.get(amtField).updateValueAndValidity();
+  }
+
+
+  beforeSaveValidation(form?: any): boolean {
+    return true;
+  }
+
+  /**
+   * Invoked before submit
+   */
+  beforeSubmitValidation(): boolean {
+    const isValid = this.validate();
+    this.eventEmitterService.subFlag.next(isValid);
+    return true;
+  }
+
+  validate() {
+    const isValid = true;
+    return isValid;
+  }
+}

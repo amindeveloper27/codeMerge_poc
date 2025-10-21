@@ -1,0 +1,10 @@
+/.metadata
+/Servers
+*/doc_root/content/FCCUI/*
+warcontent/js-src/temp-misys
+com.misys.portal.client.cib/warcontent/content/js-src/temp-misys/*
+com.misys.portal.client.cib/build/target
+com.misys.portal.client.cib/bin/
+com.misys.portal.client.cib/warcontent/content/js-src/
+com.misys.portal.client.cib/warcontent/content/js/misys/themes/cib/
+com.misys.portal.client.cib/warcontent/content/js/dijit/Calendar.js

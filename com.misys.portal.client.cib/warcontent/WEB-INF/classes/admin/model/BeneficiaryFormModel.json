@@ -1,0 +1,147 @@
+{
+	"screen": "CustomerSystemFeaturesScreen",
+	"isAccordionView": "true",
+	"CSFBeneficiaryGeneralDetail": {
+		"beneGeneralDetails": {
+			"name": "beneGeneralDetails",
+			"type": "text",
+			"layoutClass": "p-col-12 p-md-12 p-lg-12 p-sm-12 padding_zero",
+			"styleClass": [
+				"mainSubHeader"
+			],
+			"rendered": true,
+			"groupChildren": [
+				"Entity",
+				"Bank",
+				"benePaymentType"
+			],
+			"hideIfNovalue": true
+		},
+		"Entity": {
+			"name": "Entity",
+			"type": "input-dropdown-filter",
+			"options": {
+				
+			},
+			"layoutClass": "p-col-6 p-md-6 p-lg-6 p-sm-12 leftwrapper filter_dropdown_msg",
+			"styleClass": [
+				"applicant_bene_entity_class", "bene-field-style-class"
+			],
+			"required": true,
+			"rendered": true,
+			"previewScreen": false,
+			"isEntityCheckRequired": true,
+			"previewValueAttr": "shortName",
+			"grouphead": "beneGeneralDetails"
+		},
+		"Bank": {
+			"name": "Bank",
+			"type": "input-dropdown-filter",
+			"options": {},
+			"rendered": false,
+			"required": false,
+			"displayInPdf" : true,
+			"layoutClass": "p-col-6 p-md-6 p-lg-6 p-sm-12 p-xs-12 leftwrapper filter_dropdown_msg",
+			"styleClass": [
+				"applicant_bene_entity_class", "bene-field-style-class"
+			],
+			"previewScreen": false,
+			"previewValueAttr": "label",
+			"grouphead": "beneGeneralDetails",
+			"changeEventFlag" : true
+		},
+		"benePaymentType": {
+			"name": "benePaymentType",
+			"type": "view-mode",
+			"layoutClass": "p-col-6 p-md-6 p-lg-6 p-sm-12 p-xs-12 leftwrapper filter_dropdown_msg",
+			"rendered": false,
+			"showLabel": true,
+			"previewScreen": true,
+			"translate": true,
+			"translateValue": "",
+			"grouphead": "beneGeneralDetails"
+		},
+		"companyID": {
+			"name": "companyID",
+			"type": "input-text",
+			"hidden": true,
+			"previewScreen": false
+		},
+		"benePaymentTypeDummy": {
+			"name": "benePaymentTypeDummy",
+			"type": "input-text",
+			"hidden": true,
+			"previewScreen": false
+		},
+		"beneficiaryDetails": {
+			"name": "beneficiaryDetails",
+			"type": "text",
+			"layoutClass": "p-col-12 p-md-12 p-lg-12 p-sm-12 padding_zero",
+			"styleClass": [
+				"mainSubHeader"
+			],
+			"rendered": true,
+			"groupChildren": [
+				"beneficiaryActiveFlag",
+				"beneficiaryPreApproved",
+				"beneficiaryThresholdCurCode",
+				"beneficiaryThresholdAmount"
+			]
+		},
+		"beneficiaryActiveFlag": {
+			"name": "beneficiaryActiveFlag",
+			"type": "checkbox",
+			"defaultValue": "Y",
+			"layoutClass": "p-col-12 leftwrapper padding_zero",
+			"rendered": true,
+			"mapBooleanValue": true,
+			"grouphead": "beneficiaryDetails"
+		},
+		"beneficiaryPreApproved": {
+			"name": "beneficiaryPreApproved",
+			"type": "checkbox",
+			"defaultValue": "N",
+			"layoutClass": "p-col-12 leftwrapper padding_zero",
+			"rendered": false,
+			"previewScreen": true,
+			"mapBooleanValue": true,
+			"grouphead": "beneficiaryDetails"
+		},
+		"beneficiaryThresholdCurCode": {
+			"name": "beneficiaryThresholdCurCode",
+			"type": "input-dropdown-filter",
+			"options": {
+				
+			},
+			"layoutClass": "p-col-6 p-md-6 p-lg-6 p-sm-12 p-xs-12 leftwrapper padding_zero",
+			"styleClass": [
+				"applicant_bene_entity_class", "bene-field-style-class"
+			],
+			"grouphead": "beneficiaryDetails",
+			"rendered": false,
+			"previewScreen": false,
+			"changeEventFlag": true,
+			"clubbedHeaderText": "beneficiaryThresholdAmount",
+			"clubbedList": [
+				"beneficiaryThresholdCurCode",
+				"beneficiaryThresholdAmount"
+			],
+			"previewValueAttr": "shortName"
+		},
+		"beneficiaryThresholdAmount": {
+			"name": "beneficiaryThresholdAmount",
+			"type": "fcc-currency",
+			"layoutClass": "p-col-6 p-md-6 p-lg-6 p-sm-12 p-xs-12 leftwrapper padding_zero",
+			"styleClass": [
+				"bene-field-style-class"
+			],
+			"grouphead": "beneficiaryDetails",
+			"rendered": false,
+			"maxlength": 15,
+			"clubbed": true,
+			"previewScreen": false
+		},
+		"id": "CsfBeneficiaryGeneralDetailsComponent",
+		"helpId": "GD"
+	}
+}

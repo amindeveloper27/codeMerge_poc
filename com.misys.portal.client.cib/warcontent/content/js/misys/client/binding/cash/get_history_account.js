@@ -1,0 +1,8 @@
+/*
+	Copyright (c) 2004-2011, The Dojo Foundation All Rights Reserved.
+	Available via Academic Free License >= 2.1 OR the modified BSD license.
+	see: http://dojotoolkit.org/license for details
+*/
+
+
+if(!dojo._hasResource["misys.client.binding.cash.get_history_account"]){dojo._hasResource["misys.client.binding.cash.get_history_account"]=true;dojo.provide("misys.client.binding.cash.get_history_account");dojo.require("misys.validation.common");dojo.require("dijit.form.Form");dojo.require("dijit.form.Button");dojo.require("dijit.form.TextBox");dojo.require("dijit.form.Select");dojo.require("misys.form.common");dojo.require("misys.widget.Dialog");dojo.require("dijit.form.ValidationTextBox");(function(d,dj,m){d.mixin(m,{bind:function(){m.connect("submit","onClick",m.submit);},submit:function(){var _1,_2;strAccount=dj.byId("account_no").get("value");m.xhrPost({url:misys.getServletURL("/screen/AjaxScreen/action/AccountHistoryWebService"),handleAs:"text",sync:true,content:{urlParameters:strAccount},load:function(_3,_4){_1=new DOMParser();_2=_1.parseFromString(_3,"text/xml");document.getElementById("WebSiteFrame").innerHTML="<iframe height=\"100%\" allowTransparency=\"true\" frameborder=\"0\" scrolling=\"yes\" style=\"width:100%;\" src=\""+dj.byId("WebSiteURL").get("value")+_2.getElementsByTagName("string")[0].childNodes[0].nodeValue+"\" type= \"text/javascript\"></iframe>";}});},checkEntityForAccount:function(_5,_6,_7,_8){if(dj.byId("entity")&&dj.byId("entity").get("value")===""){m.dialog.show("ERROR",m.getLocalization("entitynotselected"));return;}misys.showSearchUserAccountsDialog("useraccount","['','"+_5+"','"+_6+"','','','','','','','','','customer_associated_bank']","","entity","","","width:650px;height:400px;",_7,_8);}});})(dojo,dijit,misys);}

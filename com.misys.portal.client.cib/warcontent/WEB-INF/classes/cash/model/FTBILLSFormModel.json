@@ -1,0 +1,621 @@
+{
+  "screen": "FundTransferScreen",
+    "isAccordionView": "true",
+    "showPreviewDateField": true,
+  	"billsGeneralDetails": {
+	"ftApplicantDetails": {
+      "name": "ftApplicantDetails",
+      "type": "text",
+      "layoutClass": "p-col-12 p-md-12 p-lg-12 p-sm-12 padding_zero header-section",
+      "styleClass": [
+      	"customerInstruction"
+      ],
+      "amendClub": true,
+      "groupChildren": [
+        "ftEntity",
+        "Bank",
+        "ftTransferFrom"
+      ],
+      "hideGrpHeaderInView": false
+    },
+	"ftEntity": {
+		"name": "ftEntity",
+		"type": "input-dropdown-filter",
+		"options": {},
+		"layoutClass": "p-col-6 p-md-6 p-lg-6 p-sm-12 p-xs-12 leftwrapper filter_dropdown_msg",
+		"styleClass": [
+			"applicant_bene_entity_class"
+		],
+		"rendered": true,
+		"required": true,
+		"previewScreen": false,
+		"previewValueAttr": "shortName",
+		"displayInPdf" : true,
+		"grouphead": "ftApplicantDetails",
+		"dynamicCriteria": {       
+            "dependControl": "ftEntity",   
+            "dependSection": "billsGeneralDetails",   
+            "hideIfEmpty": true,
+            "presentSection": "billsGeneralDetails"   
+        },
+        "applicableScreens": [
+        {
+          "option": "TEMPLATE",
+          "required": false
+        }
+      ]
+	},
+	"ftEntityName": {
+		"name": "ftEntityName",
+		"type": "input-text",
+		"options": [],
+		"layoutClass": "p-col-6 p-md-6 p-lg-6 p-sm-12 p-xs-12 leftwrapper filter_dropdown_msg",
+		"rendered": false,
+		"required": false,
+		"maxlength":150,
+		"noMarginBottom": true,
+		"previewScreen": false,
+		"grouphead": "ftApplicantDetails",
+		"applicableScreens": [
+        {
+          "option": "TEMPLATE",
+          "required": false
+        }
+      ]
+	},
+	"Bank": {
+		"name": "Bank",
+		"type": "input-dropdown-filter",
+		"options": {},
+		"rendered": true,
+		"required": true,
+		"layoutClass": "p-col-6 p-md-6 p-lg-6 p-sm-12 p-xs-12 leftwrapper filter_dropdown_msg",
+		"styleClass": [
+			"applicant_bene_entity_class"
+		],
+		"previewScreen": false,
+		"previewValueAttr": "shortName",
+		"displayInPdf" : true,
+		"grouphead": "ftApplicantDetails",
+		"applicableScreens": [
+        {
+          "option": "TEMPLATE",
+          "required": false
+        }
+      ]
+	},
+	"ftTransferFrom": {
+		"name": "ftTransferFrom",
+		"type": "input-text",
+		"layoutClass": "p-col-6 p-md-6 p-lg-6 p-sm-12 p-xs-12 leftwrapper filter_dropdown_msg",
+		"rendered": true,
+		"readonly": true,
+		"required": true,
+		"maxlength": 99,
+		"previewScreen": true,
+		"shortDescription":"",
+		"grouphead": "ftApplicantDetails",
+		"applicableScreens": [
+        {
+          "option": "TEMPLATE",
+          "required": false
+        }
+      ]
+	},
+	"reference": {
+      "name": "reference",
+      "type": "input-text",
+      "hidden": true,
+      "previewScreen": false
+    },
+	"ftTransferFromIcons": {
+		"name": "ftTransferFromIcons",
+		"type": "icon",
+		"rendered": true,
+		"iconName": "search",
+		"layoutClass": "ftIconLayout",
+		"styleClass": "iconStyleFtTransfer",
+		"parentStyleClass": "iconStyleFtTransfer",
+		"previewScreen": false,
+		"grouphead": "ftApplicantDetails"
+	},
+	"ftTransferFromActCurrency": {
+		"name": "ftTransferFromActCurrency",
+		"type": "input-text",
+		"options": [],
+		"layoutClass": "p-col-6 p-md-6 p-lg-6 p-sm-12 p-xs-12 leftwrapper filter_dropdown_msg",
+		"rendered": false,
+		"required": false,
+		"maxlength":150,
+		"noMarginBottom": true,
+		"previewScreen": false,
+		"grouphead": "ftApplicantDetails",
+		"applicableScreens": [
+        {
+          "option": "TEMPLATE",
+          "required": false
+        }
+      ]
+		
+	},
+	"ftTransferFromActNumber": {
+		"name": "ftTransferFromActNumber",
+		"type": "input-text",
+		"options": [],
+		"layoutClass": "p-col-6 p-md-6 p-lg-6 p-sm-12 p-xs-12 leftwrapper filter_dropdown_msg",
+		"rendered": false,
+		"required": false,
+		"maxlength":150,
+		"noMarginBottom": true,
+		"previewScreen": false,
+		"grouphead": "ftApplicantDetails"
+	},
+	"ftTransferFromActDesc": {
+		"name": "ftTransferFromActDesc",
+		"type": "input-text",
+		"options": [],
+		"layoutClass": "p-col-6 p-md-6 p-lg-6 p-sm-12 p-xs-12 leftwrapper filter_dropdown_msg",
+		"rendered": false,
+		"required": false,
+		"maxlength":150,
+		"noMarginBottom": true,
+		"previewScreen": false,
+		"grouphead": "ftApplicantDetails"
+	},
+	"ftTransactionDetails": {
+      "name": "ftTransactionDetails",
+      "type": "text",
+      "layoutClass": "p-col-12 p-md-12 p-lg-12 p-sm-12 padding_zero header-section",
+      "styleClass": [
+      	"customerInstruction"
+      ],
+      "amendClub": true,
+      "groupChildren": [
+      	"categoryName",
+      	"payeeName",
+      	"serviceName",
+      	"billsTransactionFields",
+      	"additionalInfo",
+        "ftCurCode",
+        "ftAmt",
+        "ftTransferDate",
+        "customerReference",
+        "ftTransactionRemarks"
+      ],
+      "hideGrpHeaderInView": false
+    },
+    "categoryName": {
+	  "name": "categoryName",
+      "type": "view-mode",
+      "rendered": true,
+      "readonly": true,
+      "previewScreen": true,
+      "layoutClass": "p-col-6 p-md-6 p-lg-6 p-sm-12 leftwrapper viewModeMargin",
+      "showLabel": true,
+      "grouphead": "ftTransactionDetails",
+      "styleClass": [
+        "payee-name"
+      ]
+	},
+    "payeeName": {
+      "name": "payeeName",
+      "type": "view-mode",
+      "rendered": true,
+      "readonly": true,
+      "previewScreen": true,
+      "layoutClass": "p-col-6 p-md-6 p-lg-6 p-sm-12 leftwrapper viewModeMargin",
+      "showLabel": true,
+      "grouphead": "ftTransactionDetails",
+      "styleClass": [
+        "payee-name"
+      ]
+    },
+    "serviceName": {
+      "name": "serviceName",
+      "type": "view-mode",
+      "rendered": true,
+      "readonly": true,
+      "previewScreen": true,
+      "layoutClass": "p-col-12 p-md-12 p-lg-12 p-sm-12 leftwrapper viewModeMargin",
+      "showLabel": true,
+      "fullWidthView": true,
+      "grouphead": "ftTransactionDetails",
+      "hyperlinkData" : {
+      		"showLink" : false,
+      		"name" : "viewSampleBill",
+      		"source": "external",
+      		"link": "",
+      		"codeID" : "",
+      		"position" : "bottom",
+      		"propertyName" : "",
+      		"target" : "window"
+      	},
+      "styleClass": [
+        "payee-name"
+      ]
+    },
+    "space1": {
+      "noofspacers": "1",
+      "prefix": "one",
+      "grouphead": "ftTransactionDetails",
+      "sectionType": "spacerModel",
+      "layoutClass": "p-col-12 p-md-12 p-lg-12 p-sm-12 padding_zero"
+    },
+	"billsTransactionFields":{
+    	"name":"billsTransactionFields",
+    	"type": "input-text",
+    	"layoutClass": "p-col-6 p-md-6 p-lg-6 p-sm-12 p-xs-12 leftwrapper filter_dropdown_msg",
+      	"hidden": true,
+      	"previewScreen": false,
+    	"rendered": false,
+    	"grouphead": "ftTransactionDetails"
+    },
+    "additionalInfo": {
+      "name": "additionalInfo",
+      "type": "view-mode",
+      "fullWidthView": true,
+      "rendered": true,
+      "readonly": true,
+      "previewScreen": false,
+      "displayInPdf": true,
+      "layoutClass": "p-col-12 p-md-12 p-lg-12 p-sm-12 p-xs-12 leftwrapper viewModeMargin",
+      "showLabel": true,
+      "grouphead": "ftTransactionDetails",
+      "dynamicCriteria": {       
+            "dependControl": "additionalInfo",   
+            "dependSection": "billsGeneralDetails",   
+            "hideIfEmpty": true,
+            "presentSection": "billsGeneralDetails"   
+       },
+      "styleClass": [
+        "additional-info"
+      ]
+    },
+    "space2": {
+      "noofspacers": "2",
+      "prefix": "one",
+      "sectionType": "spacerModel",
+      "layoutClass": "p-col-12 p-md-12 p-lg-12 p-sm-12 padding_zero"
+    },
+	"ftCurCode": {
+		"name": "ftCurCode",
+		"type": "input-dropdown-filter",
+		"isRequiredForAmendComparison": true,
+		"options": {},
+		"layoutClass": "p-col-4 p-md-4 p-lg-4 p-sm-12",
+		"styleClass": [
+			"no-margin-multiselect",
+			"no-margin-multiselect-ft"
+		],
+		"required": true,
+		"grouphead": "ftTransactionDetails",
+		"clubbedHeaderText": "ftAmount",
+		"clubbedList": [
+			"ftCurCode",
+			"ftAmt"
+		],
+		"previewValueAttr": "shortName",
+		"changeEventFlag": true,
+		"dynamicCriteria": {
+			"dependControl": "tnxTypeCode",
+			"dependSection": "billsGeneralDetailsComponent",
+			"notRequiredValue": "03",
+			"presentSection": "billsGeneralDetailsComponent"
+		}
+		
+	},
+	"ftAmt": {
+		"name": "ftAmt",
+		"type": "fcc-currency",
+		"layoutClass": "p-col-4 p-md-4 p-lg-4 p-sm-12",
+		"styleClass": [
+			"amt"
+		],
+		"required": true,
+		"feildType": "amount",
+		"grouphead": "ftTransactionDetails",
+		"isRequiredForAmendComparison": true,
+		"maxlength": 15,
+		"clubbed": true
+	},
+	 "ftNote": {
+      "name": "ftNote",
+      "type": "text-value",
+      "rendered": false,
+      "previewScreen": false,
+      "showLabel": false,
+      "layoutClass": "p-col-12 p-md-12 p-lg-12 p-sm-12 padding_bottom_zero cutoff-note-layout",
+      "styleClass": [
+        "cutoff-note"
+      ]
+    },
+	"ftTransferDate": {
+      "name": "ftTransferDate",
+      "type": "input-date",
+      "layoutClass": "p-col-6 p-md-6 p-lg-6 p-sm-12 leftwrapper",
+      "styleClass": [
+        "margin-side"
+      ],
+      "rendered": true,
+      "autoForward": true,
+      "required": true,
+      "maxlength": 10,
+      "grouphead": "ftTransactionDetails",
+      "dateTitle": true,
+      "applicableScreens": [
+        {
+          "option": "TEMPLATE",
+          "required": false,
+          "rendered" : false
+        }
+      ]
+    },
+    "customerReference": {
+      "name": "customerReference",
+      "type": "input-text",
+      "layoutClass": "p-col-6 p-md-6 p-lg-6 p-sm-12 leftwrapper",
+      "styleClass": [
+        "margin-side"
+      ],
+      "maxlength": 16,
+      "rendered": true,
+      "required": false,
+      "grouphead": "ftTransactionDetails",
+      "applicableScreens": [
+        {
+          "tnxTypeCode": "03",
+          "rendered": true,
+          "mode": "view",
+          "fieldValueType": "view-mode"
+        }
+      ],
+			"templateParams": {
+      			"templateRequired": true,
+				"templateMandatory": false
+	  		}
+    },
+    
+    "ftTransactionRemarks": {
+    	"name": "ftTransactionRemarks",
+		"type": "narrative-textarea",
+  		"typeOfRegex": "Z",
+		"rendered": true,
+		"rows": 2,
+		"cols": 46,
+		"maxRowCount": 5,
+		"resize": true,
+		"rowCount": 0,
+		"swift": false,
+		"disableNextLineCharCount": true,
+		"enteredCharCount": 0,
+		"allowedCharCount": 230,
+		"maxlength": 230,
+		"layoutClass": "p-col-12 p-md-12 p-lg-12 p-sm-12 padding_zero",
+		"styleClass": [
+			"margin-side"
+		],
+		"directive": true,
+		"grouphead": "ftTransactionDetails",
+		"phraseEnabled": true,
+		"applicableScreens": [
+			{
+				"tnxTypeCode": "03",
+				"mode": "edit",
+				"rendered": false
+			}
+		],
+			"templateParams": {
+      			"templateRequired": true,
+				"templateMandatory": false
+	  		}
+	},
+	"productType": {
+		  "name": "productType",
+	      "rendered" : false,
+	      "showLabel": false,
+	      "previewScreen" : false,
+	      "hidden": true,
+	      "type": "text-value",
+	      "layoutClass": "p-col-6 p-md-6 p-lg-6 p-sm-12 padding_zero",
+	      "styleClass": []
+	},
+	"baseCurCode": {
+		  "name": "baseCurCode",
+	      "rendered" : false,
+	      "showLabel": false,
+	      "previewScreen" : false,
+	      "hidden": true,
+	      "type": "text-value",
+	      "layoutClass": "p-col-6 p-md-6 p-lg-6 p-sm-12 padding_zero",
+	      "styleClass": []
+	},
+	"attachmentDetailsButton": {
+		"name": "attachmentDetailsButton",
+		"type": "rounded-button",
+		"layoutClass": "p-col-12 p-md-12 p-lg-12 p-sm-12 padding_zero",
+		"styleClass": [
+		  "attachment-details-button"
+		],
+		"clicked": false,
+		"rendered" : false,
+		"previewScreen": false
+	  },
+	  
+	  "attachmentDetailsLabel": {
+		"name": "attachmentDetailsLabel",
+		"type": "text",
+		"layoutClass": "p-col-12 p-lg-12 p-md-12 p-sm-12 padding_zero",
+		"rendered" : false,
+		"previewScreen": false,
+		"styleClass": [
+		  ""
+		],
+		"groupChildren":[
+			"fileUploadTable"
+		]
+	  },
+	  
+	  "attachmentDetails" :{
+	  "name" : "attachmentDetails",
+	  "type" : "attachment-details",
+	  "previewScreen": false,
+	  "grouphead": "attachmentDetailsLabel",
+	  "controlParams": {
+		  "productCode": "FT",
+		  "subProductCode": "DOM"		
+	  }
+	  },
+	  "space5": {
+			  "noofspacers": "2",
+			  "prefix": "one",
+			  "sectionType": "spacerModel",
+			  "layoutClass": "p-col-12 p-md-12 p-lg-12 p-sm-12 padding_zero",
+			  "grouphead": "attachmentDetailsLabel"
+		  },
+		  "fileMaxLimits": {
+			  "name": "fileMaxLimits",
+			  "type": "text",
+			  "layoutClass": "p-col-12 p-md-12 p-lg-12 p-sm-12 padding_zero",
+			  "grouphead": "attachmentDetailsLabel",
+			  "rendered" : false,
+			  "styleClass": [
+				  "fileMaxLimits"
+			  ],
+			  "previewScreen": false
+		  },
+		  "fileExtnText": {
+			  "name": "fileExtnText",
+			  "type": "text",
+			  "layoutClass": "p-col-12 p-md-12 p-lg-12 p-sm-12 padding_zero",
+			  "grouphead": "attachmentDetailsLabel",
+			  "rendered" : false,
+			  "styleClass": [
+				  "fileMaxLimits"
+			  ],
+			  "previewScreen": false
+		  },
+		  "fileDragDrop": {
+			  "name": "fileUploadDragDrop",
+			  "type": "fileUpload-dragdrop",
+			  "layoutClass": "p-col-12 p-md-12 p-lg-12 p-sm-12 padding_zero",
+			  "grouphead": "attachmentDetailsLabel",
+			  "rendered" : false,
+			  "styleClass": [
+				  "DragDropArea"
+			  ],
+			  "previewScreen": false
+		  },
+		  "browseButton": {
+			  "name": "browseButton",
+			  "type": "rounded-button",
+			  "styleClass": [
+				  "browseButton"
+			  ],
+			  "layoutClass": "p-col-2 p-md-2 p-lg-2 p-sm-12 margin-left-radio",
+			  "grouphead": "attachmentDetailsLabel",
+			  "btndisable": true,
+			  "rendered" : false,
+			  "previewScreen": false
+		  },
+		  "fileUploadTable": {
+			  "name": "fileUploadTable",
+			  "columns": [],
+			  "label": "hideControl",
+			  "defaultValue": "specialPayment",
+			  "grouphead": "attachmentDetailsLabel",
+			  "type": "input-table",
+			  "showLabelView" : true,
+			  "rendered": false,
+			  "required" : false,
+			  "previewScreen": true,
+			  "displayInPdf": true,
+			  "data": [],
+			  "styleClass": [
+				  "fileUploadTable"
+			  ],
+			  "layoutClass": "p-col-12 p-md-12 p-lg-12 p-sm-12"
+		  },
+		  "attachments": {
+			  "name": "attachments",
+			  "rendered": false,
+			  "type": "json-obj",
+			  "grouphead": "attachmentDetailsLabel",
+			  "previewScreen": false,
+			  "hideIfEmpty": true
+		  },
+		  "space3": {
+			  "noofspacers": "2",
+			  "prefix": "one",
+			  "sectionType": "spacerModel",
+			  "grouphead": "attachmentDetailsLabel",
+			  "layoutClass": "p-col-12 p-md-12 p-lg-12 p-sm-12 padding_zero"
+		  },
+		  "space4": {
+			  "noofspacers": "1",
+			  "prefix": "two",
+			  "sectionType": "spacerModel",
+			  "grouphead": "attachmentDetailsLabel",
+			  "layoutClass": "p-col-12 p-md-12 p-lg-12 p-sm-12 padding_zero"
+		  },
+		  "attachmentHidden": {
+			  "name": "attachmentHidden",
+			  "type": "input-text",
+			  "layoutClass": "p-col-6 p-lg-6 p-md-6 p-sm-6 rightwrapper padding_zero",
+			  "grouphead": "attachmentDetailsLabel",
+			  "required": false,
+			  "hidden": true,
+			  "previewScreen": false
+		  },
+		  "noOfAttachments": {
+			  "name": "noOfAttachments",
+			  "grouphead": "attachmentDetailsLabel",
+			  "type": "input-text",
+			  "hidden": true
+		  },
+		  "attachmentsList": {
+			  "name": "attachmentsList",
+			  "grouphead": "attachmentDetailsLabel",
+			  "type": "input-text",
+			  "hidden": true
+		  },
+		  
+    "ftType": {
+	      "name": "ftType",
+	      "type": "input-text",
+	      "hidden": true,
+	      "previewScreen": false
+	  },
+	  "tnxAmt": {
+	      "name": "tnxAmt",
+	      "type": "input-text",
+	      "hidden": true,
+	      "previewScreen": false
+	  },
+	  "tnxCurCode": {
+	      "name": "tnxCurCode",
+	      "type": "input-text",
+	      "hidden": true,
+	      "previewScreen": false
+	  },
+	  "masterPayeeCode": {
+	      "name": "masterPayeeCode",
+	      "type": "input-text",
+	      "hidden": true,
+	      "previewScreen": false
+	  },
+	  "payeeCode": {
+	      "name": "payeeCode",
+	      "type": "input-text",
+	      "hidden": true,
+	      "previewScreen": false
+	  },
+	  "payeeType": {
+	      "name": "payeeType",
+	      "type": "input-text",
+	      "hidden": true,
+	      "previewScreen": false
+	  },
+	"id": "BillServiceGeneralDetailsComponent",
+	"helpId": "GD"
+}
+}

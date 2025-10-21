@@ -1,0 +1,46 @@
+{
+
+	"ECTransaction": {
+		"fields": [
+					attachments,
+					license,
+					issueDate,
+					ecCustomerReference,
+					bankReference,
+					amount,
+					ecBolNumber,
+					expiryDate,
+					paymentAmt,
+					ecBaseDate,
+					ecMaturityDate,
+					ecPaymentReference,
+					paymentTenorId,
+					status,
+					amendStatus,
+					templateName
+				],
+		"sections": []
+	},
+	
+	"template": {
+		"fields": [
+					expiryDate,
+					bankReference,
+					ecCustomerReference,
+					amount,
+					ecBolNumber,
+					attachments,
+					license,
+					bankReference,
+					issuerReferenceList,
+					paymentAmt,
+					ecBaseDate,
+					ecMaturityDate,
+					ecPaymentReference,
+					paymentTenorId,
+					status,
+					amendStatus
+				],
+		"sections": []
+	}
+}

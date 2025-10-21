@@ -1,0 +1,137 @@
+{
+	"components": [
+		{
+			"submitdetailcomponent": {
+				"layoutClass": "p-col-12",
+				"circlebgclass": "circleBackgroundLC LC_background",
+				"widgetName" : "cashSubmit",
+				"isViewIconRequired": { },
+				"successmessage": "messageId",
+				"noOfColoums": 4,
+				"Displaykeys": [
+					{
+						"apiMapping": "titleOfEvent",
+						"label": "titleOfEvent",
+						"feildType": "text",
+						"layoutClass": "p-col-2",
+						"rendered": false,
+						"applicablescreen": {
+							"diplayparams": [
+								"calendarEvents"
+							]
+						}
+					},
+					{
+						"apiMapping": "eventType",
+						"label": "eventType",
+						"feildType": "translateCodeField",
+						"layoutClass": "p-col-2",
+						"istranslationrequired": true,
+						"rendered": false,
+						"applicablescreen": {
+							"diplayparams": [
+								"calendarEvents"
+							]
+						}
+					},
+					{
+						"apiMapping": "eventDate",
+						"label": "eventDate",
+						"feildType": "text",
+						"layoutClass": "p-col-6",
+						"istranslationrequired": true,
+						"rendered": false,
+						"applicablescreen": {
+							"diplayparams": [
+								"calendarEvents"
+							]
+						}
+					},
+					{
+						"apiMapping": "effectiveFromDate",
+						"label": "effectiveFromDate",
+						"feildType": "text",
+						"layoutClass": "p-col-6",
+						"istranslationrequired": true,
+						"rendered": false,
+						"applicablescreen": {
+							"diplayparams": [
+								"calendarEvents"
+							]
+						}
+					},
+					{
+						"apiMapping": "endsOnDate",
+						"label": "endsOnDate",
+						"feildType": "text",
+						"layoutClass": "p-col-6",
+						"istranslationrequired": true,
+						"rendered": false,
+						"applicablescreen": {
+							"diplayparams": [
+								"calendarEvents"
+							]
+						}
+					},
+					{
+						"apiMapping": "recurringType",
+						"label": "recurringType",
+						"feildType": "translateCodeField",
+						"layoutClass": "p-col-2",
+						"istranslationrequired": true,
+						"rendered": false,
+						"applicablescreen": {
+							"diplayparams": [
+								"calendarEvents"
+							]
+						}
+					}
+				]
+			}
+		},
+		{
+			"submitButtonComponent": {
+				"layoutClass": "p-grid",
+				"widgetName" : "cashSubmit",
+				"buttons_calendarEvents": [
+					{
+						"buttonType": "calendarEventsListing",
+						"buttonName": "calendarEventsListing",
+						"layout": "12",
+						"styleClass": "primaryButton listing",
+						"routerLink": "calendarEventsListing",
+						"render": false,
+						"permission": "event_access",
+						"queryParams": {
+							"option": "calendarEvents"
+						},
+						"applicablescreen": {
+							"diplayparams": [
+								"calendarEvents"
+							]
+						}
+					},
+					{
+						"buttonType": "createCalendarEvent",
+						"buttonName": "createCalendarEvent",
+						"layout": "12",
+						"styleClass": "primaryButton newForm",
+						"routerLink": "staticDataScreen",
+						"render": true,
+						"permission": "event_admin",
+						"queryParams": {
+							"option": "calendarEvents",
+							"operation": "CREATE",
+							"category":"CALENDAR"
+						},
+						"applicablescreen": {
+							"diplayparams": [
+								"calendarEvents"
+							]
+						}
+					}
+				]
+			}
+		}
+	]
+}

@@ -1,0 +1,26 @@
+/*
+ * XML Type:  ExtendedReceivingMethodEnumType
+ * Namespace: http://www.cibeg.com/esb/common/v2.0/enums
+ * Java type: com.cibeg.www.esb.common.v2_0.enums.ExtendedReceivingMethodEnumType
+ *
+ * Automatically generated - do not modify.
+ */
+package com.cibeg.www.esb.common.v2_0.enums.impl;
+/**
+ * An XML ExtendedReceivingMethodEnumType(@http://www.cibeg.com/esb/common/v2.0/enums).
+ *
+ * This is an atomic type that is a restriction of com.cibeg.www.esb.common.v2_0.enums.ExtendedReceivingMethodEnumType.
+ */
+public class ExtendedReceivingMethodEnumTypeImpl extends org.apache.xmlbeans.impl.values.JavaStringHolderEx implements com.cibeg.www.esb.common.v2_0.enums.ExtendedReceivingMethodEnumType
+{
+    
+    public ExtendedReceivingMethodEnumTypeImpl(org.apache.xmlbeans.SchemaType sType)
+    {
+        super(sType, false);
+    }
+    
+    protected ExtendedReceivingMethodEnumTypeImpl(org.apache.xmlbeans.SchemaType sType, boolean b)
+    {
+        super(sType, b);
+    }
+}

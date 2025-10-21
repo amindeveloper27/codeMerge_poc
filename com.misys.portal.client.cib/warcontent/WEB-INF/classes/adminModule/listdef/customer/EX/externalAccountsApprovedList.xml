@@ -1,0 +1,164 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+
+<listdef ordered="y" default_order="modified_dttm" default_order_type="d" page="20" isLockedbyBankCheck="y"
+ updateMasterWithTnx="y" serviceClass="com.misys.portal.systemfeatures.account.AccountTnxSet" invokingMethod="updateTnxDetailsInMasterAccounts">
+
+	<column name="ObjectDataString@entity" align="left" width="8%" loca_key="ENTITY" groupedColumn="ObjectDataString@entity" groupedValues="y" columnFilterType="input-multiselect"/>
+	<column name="CustomerAccount@reference" align="left" width="14%" loca_key="customerRef" columnFilterType="input-multiselect"/>
+	<column name="acct_name" align="left" width="12%" loca_key="accountName"/>
+	<column name="account_no" align="left" width="12%" loca_key="account_no" columnFilterType="input-multiselect"/>
+	<column name="cur_code" align="left" width="10%" loca_key="chargeCurrency" columnFilterType="input-multiselect"/>
+	<column name="bank_name" hidden = "y"/>
+	<column name="bnk_name" align="left" width="13%" loca_key="bankName">
+		<script> 
+			value = row.getColumnValue("bank_name");
+			value;
+		</script>
+	</column>
+	<column name="status" align="left" width="11%" loca_key="STATUS" columnFilterType="input-multiselect"/>
+	<column name="modified_dttm" hidden = "y" />
+	<column name="tnx@maker_id" hidden = "y" />
+	<column name="tnx@checker_id" hidden = "y" />
+	<column name="tnx@tnx_type_code" hidden = "y" />
+	<column name="tnx@tnx_stat_code" hidden = "y" />
+	<column name="account_id" hidden = "y" />
+	<column name="owner_type" hidden = "y" />
+	<column name="feature_id" hidden = "y">
+		<script>
+			value = row.getColumnValue("account_id"); 
+			value;
+		</script>	
+	</column>
+	<column name="action" width="10%" align="right" loca_key="ACTION_S">
+		<url action="y">
+			<parameter name="PRODUCT_MODULE" value="external_account"/>
+			<parameter name="OPTION" value="ENTITY_EXT_ACCOUNT_MAINTENANCE_MC"/>
+			<parameter name="TRANSACTION_TYPE_CODE" column="tnx_type_code"/>
+			<parameter name="TRANSACTION_STAT_CODE" business_code="N004_INCOMPLETE"/>
+			<parameter name="ACTION_FILTER_ADMIN_ED" value="ADMIN_ED"/>
+		</url>
+	</column>
+	
+
+	<!-- parameters -->
+
+
+	<parameter
+		name="entity"
+		size="35"
+		max_length="35"
+		loca_key="ENTITY"
+		input="y"
+		default=""
+		multiple="y"
+		type="Entity"/>
+	<parameter
+		name="cust_ref_id"
+		size="20"
+		max_length="20"
+		loca_key="customerRef"
+		input="y"
+		default=""/>
+	<parameter
+		name="acct_name"
+		size="14"
+		max_length="20"
+		loca_key="accountName"
+		input="y"
+		default=""/>
+	<parameter
+		name="account_no"
+		loca_key="account_no"
+		size="34"
+		max_length="34"
+		input="y"
+		config_maxLength="" />	
+	<parameter
+		name="cur_code"
+		input="y"
+		size="3"
+		max_length="3"
+		loca_key="chargeCurrency"
+		multiple="y"
+		default=""
+		type="Currency"/>
+	<parameter
+		name="bnk_name"
+		loca_key="bankName"
+		size="35"
+		max_length="35"
+		input="y"
+		config_maxLength="" />
+	<parameter
+		name="maker_name"
+		loca_key="makerName"
+		size="35"
+		max_length="35"
+		input="y"
+		config_maxLength="" />
+	
+
+	
+
+	<filter>
+		<criteria>
+			<column name="ObjectDataString@entity"/>
+			<operator type="like"/>
+			<value type="parameter">
+				entity
+			</value>
+		</criteria>
+		<criteria>
+			<column name="EntityAccount@reference"/>
+			<operator type="like"/>
+			<value type="parameter">
+				cust_ref_id
+			</value>
+		</criteria>
+		<criteria>
+				<column name="acct_name"/>
+				<operator type="like"/>
+				<value type="parameter">
+					acct_name
+				</value>
+		</criteria>
+		<criteria>
+			<column name="account_no"/>
+			<operator type="like"/>
+			<value type="parameter">
+				account_no
+			</value>
+		</criteria>
+		<criteria>
+			<column name="cur_code"/>
+			<operator type="in"/>
+			<value type="parameter">
+				cur_code
+			</value>
+		</criteria>
+	</filter>
+	<criteria>
+			<column name="bnk_name"/>
+			<operator type="like"/>
+			<value type="parameter">
+				bnk_name
+			</value>
+		</criteria>	
+	<filter>
+		<criteria>
+			<column name="owner_type"/>
+			<operator type="equal"/>
+			<value type="code">
+				N081_OTHER_BANK
+			</value>
+		</criteria>
+	</filter>
+	
+
+
+	<!-- candidates -->
+	<candidate name="ExternalAccountMaster">
+
+	</candidate>	
+</listdef>

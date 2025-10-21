@@ -1,0 +1,337 @@
+<?xml version="1.0" encoding="iso-8859-1"?>
+<!--
+	Misys Trade Portal Interfaces Schema
+	Copyright (c) 2000-2014 Misys (http://www.misys.com) All Rights Reserved.
+-->
+<components xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+			xsi:noNamespaceSchemaLocation="http://www.misys.com/portal/interfaces/xsd/interfaces.xsd">
+<!-- Placeholder file for clients to define their own components -->
+
+	<component name="attachmentsmanager">
+		<description>Retrieve and Store or not Attachments</description>
+		<classname>com.misys.portal.interfaces.incoming.AttachmentsManager</classname>
+		<properties>
+			<property name="mode" description="database or disk or discard">discard</property>
+			<property name="disk.directory.base">/usr/fbcc/outgoing/V5</property>
+		</properties>
+	</component>
+	<component name="mailformatter">
+		<description>Build message from event. 0: Reference Id, 1: Product code, 2: Amount, 3: Currency, 4: Tnx Type code, 5: Customer Name, 6: Bank Name, 7: Customer Ref. Id, 8: BO Ref. Id, 9: Entity, 10: Receiver name</description>
+		<classname>com.misys.portal.interfaces.components.EmailFormatter</classname>
+		<properties>
+			<property name="destination" description="00: Customer, 01: Bank">00</property>
+			<property name="titlekey" description="Key of localized title">CUSTOMER_SUBMISSION_ALERT_EMAIL_TITLE</property>
+			<property name="bodykey" description="Key of localized body">CUSTOMER_SUBMISSION_ALERT_EMAIL_BODY</property>
+			<property name="message.from.isDynamic" description="Dynamic Sender email address">false</property>
+			<property name="message.from.address" description="Sender email address">Cib.BusinessOnline@cibeg.com</property>
+			<property name="message.from.personal" description="Sender name">CIB Business Online Portal</property>
+			<property name="message.replyTo" description="Environment property containing Reply-to email address"></property>
+			<property name="message.to" description="Environment property containing Recipient email address">message.to</property>
+			<property name="message.cc" description="Environment property containing CC'ed address"></property>
+			<property name="message.bcc" description="Environment property containing BCC'ed address"></property>
+			<property name="message.subject" description="Environment property containing Subject">message.subject</property>
+			<property name="message.attachment" description="Environment property containing Attachment content as bytes">message.attachment</property>
+			<property name="message.filename" description="Environment property containing Attachment filename">filename</property>
+		</properties>
+	</component>
+	
+	<component name="genericmailformatter">
+		<description>Build message from event. 0: Reference Id, 1: Product code, 2: Amount, 3: Currency, 4: Tnx Type code, 5: Customer Name, 6: Bank Name, 7: Customer Ref. Id, 8: BO Ref. Id, 9: Entity, 10: Receiver name</description>
+		<classname>com.misys.portal.interfaces.components.GenericEmailFormatter</classname>
+		<properties>
+			<property name="destination" description="00: Customer, 01: Bank">00</property>
+			<property name="message.from.isDynamic" description="Dynamic Sender email address">false</property>
+			<property name="message.from.address" description="Sender email address">Cib.BusinessOnline@cibeg.com</property>
+			<property name="message.from.personal" description="Sender name">CIB Business Online Portal</property>
+			<property name="message.replyTo" description="Environment property containing Reply-to email address"></property>
+			<property name="message.to" description="Environment property containing Recipient email address">message.to</property>
+			<property name="message.cc" description="Environment property containing CC'ed address"></property>
+			<property name="message.bcc" description="Environment property containing BCC'ed address"></property>
+		</properties>
+	</component>
+	
+	<component name="mailformattercounterpartycreated">
+		<description>Build message from counterparty object </description>
+		<classname>com.misys.portal.interfaces.components.CounterPartyEmailFormatter</classname>
+		<properties>
+			<property name="titlekey" description="Key of localized title">COUNTERPARTY_CREATED_ALERT_EMAIL_TITLE</property>
+			<property name="bodykey" description="Key of localized body">COUNTERPARTY_CREATED_ALERT_EMAIL_BODY</property>
+		</properties>
+	</component>
+	<component name="mailuserformatter">
+		<description>Format milestone email</description>
+		<classname>com.misys.portal.interfaces.components.UserMailFormatter</classname>
+		<properties>
+			<property name="message.from.address" description="Sender email address">Cib.BusinessOnline@cibeg.com</property>
+			<property name="message.from.personal" description="Sender name">CIB Business Online Portal</property>
+		</properties>
+	</component>
+	
+	<component name="mailpasswordformatter">
+		<description>Format milestone email</description>
+		<classname>com.misys.portal.interfaces.components.PasswordMailFormatter</classname>
+		<properties>
+			<property name="message.from.address" description="Sender email address">Cib.BusinessOnline@cibeg.com</property>
+			<property name="message.from.personal" description="Sender name">CIB Business Online Portal</property>
+		</properties>
+	</component>
+
+	<component name="jmssender">
+		<description>Send input event to a JMS Queue</description>
+		<classname>com.misys.portal.interfaces.components.JMSQueueSerializer</classname>
+		<properties>
+			<!--Tomcat Specific Begins: The following properties should be mentioned if deployed through tomcat-->
+			<property name="initialContextFactory" description="Initial Context Factory">com.sun.jndi.fscontext.RefFSContextFactory</property>
+			<!--property name="providerURL" description="Provider URL">file:/D:/appdata/jms</property>-->
+			<property name="user" description="User"></property>
+			<property name="password" description="Password"></property>			
+			<property name="secondary.user" description="User"></property>
+			<property name="secondary.password" description="Password"></property>
+			<!--Tomcat Specific Ends -->
+			<property name="factory" description="Factory">ESBQCF</property>
+			<property name="queue" description="Queue">RQ_FBCC_XML_ESB01S_OUT</property>			
+			<property name="encoding" description="Encoding"></property>
+			<property name="failsafe" description="true to raise input event if an error occurs with filename in environment">true</property>
+			<property name="failsafe.timestamp" description="true to add timestamp to filename">true</property>
+			<property name="directory" description="output base directory">${xml_output_directory}</property>
+			<property name="secondary.factory" description="Factory"></property>
+			<property name="secondary.queue" description="Queue"></property>
+			<property name="maxretryfailure" description="maxretryfailure">${jms.message.max.retry.count}</property>
+			<property name="defaultTimeToLive" description="defaultTimeToLive">${MessageTimeToLive}</property>
+			<property name="multibankEnabled" description="to handle multibank scenario">false</property>
+			<property name="invoker" description="">01</property>
+			<property name="retry" description="">false</property>
+		</properties>
+		<consumer type="ObjectConsumer" object="Any Object"/>
+		<producer type="ObjectProducer" object="Source Event"/>
+	</component>	
+	<component name="useremailformatter">
+		<description>Send a email to customer</description>
+		<classname>com.misys.portal.interfaces.components.UserEmailFormatter</classname>
+		<properties>
+			<property name="message.from.address" description="Sender email address">Cib.BusinessOnline@cibeg.com</property>
+			<property name="message.from.personal" description="Sender email">Cib.BusinessOnline@cibeg.com</property>
+			<property name="message.replyTo" description="Environment property containing Reply-to email address"></property>
+			<property name="message.subjectkey" description="Key of localized title">USER_FIRST_LOGIN_EMAIL_NOTIFICATION_SUBJECT</property>
+			<property name="message.bodykey" description="Key of localized body">USER_FIRST_LOGIN_EMAIL_NOTIFICATION_TEXT</property>
+		</properties>
+	</component>
+	
+	<component name="bankemailformatter">
+		<description>Send a email to customer</description>
+		<classname>com.misys.portal.interfaces.components.BankEmailFormatter</classname>
+		<properties>
+			<property name="message.from.address" description="Sender email address">Cib.BusinessOnline@cibeg.com</property>
+			<property name="message.from.personal" description="Sender email">Cib.BusinessOnline@cibeg.com</property>
+			<property name="message.replyTo" description="Environment property containing Reply-to email address"></property>
+			<property name="message.subjectkey" description="Key of localized title">BANK_EMAIL_ATTACHMENT_VIRUS_SUBJECT</property>
+			<property name="message.bodykey" description="Key of localized body">BANK_EMAIL_ATTACHMENT_VIRUS_TEXT</property>
+		</properties>
+	</component>
+
+	<!-- Process PDF File For Extraction  -->
+	<component name="clientpdfprocessor">
+		<description></description>
+		<classname>com.misys.portal.client.interfaces.components.CIBPDFGenerator</classname>
+		<properties>
+			<property name="language">fr</property>
+			<property name="filename.name" description="filename or environment property name">filename</property>
+		</properties>
+		<published>
+			<property name="type"/>
+			<property name="subtype"/>
+			<property name="BRCH_CODE"/>
+			<property name="COMPANY_ID"/>
+			<property name="KEY_1"/> <!-- ref_id -->
+			<property name="KEY_2"/> <!-- tnx_id -->
+			<property name="KEY_3"/> <!-- tnx_type_code -->	
+			<property name="KEY_4"/> <!-- product_code -->
+			<property name="KEY_5"/> <!-- main Bank -->
+			<property name="__interface_data_companyid"/>
+		</published>
+	</component>	
+	<!-- Process MF Transaction Submit Buy and Sell  -->
+	<component name="clientSubmitMF">
+		<description></description>
+		<classname>com.misys.portal.client.interfaces.components.SubmitMFTransactions</classname>
+	</component>
+	
+	<component name="clientSubmitCRD">
+		<description></description>
+		<classname>com.misys.portal.client.interfaces.components.CreditCardPaymentInterface</classname>
+	</component>
+	<!-- Write PDF File in Disk -->
+	<component name="fileextractor">
+		<description>Write PDF File in to Folder</description>
+		<classname>com.misys.portal.client.interfaces.components.FileExtractor
+		</classname>
+		<properties>
+			<property name="filename.isDynamic"
+				description="If true, retrieves the file name from the Environment using the filename.name property, otherwise filename.name is the name of the file.">true</property>
+			<property name="filename.name" description="The name of Environment property containing the file name or the file name itself.">filename</property>
+			<property name="directory.isDynamic" description="If true, retrieves the directory from the Environment using the directory.name property, otherwise directory.name is the name of the directory." />
+			<property name="directory.name" description="The name of Environment property containing the file name or the file name itself.">${PDF_FILE_EXTRACTOR_DIR}</property>
+			<property name="directory.override" description="If true, override the file if it already exists in the directory." />
+			<property name="type" description="Output type code (01=GTP, 02=LOADER BO, 03=SWIFT, 04=LOCAL SERVICES, ...)">01</property>
+
+		</properties>
+		<prerequisites>
+			<property name="type" description="Type code" />
+			<property name="subtype" description="Sub type code" />
+			<property name="filetype" description="Type of the file" />
+		</prerequisites>
+		<consumer type="ObjectConsumer" object="Any serializable object" />
+		<producer type="ObjectProducer" object="Source event" />
+	</component>
+	
+	<component name="futurepaymentcomponent">
+		<description></description>
+		<classname>com.misys.portal.client.interfaces.components.MaintainFuturePayment</classname>
+		<properties>
+			<property name="language">en</property>
+			<property name="filename.name" description="filename or environment property name">filename</property>
+		</properties>
+		<published>
+			<property name="type"/>
+			<property name="subtype"/>
+			<property name="BRCH_CODE"/>
+			<property name="COMPANY_ID"/>
+			<property name="KEY_1"/> <!-- ref_id -->
+			<property name="KEY_2"/> <!-- tnx_id -->
+			<property name="KEY_3"/> <!-- tnx_type_code -->	
+			<property name="KEY_4"/> <!-- product_code -->
+			<property name="KEY_5"/> <!-- main Bank -->
+			<property name="__interface_data_companyid"/>
+		</published>
+	</component>
+	
+	<component name="sendsmsnotification">
+		<description></description>
+		<classname>com.misys.portal.client.interfaces.components.SendSMSNotification</classname>
+		<properties>
+			<property name="language">en</property>
+			<property name="filename.name" description="filename or environment property name">filename</property>
+		</properties>
+		<published>
+			<property name="type"/>
+			<property name="subtype"/>
+			<property name="BRCH_CODE"/>
+			<property name="COMPANY_ID"/>
+			<property name="KEY_1"/> <!-- ref_id -->
+			<property name="KEY_2"/> <!-- tnx_id -->
+			<property name="KEY_3"/> <!-- tnx_type_code -->	
+			<property name="KEY_4"/> <!-- product_code -->
+			<property name="KEY_5"/> <!-- main Bank -->
+			<property name="__interface_data_companyid"/>
+		</published>
+	</component>
+	
+	<component name="clientbkstatusprocessor">
+		 <description>This component updates the bulk status based on the status of FTs sent from back office</description>
+		  <classname>com.misys.portal.cib.interfaces.components.ClientBulkStatusProcessor
+		 </classname>
+		  <consumer type="ObjectConsumer" object="Transaction product file"/>
+		 <producer type="ObjectProducer" object="Transaction product file"/>
+	</component>
+   <!-- SDK -->
+   	
+	   <!-- Bulk Upload Postprocessor component -->
+	<component name="bulkuploadpostprocessor">
+		<description>Takes the Bulk Holder object as input and append the SE file by reading from Environment.</description>
+		<classname>com.misys.portal.client.interfaces.components.CIBBulkUploadPostprocessor</classname>
+	</component>
+	<component name="xmloutprocessor">
+		<description>Transform Object into XML</description>
+		<classname>com.misys.portal.cib.interfaces.components.CIBOutgoingProcessor</classname>
+		<properties>
+			<property name="directory" description="Output directory for attachments">${xml_output_directory}</property>
+			<property name="embed.attachments" description="If true, attachments will be embedded into xml in Base64 fdormat">false</property>
+			<property name="export.attachments" description="If true, attachments will be exported to directory">true</property>
+		</properties>
+		<published>
+			<property name="filename" description="Name of the file"/>
+			<property name="filetype" description="Type of the file - product_xml, staticdata_xml or product_attachment" />
+		</published>
+		<consumer type="ObjectConsumer" object="Transaction product file or Bulk Object"/>
+		<producer type="ByteProducer"/>
+	</component>
+	
+	<component name="corebankingftresponseparser">
+		<description>parse a core banking ft response to a java class</description>
+		<classname>com.misys.portal.cib.interfaces.components.CoreBankingFTResponseParser</classname>
+	</component>
+	
+	<component name="corebankingftresponseprocessor">
+		<description>process a core banking ft status update</description>
+		<classname>com.misys.portal.cib.interfaces.components.CoreBankingFTResponseProcessor</classname>
+	</component>
+	
+	<component name="CreditCardAccountProcessor">
+        <description>Process the Payment API Requests</description>
+        <classname>com.misys.portal.interfaces.components.account.CreditCardAccountProcessor</classname>
+        <properties>
+            <property name="language" description="Language">en</property>
+        </properties>
+        <consumer type="ObjectConsumer" object="TransactionProductFile or StaticDataFile"/>
+        <producer type="ObjectProducer" object="Source object"/>
+    </component>
+     
+    <component name="CreditCardAccountAPIHandler">
+    
+        <description>Process the API invocation</description>
+        <classname>com.misys.portal.interfaces.components.CreditCardAccountAPIHandler</classname>
+        <properties>
+            <property name="language" description="Language">en</property>
+        </properties>
+        <consumer type="ObjectConsumer" object="TransactionProductFile or StaticDataFile"/>
+        <producer type="ObjectProducer" object="Source object"/>
+    </component>
+    
+    
+    
+    
+	<component name="ExternalAccountProcessor">
+        <description>Process the Payment API Requests</description>
+        <classname>com.misys.portal.interfaces.components.account.ExternalAccountProcessor</classname>
+        <properties>
+            <property name="language" description="Language">en</property>
+        </properties>
+        <consumer type="ObjectConsumer" object="TransactionProductFile or StaticDataFile"/>
+        <producer type="ObjectProducer" object="Source object"/>
+    </component>
+     
+    <component name="ExternalAccountAPIHandler">
+    
+        <description>Process the API invocation</description>
+        <classname>com.misys.portal.interfaces.components.ExternalAccountAPIHandler</classname>
+        <properties>
+            <property name="language" description="Language">en</property>
+        </properties>
+        <consumer type="ObjectConsumer" object="TransactionProductFile or StaticDataFile"/>
+        <producer type="ObjectProducer" object="Source object"/>
+    </component>
+
+
+<component name="RetailLedgerAccountProcessor">
+        <description>Process the Payment API Requests</description>
+        <classname>com.misys.portal.interfaces.components.account.RetailLedgerAccountProcessor</classname>
+        <properties>
+            <property name="language" description="Language">en</property>
+        </properties>
+        <consumer type="ObjectConsumer" object="TransactionProductFile or StaticDataFile"/>
+        <producer type="ObjectProducer" object="Source object"/>
+    </component>
+     
+    <component name="RetailLedgerAccountAPIHandler">
+    
+        <description>Process the API invocation</description>
+        <classname>com.misys.portal.interfaces.components.RetailLedgerAccountAPIHandler</classname>
+        <properties>
+            <property name="language" description="Language">en</property>
+        </properties>
+        <consumer type="ObjectConsumer" object="TransactionProductFile or StaticDataFile"/>
+        <producer type="ObjectProducer" object="Source object"/>
+    </component>
+
+
+</components>

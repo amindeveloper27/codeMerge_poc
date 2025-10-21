@@ -1,0 +1,174 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<listdef ordered="y" default_order="updated_timestamp"
+	default_order_type="d" page="50">
+
+	<column name="company_alert_name" align="left" width="14%"
+		columnFilterType="input-multiselect" loca_key="alertName" />
+
+	<column name="company_alert_description" align="left"
+		width="12%" loca_key="descriptionheader" showAsDefault="n" />
+
+	<column name="alert_type" align="left" width="14%"
+		loca_key="typeOfAlert" columnFilterType="input-multiselect">
+		<script>
+			value = row.getColumnValue("alert_type");
+			if(!("".equals(""+value+"")))
+			{
+			value =
+			com.misys.portal.common.localization.Localization.getGTPString(language,"typeOfAlert_"+value);
+			}
+			value;
+		</script>
+	</column>
+
+	<column name="entity" align="left" width="12%" loca_key="ENTITY"
+		columnFilterType="input-multiselect" >
+		<script>
+            var entityId = row.getColumnValue("entity");
+            var compAlertId = row.getColumnValue("company_alert_id");
+            if(entityId!= null &amp;&amp; rundata != null &amp;&amp; compAlertId != null)
+			{
+				value = com.misys.portal.common.tools.Utils.getEntityNameFromEntityId(""+entityId+"", rundata, ""+compAlertId+"");
+			}
+            value;
+        </script>
+	</column>
+
+	<column name="product_code" align="left" width="10%"
+		loca_key="alert_product_code" columnFilterType="input-multiselect">
+		<script>
+		value = row.getColumnValue("product_code");
+			if(!("".equals(""+value+"")))
+			{
+				value = com.misys.portal.common.localization.Localization.getGTPStringFromCommaSepratedString(language, "N001", ""+value+"");
+			}
+		value;
+		</script>
+	</column>
+
+	<column name="sub_product_code" align="left" width="10%"
+		loca_key="alert_sub_product_code" showAsDefault="n" />
+
+	<column name="event_type" align="left" width="10%"
+		loca_key="event_type" showAsDefault="n" />
+
+	<column name="transaction_sub_status" align="left" width="10%"
+		loca_key="alert_tnx_status" showAsDefault="n" />
+		
+	
+	<column name="amt_curcode" align="right" width="12%" hidden="y"/>
+	<column name="amt" align="right" width="12%" hidden="y" />
+
+	<column alias="clubbed amount" align="right" width="12%" loca_key="AMOUNT" isColumnSortDisabled="y" isClubbedField="y" clubbedFieldsList="amt_sign,amt_curcode,amt"/>
+	
+
+	<column name="channels" align="left" width="10%"
+		loca_key="alertChannels">
+		<script>
+		value = row.getColumnValue("channels");
+			if(!("".equals(""+value+"")))
+			{
+				value = com.misys.portal.common.localization.Localization.getGTPStringFromCommaSepratedString(language, "N050", ""+value+"");
+			}
+		value;
+		</script>
+	</column>
+
+	<column name="created_timestamp" align="left" width="10%"
+		loca_key="alert_date" showAsDefault="n" />
+	<!-- hidden columns -->
+	<!-- parameters -->
+
+	<parameter name="company_alert_name" loca_key="alertName"
+		size="35" max_length="35" input="y" styleClass="inputText-line-height"
+		config_maxLength="" />
+	<parameter name="alert_type" loca_key="typeOfAlert" size="30"
+		max_length="30" input="y" default="" multiple="y" type="alert" />
+	<parameter name="company_abbv_name"
+		loca_key="company_abbv_name" size="35" max_length="35" input="y"
+		styleClass="inputText-line-height" config_maxLength="" />
+	<parameter name="alert_product_code"
+		loca_key="alert_product_code" size="30" max_length="30" input="y"
+		default="" multiple="y" type="alert" />
+	<parameter name="channels" loca_key="alertChannels" size="30"
+		default="" isCodeField="y" codeId="N050" max_length="30" input="y"
+		multiple="y" />
+
+			<!-- hidden columns -->
+	<column name="company_alert_id" align="left" hidden="y" />
+	<column name="updated_timestamp" align="left" hidden="y" />
+	
+	<column name="amt_sign" align="left" width="12%" hidden="y">
+		<script>
+		value = row.getColumnValue("amt_sign");
+			if(!("".equals(""+value+"")))
+			{
+				if("01".equals(""+value+"")){
+					value=com.misys.portal.common.localization.Localization.getGTPString(language, "XSL_ALERT_LESS_THAN_SIGN");
+				}else if("02".equals(""+value+"")){
+					value=com.misys.portal.common.localization.Localization.getGTPString(language, "XSL_ALERT_GREATER_THAN_SIGN");
+				}else{
+					value="*";
+				}
+			}
+		value;
+		</script>
+	</column>
+
+	<column name="action" align="right" width="14%" loca_key="ACTIONS">
+		<url action="y">
+			<parameter name="SCREEN" value="BankSystemFeaturesScreen"/>
+			<parameter name="OPTION" value="ALERT_MAINTENANCE"/>
+			<parameter name="COMPANY_ALERT_ID" column="company_alert_id"/>
+			<parameter name="typeOfAlert" column="alert_type"/>
+			<parameter name="ACTION_FILTER" value="VED"/>
+		</url>
+	</column>
+
+	<!-- candidate -->
+	<candidate name="company_alert" />
+	<filter>
+		<criteria>
+			<column name="company_alert_id" />
+			<operator type="isNotNull" />
+		</criteria>
+		<criteria>
+			<column name="company_alert_name" />
+			<operator type="like" />
+			<value type="parameter">
+				company_alert_name
+			</value>
+		</criteria>
+		<criteria>
+			<column name="alert_type" />
+			<operator type="in" />
+			<value type="parameter">
+				alert_type
+			</value>
+		</criteria>
+		<criteria>
+			<column name="company_abbv_name" />
+			<operator type="like" />
+			<value type="parameter">
+				company_abbv_name
+			</value>
+		</criteria>
+		<criteria>
+			<column name="product_code" />
+			<operator type="in" />
+			<value type="parameter">
+				alert_product_code
+			</value>
+		</criteria>
+		<criteria>
+			<column name="channels" />
+			<operator type="in" />
+			<value type="parameter">
+				channels
+			</value>
+		</criteria>
+	</filter>
+</listdef>
+
+
+

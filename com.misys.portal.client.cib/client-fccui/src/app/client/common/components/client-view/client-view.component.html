@@ -1,0 +1,75 @@
+<div *ngIf="operation === 'PREVIEW' && !showSpinner" [ngClass]="dir === 'rtl' ? 'p-col-12 p-md-9 p-lg-12 view-rtol' : 'p-col-12'">
+  <div dir={{dir}} class="p-grid pageTitleBar">
+<div class="p-col-9"><span><bdi>{{ displayCode | translate}}</bdi>: {{referenceId}}{{decodeName(templateAlertName)}}{{decodeName(companyAlertName)}}{{outstandingAlias}}</span></div>
+    <div class="p-col-3" *ngIf="getProductCode()">
+      <em tabindex="0" *ngIf="issummaryLoaded" (keyup)="OnEnterKey($event)" class="fa fa-file-pdf-o pdfIcon" aria-hidden="true" title="{{'pdfDownload'| translate}}"
+        (click)="downloadPDF()"></em>
+        <ng-container *ngIf="commonService.PDFClickableTitle && issummaryLoaded;
+        ">
+          <a class="downloadPDFText" (click)="downloadPDF()">{{pdfDownload}}</a>
+      </ng-container>
+    </div>
+  </div>
+  <div *ngIf="checkCashBulk(queryParams) && showBanner" class="p-col-6 p-grid grid-style borderStyleForBanner">
+    <div class="text-style">
+      <img class="dialogImage" tabindex="0" src="{{contextPath}}/content/FCCUI/assets/images/Alert.svg"
+       alt= "{{'alert' | translate }}" [attr.aria-label]="'alert' | translate"/>
+      <span tabindex="0" [attr.aria-label]="">{{ warningMessage() }}</span>
+    </div>
+  </div>
+  <ng-container *ngIf="productCode != adminBulkUploadTemplateProduct; else adminComponent">
+    <app-client-product [inputParams]="params" [secondInputParams]="paramsForSecondCard" class="transactionTab"></app-client-product>
+  </ng-container>
+  <ng-template  #adminComponent>
+    <app-client-admin [inputParams]="params" [secondInputParams]="paramsForSecondCard" class="transactionTab"></app-client-admin>
+  </ng-template>
+  
+  <!-- CIB customization for Audit Trail as below  -->
+    <div class="p-col-12" *ngIf="auditDataList?.length > 0">
+        <div class="m-2">
+            <div class="p-grid p-col-12 p-md-12 p-lg-12 p-sm-12 accordion-header-container">
+                <ng-container>
+                    <mat-accordion class="audit-trails">
+                        <mat-expansion-panel [expanded]="true" (closed)="panelOpenState = true"
+                            (opened)="panelOpenState = false" hideToggle="true" #auditexpansion>
+                            <mat-expansion-panel-header>
+                                <mat-panel-title class="subheader-title">
+                                    {{ 'auditTails' | translate}}
+                                </mat-panel-title>
+                                <mat-panel-description class="panelDescription">
+                                    <mat-icon *ngIf="!auditexpansion.expanded">keyboard_arrow_right</mat-icon>
+                                    <mat-icon *ngIf="auditexpansion.expanded">keyboard_arrow_down</mat-icon>
+                                </mat-panel-description>
+                            </mat-expansion-panel-header>
+                            <div class="ui-table">
+                                <table>
+                                    <tr>
+                                        <th>{{ 'usernameheader' | translate}}</th>
+                                        <th>{{ 'datetimeheader' | translate}}</th>
+                                        <th>{{ 'descriptionheader' | translate}}</th>
+                                    </tr>
+                                    <tr *ngFor="let data of auditDataList">
+                                        <td>{{data.username}}</td>
+                                        <td>{{data.datetime}}</td>
+                                        <td>{{data.description}}</td>
+                                    </tr>
+
+                                </table>
+                            </div>
+                        </mat-expansion-panel>
+                    </mat-accordion>
+                </ng-container>
+
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- <div *ngIf="showSpinner" class="spinnerStyle spinner">
+  <p-progressSpinner
+    [style]="{ width: '4em', height: '4em' }"
+    strokeWidth="5"
+    fill="transparent"
+    animationDuration=".5s"
+  ></p-progressSpinner>
+</div> -->

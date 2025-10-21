@@ -1,0 +1,75 @@
+<div class="dynamic-dialog min-width max-width" *ngIf = "!formControls">
+    <div class="p-col-12 dynamic-dialog-title" mat-dialog-title dir={{dir}}>
+        <div class="p-col-10 p-md-8 p-sm-6" >
+            <p class="align-title">{{dialogData.dialogPopupName | translate}}</p>
+        </div>
+        <div class="p-col-2 p-md-4 p-sm-6 dynamic-dialog-status">
+            <div class="close-icon">
+                <mat-icon tabindex="0" dir={{dir}} mat-button mat-dialog-close (keyup.enter)="close($event)" (click)="close($event)">close</mat-icon>
+            </div>
+        </div>
+    </div>
+    <div *ngIf = "transferOptList && transferOptList.length>0">
+        <mat-dialog-content dir={{dir}} class="dialog-content-parent">
+            <div class="description" dir={{dir}}>
+                <span>{{dialogData.buttonDescription | translate}}</span>
+            </div>
+            <div class="option-content" dir={{dir}}>
+                <mat-card *ngFor="let option of transferOptList" tabindex="0" class="option-card" (click)="transferAction(option)" (keyup.enter)="transferAction(option)">
+                    <div class="card-content" [ngSwitch]= dataSource>
+                        <span *ngSwitchCase = "'paramData'">
+                            <img id="{{option.title}}" class = "icon-image" title="{{option.title | translate}}" src='{{contextPath}}{{option.iconPath}}' alt="{{option.title | translate}}">
+                        </span>
+                        <span *ngSwitchCase = "'codeData'">
+                            <img id="{{option.title}}" class = "icon-image" title="{{option.title | translate}}" src='{{contextPath}}{{icons_path+(option.transferType.toLowerCase())+icons_path_suffix}}' alt="{{option.title | translate}}">
+                        </span>
+                    </div>
+                    <div class="card-content">
+                        <span >
+                            {{option.title | translate}}
+                        </span>
+                    </div>
+                </mat-card>
+            </div>
+        </mat-dialog-content>
+    </div>
+</div>
+<div class="dynamic-dialog min-width-form max-width" *ngIf = "formControls">
+    <div class="p-col-12 dynamic-dialog-title" mat-dialog-title dir={{dir}}>
+        <div class="p-col-10 p-md-8 p-sm-6" >
+            <p class="align-title">{{dialogData.dialogPopupName | translate}}</p>
+        </div>
+        <div class="p-col-2 p-md-4 p-sm-6 dynamic-dialog-status">
+            <div class="close-icon-form">
+                <mat-icon tabindex="0" dir={{dir}} mat-button mat-dialog-close (keyup.enter)="close($event)" (click)="close($event)">close</mat-icon>
+            </div>
+        </div>
+    </div>
+    <div class="form-control-div" *ngIf="this.formControls.controls">
+        <div dir="{{dir}}" class="navigation-container">
+            <ng-container
+              *ngIf="formControls"
+              fccFormResolver
+              [module]="module"
+              [formGroup]="formControls"
+              [mode]="mode">
+            </ng-container>
+        </div>
+        <div [dir]="dir" class="p-grid form-render-wrapper endbutton p-col-12">
+            <div [dir]="dir" class="p-col-11">
+                <button role="button"  [dir]="dir" mat-button class="secondaryButton cancelButtonPopup" (click)="onClickCancelBtn()">{{ 'cancel' | translate }}</button>
+            </div>
+            <div [dir]="dir" class="p-col-1">
+                <button role="button" [disabled]= "disableOk" [dir]="dir" mat-button class="primaryButton" (click)="onClickOkBtn()">{{ 'ok' | translate }}</button>
+            </div>
+        </div>
+    </div>
+    <div class="form-control-div" *ngIf="!this.formControls.controls">
+        <div [dir]="dir" class="p-col-12">{{message}}</div>
+        <div [dir]="dir" class="p-grid form-render-wrapper endbutton p-col-12">
+            <div [dir]="dir" class="p-col-12">
+                <button role="button" [dir]="dir" mat-button class="primaryButton cancelButtonPopup" (click)="onClickCancelBtn()">{{ 'ok' | translate }}</button>
+            </div>
+        </div>
+    </div>
+</div>

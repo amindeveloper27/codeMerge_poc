@@ -1,0 +1,211 @@
+
+ <p-toast key="loginKey" [style]="{ marginTop: '0em', width: '38em' }" [position]="positionStyle"></p-toast> 
+ <div id="layout">
+   <div class="panel2">
+     <div class="p-col-4 p-md-4 p-lg-4 left-form">
+      <div class="p-col-12 main-form-container">
+         <div class="p-grid-1">
+             <div class="p-col-12 logo-grid" >
+             <div class="logo-img">
+               <a [href]="homeUrl" target="_blank" tabindex="0">
+                 <img src="{{logoFilePath}}" alt= "{{'FinastraLoginImage' | translate}}" />
+               </a>
+             </div>
+            </div>
+         </div>
+       </div>
+       </div>
+     </div>
+     
+     <div class="p-col-12 p-md-12 p-lg-12" id="vascoStepOneForm">
+     <div class="p-grid">
+      
+       <div class="p-col-12">
+          <div class="p-grid">
+           
+            <div class="p-col-12 vascosteponeform_header" >
+              <img class="margin-info-image" src='{{contextPath}}/content/FCCUI/assets/images/notice.png' alt="Alert" title="Alert">
+              <span class="h-text-1 margin-info-text">{{'vascoStepOneTitle' | translate}}</span>
+            </div>
+            <div class="p-col-12">
+              <span class="info-text">
+                {{'regStepOneInfo' | translate}}
+              </span>
+          </div>
+            <div *ngIf="vascoMode==='SOFT_TOKEN'; then softtoken else hardtoken">
+
+            </div>
+            
+            <ng-template #softtoken> 
+              <div class="p-col-4">
+                <form [formGroup]="vascoStepOneForm" (ngSubmit)="onSubmitLogin(this.vascoStepOneForm.value)" autocomplete="off">
+                  <div>
+                    <input OnFocusInput="true" id="mode" type="text" size="30" [hidden]="true"
+                                formControlName="mode" autocomplete="off" >
+                    <input OnFocusInput="true" id="vasco_token_reg_step_one" type="text" size="30" [hidden]="true"
+                                formControlName="vasco_token_reg_step_one" autocomplete="off" >
+                    <input OnFocusInput="true" id="vasco_primary_key_web" type="text" size="30" [hidden]="true"
+                                formControlName="vasco_primary_key_web" autocomplete="off" >
+                     <input OnFocusInput="true" id="vasco_serial_number_web" type="text" size="30" [hidden]="true"
+                                formControlName="vasco_serial_number_web" autocomplete="off" >
+                    <input OnFocusInput="true" id="vasco_mobile_number_web" type="text" size="30" [hidden]="true"
+                                formControlName="vasco_mobile_number_web" autocomplete="off" >
+                    <input OnFocusInput="true" id="vasco_OTP_web" type="text" size="30" [hidden]="true"
+                                formControlName="vasco_OTP_web" autocomplete="off" >
+                    <input OnFocusInput="true" id="vasco_token_web" type="text" size="30" [hidden]="true"
+                                formControlName="vasco_token_web" autocomplete="off" >
+                  </div>
+                  <div class="p-grid">
+                    <div class="p-col-12">
+                      <div class="implementation">
+                        <div class="p-grid">
+                          <div class="p-col-4">
+                            *{{'primaryKey' | translate}}
+                          </div>
+                          <div class="p-col-8">
+                            <input OnFocusInput="true" id="vasco_primary_key" type="text" size="30"
+                          formControlName="vasco_primary_key" (blur)="onBlurVascoPrimaryKeyMethod()" autocomplete="off" >
+                          </div>
+                        </div>
+                      </div>
+                      <!-- <span class="label-below">{{'enterprimaryKey' | translate}}</span> -->
+                      <div class="implementation">
+                        <div class="p-grid">
+                          <div class="p-col-4">
+                            *{{'mobileNo' | translate}}
+                          </div>
+                          <div class="p-col-8">
+                            <input id="vasco_mobile_number" type="text" size="30" autofocus formControlName="vasco_mobile_number"
+                          (blur)="onBlurVascoMobileNumberMethod()" autocomplete="off" >
+                          </div>
+                        </div>
+                      </div>
+                      <!-- <span class="label-below">{{'enterMobileNo' | translate}}</span> -->
+                    </div>
+                    <div>
+                      <!-- <span class="info-text">
+                        {{'mobileInfo' | translate}}
+                      </span> -->
+                    </div>
+                    <div class="error-text">
+                      <span id="invalid-error-text" class="invalid-error-text" *ngIf="formSubmitAttempt">{{vascoError}}</span>
+                     </div>
+                    <div class="p-col-12 margi-top">
+                      <div class="p-grid">
+                       <!-- <div class="p-col-4"></div> -->
+                       <div class="p-col-4">
+                         <p-button type="cancel" (click)="cancel()" label="{{'cancel' | translate}}" class="p-col-12" styleClass="primaryButton"></p-button>
+                       </div>
+                        <div class="p-col-4">
+                          <p-button type="submit" label="{{'submit' | translate}}" class="p-col-12" styleClass="primaryButton"></p-button>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </form>
+              </div>
+            </ng-template>
+            <ng-template #hardtoken> 
+              <div class="p-col-4">
+                <form [formGroup]="vascoStepOneForm" (ngSubmit)="onSubmitLogin(this.vascoStepOneForm.value)" autocomplete="off">
+                  <div>
+                    <input OnFocusInput="true" id="mode" type="text" size="30" [hidden]="true"
+                                formControlName="mode" autocomplete="off" >
+                    <input OnFocusInput="true" id="vasco_token_reg_step_one" type="text" size="30" [hidden]="true"
+                                formControlName="vasco_token_reg_step_one" autocomplete="off" >
+                    <input OnFocusInput="true" id="vasco_primary_key_web" type="text" size="30" [hidden]="true"
+                                formControlName="vasco_primary_key_web" autocomplete="off" >
+                     <input OnFocusInput="true" id="vasco_serial_number_web" type="text" size="30" [hidden]="true"
+                                formControlName="vasco_serial_number_web" autocomplete="off" >
+                    <input OnFocusInput="true" id="vasco_mobile_number_web" type="text" size="30" [hidden]="true"
+                                formControlName="vasco_mobile_number_web" autocomplete="off" >
+                    <input OnFocusInput="true" id="vasco_OTP_web" type="text" size="30" [hidden]="true"
+                                formControlName="vasco_OTP_web" autocomplete="off" >
+                    <input OnFocusInput="true" id="vasco_token_web" type="text" size="30" [hidden]="true"
+                                formControlName="vasco_token_web" autocomplete="off" >
+                  </div>
+                  <div class="p-grid">
+                    <div class="p-col-12">
+                      <div class="implementation">
+                        <div class="p-grid">
+                          <div class="p-col-4">
+                            *{{'primaryKey' | translate}}
+                          </div>
+                          <div class="p-col-8">
+                            <input OnFocusInput="true" id="vasco_primary_key" type="text" size="30"
+                          formControlName="vasco_primary_key" (blur)="onBlurVascoPrimaryKeyMethod()" autocomplete="off" >
+                          </div>
+                        </div>
+                      </div>
+                      <!-- <span class="label-below">{{'enterprimaryKey' | translate}}</span> -->
+                      <div class="implementation">
+                        <div class="p-grid">
+                          <div class="p-col-4">
+                            *{{'serialNumber' | translate}}
+                          </div>
+                          <div class="p-col-8">
+                            <input OnFocusInput="true" id="vasco_serial_number" type="text" size="30"
+                          formControlName="vasco_serial_number" (blur)="onBlurVascoSerialNumberMethod()" autocomplete="off" >
+                          </div>
+                        </div>
+                      </div>
+                      <!-- <span class="label-below">{{'enterSerialNumber' | translate}}</span> -->
+                      <div class="implementation">
+                        <div class="p-grid">
+                          <div class="p-col-4">
+                            *{{'mobileNo' | translate}}
+                          </div>
+                          <div class="p-col-8">
+                            <input id="vasco_mobile_number" type="text" size="30" autofocus formControlName="vasco_mobile_number"
+                          (blur)="onBlurVascoMobileNumberMethod()" autocomplete="off">
+                          </div>
+                        </div>
+                      </div>
+                      <!-- <span class="label-below">{{'enterMobileNo' | translate}}</span> -->
+                      <div class="implementation">
+                        <div class="p-grid">
+                          <div class="p-col-4">
+                            *{{'otpInput' | translate}}
+                          </div>
+                          <div class="p-col-8">
+                            <input id="vasco_OTP" type="text" size="30" autofocus formControlName="vasco_OTP"
+                          (blur)="onBlurVascoOTPMethod()" autocomplete="off" >
+                          </div>
+                        </div>
+                      </div>
+                      <!-- <span class="label-below">{{'enterOTP' | translate}}</span> -->
+                    </div>
+                   
+                    <div>
+                      <!-- <span class="info-text">
+                        {{'mobileInfo' | translate}}
+                      </span> -->
+                    </div>
+                    <div class="error-text">
+                      <span id="invalid-error-text" class="invalid-error-text" *ngIf="formSubmitAttempt">{{vascoError}}</span>
+                     </div>
+                    <div class="p-col-12 margi-top">
+                      <div class="p-grid">
+                       <!-- <div class="p-col-4"></div> -->
+                       <div class="p-col-4">
+                         <p-button type="cancel" (click)="cancel()" label="{{'cancel' | translate}}" class="p-col-12" styleClass="primaryButton"></p-button>
+                       </div>
+                        <div class="p-col-4">
+                          <p-button type="submit" label="{{'submit' | translate}}" class="p-col-12" styleClass="primaryButton"></p-button>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </form>
+              </div>
+            </ng-template>
+
+          </div>
+
+       </div>
+     </div>
+   </div>
+ </div> 
+ 
+ 
+ 

@@ -1,0 +1,21 @@
+{
+    "accountList":[
+  {
+    "accountNo": "000111000111000111",
+    "creditLimit": "500000",
+    "availableCreditLimit": "246789"
+  },
+  {
+    "accountNo": "2020",
+    "creditLimit": "500000",
+    "availableCreditLimit": "246789"
+  },
+  {
+    "accountNo": "3030",
+    "creditLimit": "500000",
+    "availableCreditLimit": "246789"
+  }
+],
+"totalAvailableLimit":"246789",
+"totalAvailableLimitCurrency": "USD"
+}

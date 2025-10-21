@@ -1,0 +1,48 @@
+{
+	"screen": "FundTransferScreen",
+	"popupDetails": {
+		"categoryName": {
+			"name": "categoryName",
+			"type": "input-dropdown-filter",
+			"options": [],
+			"layoutClass": "p-col-4 p-md-4 p-lg-4 p-sm-12 p-xs-12 leftwrapper filter_dropdown_msg padding-bottom-zero padding-top-zero",
+			"styleClass": [
+				"applicant_bene_entity_class"
+			],
+			"rendered": true,
+			"required": true,
+			"dropdownFilterClass": "dropdownFilterStyleClass",
+			"changeEventFlag": true
+		},
+		"masterPayeeName": {
+			"name": "masterPayeeName",
+			"type": "input-dropdown-filter",
+			"options": [],
+			"disabled": true,
+			"layoutClass": "p-col-4 p-md-4 p-lg-4 p-sm-12 p-xs-12 leftwrapper filter_dropdown_msg padding-bottom-zero padding-top-zero",
+			"styleClass": [
+				"applicant_bene_entity_class","dropdown-disabled-grey"
+			],
+			"rendered": true,
+			"required": true,
+			"dropdownFilterClass": "dropdownFilterStyleClass",
+			"changeEventFlag": true
+		},
+		"serviceName": {
+			"name": "serviceName",
+			"type": "input-dropdown-filter",
+			"options": [],
+			"disabled": true,
+			"layoutClass": "p-col-4 p-md-4 p-lg-4 p-sm-12 p-xs-12 leftwrapper filter_dropdown_msg padding-bottom-zero padding-top-zero",
+			"styleClass": [
+				"applicant_bene_entity_class", "dropdown-disabled-grey"
+			],
+			"rendered": true,
+			"required": true,
+			"dropdownFilterClass": "dropdownFilterStyleClass",
+			"changeEventFlag": true
+		},
+		"id": "FundTransferPopupDetailsComponent",
+		"helpId": "GD"
+	}
+}
