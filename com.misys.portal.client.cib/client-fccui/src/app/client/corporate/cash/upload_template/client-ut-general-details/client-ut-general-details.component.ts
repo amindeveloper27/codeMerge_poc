@@ -9,6 +9,37 @@ import { FccGlobalConstant, HOST_COMPONENT, UTGeneralDetailsComponent } from 'fc
 })
 export class ClientUtGeneralDetailsComponent extends UTGeneralDetailsComponent {
   UT_PRODUCT_TYPES = [];
+  $utEntityValue: any;
+  $utBankValue: any;
+
+  ngOnInit(): void {
+    
+    super.ngOnInit()
+    if (this.form.get("utEntity")?.value) {
+      if(this.form.get("Bank").value){
+        this.defaultProductGroup();
+      } else if(this.form.get("Bank")){
+        this.$utBankValue = this.form.get("Bank").valueChanges.subscribe(bankVal => {
+          if (bankVal) {
+            this.defaultProductGroup();
+            this.$utBankValue.unsubscribe();
+          }
+        })
+      }
+    } else if (this.form.get("utEntity") && this.form.get("Bank")) {
+      this.$utEntityValue = this.form.get("utEntity").valueChanges.subscribe(val => {
+        if (val) {
+          this.$utBankValue = this.form.get("Bank").valueChanges.subscribe(bankVal => {
+            if (bankVal) {
+              this.defaultProductGroup();
+              this.$utBankValue.unsubscribe();
+            }
+          })
+          this.$utEntityValue.unsubscribe();
+        }
+      })
+    }
+  }
 
   onChangeutEntity(event) {
     super.onChangeutEntity(event);
@@ -17,7 +48,7 @@ export class ClientUtGeneralDetailsComponent extends UTGeneralDetailsComponent {
 
   onClickUtUploadFormatOptions(event: any) {
     super.onClickUtUploadFormatOptions(event);
-    
+
     const uploadFormat = this.form.get(FccGlobalConstant.UT_UPLOAD_FORMAT_OPTIONS).value;
     if (uploadFormat === FccGlobalConstant.MULTI_UPLOAD_FORMAT) {
       this.form.get(FccGlobalConstant.UT_PRODUCT_TYPE).setValue(FccGlobalConstant.SUBPRODUCT_DEFAULT);

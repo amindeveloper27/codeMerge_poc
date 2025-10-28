@@ -24,6 +24,7 @@ import com.cibeg.www.esb.financial.objects.v5_0.commontypes.CurrencyType;
 import com.misys.portal.cash.common.services.Obfuscation;
 import com.misys.portal.cash.product.ft.common.FundTransferFile;
 import com.misys.portal.cib.common.actions.CReturnVal;
+import com.misys.portal.cib.common.utility.ESBCardPayment11;
 import com.misys.portal.cib.common.utility.WebServiceUtil;
 import com.misys.portal.common.bulk.field.CodeField;
 import com.misys.portal.common.bulk.field.StringField;
@@ -117,7 +118,7 @@ public class CreditCardPaymentInterface extends AbstractObjectProducer
 							+ tpFile.toString());
 		}
 		FundTransferFile theFile = (FundTransferFile) tpFile;
-		if (strStatus.equalsIgnoreCase(SUCCESS_RESPONSE) || isMockEnabled == "true") {
+		if (strStatus.equalsIgnoreCase(SUCCESS_RESPONSE) || isMockEnabled.equals("true")) {
 			Timestamp currentDate = new Timestamp(System.currentTimeMillis());
 			tpFile.getBo_inp_dttm().setValue(currentDate);
 			tpFile.getBo_release_dttm().setValue(currentDate);
@@ -191,11 +192,11 @@ public class CreditCardPaymentInterface extends AbstractObjectProducer
 		FundTransferFile theFile = (FundTransferFile) tpFile;
 		String refID = theFile.getRef_id().getValue();
 		CReturnVal crv = new CReturnVal();
-		ESB_CardPaymentStub paymentStub = null;
+		ESBCardPayment11 paymentStub = null;
 		if (paymentStub == null) {
 			try {
 
-				paymentStub = new ESB_CardPaymentStub(URL_STRING);
+				paymentStub = new ESBCardPayment11(URL_STRING);
 			} catch (AxisFault e) {
 				LOG.error("FK Credit Card Payment Stub ERROR = " + e.toString());
 			}

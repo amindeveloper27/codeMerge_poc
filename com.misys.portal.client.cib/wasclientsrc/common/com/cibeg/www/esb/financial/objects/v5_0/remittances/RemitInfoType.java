@@ -16,7 +16,7 @@ package com.cibeg.www.esb.financial.objects.v5_0.remittances;
 public interface RemitInfoType extends org.apache.xmlbeans.XmlObject
 {
     public static final org.apache.xmlbeans.SchemaType type = (org.apache.xmlbeans.SchemaType)
-        org.apache.xmlbeans.XmlBeans.typeSystemForClassLoader(RemitInfoType.class.getClassLoader(), "schemaorg_apache_xmlbeans.system.s81062C48BB72375B18E794BA677F7A1D").resolveHandle("remitinfotypebc8etype");
+        org.apache.xmlbeans.XmlBeans.typeSystemForClassLoader(RemitInfoType.class.getClassLoader(), "schemaorg_apache_xmlbeans.system.s3513C10E69830E5AB20D359DEB465866").resolveHandle("remitinfotypebc8etype");
     
     /**
      * Gets the "CreditorData" element

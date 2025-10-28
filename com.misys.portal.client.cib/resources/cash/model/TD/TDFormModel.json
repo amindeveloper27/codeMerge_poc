@@ -47,7 +47,7 @@
 			"readonly": true,
 			"maxlength": 150,
 			"noMarginBottom": true,
-			"previewScreen": false,
+			"previewScreen": true,
 			"grouphead": "depositDetails"
 		},
 		"availableBalance": {
@@ -282,6 +282,7 @@
 			"groupChildren": [
 				"currency",
 				"amount",
+				"maturityInstructions",
 				"placementAccount",
 				"debitAccount",
 				"creditAccount",
@@ -939,7 +940,7 @@
 			"rendered": false,
 			"type": "json-obj",
 			"grouphead": "attachmentDetailsLabel",
-			"previewScreen": false,
+				"previewScreen": false,
 			"hideIfEmpty": true
 		},
 		"space1": {

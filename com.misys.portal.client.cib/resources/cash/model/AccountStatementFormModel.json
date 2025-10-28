@@ -161,6 +161,9 @@
 				"accountEntityName",
 				"cc_Number",
 				"totalLimit",
+				"limit_utilaization",
+				"IBAN_Number",
+				"customer_number",
 				"card_Type",
 				"credit_Left_to_use",
 				"ps",
@@ -215,6 +218,43 @@
 			"rendered": false,
 			"showLabel": true,
 			"previewScreen": true
+		},
+		"limit_utilaization": {
+			"name": "limit_utilaization",
+			"type": "view-mode",
+			"layoutClass": "p-col-6 p-md-6 p-lg-6 p-sm-12 p-xs-12 leftwrapper padding_zero left-padding",
+			"rendered": false,
+			"showLabel": true,
+			"previewScreen": true,
+			"label": "Limit Utilization"
+		},
+		"IBAN_Number": {
+			"name": "IBAN_Number",
+			"type": "view-mode",
+			"layoutClass": "p-col-6 p-md-6 p-lg-6 p-sm-12 p-xs-12 leftwrapper padding_zero left-padding",
+			"rendered": false,
+			"showLabel": true,
+			"previewScreen": true,
+			"dynamicCriteria": {
+				"dependControl": "accountTypeCode",
+				"dependSection": "accountStatement",
+				"requiredValues": ["00","01","02","03","04","05","06","07","08"],
+				"presentSection": "accountStatement"
+			}
+		},
+		"customer_number": {
+			"name": "customer_number",
+			"type": "view-mode",
+			"layoutClass": "p-col-6 p-md-6 p-lg-6 p-sm-12 p-xs-12 leftwrapper padding_zero left-padding",
+			"rendered": false,
+			"showLabel": true,
+			"previewScreen": true,
+			"dynamicCriteria": {
+				"dependControl": "accountTypeCode",
+				"dependSection": "accountStatement",
+				"requiredValues": ["00","01","02","03","04","05","06","07","08"],
+				"presentSection": "accountStatement"
+			}
 		},
 		"card_Type": {
 			"name": "card_Type",
@@ -342,7 +382,6 @@
 			"placeholder": "dd/mm/yy",
 			"dateFormat": "dd/mm/yy",
 			"defaultValue": "",
-            "styleClass": ["value-date-class"],
             "rendered": true,
             "required": false
         },
@@ -352,9 +391,10 @@
             "label": "Value Date Range",
 			"layoutClass": "p-xl-4 p-col-4 p-md-6 p-lg-4 p-sm-12 p-xs-12 leftwrapper filter_dropdown_msg padding-bottom-zero",
 			"styleClass": ["value-date-class","align-field"],
-			"dateFormat": "dd/mm/yy",
-			"displayFormat": "dd/mm/yy",
-			"placeholder": "dd/mm/yy – dd/mm/yy",
+			"dateFormat": "dd/MM/yyyy",
+			"displayFormat": "dd/MM/yyyy",
+			"placeholder": "dd/MM/yyyy – dd/MM/yyyy",
+			"locale": "en-GB",
 			"disableMinDate": false,
 			"enableMaxDate": false,
 			"clearOnInit": true,
@@ -374,6 +414,72 @@
             "rendered": true,
             "required": false
         },
+		"old_accountID": {
+			"name": "old_accountID",
+			"type": "view-mode",
+			"label": "Old Account ID",
+			"layoutClass": "p-xl-4 p-col-4 p-md-6 p-lg-4 p-sm-12 p-xs-12 leftwrapper filter_dropdown_msg padding-bottom-zero",
+			"styleClass": ["old-account-id-class"],
+			"showLabel": true,
+			"previewScreen": true,
+			"rendered": true,
+			"required": false
+		},
+		"expiry_renewal_date": {
+			"name": "expiry_renewal_date",
+			"type": "view-mode",
+			"label": "Expiry/Renewal Date",
+			"layoutClass": "p-xl-4 p-col-4 p-md-6 p-lg-4 p-sm-12 p-xs-12 leftwrapper filter_dropdown_msg padding-bottom-zero",
+			"styleClass": ["expiry-renewal-date-class"],
+			"showLabel": true,
+			"previewScreen": true,
+			"rendered": true,
+			"required": false
+		},
+		"online_actual_balance": {
+			"name": "online_actual_balance",
+			"type": "view-mode",
+			"label": "Online Actual Balance",
+			"layoutClass": "p-xl-4 p-col-4 p-md-6 p-lg-4 p-sm-12 p-xs-12 leftwrapper filter_dropdown_msg padding-bottom-zero",
+			"styleClass": ["online-actual-balance-class"],
+			"showLabel": true,
+			"previewScreen": true,
+			"rendered": true,
+			"required": false
+		},
+		"group_limit": {
+			"name": "group_limit",
+			"type": "view-mode",
+			"label": "Group Limit",
+			"layoutClass": "p-xl-4 p-col-4 p-md-6 p-lg-4 p-sm-12 p-xs-12 leftwrapper filter_dropdown_msg padding-bottom-zero",
+			"styleClass": ["group-limit-class"],
+			"showLabel": true,
+			"previewScreen": true,
+			"rendered": true,
+			"required": false
+		},
+		"over_draftLimit": {
+			"name": "over_draftLimit",
+			"type": "view-mode",
+			"label": "Overdraft Limit",
+			"layoutClass": "p-xl-4 p-col-4 p-md-6 p-lg-4 p-sm-12 p-xs-12 leftwrapper filter_dropdown_msg padding-bottom-zero",
+			"styleClass": ["over-draft-limit-class"],
+			"showLabel": true,
+			"previewScreen": true,
+			"rendered": true,
+			"required": false
+		},
+		"held_amount": {
+			"name": "held_amount",
+			"type": "view-mode",
+			"label": "Held Amount",
+			"layoutClass": "p-xl-4 p-col-4 p-md-6 p-lg-4 p-sm-12 p-xs-12 leftwrapper filter_dropdown_msg padding-bottom-zero",
+			"styleClass": ["held-amount-class"],
+			"showLabel": true,
+			"previewScreen": true,
+			"rendered": true,
+			"required": false
+		},
         "transactionAmountSectionTitle": {
             "name": "transactionAmountSectionTitle",
             "type": "text",

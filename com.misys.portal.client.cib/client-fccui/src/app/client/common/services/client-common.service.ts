@@ -16,9 +16,9 @@ import { ClientDropdownFormControl, ClientInputTextControl } from '../../base/mo
 })
 export class ClientCommonService extends CommonService {
 
-  // iconsPath = this.getContextPath() + '/content/FCCUI/assets/icons/';
+  iconsPath = this.getContextPath() + '/content/FCCUI/assets/icons/';
   // Added for local Angular Server and Development. Please comment above code and uncomment below lines.
-  iconsPath = '/assets/icons/';
+  // iconsPath = '/assets/icons/';
   MF = 'MF';
 
   constructor(

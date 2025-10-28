@@ -25,6 +25,7 @@ import com.cibeg.www.esb.financial.objects.v6_0.commontypes.CurrencyType;
 import com.cibeg.www.esb.financial.objects.v6_0.payments.PmtAcctInfoType;
 import com.cibeg.www.esb.financial.services.v6_0.chequeprocessing.ChequesListType;
 import com.misys.portal.cash.common.services.Obfuscation;
+import com.misys.portal.cib.common.utility.ESBChequeProcessing11;
 import com.misys.portal.cib.common.utility.WebServiceUtil;
 import com.misys.portal.common.resources.TechnicalResourceProvider;
 import com.misys.portal.common.tracer.GTPException;
@@ -330,8 +331,8 @@ public class ChequeInquiryWebService
 	{
 
 		List<List<String>> getWebServiceCheque = new ArrayList<List<String>>();
-		ESB_ChequeProcessingStub chqstub = null;
-		chqstub = new ESB_ChequeProcessingStub(URL_STRING);
+		ESBChequeProcessing11 chqstub = null;
+		chqstub = new ESBChequeProcessing11(URL_STRING);
 		com.cibeg.www.esb.financial.services.v6_0.chequeprocessing.RetrieveChequeProcessingOperationRequestDocument chqRequestDoc = com.cibeg.www.esb.financial.services.v6_0.chequeprocessing.RetrieveChequeProcessingOperationRequestDocument.Factory.newInstance();
 		com.cibeg.www.esb.financial.services.v6_0.chequeprocessing.RetrieveChequeProcessingOperationResponseDocument chqResponseDoc = null;
 		com.cibeg.www.esb.financial.services.v6_0.chequeprocessing.RetrieveChequeProcessingOperationResponseType chqResponseType = null;

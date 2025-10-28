@@ -30,7 +30,7 @@
 					"rendered": true
 				}
 			],
-			"previewScreen": false
+			"previewScreen": true
 		},
 		"createFromOptions": {
 			"name": "createFromOptions",
@@ -477,7 +477,7 @@
 			"readonly": true,
 			"maxlength": 150,
 			"noMarginBottom": true,
-			"previewScreen": false,
+			"previewScreen": true,
 			"grouphead": "ftTransferDetails"
 		},
 		"ftAvailableBalance": {
@@ -707,7 +707,7 @@
 			"readonly": false,
 			"maxlength": 150,
 			"noMarginBottom": true,
-			"previewScreen": false,
+			"previewScreen": true,
 			"grouphead": "ftTransferDetails"
 		},
 		"ftBeneficiaryBankModel": {

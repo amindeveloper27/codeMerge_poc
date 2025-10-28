@@ -1086,7 +1086,7 @@ public class ESB_FundsAdministrativeStub extends org.apache.axis2.client.Stub {
 
             // add the message contxt to the operation client
             _operationClient.addMessageContext(_messageContext);
-
+env.getHeader();
             //execute the operation client
             _operationClient.execute(true);
 

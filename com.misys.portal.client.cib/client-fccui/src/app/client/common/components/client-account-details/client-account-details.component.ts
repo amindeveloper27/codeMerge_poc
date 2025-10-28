@@ -401,6 +401,12 @@ form: FCCFormGroup;
     const value = (cardTypeCtrl?.value || '').toString().trim().toLowerCase();
     const isCreditCard = value === 'credit card account';
     this.setRenderedForCreditFields(isCreditCard);
+
+    // Hide expiry_renewal_date when the account is a credit card
+    const expiryRenewalCtrl: any = this.form?.get('expiry_renewal_date');
+    if (expiryRenewalCtrl && expiryRenewalCtrl[this.params] && typeof expiryRenewalCtrl[this.params] === 'object') {
+      expiryRenewalCtrl[this.params][FccGlobalConstant.RENDERED] = !isCreditCard;
+    }
   }
 
 }

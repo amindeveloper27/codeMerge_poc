@@ -16,7 +16,7 @@ package com.cibeg.www.esb.financial.objects.v5_0.account;
 public interface AccountInfoDetailsType extends org.apache.xmlbeans.XmlObject
 {
     public static final org.apache.xmlbeans.SchemaType type = (org.apache.xmlbeans.SchemaType)
-        org.apache.xmlbeans.XmlBeans.typeSystemForClassLoader(AccountInfoDetailsType.class.getClassLoader(), "schemaorg_apache_xmlbeans.system.sA1F2F46D92D91088900AEE9E60C709A8").resolveHandle("accountinfodetailstype67ectype");
+        org.apache.xmlbeans.XmlBeans.typeSystemForClassLoader(AccountInfoDetailsType.class.getClassLoader(), "schemaorg_apache_xmlbeans.system.s3513C10E69830E5AB20D359DEB465866").resolveHandle("accountinfodetailstype67ectype");
     
     /**
      * Gets the "PartyIdent" element
@@ -86,7 +86,7 @@ public interface AccountInfoDetailsType extends org.apache.xmlbeans.XmlObject
     /**
      * Gets (as xml) the "AcctNum" element
      */
-    com.cibeg.www.esb.common.v5_0.simpletypes.C12Type xgetAcctNum();
+    com.cibeg.www.esb.common.v5_0.simpletypes.NC36Type xgetAcctNum();
     
     /**
      * True if has "AcctNum" element
@@ -101,7 +101,7 @@ public interface AccountInfoDetailsType extends org.apache.xmlbeans.XmlObject
     /**
      * Sets (as xml) the "AcctNum" element
      */
-    void xsetAcctNum(com.cibeg.www.esb.common.v5_0.simpletypes.C12Type acctNum);
+    void xsetAcctNum(com.cibeg.www.esb.common.v5_0.simpletypes.NC36Type acctNum);
     
     /**
      * Unsets the "AcctNum" element
@@ -736,7 +736,7 @@ public interface AccountInfoDetailsType extends org.apache.xmlbeans.XmlObject
     /**
      * Gets (as xml) the "StlmtAcct" element
      */
-    com.cibeg.www.esb.common.v5_0.simpletypes.C12Type xgetStlmtAcct();
+    com.cibeg.www.esb.common.v5_0.simpletypes.NC36Type xgetStlmtAcct();
     
     /**
      * True if has "StlmtAcct" element
@@ -751,7 +751,7 @@ public interface AccountInfoDetailsType extends org.apache.xmlbeans.XmlObject
     /**
      * Sets (as xml) the "StlmtAcct" element
      */
-    void xsetStlmtAcct(com.cibeg.www.esb.common.v5_0.simpletypes.C12Type stlmtAcct);
+    void xsetStlmtAcct(com.cibeg.www.esb.common.v5_0.simpletypes.NC36Type stlmtAcct);
     
     /**
      * Unsets the "StlmtAcct" element

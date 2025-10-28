@@ -1,11 +1,11 @@
 {
   "/restportal": {
-    "target": "http://localhost:8081",
+    "target": "http://localhost:8083",
     "secure": false,
     "logLevel": "debug"
   },
   "/content": {
-    "target": "http://localhost:8081",
+    "target": "http://localhost:8083",
     "secure": false,
     "logLevel": "debug"
   }

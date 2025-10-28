@@ -28,3 +28,47 @@ h4.mfregInstructionDetails span {
 .cib .refnum{
     padding-top: 20px !important;
 }
+button.UTLandingPrimaryButton.primaryButton {
+  color: $primaryBtnColor !important;
+  border-radius: $primaryBtnBorderRadius !important;
+  padding: $primaryBtnPadding !important;
+  min-width: $primaryBtnMinWidth !important;
+  line-height: $primaryBtnLineHeight !important;
+  font-size: $primaryBtnFontSize !important;
+  font-weight: $primaryBtnFontWeight !important;
+  cursor: pointer !important;
+  outline: $primaryBtnOutline !important;
+  border: $primaryBtnBorder !important;
+  display: $primaryBtnDisplay !important;
+  text-decoration: none !important;
+  vertical-align: baseline !important;
+  text-align: $primaryBtnTextAlign !important;
+  background-color: $primaryBtnBackgroundColor !important;
+  width: auto;
+}
+button.UTLandingPrimaryButton.primaryButton:hover {
+  background-color: $primaryButtonHoverBackgroundcolor !important;
+  box-shadow: none !important;
+  cursor: pointer !important;
+}
+
+button.UTLandingPrimaryButton.primaryButton:focus {
+  box-shadow: none !important;
+  background-color: $primaryButtonFocusBackgroundcolor !important;
+}
+
+button.UTLandingPrimaryButton.primaryButton:active {
+  background-color: $primaryButtonActiveBackgroundcolor !important;
+  box-shadow: none !important;
+}
+
+button.UTLandingPrimaryButton.primaryButton:disabled {
+  background-color: #e4e4e4 !important;
+  color: #b5b5b5 !important;
+  cursor: default !important;
+}
+
+button.UTLandingPrimaryButton.primaryButton.ui-button.ui-button-text-only .ui-button-text {
+  padding: 0em !important;
+  line-height: 2.25em !important;
+}

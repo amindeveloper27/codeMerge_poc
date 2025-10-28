@@ -677,6 +677,23 @@ public class CIBNEyesAuthorisationService extends TurbineBaseService implements 
 						&& GTPSecurityCheck.hasPermission(userACL, verifyPermission, entityGroup);
 			}
 			LOG.info("[MATRIX] - checking for Customer user authorization...");
+			Matrix tempMatrix = new Matrix();
+			if(file instanceof FundTransferFile) {
+				if(file.getSub_product_code().getValue().equals("BILLS") && file.getProduct_code().getValue().equals("FT")) {
+				for (AuthorisationFile line : matrix.lines) {
+					String authProductCode = line.getAuthorisation().getProduct_code().getValue();
+					String authSubProductCode = line.getAuthorisation().getSub_product_code().getValue();
+					String tnxProductCode = file.getSub_product_code().getValue();
+					String tnxSubProductCode = file.getProduct_code().getValue();
+					if(authProductCode.equals("FT") && authProductCode.equals(tnxProductCode)
+							&& authSubProductCode.equals("BILLS") && authSubProductCode.equals(tnxSubProductCode)) {
+						tempMatrix.lines.add(line);	
+					}	
+				}
+				matrix = tempMatrix;
+				}
+				
+			}
 			authorisation = hasCustomerSignPermission(
 					user,
 						userACL,

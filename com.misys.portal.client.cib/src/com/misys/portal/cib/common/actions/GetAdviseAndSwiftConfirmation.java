@@ -8,6 +8,7 @@ import org.tempuri.GetAdviceDetailsDocument.GetAdviceDetails;
 import org.tempuri.GetAdviceDetailsResponseDocument;
 
 import com.cibeg.www.crdr_advise.FundsStub;
+import com.misys.portal.cib.common.utility.Funds11;
 import com.misys.portal.cib.common.utility.WebServiceUtil;
 import com.misys.portal.core.util.JetspeedResources;
 import com.misys.portal.security.GTPUser;
@@ -53,7 +54,7 @@ public class GetAdviseAndSwiftConfirmation {
 			try {
 				if (type.equals("dr")) {
 
-					FundsStub DrAdv = new FundsStub(URL_DR_CR_ADVICE);
+					Funds11 DrAdv = new Funds11(URL_DR_CR_ADVICE);
 					GetAdviceDetails DrAdvDet = GetAdviceDetails.Factory.newInstance();
 					GetAdviceDetailsDocument DrAdvDetDoc = GetAdviceDetailsDocument.Factory.newInstance();
 					GetAdviceDetailsResponseDocument DrAdvDetResDoc = GetAdviceDetailsResponseDocument.Factory
@@ -107,7 +108,7 @@ public class GetAdviseAndSwiftConfirmation {
 					// response = "DR Advise Web Service Call where ref_id = "+transferId;
 
 				} else if (type.equals("cr")) {
-					FundsStub CrAdv = new FundsStub(URL_DR_CR_ADVICE);
+					Funds11 CrAdv = new Funds11(URL_DR_CR_ADVICE);
 					GetAdviceDetails CrAdvDet = GetAdviceDetails.Factory.newInstance();
 					GetAdviceDetailsDocument CrAdvDetDoc = GetAdviceDetailsDocument.Factory.newInstance();
 					GetAdviceDetailsResponseDocument CrAdvDetResDoc = GetAdviceDetailsResponseDocument.Factory
@@ -249,7 +250,7 @@ public class GetAdviseAndSwiftConfirmation {
 		try {
 			if (type.equals("dr")) {
 
-				FundsStub DrAdv = new FundsStub(URL_DR_CR_ADVICE);
+				Funds11 DrAdv = new Funds11(URL_DR_CR_ADVICE);
 				GetAdviceDetails DrAdvDet = GetAdviceDetails.Factory.newInstance();
 				GetAdviceDetailsDocument DrAdvDetDoc = GetAdviceDetailsDocument.Factory.newInstance();
 				GetAdviceDetailsResponseDocument DrAdvDetResDoc = GetAdviceDetailsResponseDocument.Factory
@@ -300,7 +301,7 @@ public class GetAdviseAndSwiftConfirmation {
 				// response = "DR Advise Web Service Call where ref_id = "+transferId;
 
 			} else if (type.equals("cr")) {
-				FundsStub CrAdv = new FundsStub(URL_DR_CR_ADVICE);
+				Funds11 CrAdv = new Funds11(URL_DR_CR_ADVICE);
 				GetAdviceDetails CrAdvDet = GetAdviceDetails.Factory.newInstance();
 				GetAdviceDetailsDocument CrAdvDetDoc = GetAdviceDetailsDocument.Factory.newInstance();
 				GetAdviceDetailsResponseDocument CrAdvDetResDoc = GetAdviceDetailsResponseDocument.Factory

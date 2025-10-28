@@ -7,13 +7,13 @@ import * as uuid from 'uuid';
 })
 export class ClientFccGlobalConstantService {
 
-  // contextPath = window[FccGlobalConstant.CONTEXT_PATH];
-  // servletName = window[FccGlobalConstant.SERVLET_NAME];
-  // restServletName = window[FccGlobalConstant.RESTSERVLET_NAME];
+  contextPath = window[FccGlobalConstant.CONTEXT_PATH];
+  servletName = window[FccGlobalConstant.SERVLET_NAME];
+  restServletName = window[FccGlobalConstant.RESTSERVLET_NAME];
   // Added for local Angular Server and Development. Please comment above code and uncomment below lines.
-  contextPath = '';
-  servletName = '/portal';
-  restServletName = '/restportal';
+  // contextPath = '';
+  // servletName = '/portal';
+  // restServletName = '/restportal';
   baseUrl: string = this.contextPath + this.restServletName + '/';
 
   // FCM URL

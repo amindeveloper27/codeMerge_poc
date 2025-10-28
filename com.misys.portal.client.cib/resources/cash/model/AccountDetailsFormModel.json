@@ -115,7 +115,13 @@
 				"layoutClass": "p-col-6 p-md-6 p-lg-6 p-sm-12 p-xs-12 leftwrapper padding_zero left-padding",
 				"rendered": false,
 				"showLabel": true,
-				"previewScreen": true
+				"previewScreen": true,
+				"dynamicCriteria": {
+		        "dependControl": "accountTypeCode",
+		        "dependSection": "accountDetails",
+		        "requiredValues": ["00","01","02","03","04","05","07","08"],
+		        "presentSection": "accountDetails"
+		      }
 		},
 		"account_format": {
 			"name": "account_format",
@@ -124,6 +130,21 @@
 			"rendered": false,
 			"showLabel": true,
 			"previewScreen": true
+		},
+		"bankAccount_Type": {
+			"name": "bankAccount_Type",
+			"type": "view-mode",
+			"layoutClass": "p-col-6 p-md-6 p-lg-6 p-sm-12 p-xs-12 leftwrapper padding_zero left-padding",
+			"rendered": false,
+			"showLabel": true,
+			"previewScreen": true,
+			"label": "Bank Account Type",
+			"dynamicCriteria": {
+				"dependControl": "accountTypeCode",
+				"dependSection": "accountDetails",
+				"requiredValues": ["01", "04", "05"],
+				"presentSection": "accountDetails"
+			}
 		},
 		"accountNickname": {
 			"name": "accountNickname",
@@ -169,7 +190,13 @@
 				"layoutClass": "p-col-6 p-md-6 p-lg-6 p-sm-12 p-xs-12 leftwrapper padding_zero left-padding",
 				"rendered": false,
 				"showLabel": true,
-				"previewScreen": true
+				"previewScreen": true,
+				"dynamicCriteria": {
+		        "dependControl": "accountTypeCode",
+		        "dependSection": "accountDetails",
+		        "requiredValues": ["00","01","02","03","04","05","07","08"],
+		        "presentSection": "accountDetails"
+		      }
 			},
 		"countryCode": {
 			"name": "countryCode",
@@ -178,7 +205,13 @@
 			"rendered": false,
 			"showLabel": true,
 			"previewScreen": true,
-			"label": "Country Code"
+			"label": "Country Code",
+			"dynamicCriteria": {
+		        "dependControl": "accountTypeCode",
+		        "dependSection": "accountDetails",
+		        "requiredValues": ["00","01","02","03","04","05","07","08"],
+		        "presentSection": "accountDetails"
+		      }
 		},
 		"status": {
 			"name": "status",
@@ -234,7 +267,13 @@
 			"rendered": false,
 			"showLabel": true,
 			"previewScreen": true,
-			"label": "Overdraft Limit"
+			"label": "Overdraft Limit",
+			"dynamicCriteria": {
+		        "dependControl": "accountTypeCode",
+		        "dependSection": "accountDetails",
+		        "requiredValues": ["01", "04"],
+		        "presentSection": "accountDetails"
+		      }
 		},
 		"held_amount": {
 			"name": "held_amount",
@@ -320,6 +359,8 @@
 				"bankLabel",
 				"bankAddress1",
 				"bankAddress2",
+				"bank_account-product_type",
+				"bank_account_type",
 				"debitRate",
 				"creditRate"
 			],
@@ -342,6 +383,7 @@
 				"bankLabel",
 				"bankAddress1",
 				"bankAddress2",
+				"bank_account-product_type",
 				"startDate",
 				"endDate",
 				"principalAmount",
@@ -398,6 +440,36 @@
 		        "presentSection": "accountDetails"
 		      }
 		},
+		"bank_account-product_type": {
+			"name": "bank_account-product_type",
+			"type": "view-mode",
+			"layoutClass": "p-col-6 p-md-6 p-lg-6 p-sm-12 p-xs-12 leftwrapper padding_zero left-padding",
+			"rendered": false,
+			"showLabel": true,
+			"previewScreen": false,
+			"label": "Bank Account Product Type",
+			"dynamicCriteria": {
+		        "dependControl": "accountTypeCode",
+		        "dependSection": "accountDetails",
+		        "requiredValues":["01","03","05"],
+		        "presentSection": "accountDetails"
+		      }
+		},
+		"bank_account_type": {
+			"name": "bank_account_type",
+			"type": "view-mode",
+			"layoutClass": "p-col-6 p-md-6 p-lg-6 p-sm-12 p-xs-12 leftwrapper padding_zero left-padding",
+			"rendered": false,
+			"showLabel": true,
+			"previewScreen": false,
+			"label": "Bank Account Type",
+			"dynamicCriteria": {
+		        "dependControl": "accountTypeValue",
+		        "dependSection": "accountDetails",
+		        "requiredValues":["Loan Account"],
+		        "presentSection": "accountDetails"
+		      }
+		},
 		
 		"debitRate": {
 			"name": "debitRate",
@@ -406,9 +478,9 @@
 			"rendered": false,
 			"showLabel": true,
 			"dynamicCriteria": {
-		        "dependControl": "accountTypeCode",
+		        "dependControl": "accountTypeValue",
 		        "dependSection": "accountDetails",
-		        "requiredValues":["01","03"],
+		        "requiredValues":["Loan Account"],
 		        "presentSection": "accountDetails"
 		      }
 		},
@@ -493,7 +565,7 @@
 			"dynamicCriteria": {
 		        "dependControl": "accountTypeCode",
 		        "dependSection": "accountDetails",
-		        "requiredValues":["04","05"],
+		        "requiredValues":["05"],
 		        "presentSection": "accountDetails"
 		      }
 		},

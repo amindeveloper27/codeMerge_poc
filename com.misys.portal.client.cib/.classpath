@@ -74,7 +74,7 @@
 	<classpathentry kind="lib" path="warcontent/WEB-INF/lib/com.misys.portal.beneficiaries.fcm.model.jar"/>
 	<classpathentry kind="lib" path="warcontent/WEB-INF/lib/com.misys.portal.common.jar" sourcepath="build/lib/misys/com.misys.portal.common.src.zip"/>
 	<classpathentry kind="lib" path="warcontent/WEB-INF/lib/com.misys.portal.demobank.jar"/>
-	<classpathentry kind="lib" path="warcontent/WEB-INF/lib/com.misys.portal.interfaces.jar"/>
+	<classpathentry kind="lib" path="warcontent/WEB-INF/lib/com.misys.portal.interfaces.jar" sourcepath="build/lib/misys/com.misys.portal.interfaces.src.zip"/>
 	<classpathentry kind="lib" path="warcontent/WEB-INF/lib/com.misys.portal.jetspeed.jar"/>
 	<classpathentry kind="lib" path="warcontent/WEB-INF/lib/com.misys.portal.opics.model.jar"/>
 	<classpathentry kind="lib" path="warcontent/WEB-INF/lib/com.misys.portal.payments.fcm.model.jar"/>

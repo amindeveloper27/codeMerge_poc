@@ -236,8 +236,6 @@
 	</bundle>
 	<bundle name="SubmitFTInitiationDraft">
 		<interface failsafe="true" asynchronous="true">submitCRDTransactions</interface>
-		<interface failsafe="true" asynchronous="true">smsextractor</interface>
-		<interface failsafe="true" asynchronous="true">pdfextractor</interface>
 		<interface asynchronous="true">xmlout</interface>
 		<interface failsafe="true" asynchronous="true">sendmailbankparam</interface>
 		<interface failsafe="true" asynchronous="true">sendmailnextauthoriserparam</interface>

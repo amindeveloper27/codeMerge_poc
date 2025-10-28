@@ -20,6 +20,7 @@ import org.slf4j.LoggerFactory;
 
 import com.cibeg.www.correspondence.ESB_CorrespondenceStub;
 import com.cibeg.www.esb.common.v5_0.enums.DeliveryMethodEnumType.Enum;
+import com.misys.portal.cib.common.utility.ESBCorrespondence11;
 import com.misys.portal.cib.common.utility.WebServiceUtil;
 import com.misys.portal.common.bulk.field.BulkFieldFactory;
 import com.misys.portal.common.bulk.field.XMLTextField;
@@ -180,12 +181,12 @@ public class SendSMSNotification extends AbstractObjectProducer implements Objec
 					if(StringUtils.isEmpty(phone_number)){
 						LOG.info("Number Not Defined, SMS Web Service Will Not Call");
 					}else{
-						ESB_CorrespondenceStub smsstub = null;
+						ESBCorrespondence11 smsstub = null;
 						if (smsstub == null)
 						{
 							try
 							{
-								smsstub = new ESB_CorrespondenceStub(urlString);
+								smsstub = new ESBCorrespondence11(urlString);
 							}
 							catch (AxisFault e)
 							{
@@ -279,12 +280,12 @@ public class SendSMSNotification extends AbstractObjectProducer implements Objec
 			if(StringUtils.isEmpty(phone_number)){
 				LOG.info("Number Not Defined, SMS Web Service Will Not Call");
 			}else{
-				ESB_CorrespondenceStub smsstub = null;
+				ESBCorrespondence11 smsstub = null;
 				if (smsstub == null)
 				{
 					try
 					{
-						smsstub = new ESB_CorrespondenceStub(urlString);
+						smsstub = new ESBCorrespondence11(urlString);
 					}
 					catch (AxisFault e)
 					{

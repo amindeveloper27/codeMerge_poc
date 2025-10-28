@@ -17,7 +17,7 @@ package com.cibeg.www.esb.financial.objects.v5_0.commontypes;
 public interface CountrycodeDocument extends org.apache.xmlbeans.XmlObject
 {
     public static final org.apache.xmlbeans.SchemaType type = (org.apache.xmlbeans.SchemaType)
-        org.apache.xmlbeans.XmlBeans.typeSystemForClassLoader(CountrycodeDocument.class.getClassLoader(), "schemaorg_apache_xmlbeans.system.s5EA23382FB7455A704FEE7A54B3FCE66").resolveHandle("countrycodee54ddoctype");
+        org.apache.xmlbeans.XmlBeans.typeSystemForClassLoader(CountrycodeDocument.class.getClassLoader(), "schemaorg_apache_xmlbeans.system.s3513C10E69830E5AB20D359DEB465866").resolveHandle("countrycodee54ddoctype");
     
     /**
      * Gets the "countrycode" element

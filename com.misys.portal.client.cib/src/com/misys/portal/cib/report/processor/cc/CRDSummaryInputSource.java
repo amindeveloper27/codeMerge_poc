@@ -18,6 +18,7 @@ import org.slf4j.LoggerFactory;
 
 import com.cibeg.www.esb.financial.objects.v7_0.cards.CardSelKeysType;
 import com.misys.portal.cash.common.services.Obfuscation;
+import com.misys.portal.cib.common.utility.ESBCardsFulFill11;
 import com.misys.portal.cib.common.utility.WebServiceUtil;
 import com.misys.portal.common.tools.ConvertTools;
 import com.misys.portal.common.tracer.GTPException;
@@ -46,7 +47,7 @@ public class CRDSummaryInputSource implements InputSource
 
 	static String className = "MFAccountViewListInputSource - ";
 	
-	com.cibeg.www.cardfulfilment.ESB_CardsFulfilmentStub cardStub = null;
+	ESBCardsFulFill11 cardStub = null;
 	
 	private static final String URL_STRING = JetspeedResources.getString("CC_CARD_FULFILMENT");
 
@@ -359,7 +360,7 @@ public class CRDSummaryInputSource implements InputSource
 			LOG.info("FK => msgHdr1 = \n"+ msgHdr1);
 			LOG.info("FK => cardinfoDoc = \n" + cardinfoDoc);					
 	
-			cardStub = new com.cibeg.www.cardfulfilment.ESB_CardsFulfilmentStub(URL_STRING);
+			cardStub = new ESBCardsFulFill11(URL_STRING);
 			try
 			{
 				

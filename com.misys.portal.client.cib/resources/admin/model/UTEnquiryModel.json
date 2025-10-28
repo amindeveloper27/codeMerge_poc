@@ -9,7 +9,7 @@
             "buttonType": "UTLanding",
             "buttonName": "UTLanding",
             "layout": "12",
-            "styleClass": "primaryButton",
+            "styleClass": "UTLandingPrimaryButton",
             "routerLink": "productListing",
             "render": true,
             "permission": "access_customer_bulk_upload_template_mc",

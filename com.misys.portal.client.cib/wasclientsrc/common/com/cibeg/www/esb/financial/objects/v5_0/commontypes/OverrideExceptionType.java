@@ -16,7 +16,7 @@ package com.cibeg.www.esb.financial.objects.v5_0.commontypes;
 public interface OverrideExceptionType extends org.apache.xmlbeans.XmlObject
 {
     public static final org.apache.xmlbeans.SchemaType type = (org.apache.xmlbeans.SchemaType)
-        org.apache.xmlbeans.XmlBeans.typeSystemForClassLoader(OverrideExceptionType.class.getClassLoader(), "schemaorg_apache_xmlbeans.system.s5EA23382FB7455A704FEE7A54B3FCE66").resolveHandle("overrideexceptiontypeb2b7type");
+        org.apache.xmlbeans.XmlBeans.typeSystemForClassLoader(OverrideExceptionType.class.getClassLoader(), "schemaorg_apache_xmlbeans.system.s3513C10E69830E5AB20D359DEB465866").resolveHandle("overrideexceptiontypeb2b7type");
     
     /**
      * Gets the "OvrdExceptionCode" element

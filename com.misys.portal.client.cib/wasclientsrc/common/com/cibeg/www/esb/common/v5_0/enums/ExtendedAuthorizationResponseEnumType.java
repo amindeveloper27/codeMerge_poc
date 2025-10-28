@@ -16,7 +16,7 @@ package com.cibeg.www.esb.common.v5_0.enums;
 public interface ExtendedAuthorizationResponseEnumType extends org.apache.xmlbeans.XmlString
 {
     public static final org.apache.xmlbeans.SchemaType type = (org.apache.xmlbeans.SchemaType)
-        org.apache.xmlbeans.XmlBeans.typeSystemForClassLoader(ExtendedAuthorizationResponseEnumType.class.getClassLoader(), "schemaorg_apache_xmlbeans.system.s5EA23382FB7455A704FEE7A54B3FCE66").resolveHandle("extendedauthorizationresponseenumtype0e33type");
+        org.apache.xmlbeans.XmlBeans.typeSystemForClassLoader(ExtendedAuthorizationResponseEnumType.class.getClassLoader(), "schemaorg_apache_xmlbeans.system.s3513C10E69830E5AB20D359DEB465866").resolveHandle("extendedauthorizationresponseenumtype0e33type");
     
     /**
      * A factory class with static methods for creating instances

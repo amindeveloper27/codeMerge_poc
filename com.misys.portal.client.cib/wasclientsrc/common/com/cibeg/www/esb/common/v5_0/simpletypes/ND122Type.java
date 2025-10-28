@@ -16,7 +16,7 @@ package com.cibeg.www.esb.common.v5_0.simpletypes;
 public interface ND122Type extends org.apache.xmlbeans.XmlDecimal
 {
     public static final org.apache.xmlbeans.SchemaType type = (org.apache.xmlbeans.SchemaType)
-        org.apache.xmlbeans.XmlBeans.typeSystemForClassLoader(ND122Type.class.getClassLoader(), "schemaorg_apache_xmlbeans.system.s5EA23382FB7455A704FEE7A54B3FCE66").resolveHandle("nd122type722dtype");
+        org.apache.xmlbeans.XmlBeans.typeSystemForClassLoader(ND122Type.class.getClassLoader(), "schemaorg_apache_xmlbeans.system.s3513C10E69830E5AB20D359DEB465866").resolveHandle("nd122type722dtype");
     
     /**
      * A factory class with static methods for creating instances

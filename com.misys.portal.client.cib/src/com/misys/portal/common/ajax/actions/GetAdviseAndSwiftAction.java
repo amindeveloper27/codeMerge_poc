@@ -16,6 +16,8 @@ import com.cibeg.www.esb.financial.objects.v2_0.remittances.RemittanceAdviceRsTy
 import com.cibeg.www.esb.financial.services.v5_0.remittancetransaction.RetrieveRemittanceAdviceRequestDocument;
 import com.cibeg.www.esb.financial.services.v5_0.remittancetransaction.RetrieveRemittanceAdviceResponseDocument;
 import com.cibeg.www.swiftconfirmation.ESB_RemittanceTransactionStub;
+import com.misys.portal.cib.common.utility.ESBRemittanceTransaction11;
+import com.misys.portal.cib.common.utility.Funds11;
 import com.misys.portal.cib.common.utility.WebServiceUtil;
 import com.misys.portal.core.util.JetspeedResources;
 
@@ -42,7 +44,7 @@ public class GetAdviseAndSwiftAction extends AjaxAction
 			if (type.equals("dradvise") || type.equals(new String("111")))
 			{
 
-				FundsStub DrAdv = new FundsStub(URL_DR_CR_ADVICE);
+				Funds11 DrAdv = new Funds11(URL_DR_CR_ADVICE);
 				GetAdviceDetails DrAdvDet = GetAdviceDetails.Factory.newInstance();
 				GetAdviceDetailsDocument DrAdvDetDoc = GetAdviceDetailsDocument.Factory.newInstance();
 				GetAdviceDetailsResponseDocument DrAdvDetResDoc = GetAdviceDetailsResponseDocument.Factory.newInstance();
@@ -138,8 +140,8 @@ public class GetAdviseAndSwiftAction extends AjaxAction
 			}
 			else if (type.equals("swift_confirmation")|| type.equals(new String("333")))
 			{
-				ESB_RemittanceTransactionStub remetStub = null;
-				remetStub = new ESB_RemittanceTransactionStub(URL_SWIFT_CONFIRMATION);
+				ESBRemittanceTransaction11 remetStub = null;
+				remetStub = new ESBRemittanceTransaction11(URL_SWIFT_CONFIRMATION);
 				RetrieveRemittanceAdviceRequestDocument reqDoc = RetrieveRemittanceAdviceRequestDocument.Factory.newInstance();
 				RetrieveRemittanceAdviceResponseDocument resDoc = RetrieveRemittanceAdviceResponseDocument.Factory.newInstance();
 				com.cibeg.www.esb.financial.objects.v5_0.remittances.RemittanceAdviceRqType retrieveRemittanceAdviceRequest = com.cibeg.www.esb.financial.objects.v5_0.remittances.RemittanceAdviceRqType.Factory.newInstance();

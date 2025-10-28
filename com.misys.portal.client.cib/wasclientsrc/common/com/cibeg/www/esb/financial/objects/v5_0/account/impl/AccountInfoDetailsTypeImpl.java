@@ -281,13 +281,13 @@ public class AccountInfoDetailsTypeImpl extends org.apache.xmlbeans.impl.values.
     /**
      * Gets (as xml) the "AcctNum" element
      */
-    public com.cibeg.www.esb.common.v5_0.simpletypes.C12Type xgetAcctNum()
+    public com.cibeg.www.esb.common.v5_0.simpletypes.NC36Type xgetAcctNum()
     {
         synchronized (monitor())
         {
             check_orphaned();
-            com.cibeg.www.esb.common.v5_0.simpletypes.C12Type target = null;
-            target = (com.cibeg.www.esb.common.v5_0.simpletypes.C12Type)get_store().find_element_user(ACCTNUM$4, 0);
+            com.cibeg.www.esb.common.v5_0.simpletypes.NC36Type target = null;
+            target = (com.cibeg.www.esb.common.v5_0.simpletypes.NC36Type)get_store().find_element_user(ACCTNUM$4, 0);
             return target;
         }
     }
@@ -325,16 +325,16 @@ public class AccountInfoDetailsTypeImpl extends org.apache.xmlbeans.impl.values.
     /**
      * Sets (as xml) the "AcctNum" element
      */
-    public void xsetAcctNum(com.cibeg.www.esb.common.v5_0.simpletypes.C12Type acctNum)
+    public void xsetAcctNum(com.cibeg.www.esb.common.v5_0.simpletypes.NC36Type acctNum)
     {
         synchronized (monitor())
         {
             check_orphaned();
-            com.cibeg.www.esb.common.v5_0.simpletypes.C12Type target = null;
-            target = (com.cibeg.www.esb.common.v5_0.simpletypes.C12Type)get_store().find_element_user(ACCTNUM$4, 0);
+            com.cibeg.www.esb.common.v5_0.simpletypes.NC36Type target = null;
+            target = (com.cibeg.www.esb.common.v5_0.simpletypes.NC36Type)get_store().find_element_user(ACCTNUM$4, 0);
             if (target == null)
             {
-                target = (com.cibeg.www.esb.common.v5_0.simpletypes.C12Type)get_store().add_element_user(ACCTNUM$4);
+                target = (com.cibeg.www.esb.common.v5_0.simpletypes.NC36Type)get_store().add_element_user(ACCTNUM$4);
             }
             target.set(acctNum);
         }
@@ -2159,13 +2159,13 @@ public class AccountInfoDetailsTypeImpl extends org.apache.xmlbeans.impl.values.
     /**
      * Gets (as xml) the "StlmtAcct" element
      */
-    public com.cibeg.www.esb.common.v5_0.simpletypes.C12Type xgetStlmtAcct()
+    public com.cibeg.www.esb.common.v5_0.simpletypes.NC36Type xgetStlmtAcct()
     {
         synchronized (monitor())
         {
             check_orphaned();
-            com.cibeg.www.esb.common.v5_0.simpletypes.C12Type target = null;
-            target = (com.cibeg.www.esb.common.v5_0.simpletypes.C12Type)get_store().find_element_user(STLMTACCT$44, 0);
+            com.cibeg.www.esb.common.v5_0.simpletypes.NC36Type target = null;
+            target = (com.cibeg.www.esb.common.v5_0.simpletypes.NC36Type)get_store().find_element_user(STLMTACCT$44, 0);
             return target;
         }
     }
@@ -2203,16 +2203,16 @@ public class AccountInfoDetailsTypeImpl extends org.apache.xmlbeans.impl.values.
     /**
      * Sets (as xml) the "StlmtAcct" element
      */
-    public void xsetStlmtAcct(com.cibeg.www.esb.common.v5_0.simpletypes.C12Type stlmtAcct)
+    public void xsetStlmtAcct(com.cibeg.www.esb.common.v5_0.simpletypes.NC36Type stlmtAcct)
     {
         synchronized (monitor())
         {
             check_orphaned();
-            com.cibeg.www.esb.common.v5_0.simpletypes.C12Type target = null;
-            target = (com.cibeg.www.esb.common.v5_0.simpletypes.C12Type)get_store().find_element_user(STLMTACCT$44, 0);
+            com.cibeg.www.esb.common.v5_0.simpletypes.NC36Type target = null;
+            target = (com.cibeg.www.esb.common.v5_0.simpletypes.NC36Type)get_store().find_element_user(STLMTACCT$44, 0);
             if (target == null)
             {
-                target = (com.cibeg.www.esb.common.v5_0.simpletypes.C12Type)get_store().add_element_user(STLMTACCT$44);
+                target = (com.cibeg.www.esb.common.v5_0.simpletypes.NC36Type)get_store().add_element_user(STLMTACCT$44);
             }
             target.set(stlmtAcct);
         }

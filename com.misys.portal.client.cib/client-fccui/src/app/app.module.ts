@@ -245,8 +245,8 @@ const globalSettings = window[FccGlobalConstant.SITE_KEY];
         TranslateModule.forRoot({
             loader: {
                 provide: TranslateLoader,
-                // useClass: FccTranslationService,
-                useClass: ClientFccTranslationService,
+                useClass: FccTranslationService,
+                // useClass: ClientFccTranslationService,
                 deps: [HttpClient]
             }
         }),
@@ -268,8 +268,8 @@ const globalSettings = window[FccGlobalConstant.SITE_KEY];
         MatTreeModule
     ],
     providers: [CheckTimeoutService, ComponentService, CurrencyPipe, UtilityService, LocaleService,
-        { provide: FccTranslationService, useClass: ClientFccTranslationService },
-        { provide: CssLoaderService, useClass: ClientCssLoaderService },
+        // { provide: FccTranslationService, useClass: ClientFccTranslationService },
+        // { provide: CssLoaderService, useClass: ClientCssLoaderService },
         // Enable above for DEV only
        
         { provide: FccGlobalConstantService, useClass: ClientFccGlobalConstantService },

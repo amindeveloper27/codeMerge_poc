@@ -16,7 +16,7 @@ package com.cibeg.www.esb.financial.objects.v5_0.party;
 public interface PersonDataType extends org.apache.xmlbeans.XmlObject
 {
     public static final org.apache.xmlbeans.SchemaType type = (org.apache.xmlbeans.SchemaType)
-        org.apache.xmlbeans.XmlBeans.typeSystemForClassLoader(PersonDataType.class.getClassLoader(), "schemaorg_apache_xmlbeans.system.s5EA23382FB7455A704FEE7A54B3FCE66").resolveHandle("persondatatype3eddtype");
+        org.apache.xmlbeans.XmlBeans.typeSystemForClassLoader(PersonDataType.class.getClassLoader(), "schemaorg_apache_xmlbeans.system.s3513C10E69830E5AB20D359DEB465866").resolveHandle("persondatatype3eddtype");
     
     /**
      * Gets the "FirstNameEn" element
@@ -841,7 +841,7 @@ public interface PersonDataType extends org.apache.xmlbeans.XmlObject
     public interface RetailGroup extends org.apache.xmlbeans.XmlString
     {
         public static final org.apache.xmlbeans.SchemaType type = (org.apache.xmlbeans.SchemaType)
-            org.apache.xmlbeans.XmlBeans.typeSystemForClassLoader(RetailGroup.class.getClassLoader(), "schemaorg_apache_xmlbeans.system.s5EA23382FB7455A704FEE7A54B3FCE66").resolveHandle("retailgroup4c45elemtype");
+            org.apache.xmlbeans.XmlBeans.typeSystemForClassLoader(RetailGroup.class.getClassLoader(), "schemaorg_apache_xmlbeans.system.s3513C10E69830E5AB20D359DEB465866").resolveHandle("retailgroup4c45elemtype");
         
         /**
          * A factory class with static methods for creating instances

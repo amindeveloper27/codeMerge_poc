@@ -261,7 +261,7 @@ public class DefaultProductInitializerServiceCIB extends DefaultProductInitializ
 		if (BusinessCodes.N001_FT.equals(productCode)
 				&& (BusinessCodes.N047_TRADE_INTERNAL_TRANSFER.equals(subProductCode)
 						|| BusinessCodes.N047_TRADE_OUTGOING_TRANSFER.equals(subProductCode)
-						|| "CRD".equals(subProductCode) || "MF".equals(subProductCode))) {
+						|| "CRD_toRemove".equals(subProductCode) || "MF".equals(subProductCode))) {
 			return false;
 		}
 		if (BusinessCodes.N001_SE.equals(productCode) && BusinessCodes.N047_DT.equals(subProductCode)) {

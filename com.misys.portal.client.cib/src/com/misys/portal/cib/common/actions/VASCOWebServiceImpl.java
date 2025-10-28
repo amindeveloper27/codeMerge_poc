@@ -18,6 +18,7 @@ import com.cibeg.www.esb.financial.services.v6_0.partyauthentication.AuthorizePa
 import com.cibeg.www.esb.financial.services.v6_0.partyauthentication.ConfigurePartyAuthenticationAssessmentRequestDocument;
 import com.cibeg.www.esb.financial.services.v6_0.partyauthentication.ConfigurePartyAuthenticationAssessmentResponseDocument;
 import com.cibeg.www.vasco.PartyAuthenticationAssessmentServiceStub;
+import com.misys.portal.cib.common.utility.PartyAuthenticationAssessmentService11;
 import com.misys.portal.cib.common.utility.WebServiceUtil;
 import com.misys.portal.core.util.JetspeedResources;
 
@@ -78,7 +79,7 @@ public class VASCOWebServiceImpl
 				
 				///Call VASCO WEB Service Here (call the 'configurepartyauthenticationassessment' service)
 				
-				vascoreg = new PartyAuthenticationAssessmentServiceStub(URL_CONFIGURE_PARTY_AUTHENTICATION_ASSESSMENT);
+				vascoreg = new PartyAuthenticationAssessmentService11(URL_CONFIGURE_PARTY_AUTHENTICATION_ASSESSMENT);
 				ConfigurePartyAuthenticationAssessmentRequestDocument confiPartyAuthAssReqDoc = ConfigurePartyAuthenticationAssessmentRequestDocument.Factory.newInstance();
 				ConfigurePartyAuthenticationAssessmentResponseDocument confiPartyAuthAssResDoc = ConfigurePartyAuthenticationAssessmentResponseDocument.Factory.newInstance();
 				ConfigurePartyAuthenticationAssessmentRequestType confiPartyReqType = ConfigurePartyAuthenticationAssessmentRequestType.Factory.newInstance();
@@ -150,7 +151,7 @@ public class VASCOWebServiceImpl
 					///Call VASCO WEB Service Here
 					///if Hard Token then call 'authorizepartyauthenticationassessment' services
 
-					vascoreg = new PartyAuthenticationAssessmentServiceStub(URL_AUTHORIZE_PARTY_AUTHENTICATION_ASSESSMENT);
+					vascoreg = new PartyAuthenticationAssessmentService11(URL_AUTHORIZE_PARTY_AUTHENTICATION_ASSESSMENT);
 					AuthorizePartyAuthenticationAssessmentRequestDocument authPartyAuthAssReqDoc = AuthorizePartyAuthenticationAssessmentRequestDocument.Factory.newInstance();
 					AuthorizePartyAuthenticationAssessmentResponseDocument authPartyAuthAssResDoc = AuthorizePartyAuthenticationAssessmentResponseDocument.Factory.newInstance();
 					AuthorizePartyAuthenticationAssessmentRequestType authReqType = AuthorizePartyAuthenticationAssessmentRequestType.Factory.newInstance();
@@ -211,7 +212,7 @@ public class VASCOWebServiceImpl
 					///Call VASCO WEB Service Here
 					///if Sfot Token then call 'activatepartyauthenticationassessment' service
 	
-					vascoreg = new PartyAuthenticationAssessmentServiceStub(URL_ACTIVE_PARTY_AUTHENTICATION_ASSESSMENT);
+					vascoreg = new PartyAuthenticationAssessmentService11(URL_ACTIVE_PARTY_AUTHENTICATION_ASSESSMENT);
 					ActivatePartyAuthenticationAssessmentRequestDocument activPartyAuthAssReqDoc = ActivatePartyAuthenticationAssessmentRequestDocument.Factory.newInstance();
 					ActivatePartyAuthenticationAssessmentResponseDocument activPartyAuthAssResDoc = ActivatePartyAuthenticationAssessmentResponseDocument.Factory.newInstance();
 					ActivatePartyAuthenticationAssessmentRequestType activReqType = ActivatePartyAuthenticationAssessmentRequestType.Factory.newInstance();
@@ -250,7 +251,7 @@ public class VASCOWebServiceImpl
 				///Call VASCO WEB Service Here
 				///if Hard Token then call 'authorizepartyauthenticationassessment' services
 
-				vascoreg = new PartyAuthenticationAssessmentServiceStub(URL_AUTHORIZE_PARTY_AUTHENTICATION_ASSESSMENT);
+				vascoreg = new PartyAuthenticationAssessmentService11(URL_AUTHORIZE_PARTY_AUTHENTICATION_ASSESSMENT);
 				AuthorizePartyAuthenticationAssessmentRequestDocument authPartyAuthAssReqDoc = AuthorizePartyAuthenticationAssessmentRequestDocument.Factory.newInstance();
 				AuthorizePartyAuthenticationAssessmentResponseDocument authPartyAuthAssResDoc = AuthorizePartyAuthenticationAssessmentResponseDocument.Factory.newInstance();
 				AuthorizePartyAuthenticationAssessmentRequestType authReqType = AuthorizePartyAuthenticationAssessmentRequestType.Factory.newInstance();

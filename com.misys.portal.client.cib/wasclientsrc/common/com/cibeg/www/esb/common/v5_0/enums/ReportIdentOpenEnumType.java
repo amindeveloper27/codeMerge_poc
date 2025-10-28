@@ -25,7 +25,7 @@ public interface ReportIdentOpenEnumType extends org.apache.xmlbeans.XmlAnySimpl
     void objectSet(java.lang.Object val);
     org.apache.xmlbeans.SchemaType instanceType();
     public static final org.apache.xmlbeans.SchemaType type = (org.apache.xmlbeans.SchemaType)
-        org.apache.xmlbeans.XmlBeans.typeSystemForClassLoader(ReportIdentOpenEnumType.class.getClassLoader(), "schemaorg_apache_xmlbeans.system.s5EA23382FB7455A704FEE7A54B3FCE66").resolveHandle("reportidentopenenumtype406etype");
+        org.apache.xmlbeans.XmlBeans.typeSystemForClassLoader(ReportIdentOpenEnumType.class.getClassLoader(), "schemaorg_apache_xmlbeans.system.s3513C10E69830E5AB20D359DEB465866").resolveHandle("reportidentopenenumtype406etype");
     
     /**
      * A factory class with static methods for creating instances

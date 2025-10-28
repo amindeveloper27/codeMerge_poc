@@ -30,6 +30,7 @@ import com.cibeg.www.esb.financial.services.v5_5.positionkeeping.CardSelKeysType
 import com.cibeg.www.esb.financial.services.v5_5.positionkeeping.RetrieveFinancialPositionTrackingResponseType;
 import com.cibeg.www.positionkeeping.ESB_PositionKeepingStub;
 import com.misys.portal.cash.common.services.Obfuscation;
+import com.misys.portal.cib.common.utility.ESBPositionKeeping11;
 import com.misys.portal.cib.common.utility.WebServiceUtil;
 import com.misys.portal.common.tools.ConvertTools;
 import com.misys.portal.common.tracer.GTPException;
@@ -362,7 +363,7 @@ public class CreditCardMovementWebService implements InputSource
 		LOG.info("FK => cardinfoDoc = \n" + cardMovementDoc);
 		//
 
-		cardStub = new ESB_PositionKeepingStub(URL_STRING);
+		cardStub = new ESBPositionKeeping11(URL_STRING);
 		try
 		{
 

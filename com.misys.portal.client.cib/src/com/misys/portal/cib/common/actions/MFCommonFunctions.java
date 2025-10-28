@@ -60,6 +60,7 @@ import com.cibeg.www.mutualfundsadministrative.ESB_FundsAdministrativeStub;
 import com.cibeg.www.mutualfundsfulfilment.ESB_FundsFulfilmentStub;
 import com.cibeg.www.positionkeeping.ESB_PositionKeepingStub;
 import com.misys.portal.cash.product.ft.common.FundTransferFile;
+import com.misys.portal.cib.common.utility.ESBFundAdmin11;
 import com.misys.portal.cib.common.utility.WebServiceUtil;
 import com.misys.portal.cib.report.processor.cc.CreditCardMovementWebService;
 import com.misys.portal.common.resources.BusinessCodes;
@@ -237,9 +238,9 @@ public class MFCommonFunctions {
 		}
 		wdreqTypes.setFundCode(strFundType);
 		
-		ESB_FundsAdministrativeStub mfstub=null;
+		ESBFundAdmin11 mfstub=null;
 		try {
-			mfstub = new ESB_FundsAdministrativeStub(strURLAdmin);
+			mfstub = new ESBFundAdmin11(strURLAdmin);
 			try {
 				
 				fundRequestDoc.setValidateMutualFundWorkingDayAdministrativeRequest(wdreqTypes);
@@ -247,6 +248,7 @@ public class MFCommonFunctions {
 					LOG.info("GetFundWorkingDay Header\n" + msgHdrDoc.toString());
 					LOG.info(fundRequestDoc.toString()+"\n");
 				}
+//				mfstub. ._getServiceClient().getOptions().setProperty(org.apache.axis2.Constants.Configuration., Boolean.TRUE);
 				fundResponseDoc= mfstub.validatemutualfundworkingdayadminstrative(fundRequestDoc, msgHdrDoc);
 				FundWorkingDayRsTypes fundResponse = fundResponseDoc.getValidateMutualFundWorkingDayAdministrativeResponse();
 				if (LogInfoFlag.equalsIgnoreCase("1")){

@@ -26,6 +26,7 @@ import org.xml.sax.InputSource;
 import org.xml.sax.SAXException;
 
 import com.cibeg.www.mt940_download.MT940MessageCreatorStub;
+import com.misys.portal.cib.common.utility.MT940MessageCreator11;
 import com.misys.portal.common.actions.GetOwnerType;
 import com.misys.portal.common.resources.DefaultResourceProvider;
 import com.misys.portal.common.tools.XMLUtils;
@@ -159,13 +160,13 @@ public class ClientSWIFTMT940Generator extends com.misys.portal.interfaces.compo
 		String DateTo = month_array[10]+'-'+month_array[9]+'-'+month_array[8];
 		
 		
-		MT940MessageCreatorStub mtsub = null;
+		MT940MessageCreator11 mtsub = null;
 		if (mtsub == null)
 		{
 			try
 			{
 
-				mtsub = new MT940MessageCreatorStub(URL_STRING);
+				mtsub = new MT940MessageCreator11(URL_STRING);
 			}
 			catch (AxisFault e)
 			{

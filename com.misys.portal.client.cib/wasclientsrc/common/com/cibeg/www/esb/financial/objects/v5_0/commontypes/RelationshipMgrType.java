@@ -16,7 +16,7 @@ package com.cibeg.www.esb.financial.objects.v5_0.commontypes;
 public interface RelationshipMgrType extends org.apache.xmlbeans.XmlObject
 {
     public static final org.apache.xmlbeans.SchemaType type = (org.apache.xmlbeans.SchemaType)
-        org.apache.xmlbeans.XmlBeans.typeSystemForClassLoader(RelationshipMgrType.class.getClassLoader(), "schemaorg_apache_xmlbeans.system.s5EA23382FB7455A704FEE7A54B3FCE66").resolveHandle("relationshipmgrtype9754type");
+        org.apache.xmlbeans.XmlBeans.typeSystemForClassLoader(RelationshipMgrType.class.getClassLoader(), "schemaorg_apache_xmlbeans.system.s3513C10E69830E5AB20D359DEB465866").resolveHandle("relationshipmgrtype9754type");
     
     /**
      * Gets the "RelationshipMgrIdent" element
@@ -146,7 +146,7 @@ public interface RelationshipMgrType extends org.apache.xmlbeans.XmlObject
     public interface Desc extends org.apache.xmlbeans.XmlString
     {
         public static final org.apache.xmlbeans.SchemaType type = (org.apache.xmlbeans.SchemaType)
-            org.apache.xmlbeans.XmlBeans.typeSystemForClassLoader(Desc.class.getClassLoader(), "schemaorg_apache_xmlbeans.system.s5EA23382FB7455A704FEE7A54B3FCE66").resolveHandle("desc3351elemtype");
+            org.apache.xmlbeans.XmlBeans.typeSystemForClassLoader(Desc.class.getClassLoader(), "schemaorg_apache_xmlbeans.system.s3513C10E69830E5AB20D359DEB465866").resolveHandle("desc3351elemtype");
         
         /**
          * A factory class with static methods for creating instances
@@ -176,7 +176,7 @@ public interface RelationshipMgrType extends org.apache.xmlbeans.XmlObject
     public interface RelationshipRole extends org.apache.xmlbeans.XmlString
     {
         public static final org.apache.xmlbeans.SchemaType type = (org.apache.xmlbeans.SchemaType)
-            org.apache.xmlbeans.XmlBeans.typeSystemForClassLoader(RelationshipRole.class.getClassLoader(), "schemaorg_apache_xmlbeans.system.s5EA23382FB7455A704FEE7A54B3FCE66").resolveHandle("relationshiproleea4eelemtype");
+            org.apache.xmlbeans.XmlBeans.typeSystemForClassLoader(RelationshipRole.class.getClassLoader(), "schemaorg_apache_xmlbeans.system.s3513C10E69830E5AB20D359DEB465866").resolveHandle("relationshiproleea4eelemtype");
         
         /**
          * A factory class with static methods for creating instances
@@ -206,7 +206,7 @@ public interface RelationshipMgrType extends org.apache.xmlbeans.XmlObject
     public interface DepCode extends org.apache.xmlbeans.XmlString
     {
         public static final org.apache.xmlbeans.SchemaType type = (org.apache.xmlbeans.SchemaType)
-            org.apache.xmlbeans.XmlBeans.typeSystemForClassLoader(DepCode.class.getClassLoader(), "schemaorg_apache_xmlbeans.system.s5EA23382FB7455A704FEE7A54B3FCE66").resolveHandle("depcode344celemtype");
+            org.apache.xmlbeans.XmlBeans.typeSystemForClassLoader(DepCode.class.getClassLoader(), "schemaorg_apache_xmlbeans.system.s3513C10E69830E5AB20D359DEB465866").resolveHandle("depcode344celemtype");
         
         /**
          * A factory class with static methods for creating instances

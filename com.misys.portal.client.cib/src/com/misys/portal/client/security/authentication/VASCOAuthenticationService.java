@@ -26,6 +26,7 @@ import com.cibeg.www.esb.financial.services.v6_0.partyauthentication.EvaluatePar
 import com.cibeg.www.esb.financial.services.v6_0.partyauthentication.EvaluatePartyAuthenticationAssessmentResponseDocument;
 import com.cibeg.www.vasco.PartyAuthenticationAssessmentServiceStub;
 import com.misys.portal.cib.common.actions.VASCOWebServiceImpl;
+import com.misys.portal.cib.common.utility.PartyAuthenticationAssessmentService11;
 import com.misys.portal.cib.common.utility.WebServiceUtil;
 import com.misys.portal.common.bulk.BulkObject;
 import com.misys.portal.common.bulk.field.BulkField;
@@ -211,7 +212,7 @@ public class VASCOAuthenticationService extends GTPBaseAuthenticationService
         
         try{
         	ExtendableGTPUserImpl userext = (ExtendableGTPUserImpl)data.getUser();
-        	vascoOTP = new PartyAuthenticationAssessmentServiceStub(URL_EVALUATE_PARTY_AUTHENTICATION_ASSESSMENT);
+        	vascoOTP = new PartyAuthenticationAssessmentService11(URL_EVALUATE_PARTY_AUTHENTICATION_ASSESSMENT);
         	WebServiceUtil.fillMsgHeader(msgHdrdoc);
         	otpuser = new Integer(otpfromuser);
 

@@ -31,6 +31,7 @@ import com.cibeg.www.esb.financial.objects.v6_0.commontypes.CurrencyType;
 import com.cibeg.www.esb.financial.objects.v6_0.payments.PmtAcctInfoType;
 import com.cibeg.www.esb.financial.services.v6_0.chequeprocessing.ChequesListType;
 import com.misys.portal.cash.common.services.Obfuscation;
+import com.misys.portal.cib.common.utility.ESBChequeProcessing11;
 import com.misys.portal.cib.common.utility.WebServiceUtil;
 import com.misys.portal.common.chequeinquiry.ChequeStatusInquiryService;
 import com.misys.portal.common.resources.TechnicalResourceProvider;
@@ -126,13 +127,13 @@ public class DemoChequeStatusInquiryService extends TurbineBaseService implement
 		
 		JSONArray result = new JSONArray();
 		JSONObject chqstatusJson = new JSONObject();
-		ESB_ChequeProcessingStub chqstub = null;
+		ESBChequeProcessing11 chqstub = null;
 		if (chqstub == null)
 		{
 				try
 			{
 
-				chqstub = new ESB_ChequeProcessingStub(URL_STRING);
+				chqstub = new ESBChequeProcessing11(URL_STRING);
 			}
 			catch (AxisFault e)
 			{

@@ -11,6 +11,7 @@ import com.cibeg.www.esb.financial.objects.v5_0.account.AccountInfoDetailsType;
 import com.cibeg.www.esb.financial.objects.v5_0.account.AccountSelKeysType;
 import com.cibeg.www.esb.financial.services.v5_0.currentaccountfulfilment.RetrieveCurrentAccountFulfilmentRequestDocument;
 import com.cibeg.www.valid_account.CurrentAccountFulfilmentServiceStub;
+import com.misys.portal.cib.common.utility.CurrentAccountFulfilmentService11;
 import com.misys.portal.cib.common.utility.WebServiceUtil;
 import com.misys.portal.common.tracer.GTPException;
 import com.misys.portal.core.util.JetspeedResources;
@@ -40,7 +41,7 @@ public class ValidateTPTBeneficiaryMasterAccount extends AjaxAction
 			String AccountCurrency = "";
 			String AccountTitle = "";
 			boolean isbank = GTPSecurity.isBank(data);
-			CurrentAccountFulfilmentServiceStub stub = new CurrentAccountFulfilmentServiceStub(urlString);			
+			CurrentAccountFulfilmentService11 stub = new CurrentAccountFulfilmentService11(urlString);			
 			com.cibeg.www.esb.financial.services.v5_0.currentaccountfulfilment.RetrieveCurrentAccountFulfilmentResponseDocument responseDoc = com.cibeg.www.esb.financial.services.v5_0.currentaccountfulfilment.RetrieveCurrentAccountFulfilmentResponseDocument.Factory.newInstance();	
 			RetrieveCurrentAccountFulfilmentRequestDocument request = RetrieveCurrentAccountFulfilmentRequestDocument.Factory.newInstance();						
 			AccountSelKeysType accountReq = AccountSelKeysType.Factory.newInstance();
